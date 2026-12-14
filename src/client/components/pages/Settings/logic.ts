@@ -63,7 +63,7 @@ const stable = (v: unknown): unknown =>
 const sameValue = (a: unknown, b: unknown): boolean =>
   a === b || JSON.stringify(stable(a)) === JSON.stringify(stable(b));
 
-const STRING_TYPES = ["string", "path", "url", "enum"];
+const STRING_TYPES = ["string"];
 
 export function buildPatch(
   defs: ISettingDef[],

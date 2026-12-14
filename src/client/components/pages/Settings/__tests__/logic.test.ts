@@ -156,4 +156,17 @@ describe("buildPatch", () => {
     const values = { e: val("x", "env"), f: val("y", "default") };
     expect(buildPatch(defs, values, { e: "x", f: "y" }, [], [])).toEqual({});
   });
+  it("cleared url/path/enum fields reset when source is db, else are omitted", () => {
+    for (const type of ["url", "path", "enum"] as const) {
+      const defs = [def({ key: "k", type })];
+      for (const empty of ["", null, undefined]) {
+        expect(buildPatch(defs, { k: val("x", "db") }, { k: empty }, [], [])).toEqual({ k: null });
+        expect(buildPatch(defs, { k: val("x", "env") }, { k: empty }, [], [])).toEqual({});
+        expect(buildPatch(defs, { k: val("x", "default") }, { k: empty }, [], [])).toEqual({});
+      }
+    }
+  });
+  it("cleared string field still sends an empty string", () => {
+    expect(buildPatch([def({ key: "s" })], { s: val("a", "db") }, { s: "" }, [], [])).toEqual({ s: "" });
+  });
 });
