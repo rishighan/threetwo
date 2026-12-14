@@ -30,6 +30,11 @@ describe("buildGroupTree", () => {
       defs: [b],
     });
   });
+  it("ignores empty path segments", () => {
+    const tree = buildGroupTree([def({ key: "a", group: "A/" }), def({ key: "b", group: "" })]);
+    expect(tree.map((n) => n.id)).toEqual(["A"]);
+    expect(tree[0].children).toEqual([]);
+  });
   it("creates intermediate nodes with no defs", () => {
     const tree = buildGroupTree([def({ key: "x", group: "A/B" })]);
     expect(tree[0]).toMatchObject({ id: "A", label: "A", defs: [] });
@@ -111,5 +116,44 @@ describe("buildPatch", () => {
   it("clears is ignored for non-secrets", () => {
     const defs = [def({ key: "s" })];
     expect(buildPatch(defs, { s: val("a") }, { s: "a" }, [], ["s"])).toEqual({});
+  });
+  it("never sends a readOnly key, even in resets", () => {
+    const defs = [def({ key: "ro", readOnly: true }), def({ key: "s" })];
+    expect(buildPatch(defs, { ro: val("r", "db") }, {}, ["ro"], ["ro"])).toEqual({});
+  });
+  it("cleared non-string fields reset when source is db, else are omitted", () => {
+    for (const type of ["number", "boolean", "duration", "list", "json"] as const) {
+      const defs = [def({ key: "k", type })];
+      for (const empty of ["", null, undefined]) {
+        expect(buildPatch(defs, { k: val(1, "db") }, { k: empty }, [], [])).toEqual({ k: null });
+        expect(buildPatch(defs, { k: val(1, "env") }, { k: empty }, [], [])).toEqual({});
+        expect(buildPatch(defs, { k: val(1, "default") }, { k: empty }, [], [])).toEqual({});
+      }
+    }
+  });
+  it("string-typed fields send an empty string when it differs", () => {
+    const defs = [def({ key: "s" })];
+    expect(buildPatch(defs, { s: val("a") }, { s: "" }, [], [])).toEqual({ s: "" });
+  });
+  it("coerces numeric strings for number/duration and compares as numbers", () => {
+    const defs = [def({ key: "n", type: "number" }), def({ key: "d", type: "duration" })];
+    const values = { n: val(1), d: val(5) };
+    expect(buildPatch(defs, values, { n: "1", d: "5" }, [], [])).toEqual({});
+    expect(buildPatch(defs, values, { n: "2.5", d: "7" }, [], [])).toEqual({ n: 2.5, d: 7 });
+    expect(buildPatch(defs, values, { n: "abc", d: "Infinity" }, [], [])).toEqual({});
+  });
+  it("whitespace-only secret is not sent", () => {
+    const defs = [def({ key: "p", type: "secret" })];
+    expect(buildPatch(defs, {}, { p: "   " }, [], [])).toEqual({});
+  });
+  it("json/list comparison ignores object key order", () => {
+    const defs = [def({ key: "j", type: "json" })];
+    const values = { j: val({ a: 1, b: { c: 2, d: 3 } }) };
+    expect(buildPatch(defs, values, { j: { b: { d: 3, c: 2 }, a: 1 } }, [], [])).toEqual({});
+  });
+  it("omits a form value equal to the current value of an env/default row", () => {
+    const defs = [def({ key: "e" }), def({ key: "f" })];
+    const values = { e: val("x", "env"), f: val("y", "default") };
+    expect(buildPatch(defs, values, { e: "x", f: "y" }, [], [])).toEqual({});
   });
 });

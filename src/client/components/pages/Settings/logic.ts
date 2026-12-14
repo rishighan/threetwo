@@ -14,7 +14,7 @@ export interface GroupNode {
 export function buildGroupTree(defs: ISettingDef[]): GroupNode[] {
   const roots: GroupNode[] = [];
   for (const def of defs) {
-    const parts = def.group.split("/");
+    const parts = def.group.split("/").filter(Boolean);
     let level = roots;
     let node: GroupNode | undefined;
     parts.forEach((label, i) => {
@@ -49,8 +49,21 @@ export function filterDefs(
   });
 }
 
+const stable = (v: unknown): unknown =>
+  Array.isArray(v)
+    ? v.map(stable)
+    : v && typeof v === "object"
+      ? Object.fromEntries(
+          Object.keys(v as object)
+            .sort()
+            .map((k) => [k, stable((v as Record<string, unknown>)[k])]),
+        )
+      : v;
+
 const sameValue = (a: unknown, b: unknown): boolean =>
-  a === b || JSON.stringify(a) === JSON.stringify(b);
+  a === b || JSON.stringify(stable(a)) === JSON.stringify(stable(b));
+
+const STRING_TYPES = ["string", "path", "url", "enum"];
 
 export function buildPatch(
   defs: ISettingDef[],
@@ -62,22 +75,35 @@ export function buildPatch(
   const patch: Record<string, unknown> = {};
   for (const def of defs) {
     const { key } = def;
+    if (def.readOnly) continue;
     if (resets.includes(key)) {
       patch[key] = null;
       continue;
     }
-    if (def.readOnly) continue;
     if (def.type === "secret") {
       if (clears.includes(key)) {
         patch[key] = null;
         continue;
       }
       const next = form[key];
-      if (typeof next === "string" && next !== "" && next !== MASK) patch[key] = next;
+      if (typeof next === "string" && next.trim() !== "" && next !== MASK) patch[key] = next;
       continue;
     }
     if (!(key in form)) continue;
-    if (!sameValue(form[key], values[key]?.value)) patch[key] = form[key];
+    let next = form[key];
+    const current = values[key];
+    if (!STRING_TYPES.includes(def.type)) {
+      if (next === "" || next === null || next === undefined) {
+        if (current?.source === "db") patch[key] = null;
+        continue;
+      }
+      if ((def.type === "number" || def.type === "duration") && typeof next === "string") {
+        const n = Number(next);
+        if (next.trim() === "" || !Number.isFinite(n)) continue;
+        next = n;
+      }
+    }
+    if (!sameValue(next, current?.value)) patch[key] = next;
   }
   return patch;
 }
