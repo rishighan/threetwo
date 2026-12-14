@@ -11,10 +11,10 @@ export interface CustomPanel {
   Component: ComponentType;
 }
 
-/** Panels that are not plain registry groups.  */
+/** Panels that are not plain registry groups. */
 export const CUSTOM_PANELS: CustomPanel[] = [
   { id: "Acquisition/AirDC++/Hubs", section: "Acquisition", label: "AirDC++ Hubs", Component: AirDCPPHubsForm },
-  { id: "Metadata sources/Reconciliation", section: "Metadata sources", label: "Reconciliation", Component: ReconciliationPanel },
+  { id: "Reconciliation", section: "Metadata reconciliation", label: "Reconciliation", Component: ReconciliationPanel },
   { id: "System/Flush DB", section: "System", label: "Flush DB", Component: SystemSettingsForm },
   { id: "System/Service Status", section: "System", label: "Service Status", Component: ServiceStatuses },
 ];

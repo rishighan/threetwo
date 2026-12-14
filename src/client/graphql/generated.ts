@@ -1935,7 +1935,7 @@ export type GetUserPreferencesQueryVariables = Exact<{
 }>;
 
 
-export type GetUserPreferencesQuery = { __typename?: 'Query', userPreferences?: { __typename?: 'UserPreferences', id: string, userId: string, conflictResolution: ConflictResolutionStrategy, minConfidenceThreshold: number, preferRecent: boolean, autoMerge: { __typename?: 'AutoMergeSettings', enabled: boolean, onImport: boolean, onMetadataUpdate: boolean }, sourcePriorities: Array<{ __typename?: 'SourcePriority', source: MetadataSource, priority: number, enabled: boolean }> } | null };
+export type GetUserPreferencesQuery = { __typename?: 'Query', userPreferences?: { __typename?: 'UserPreferences', id: string, userId: string, conflictResolution: ConflictResolutionStrategy, minConfidenceThreshold: number, preferRecent: boolean, autoMerge: { __typename?: 'AutoMergeSettings', enabled: boolean, onImport: boolean, onMetadataUpdate: boolean }, sourcePriorities: Array<{ __typename?: 'SourcePriority', source: MetadataSource, priority: number, enabled: boolean, fieldOverrides?: Array<{ __typename?: 'FieldOverride', field: string, priority: number }> | null }> } | null };
 
 export type UpdateUserPreferencesMutationVariables = Exact<{
   userId?: InputMaybe<Scalars['String']['input']>;
@@ -1943,7 +1943,7 @@ export type UpdateUserPreferencesMutationVariables = Exact<{
 }>;
 
 
-export type UpdateUserPreferencesMutation = { __typename?: 'Mutation', updateUserPreferences: { __typename?: 'UserPreferences', id: string, userId: string, conflictResolution: ConflictResolutionStrategy, minConfidenceThreshold: number, preferRecent: boolean, autoMerge: { __typename?: 'AutoMergeSettings', enabled: boolean, onImport: boolean, onMetadataUpdate: boolean }, sourcePriorities: Array<{ __typename?: 'SourcePriority', source: MetadataSource, priority: number, enabled: boolean }> } };
+export type UpdateUserPreferencesMutation = { __typename?: 'Mutation', updateUserPreferences: { __typename?: 'UserPreferences', id: string, userId: string, conflictResolution: ConflictResolutionStrategy, minConfidenceThreshold: number, preferRecent: boolean, autoMerge: { __typename?: 'AutoMergeSettings', enabled: boolean, onImport: boolean, onMetadataUpdate: boolean }, sourcePriorities: Array<{ __typename?: 'SourcePriority', source: MetadataSource, priority: number, enabled: boolean, fieldOverrides?: Array<{ __typename?: 'FieldOverride', field: string, priority: number }> | null }> } };
 
 
 export const ProvenanceFullFragmentDoc = `
@@ -3074,6 +3074,10 @@ export const GetUserPreferencesDocument = `
       source
       priority
       enabled
+      fieldOverrides {
+        field
+        priority
+      }
     }
   }
 }
@@ -3138,6 +3142,10 @@ export const UpdateUserPreferencesDocument = `
       source
       priority
       enabled
+      fieldOverrides {
+        field
+        priority
+      }
     }
   }
 }

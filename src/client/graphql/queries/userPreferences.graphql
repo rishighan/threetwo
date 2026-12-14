@@ -14,6 +14,10 @@ query GetUserPreferences($userId: String) {
       source
       priority
       enabled
+      fieldOverrides {
+        field
+        priority
+      }
     }
   }
 }
@@ -34,6 +38,10 @@ mutation UpdateUserPreferences($userId: String, $preferences: UserPreferencesInp
       source
       priority
       enabled
+      fieldOverrides {
+        field
+        priority
+      }
     }
   }
 }

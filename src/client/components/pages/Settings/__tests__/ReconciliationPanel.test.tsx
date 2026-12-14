@@ -14,8 +14,8 @@ const prefs = {
   preferRecent: false,
   autoMerge: { enabled: true, onImport: false, onMetadataUpdate: false },
   sourcePriorities: [
-    { source: "COMICVINE", priority: 1, enabled: true },
-    { source: "METRON", priority: 2, enabled: true },
+    { source: "COMICVINE", priority: 1, enabled: true, fieldOverrides: [{ field: "title", priority: 3 }] },
+    { source: "METRON", priority: 2, enabled: true, fieldOverrides: null },
   ],
 };
 
@@ -92,7 +92,7 @@ describe("ReconciliationPanel", () => {
     await waitFor(() => expect(saved).toHaveLength(1));
     expect(saved[0].preferences).toEqual({
       sourcePriorities: [
-        { source: "COMICVINE", priority: 1, enabled: false },
+        { source: "COMICVINE", priority: 1, enabled: false, fieldOverrides: [{ field: "title", priority: 3 }] },
         { source: "METRON", priority: 5, enabled: true },
       ],
     });
@@ -102,5 +102,36 @@ describe("ReconciliationPanel", () => {
     renderPanel();
     await screen.findByLabelText("Conflict resolution");
     expect(screen.getByRole("button", { name: /save/i })).toBeDisabled();
+  });
+
+  it("rejects a priority below 1 and does not save", async () => {
+    renderPanel();
+    fireEvent.change(await screen.findByLabelText("METRON priority"), { target: { value: "0" } });
+    fireEvent.click(screen.getByRole("button", { name: /save/i }));
+    expect(await screen.findByRole("alert")).toHaveTextContent(/at least 1/i);
+    expect(saved).toHaveLength(0);
+  });
+
+  it("clears a stale save status when the user edits again", async () => {
+    renderPanel();
+    fireEvent.change(await screen.findByLabelText("Conflict resolution"), { target: { value: "HYBRID" } });
+    fireEvent.click(screen.getByRole("button", { name: /save/i }));
+    await waitFor(() => expect(saved).toHaveLength(1));
+    // mock server echoes unchanged prefs, so the form stays dirty; status shows only when clean
+    fireEvent.change(screen.getByLabelText("Conflict resolution"), { target: { value: "MANUAL" } });
+    expect(screen.queryByRole("status")).toBeNull();
+  });
+
+  it("clears a stale save failure when the user edits again", async () => {
+    (fetcher as jest.Mock).mockImplementation((query: string) => async () => {
+      if (query.includes("mutation")) throw new Error("nope");
+      return { userPreferences: prefs };
+    });
+    renderPanel();
+    fireEvent.change(await screen.findByLabelText("Conflict resolution"), { target: { value: "HYBRID" } });
+    fireEvent.click(screen.getByRole("button", { name: /save/i }));
+    expect(await screen.findByRole("alert")).toHaveTextContent(/Save failed/);
+    fireEvent.change(screen.getByLabelText("Conflict resolution"), { target: { value: "MANUAL" } });
+    expect(screen.queryByRole("alert")).toBeNull();
   });
 });

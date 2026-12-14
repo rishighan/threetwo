@@ -15,7 +15,12 @@ interface Draft {
   threshold: string;
   preferRecent: boolean;
   autoMerge: { enabled: boolean; onImport: boolean; onMetadataUpdate: boolean };
-  priorities: { source: Prefs["sourcePriorities"][number]["source"]; priority: string; enabled: boolean }[];
+  priorities: {
+    source: Prefs["sourcePriorities"][number]["source"];
+    priority: string;
+    enabled: boolean;
+    fieldOverrides?: { field: string; priority: number }[];
+  }[];
 }
 
 const toDraft = (p: Prefs): Draft => ({
@@ -27,7 +32,13 @@ const toDraft = (p: Prefs): Draft => ({
     onImport: p.autoMerge.onImport,
     onMetadataUpdate: p.autoMerge.onMetadataUpdate,
   },
-  priorities: p.sourcePriorities.map((s) => ({ source: s.source, priority: String(s.priority), enabled: s.enabled })),
+  priorities: p.sourcePriorities.map((s) => ({
+    source: s.source,
+    priority: String(s.priority),
+    enabled: s.enabled,
+    // carried through untouched: the server replaces rows wholesale and would drop them otherwise
+    ...(s.fieldOverrides ? { fieldOverrides: s.fieldOverrides.map((o) => ({ field: o.field, priority: o.priority })) } : {}),
+  })),
 });
 
 const validate = (d: Draft): string | null => {
@@ -39,6 +50,7 @@ const validate = (d: Draft): string | null => {
     if (!Number.isInteger(Number(r.priority)) || r.priority.trim() === "") {
       return `Priority for ${r.source} must be a whole number.`;
     }
+    if (Number(r.priority) < 1) return `Priority for ${r.source} must be at least 1.`;
   }
   return null;
 };
@@ -57,7 +69,12 @@ const diff = (p: Prefs, d: Draft): UserPreferencesInput => {
   ) {
     out.autoMerge = { ...d.autoMerge };
   }
-  const rows = d.priorities.map((r) => ({ source: r.source, priority: Number(r.priority), enabled: r.enabled }));
+  const rows = d.priorities.map((r) => ({
+    source: r.source,
+    priority: Number(r.priority),
+    enabled: r.enabled,
+    ...(r.fieldOverrides ? { fieldOverrides: r.fieldOverrides } : {}),
+  }));
   const same =
     rows.length === p.sourcePriorities.length &&
     rows.every((r, i) => {
@@ -93,6 +110,7 @@ export const ReconciliationPanel = () => {
   const set = (patch: Partial<Draft>) => {
     setDraft({ ...draft, ...patch });
     setError(null);
+    mutation.reset();
   };
 
   const save = () => {
