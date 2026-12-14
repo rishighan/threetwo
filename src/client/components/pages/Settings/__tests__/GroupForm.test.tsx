@@ -301,3 +301,32 @@ describe("GroupForm a11y", () => {
     expect(input).not.toHaveAttribute("aria-describedby");
   });
 });
+
+describe("GroupForm keys owned by a custom panel", () => {
+  const hubsDefs: ISettingDef[] = [
+    d({ key: "acquisition.airdcpp.hostname", type: "string", group: "Acquisition/AirDC++" }),
+    d({ key: "acquisition.airdcpp.hubs", type: "list", label: "Hubs", group: "Acquisition/AirDC++" }),
+  ];
+  const mk = (hubs?: unknown): ISettingsValuesResponse => ({
+    version: 1,
+    values: {
+      "acquisition.airdcpp.hostname": { value: "dc", source: "db" },
+      "acquisition.airdcpp.hubs": hubs === undefined ? { source: "default" } : { value: hubs, source: "db" },
+    },
+  });
+
+  it.each([["unset", undefined], ["empty", []]])(
+    "hubs (%s) gets no generic field, only a pointer to the Hubs panel",
+    async (_label, hubs) => {
+      const onSave = jest.fn().mockResolvedValue(undefined);
+      render(<GroupForm defs={hubsDefs} values={mk(hubs)} onSave={onSave} />);
+      expect(screen.queryByTestId("row-acquisition.airdcpp.hubs")).not.toBeInTheDocument();
+      expect(screen.queryByLabelText("Hubs")).not.toBeInTheDocument();
+      expect(screen.getByText(/AirDC\+\+ Hubs panel/)).toBeInTheDocument();
+      fireEvent.change(screen.getByLabelText("acquisition.airdcpp.hostname"), { target: { value: "dc2" } });
+      fireEvent.click(screen.getByRole("button", { name: "Save" }));
+      await waitFor(() => expect(onSave).toHaveBeenCalled());
+      expect(onSave.mock.calls[0][0]).toEqual({ "acquisition.airdcpp.hostname": "dc2" });
+    }
+  );
+});

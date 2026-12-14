@@ -40,8 +40,18 @@ const plainField = (def: ISettingDef) => {
   }
 };
 
+/**
+ * Keys edited only in a custom panel. Their values have a shape the generic
+ * fields cannot produce (hubs are `{ value, label }` objects), so the generic
+ * form shows a pointer instead of a field and never patches them.
+ */
+export const PANEL_OWNED_KEYS: Record<string, string> = {
+  "acquisition.airdcpp.hubs": "AirDC++ Hubs",
+};
+
 export const GroupForm = ({ defs, values, onSave, onTest, onReload, badges }: GroupFormProps): React.ReactElement => {
-  const rendered = defs.filter((d) => d.type !== "json");
+  const rendered = defs.filter((d) => d.type !== "json" && !(d.key in PANEL_OWNED_KEYS));
+  const panelOwned = defs.filter((d) => d.key in PANEL_OWNED_KEYS);
   const nameOf: Record<string, string> = {};
   rendered.forEach((d, i) => { nameOf[d.key] = `f${i}`; });
   const enc = (key: string) => nameOf[key];
@@ -235,6 +245,11 @@ export const GroupForm = ({ defs, values, onSave, onTest, onReload, badges }: Gr
               </div>
             );
           })}
+          {panelOwned.map((def) => (
+            <p key={def.key} data-testid={`panel-pointer-${def.key}`} className="text-sm text-gray-600">
+              {def.label}: edited in the {PANEL_OWNED_KEYS[def.key]} panel.
+            </p>
+          ))}
           <div className="flex items-center gap-3">
             <button type="submit" disabled={conflict || submitting} className="rounded-lg bg-green-500 px-4 py-2 text-white disabled:opacity-50">
               {submitting ? "Saving…" : "Save"}
