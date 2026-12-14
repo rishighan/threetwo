@@ -11,6 +11,7 @@
 import React from "react";
 import { convert } from "html-to-text";
 import ellipsize from "ellipsize";
+import noImage from "../../../../assets/img/noimage.svg";
 import type { MatchResultCardProps } from "./types";
 import { useApplyMatch, useMatchSource } from "./hooks";
 import { useGetComicByIdQuery } from "../../../../graphql/generated";
@@ -23,7 +24,7 @@ import { useGetComicByIdQuery } from "../../../../graphql/generated";
  * Handles broken image errors by replacing with a placeholder.
  */
 const handleBrokenImage = (e: React.SyntheticEvent<HTMLImageElement>) => {
-  e.currentTarget.src = "http://localhost:3050/dist/img/noimage.svg";
+  e.currentTarget.src = noImage;
 };
 
 /**

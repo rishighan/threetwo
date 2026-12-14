@@ -43,7 +43,7 @@ export const AirDCPPSettingsForm = () => {
   // Handle setting update and subsequent AirDC++ initialization
   const { mutate } = useMutation({
     mutationFn: (values: Record<string, unknown>) => {
-      return axios.post("http://localhost:3000/api/settings/saveSettings", {
+      return axios.post(`${SETTINGS_SERVICE_BASE_URI}/saveSettings`, {
         settingsPayload: values,
         settingsKey: "directConnect",
       });
@@ -60,7 +60,7 @@ export const AirDCPPSettingsForm = () => {
 
   const deleteSettingsMutation = useMutation({
     mutationFn: () =>
-      axios.post("http://localhost:3000/api/settings/saveSettings", {
+      axios.post(`${SETTINGS_SERVICE_BASE_URI}/saveSettings`, {
         settingsPayload: {},
         settingsKey: "directConnect",
       }),

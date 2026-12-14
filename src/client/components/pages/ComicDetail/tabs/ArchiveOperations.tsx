@@ -111,7 +111,7 @@ export const ArchiveOperations = (props: { data: any }): ReactElement => {
     queryFn: async () =>
       await axios({
         method: "POST",
-        url: `http://localhost:3000/api/library/uncompressFullArchive`,
+        url: `${LIBRARY_SERVICE_BASE_URI}/uncompressFullArchive`,
         headers: {
           "Content-Type": "application/json; charset=utf-8",
         },

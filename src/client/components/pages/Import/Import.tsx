@@ -16,7 +16,10 @@ import { RealTimeImportStats } from "./components/RealTimeImportStats";
 import { PastImportsTable } from "./components/PastImportsTable";
 import { AlertBanner } from "../../ui/feedback/AlertBanner";
 import { useImportSessionStatus } from "../../../hooks/useImportSessionStatus";
-import { SETTINGS_SERVICE_BASE_URI } from "../../../constants/endpoints";
+import {
+  LIBRARY_SERVICE_BASE_URI,
+  SETTINGS_SERVICE_BASE_URI,
+} from "../../../constants/endpoints";
 import type { DirectoryStatus, DirectoryIssue } from "./import.types";
 
 /**
@@ -73,7 +76,7 @@ export const Import = (): ReactElement => {
     mutationFn: async () => {
       const sessionId = localStorage.getItem("sessionId") || "";
       return await axios.request({
-        url: `http://localhost:3000/api/library/forceReImport`,
+        url: `${LIBRARY_SERVICE_BASE_URI}/forceReImport`,
         method: "POST",
         data: { sessionId },
       });

@@ -5,7 +5,10 @@ import Select from "react-select";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import axios from "axios";
 import { produce } from "immer";
-import { AIRDCPP_SERVICE_BASE_URI } from "../../../../constants/endpoints";
+import {
+  AIRDCPP_SERVICE_BASE_URI,
+  SETTINGS_SERVICE_BASE_URI,
+} from "../../../../constants/endpoints";
 
 export const AirDCPPHubsForm = (): ReactElement => {
   const queryClient = useQueryClient();
@@ -19,7 +22,7 @@ export const AirDCPPHubsForm = (): ReactElement => {
     queryKey: ["settings"],
     queryFn: async () =>
       await axios({
-        url: "http://localhost:3000/api/settings/getAllSettings",
+        url: `${SETTINGS_SERVICE_BASE_URI}/getAllSettings`,
         method: "GET",
       }),
     staleTime: Infinity,
@@ -54,7 +57,7 @@ export const AirDCPPHubsForm = (): ReactElement => {
   const mutation = useMutation({
     mutationFn: async (values: Record<string, unknown>) =>
       await axios({
-        url: `http://localhost:3000/api/settings/saveSettings`,
+        url: `${SETTINGS_SERVICE_BASE_URI}/saveSettings`,
         method: "POST",
         data: {
           settingsPayload: values,

@@ -10,7 +10,10 @@ import { isEmpty, isNil, map } from "lodash";
 import { useStore } from "../../../../store";
 import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
-import { AIRDCPP_SERVICE_BASE_URI } from "../../../../constants/endpoints";
+import {
+  AIRDCPP_SERVICE_BASE_URI,
+  SETTINGS_SERVICE_BASE_URI,
+} from "../../../../constants/endpoints";
 import type { Socket } from "socket.io-client";
 import type { AcquisitionPanelProps } from "../../../../types";
 
@@ -99,7 +102,7 @@ export const AcquisitionPanel = (
     queryKey: ["settings"],
     queryFn: async () =>
       await axios({
-        url: "http://localhost:3000/api/settings/getAllSettings",
+        url: `${SETTINGS_SERVICE_BASE_URI}/getAllSettings`,
         method: "GET",
       }),
   });

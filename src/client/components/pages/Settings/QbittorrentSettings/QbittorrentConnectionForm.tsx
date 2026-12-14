@@ -2,6 +2,10 @@ import React, { ReactElement } from "react";
 import { ConnectionForm } from "../../../ui/inputs/ConnectionForm/ConnectionForm";
 import { useQuery, useMutation, QueryClient } from "@tanstack/react-query";
 import axios from "axios";
+import {
+  QBITTORRENT_SERVICE_BASE_URI,
+  SETTINGS_SERVICE_BASE_URI,
+} from "../../../../constants/endpoints";
 
 export const QbittorrentConnectionForm = (): ReactElement | null => {
   const queryClient = new QueryClient();
@@ -10,7 +14,7 @@ export const QbittorrentConnectionForm = (): ReactElement | null => {
     queryKey: ["settings"],
     queryFn: async () =>
       await axios({
-        url: "http://localhost:3000/api/settings/getAllSettings",
+        url: `${SETTINGS_SERVICE_BASE_URI}/getAllSettings`,
         method: "GET",
       }),
   });
@@ -22,7 +26,7 @@ export const QbittorrentConnectionForm = (): ReactElement | null => {
     queryKey: ["qbittorrentClientInfo"],
     queryFn: async () =>
       await axios({
-        url: "http://localhost:3060/api/qbittorrent/getClientInfo",
+        url: `${QBITTORRENT_SERVICE_BASE_URI}/getClientInfo`,
         method: "GET",
       }),
   });
@@ -30,7 +34,7 @@ export const QbittorrentConnectionForm = (): ReactElement | null => {
   const { mutate } = useMutation({
     mutationFn: async (values: Record<string, unknown>) =>
       await axios({
-        url: `http://localhost:3000/api/settings/saveSettings`,
+        url: `${SETTINGS_SERVICE_BASE_URI}/saveSettings`,
         method: "POST",
         data: { settingsPayload: values, settingsKey: "bittorrent" },
       }),

@@ -17,6 +17,7 @@ import {
   useQueryClient,
 } from "@tanstack/react-query";
 import axios from "axios";
+import { SEARCH_SERVICE_BASE_URI } from "../../../constants/endpoints";
 import { format, parseISO } from "date-fns";
 import { useGetWantedComicsQuery } from "../../../graphql/generated";
 
@@ -55,7 +56,7 @@ export const Library = (): ReactElement => {
     const { pagination, query, type } = q;
     return await axios({
       method: "POST",
-      url: "http://localhost:3000/api/search/searchIssue",
+      url: `${SEARCH_SERVICE_BASE_URI}/searchIssue`,
       data: { query, pagination, type },
     });
   };

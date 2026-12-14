@@ -1,6 +1,7 @@
 import React from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import axios from "axios";
+import { SETTINGS_SERVICE_BASE_URI } from "../../../../constants/endpoints";
 
 export const DockerVars = (): React.ReactElement => {
   const [environmentVariables, setEnvironmentVariables] = React.useState<
@@ -11,7 +12,7 @@ export const DockerVars = (): React.ReactElement => {
     queryFn: async () => {
       await axios({
         method: "GET",
-        url: "http://localhost:3000/api/settings/getEnvironmentVariables",
+        url: `${SETTINGS_SERVICE_BASE_URI}/getEnvironmentVariables`,
       }).then((response) => {
         setEnvironmentVariables(response.data);
       });
