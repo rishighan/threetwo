@@ -30,10 +30,15 @@ describe("buildGroupTree", () => {
       defs: [b],
     });
   });
-  it("ignores empty path segments", () => {
-    const tree = buildGroupTree([def({ key: "a", group: "A/" }), def({ key: "b", group: "" })]);
-    expect(tree.map((n) => n.id)).toEqual(["A"]);
-    expect(tree[0].children).toEqual([]);
+  it("keeps defs with empty/blank groups under General, and trailing slash under A", () => {
+    const defs = ["", "/", " "].map((g, i) => def({ key: `e${i}`, group: g }));
+    const gen = def({ key: "g", group: "General" });
+    const tree = buildGroupTree([...defs, gen, def({ key: "t", group: "A/" })]);
+    expect(tree.map((n) => n.id)).toEqual(["General", "A"]);
+    expect(tree[0].label).toBe("General");
+    expect(tree[0].defs.map((d) => d.key)).toEqual(["e0", "e1", "e2", "g"]);
+    expect(tree[1].defs.map((d) => d.key)).toEqual(["t"]);
+    expect(tree[1].children).toEqual([]);
   });
   it("creates intermediate nodes with no defs", () => {
     const tree = buildGroupTree([def({ key: "x", group: "A/B" })]);
@@ -168,5 +173,11 @@ describe("buildPatch", () => {
   });
   it("cleared string field still sends an empty string", () => {
     expect(buildPatch([def({ key: "s" })], { s: val("a", "db") }, { s: "" }, [], [])).toEqual({ s: "" });
+  });
+  it("passes boolean/list/json values through unchanged", () => {
+    const defs = [def({ key: "b", type: "boolean" }), def({ key: "l", type: "list" }), def({ key: "j", type: "json" })];
+    const values = { b: val(true), l: val(["a"]), j: val({ a: 1 }) };
+    const form = { b: false, l: ["a", "b"], j: { a: 2 } };
+    expect(buildPatch(defs, values, form, [], [])).toEqual(form);
   });
 });

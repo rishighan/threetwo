@@ -14,7 +14,8 @@ export interface GroupNode {
 export function buildGroupTree(defs: ISettingDef[]): GroupNode[] {
   const roots: GroupNode[] = [];
   for (const def of defs) {
-    const parts = def.group.split("/").filter(Boolean);
+    const parts = def.group.split("/").filter((p) => p.trim() !== "");
+    if (parts.length === 0) parts.push("General");
     let level = roots;
     let node: GroupNode | undefined;
     parts.forEach((label, i) => {
