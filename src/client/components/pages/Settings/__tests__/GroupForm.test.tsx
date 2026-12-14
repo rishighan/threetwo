@@ -22,7 +22,7 @@ const defs: ISettingDef[] = [
   d({ key: "s.on", type: "boolean" }),
   d({ key: "s.enum", type: "enum", options: [{ value: "a", label: "Alpha" }, { value: "b", label: "Beta" }] }),
   d({ key: "s.dur", type: "duration", apply: "restart" }),
-  d({ key: "s.list", type: "list" }),
+  d({ key: "s.list", type: "list", itemType: "number" }),
   d({ key: "s.json", type: "json" }),
   d({ key: "s.ro", type: "string", readOnly: true }),
   d({ key: "s.dep", type: "string", dependsOn: { key: "s.on", equals: true } }),
@@ -63,6 +63,16 @@ describe("GroupForm", () => {
     expect((screen.getByLabelText("s.dur") as HTMLInputElement).value).toBe("1000");
     expect((screen.getByLabelText("s.list") as HTMLTextAreaElement).value).toBe("1\n2");
     expect(screen.queryByTestId("row-s.json")).toBeNull();
+  });
+
+  it("never leaks a hostile secret value or MASK into the DOM", () => {
+    const hostile: ISettingsValuesResponse = {
+      ...values,
+      values: { ...values.values, "s.secret": { hasValue: true, value: `hunter2${MASK}`, source: "db" } },
+    };
+    const { container } = render(<GroupForm defs={defs} values={hostile} onSave={jest.fn()} />);
+    expect(container.innerHTML).not.toContain("hunter2");
+    expect(container.innerHTML).not.toContain(MASK);
   });
 
   it("shows secrets as set with Change and never the value", () => {
@@ -148,8 +158,9 @@ describe("GroupForm", () => {
     expect(onReload).toHaveBeenCalled();
   });
 
-  it("Test button shows the message, and is hidden without onTest", async () => {
-    expect(setup().container.textContent).not.toContain("Test");
+  it("hides the Test button without onTest", () => {
+    setup();
+    expect(screen.queryByRole("button", { name: "Test" })).toBeNull();
   });
 
   it("Test button displays returned message", async () => {
@@ -157,5 +168,127 @@ describe("GroupForm", () => {
     setup({ onTest });
     fireEvent.click(screen.getByRole("button", { name: "Test" }));
     expect(await screen.findByText("all good")).toBeInTheDocument();
+  });
+
+  describe("lists", () => {
+    const listDefs = [
+      d({ key: "l.ids", type: "list", itemType: "number" }),
+      d({ key: "l.strs", type: "list" }),
+      d({ key: "l.hubs", type: "list" }),
+    ];
+    const listValues: ISettingsValuesResponse = {
+      version: 1,
+      values: {
+        "l.ids": { value: [1, 2], source: "db" },
+        "l.strs": { value: ["007"], source: "db" },
+        "l.hubs": { value: [{ value: "adcs://h", label: "H" }], source: "db" },
+      },
+    };
+    const mount = (onSave = jest.fn().mockResolvedValue(undefined)) => {
+      render(<GroupForm defs={listDefs} values={listValues} onSave={onSave} />);
+      return onSave;
+    };
+    it("number list round-trips as numbers", async () => {
+      const onSave = mount();
+      fireEvent.change(screen.getByLabelText("l.ids"), { target: { value: "3\n4" } });
+      fireEvent.click(screen.getByRole("button", { name: "Save" }));
+      await waitFor(() => expect(onSave).toHaveBeenCalledWith({ "l.ids": [3, 4] }));
+    });
+    it("rejects non-strict numbers with a row error and does not save", async () => {
+      const onSave = mount();
+      fireEvent.change(screen.getByLabelText("l.ids"), { target: { value: "1e3" } });
+      expect(within(row("l.ids")).getByRole("alert")).toBeInTheDocument();
+      fireEvent.click(screen.getByRole("button", { name: "Save" }));
+      await new Promise((r) => setTimeout(r, 0));
+      expect(onSave).not.toHaveBeenCalled();
+    });
+    it("digit-only string list stays strings", async () => {
+      const onSave = mount();
+      fireEvent.change(screen.getByLabelText("l.strs"), { target: { value: "007\n12" } });
+      fireEvent.click(screen.getByRole("button", { name: "Save" }));
+      await waitFor(() => expect(onSave).toHaveBeenCalledWith({ "l.strs": ["007", "12"] }));
+    });
+    it("object list is a read-only summary and never patched", async () => {
+      const onSave = mount();
+      expect(within(row("l.hubs")).getByText(/1 entries/)).toBeInTheDocument();
+      expect(within(row("l.hubs")).queryByRole("textbox")).toBeNull();
+      fireEvent.change(screen.getByLabelText("l.strs"), { target: { value: "x" } });
+      fireEvent.click(screen.getByRole("button", { name: "Save" }));
+      await waitFor(() => expect(onSave).toHaveBeenCalledWith({ "l.strs": ["x"] }));
+    });
+    it("textarea follows new values after a refetch", () => {
+      const { rerender } = render(<GroupForm defs={listDefs} values={listValues} onSave={jest.fn()} />);
+      fireEvent.change(screen.getAllByLabelText("l.ids")[0], { target: { value: "9" } });
+      const next = { ...listValues, version: 2, values: { ...listValues.values, "l.ids": { value: [5, 6], source: "db" as const } } };
+      rerender(<GroupForm defs={listDefs} values={next} onSave={jest.fn()} />);
+      expect((screen.getAllByLabelText("l.ids")[0] as HTMLTextAreaElement).value).toBe("5\n6");
+    });
+  });
+
+  it("disables Save while saving so a double click saves once", async () => {
+    let done: () => void = () => {};
+    const onSave = jest.fn(() => new Promise<void>((r) => { done = r; }));
+    setup({ onSave });
+    fireEvent.change(screen.getByLabelText("s.text"), { target: { value: "q" } });
+    const btn = screen.getByRole("button", { name: "Save" });
+    fireEvent.click(btn);
+    fireEvent.click(btn);
+    expect(onSave).toHaveBeenCalledTimes(1);
+    expect(await screen.findByRole("button", { name: "Saving…" })).toBeDisabled();
+    done();
+    await screen.findByRole("button", { name: "Save" });
+  });
+
+  it("clears the typed secret after a successful save", async () => {
+    const { onSave } = setup();
+    fireEvent.click(screen.getByRole("button", { name: /Change s.secret/ }));
+    fireEvent.change(screen.getByLabelText("s.secret"), { target: { value: "pw" } });
+    fireEvent.click(screen.getByRole("button", { name: "Save" }));
+    await waitFor(() => expect(onSave).toHaveBeenCalledTimes(1));
+    await waitFor(() => expect(document.querySelector("input[type=password]")).toBeNull());
+    fireEvent.change(screen.getByLabelText("s.text"), { target: { value: "again" } });
+    fireEvent.click(screen.getByRole("button", { name: "Save" }));
+    await waitFor(() => expect(onSave).toHaveBeenCalledTimes(2));
+    expect(onSave).toHaveBeenLastCalledWith({ "s.text": "again" });
+  });
+
+  it("Reload clears the conflict and pending resets, and Save works again", async () => {
+    const onSave = jest
+      .fn()
+      .mockRejectedValueOnce(new SettingsApiError("c", 409, { currentVersion: 9 }))
+      .mockResolvedValue(undefined);
+    const onReload = jest.fn();
+    setup({ onSave, onReload });
+    fireEvent.click(screen.getByRole("button", { name: "Reset s.num" }));
+    fireEvent.change(screen.getByLabelText("s.text"), { target: { value: "z" } });
+    fireEvent.click(screen.getByRole("button", { name: "Save" }));
+    await screen.findByText(/Settings changed elsewhere/);
+    fireEvent.click(screen.getByRole("button", { name: "Reload" }));
+    expect(screen.queryByText(/Settings changed elsewhere/)).toBeNull();
+    expect(screen.queryByText("will reset on save")).toBeNull();
+    fireEvent.change(screen.getByLabelText("s.text"), { target: { value: "y" } });
+    fireEvent.click(screen.getByRole("button", { name: "Save" }));
+    await waitFor(() => expect(onSave).toHaveBeenLastCalledWith({ "s.text": "y" }));
+  });
+
+  it("clears the conflict when values.version changes", async () => {
+    const onSave = jest.fn().mockRejectedValue(new SettingsApiError("c", 409));
+    const { rerender } = render(<GroupForm defs={defs} values={values} onSave={onSave} />);
+    fireEvent.change(screen.getByLabelText("s.text"), { target: { value: "z" } });
+    fireEvent.click(screen.getByRole("button", { name: "Save" }));
+    await screen.findByText(/Settings changed elsewhere/);
+    rerender(<GroupForm defs={defs} values={{ ...values, version: 8 }} onSave={onSave} />);
+    expect(screen.queryByText(/Settings changed elsewhere/)).toBeNull();
+  });
+
+  it("links a 422 error to its input", async () => {
+    const onSave = jest.fn().mockRejectedValue(new SettingsApiError("bad", 422, { errors: { "s.url": "Not a URL" } }));
+    setup({ onSave });
+    fireEvent.change(screen.getByLabelText("s.text"), { target: { value: "z" } });
+    fireEvent.click(screen.getByRole("button", { name: "Save" }));
+    await screen.findByText("Not a URL");
+    const input = screen.getByLabelText("s.url");
+    expect(input).toHaveAttribute("aria-invalid", "true");
+    expect(document.getElementById(input.getAttribute("aria-describedby")!)).toHaveTextContent("Not a URL");
   });
 });

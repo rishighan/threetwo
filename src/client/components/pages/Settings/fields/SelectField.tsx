@@ -1,9 +1,10 @@
 import React from "react";
-import { FieldProps, inputClass } from "./types";
+import { a11y, FieldProps, inputClass } from "./types";
 
-export const SelectField = ({ id, def, value, onChange, disabled }: FieldProps) => (
+export const SelectField = ({ id, def, value, onChange, disabled, errorId }: FieldProps) => (
   <select
     id={id}
+    {...a11y(errorId)}
     className={inputClass}
     value={typeof value === "string" ? value : ""}
     disabled={disabled}

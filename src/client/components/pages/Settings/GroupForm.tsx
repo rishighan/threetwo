@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
+import type { FormApi } from "final-form";
 import { Form, Field } from "react-final-form";
 import type {
   ISettingDef,
@@ -23,10 +24,8 @@ export interface GroupFormProps {
   onReload?: () => void;
 }
 
-// Registry keys contain dots, which final-form reads as nested paths.
-const enc = (key: string) => key.replace(/\./g, "|");
-const decodeValues = (form: Record<string, unknown>) =>
-  Object.fromEntries(Object.entries(form).map(([k, v]) => [k.replace(/\|/g, "."), v]));
+// Registry keys contain dots, which final-form reads as nested paths, so
+// fields are registered under index-based names and mapped back to keys.
 
 const plainField = (def: ISettingDef) => {
   switch (def.type) {
@@ -41,12 +40,43 @@ const plainField = (def: ISettingDef) => {
 
 export const GroupForm = ({ defs, values, onSave, onTest, onReload }: GroupFormProps): React.ReactElement => {
   const rendered = defs.filter((d) => d.type !== "json");
+  const nameOf: Record<string, string> = {};
+  rendered.forEach((d, i) => { nameOf[d.key] = `f${i}`; });
+  const enc = (key: string) => nameOf[key];
+  const decodeValues = (form: Record<string, unknown>) =>
+    Object.fromEntries(rendered.filter((d) => enc(d.key) in form).map((d) => [d.key, form[enc(d.key)]]));
+  // Lists holding objects (legacy hubs) are shown read-only and never patched.
+  const isObjectList = (d: ISettingDef) => {
+    const v = values.values[d.key]?.value;
+    return d.type === "list" && Array.isArray(v) && v.some((x) => x !== null && typeof x === "object");
+  };
+  const patchable = rendered.filter((d) => !isObjectList(d));
   const [resets, setResets] = useState<string[]>([]);
   const [clears, setClears] = useState<string[]>([]);
   const [rowErrors, setRowErrors] = useState<Record<string, string>>({});
   const [message, setMessage] = useState<string | null>(null);
   const [conflict, setConflict] = useState(false);
   const [testResult, setTestResult] = useState<ISettingsTestResponse | null>(null);
+
+  const formRef = useRef<FormApi<Record<string, unknown>> | null>(null);
+  const [epoch, setEpoch] = useState(0);
+  const [secretEpoch, setSecretEpoch] = useState(0);
+  const [listErrors, setListErrors] = useState<Record<string, string>>({});
+  const [seenVersion, setSeenVersion] = useState(values.version);
+  const discardPending = () => {
+    setConflict(false);
+    setResets([]);
+    setClears([]);
+    setRowErrors({});
+    setListErrors({});
+    setMessage(null);
+    setEpoch((n) => n + 1);
+  };
+  if (seenVersion !== values.version) {
+    setSeenVersion(values.version);
+    discardPending();
+  }
+
 
   const initialValues: Record<string, unknown> = {};
   for (const d of rendered) {
@@ -61,12 +91,15 @@ export const GroupForm = ({ defs, values, onSave, onTest, onReload }: GroupFormP
     if (conflict) return;
     setRowErrors({});
     setMessage(null);
-    const patch = buildPatch(rendered, values.values, decodeValues(form), resets, clears);
+    if (Object.keys(listErrors).length > 0) return;
+    const patch = buildPatch(patchable, values.values, decodeValues(form), resets, clears);
     if (Object.keys(patch).length === 0) return;
     try {
       await onSave(patch);
       setResets([]);
       setClears([]);
+      for (const d of rendered) if (d.type === "secret") formRef.current?.change(enc(d.key), undefined);
+      setSecretEpoch((n) => n + 1);
     } catch (e) {
       if (e instanceof SettingsApiError && e.status === 409) setConflict(true);
       else if (e instanceof SettingsApiError && e.status === 422 && e.errors) setRowErrors(e.errors);
@@ -85,15 +118,25 @@ export const GroupForm = ({ defs, values, onSave, onTest, onReload }: GroupFormP
 
   return (
     <Form
+      key={epoch}
       onSubmit={submit}
       initialValues={initialValues}
-      render={({ handleSubmit, values: form }) => (
+      render={({ handleSubmit, values: form, submitting, form: formApi }) => {
+        formRef.current = formApi;
+        return (
         <form onSubmit={handleSubmit} className="space-y-4">
           {conflict && (
             <div role="alert" className="rounded-lg bg-red-50 p-3 text-red-800">
               Settings changed elsewhere, reload
               {onReload && (
-                <button type="button" className="ml-3 underline" onClick={onReload}>
+                <button
+                  type="button"
+                  className="ml-3 underline"
+                  onClick={() => {
+                    discardPending();
+                    onReload();
+                  }}
+                >
                   Reload
                 </button>
               )}
@@ -112,7 +155,9 @@ export const GroupForm = ({ defs, values, onSave, onTest, onReload }: GroupFormP
             const depOff = !!def.dependsOn && parent !== def.dependsOn.equals;
             const disabled = !!def.readOnly || depOff;
             const canReset = !def.readOnly && view?.source === "db";
-            const Comp = plainField(def);
+            const Comp = plainField(def) as React.ComponentType<any>;
+            const errId = `${id}-error`;
+            const errText = rowErrors[def.key] ?? listErrors[def.key];
             return (
               <div key={def.key} data-testid={`row-${def.key}`} className="space-y-1">
                 <div className="flex flex-wrap items-center gap-2">
@@ -144,6 +189,8 @@ export const GroupForm = ({ defs, values, onSave, onTest, onReload }: GroupFormP
                     {({ input }) =>
                       def.type === "secret" ? (
                         <SecretField
+                          key={secretEpoch}
+                          errorId={errId}
                           id={id}
                           def={def}
                           value={input.value}
@@ -157,6 +204,16 @@ export const GroupForm = ({ defs, values, onSave, onTest, onReload }: GroupFormP
                         />
                       ) : (
                         <Comp
+                          errorId={errId}
+                          {...(def.type === "list"
+                            ? {
+                                onError: (m: string | null) =>
+                                  setListErrors((e) => {
+                                    const { [def.key]: _, ...rest } = e;
+                                    return m ? { ...rest, [def.key]: m } : rest;
+                                  }),
+                              }
+                            : {})}
                           id={id}
                           def={def}
                           value={input.value === "" && def.type === "boolean" ? false : input.value}
@@ -167,15 +224,15 @@ export const GroupForm = ({ defs, values, onSave, onTest, onReload }: GroupFormP
                     }
                   </Field>
                 )}
-                {rowErrors[def.key] && (
-                  <p role="alert" className="text-xs text-red-600">{rowErrors[def.key]}</p>
+                {errText && (
+                  <p id={errId} role="alert" className="text-xs text-red-600">{errText}</p>
                 )}
               </div>
             );
           })}
           <div className="flex items-center gap-3">
-            <button type="submit" disabled={conflict} className="rounded-lg bg-green-500 px-4 py-2 text-white disabled:opacity-50">
-              Save
+            <button type="submit" disabled={conflict || submitting} className="rounded-lg bg-green-500 px-4 py-2 text-white disabled:opacity-50">
+              {submitting ? "Saving…" : "Save"}
             </button>
             {modified.length > 0 && (
               <button
@@ -201,7 +258,8 @@ export const GroupForm = ({ defs, values, onSave, onTest, onReload }: GroupFormP
             </p>
           )}
         </form>
-      )}
+        );
+      }}
     />
   );
 };
