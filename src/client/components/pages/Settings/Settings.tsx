@@ -13,6 +13,8 @@ import {
   useTestGroup,
 } from "./hooks";
 
+const NO_DEFS: ISettingDef[] = [];
+
 const groupOf = (def: ISettingDef): string =>
   def.group.split("/").filter((p) => p.trim() !== "").join("/") || "General";
 
@@ -30,7 +32,7 @@ export const Settings = (_props: SettingsProps): ReactElement => {
   const [modifiedOnly, setModifiedOnly] = useState(false);
   const mainRef = useRef<HTMLElement>(null);
 
-  const defs = registry.data?.defs ?? [];
+  const defs = registry.data?.defs ?? NO_DEFS;
   const values = valuesQ.data;
   const tree = useMemo(() => buildGroupTree(defs), [defs]);
   const nodes = useMemo(() => flatten(tree), [tree]);
@@ -48,7 +50,11 @@ export const Settings = (_props: SettingsProps): ReactElement => {
     selectedId && (nodes.some((n) => n.id === selectedId) || CUSTOM_PANELS.some((p) => p.id === selectedId))
       ? selectedId
       : firstWithDefs ?? CUSTOM_PANELS[0]?.id;
-  const select = (id: string) => setParams({ group: id });
+  const select = (id: string) => {
+    setQuery("");
+    setModifiedOnly(false);
+    setParams({ group: id });
+  };
 
   const filtering = query.trim() !== "" || modifiedOnly;
 

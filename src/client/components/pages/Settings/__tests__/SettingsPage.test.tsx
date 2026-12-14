@@ -79,6 +79,16 @@ describe("Settings page", () => {
     for (const p of CUSTOM_PANELS) expect(n.getByText(p.label)).toBeInTheDocument();
   });
 
+  it("selecting a nav item clears active filters", () => {
+    renderAt();
+    fireEvent.change(screen.getByPlaceholderText(/search/i), { target: { value: "metron" } });
+    fireEvent.click(screen.getByLabelText(/modified only/i));
+    fireEvent.click(within(nav()).getByText("Flush DB"));
+    expect(screen.getByText("flush panel")).toBeInTheDocument();
+    expect(screen.getByPlaceholderText(/search/i)).toHaveValue("");
+    expect(screen.getByLabelText(/modified only/i)).not.toBeChecked();
+  });
+
   it("opens a custom panel from the nav", () => {
     renderAt();
     fireEvent.click(within(nav()).getByText("Flush DB"));
