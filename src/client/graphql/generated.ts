@@ -1930,6 +1930,21 @@ export type GetLibraryComicsQueryVariables = Exact<{
 
 export type GetLibraryComicsQuery = { __typename?: 'Query', comics: { __typename?: 'ComicConnection', totalCount: number, comics: Array<{ __typename?: 'Comic', id: string, createdAt?: string | null, updatedAt?: string | null, inferredMetadata?: { __typename?: 'InferredMetadata', issue?: { __typename?: 'Issue', name?: string | null, number?: number | null, year?: string | null, subtitle?: string | null } | null } | null, rawFileDetails?: { __typename?: 'RawFileDetails', name?: string | null, filePath?: string | null, fileSize?: number | null, extension?: string | null, mimeType?: string | null, pageCount?: number | null, archive?: { __typename?: 'Archive', uncompressed?: boolean | null } | null, cover?: { __typename?: 'Cover', filePath?: string | null } | null } | null, sourcedMetadata?: { __typename?: 'SourcedMetadata', comicvine?: string | null, comicInfo?: string | null, metron?: string | null, gcd?: string | null, locg?: { __typename?: 'LOCGMetadata', name?: string | null, publisher?: string | null, cover?: string | null } | null } | null, canonicalMetadata?: { __typename?: 'CanonicalMetadata', title?: { __typename?: 'MetadataField', value?: string | null } | null, series?: { __typename?: 'MetadataField', value?: string | null } | null, issueNumber?: { __typename?: 'MetadataField', value?: string | null } | null, publisher?: { __typename?: 'MetadataField', value?: string | null } | null, pageCount?: { __typename?: 'MetadataField', value?: string | null } | null } | null, importStatus?: { __typename?: 'ImportStatus', isImported?: boolean | null, tagged?: boolean | null } | null }>, pageInfo: { __typename?: 'PageInfo', hasNextPage: boolean, hasPreviousPage: boolean, currentPage: number, totalPages: number } } };
 
+export type GetUserPreferencesQueryVariables = Exact<{
+  userId?: InputMaybe<Scalars['String']['input']>;
+}>;
+
+
+export type GetUserPreferencesQuery = { __typename?: 'Query', userPreferences?: { __typename?: 'UserPreferences', id: string, userId: string, conflictResolution: ConflictResolutionStrategy, minConfidenceThreshold: number, preferRecent: boolean, autoMerge: { __typename?: 'AutoMergeSettings', enabled: boolean, onImport: boolean, onMetadataUpdate: boolean }, sourcePriorities: Array<{ __typename?: 'SourcePriority', source: MetadataSource, priority: number, enabled: boolean }> } | null };
+
+export type UpdateUserPreferencesMutationVariables = Exact<{
+  userId?: InputMaybe<Scalars['String']['input']>;
+  preferences: UserPreferencesInput;
+}>;
+
+
+export type UpdateUserPreferencesMutation = { __typename?: 'Mutation', updateUserPreferences: { __typename?: 'UserPreferences', id: string, userId: string, conflictResolution: ConflictResolutionStrategy, minConfidenceThreshold: number, preferRecent: boolean, autoMerge: { __typename?: 'AutoMergeSettings', enabled: boolean, onImport: boolean, onMetadataUpdate: boolean }, sourcePriorities: Array<{ __typename?: 'SourcePriority', source: MetadataSource, priority: number, enabled: boolean }> } };
+
 
 export const ProvenanceFullFragmentDoc = `
     fragment ProvenanceFull on Provenance {
@@ -3041,3 +3056,105 @@ useInfiniteGetLibraryComicsQuery.getKey = (variables?: GetLibraryComicsQueryVari
 
 
 useGetLibraryComicsQuery.fetcher = (variables?: GetLibraryComicsQueryVariables, options?: RequestInit['headers']) => fetcher<GetLibraryComicsQuery, GetLibraryComicsQueryVariables>(GetLibraryComicsDocument, variables, options);
+
+export const GetUserPreferencesDocument = `
+    query GetUserPreferences($userId: String) {
+  userPreferences(userId: $userId) {
+    id
+    userId
+    conflictResolution
+    minConfidenceThreshold
+    preferRecent
+    autoMerge {
+      enabled
+      onImport
+      onMetadataUpdate
+    }
+    sourcePriorities {
+      source
+      priority
+      enabled
+    }
+  }
+}
+    `;
+
+export const useGetUserPreferencesQuery = <
+      TData = GetUserPreferencesQuery,
+      TError = unknown
+    >(
+      variables?: GetUserPreferencesQueryVariables,
+      options?: Omit<UseQueryOptions<GetUserPreferencesQuery, TError, TData>, 'queryKey'> & { queryKey?: UseQueryOptions<GetUserPreferencesQuery, TError, TData>['queryKey'] }
+    ) => {
+    
+    return useQuery<GetUserPreferencesQuery, TError, TData>(
+      {
+    queryKey: variables === undefined ? ['GetUserPreferences'] : ['GetUserPreferences', variables],
+    queryFn: fetcher<GetUserPreferencesQuery, GetUserPreferencesQueryVariables>(GetUserPreferencesDocument, variables),
+    ...options
+  }
+    )};
+
+useGetUserPreferencesQuery.getKey = (variables?: GetUserPreferencesQueryVariables) => variables === undefined ? ['GetUserPreferences'] : ['GetUserPreferences', variables];
+
+export const useInfiniteGetUserPreferencesQuery = <
+      TData = InfiniteData<GetUserPreferencesQuery>,
+      TError = unknown
+    >(
+      variables: GetUserPreferencesQueryVariables,
+      options: Omit<UseInfiniteQueryOptions<GetUserPreferencesQuery, TError, TData>, 'queryKey'> & { queryKey?: UseInfiniteQueryOptions<GetUserPreferencesQuery, TError, TData>['queryKey'] }
+    ) => {
+    
+    return useInfiniteQuery<GetUserPreferencesQuery, TError, TData>(
+      (() => {
+    const { queryKey: optionsQueryKey, ...restOptions } = options;
+    return {
+      queryKey: optionsQueryKey ?? variables === undefined ? ['GetUserPreferences.infinite'] : ['GetUserPreferences.infinite', variables],
+      queryFn: (metaData) => fetcher<GetUserPreferencesQuery, GetUserPreferencesQueryVariables>(GetUserPreferencesDocument, {...variables, ...(metaData.pageParam ?? {})})(),
+      ...restOptions
+    }
+  })()
+    )};
+
+useInfiniteGetUserPreferencesQuery.getKey = (variables?: GetUserPreferencesQueryVariables) => variables === undefined ? ['GetUserPreferences.infinite'] : ['GetUserPreferences.infinite', variables];
+
+
+useGetUserPreferencesQuery.fetcher = (variables?: GetUserPreferencesQueryVariables, options?: RequestInit['headers']) => fetcher<GetUserPreferencesQuery, GetUserPreferencesQueryVariables>(GetUserPreferencesDocument, variables, options);
+
+export const UpdateUserPreferencesDocument = `
+    mutation UpdateUserPreferences($userId: String, $preferences: UserPreferencesInput!) {
+  updateUserPreferences(userId: $userId, preferences: $preferences) {
+    id
+    userId
+    conflictResolution
+    minConfidenceThreshold
+    preferRecent
+    autoMerge {
+      enabled
+      onImport
+      onMetadataUpdate
+    }
+    sourcePriorities {
+      source
+      priority
+      enabled
+    }
+  }
+}
+    `;
+
+export const useUpdateUserPreferencesMutation = <
+      TError = unknown,
+      TContext = unknown
+    >(options?: UseMutationOptions<UpdateUserPreferencesMutation, TError, UpdateUserPreferencesMutationVariables, TContext>) => {
+    
+    return useMutation<UpdateUserPreferencesMutation, TError, UpdateUserPreferencesMutationVariables, TContext>(
+      {
+    mutationKey: ['UpdateUserPreferences'],
+    mutationFn: (variables?: UpdateUserPreferencesMutationVariables) => fetcher<UpdateUserPreferencesMutation, UpdateUserPreferencesMutationVariables>(UpdateUserPreferencesDocument, variables)(),
+    ...options
+  }
+    )};
+
+
+useUpdateUserPreferencesMutation.fetcher = (variables: UpdateUserPreferencesMutationVariables, options?: RequestInit['headers']) => fetcher<UpdateUserPreferencesMutation, UpdateUserPreferencesMutationVariables>(UpdateUserPreferencesDocument, variables, options);

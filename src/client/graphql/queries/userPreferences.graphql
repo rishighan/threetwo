@@ -1,0 +1,39 @@
+query GetUserPreferences($userId: String) {
+  userPreferences(userId: $userId) {
+    id
+    userId
+    conflictResolution
+    minConfidenceThreshold
+    preferRecent
+    autoMerge {
+      enabled
+      onImport
+      onMetadataUpdate
+    }
+    sourcePriorities {
+      source
+      priority
+      enabled
+    }
+  }
+}
+
+mutation UpdateUserPreferences($userId: String, $preferences: UserPreferencesInput!) {
+  updateUserPreferences(userId: $userId, preferences: $preferences) {
+    id
+    userId
+    conflictResolution
+    minConfidenceThreshold
+    preferRecent
+    autoMerge {
+      enabled
+      onImport
+      onMetadataUpdate
+    }
+    sourcePriorities {
+      source
+      priority
+      enabled
+    }
+  }
+}
