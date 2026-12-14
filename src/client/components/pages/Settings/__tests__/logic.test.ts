@@ -1,0 +1,115 @@
+import type { ISettingDef, ISettingValueView } from "threetwo-ui-typings";
+import {
+  buildGroupTree,
+  buildPatch,
+  filterDefs,
+  isModified,
+  MASK,
+} from "../logic";
+
+const def = (o: Partial<ISettingDef> & { key: string }): ISettingDef =>
+  ({ group: "G", label: o.key, type: "string", apply: "live", ...o }) as ISettingDef;
+const val = (value: unknown, source: ISettingValueView["source"] = "env"): ISettingValueView => ({
+  value,
+  source,
+});
+
+describe("buildGroupTree", () => {
+  it("nests sub-groups with full-path ids and merges shared groups", () => {
+    const a = def({ key: "a", group: "Metadata sources" });
+    const b = def({ key: "b", group: "Metadata sources/Metron" });
+    const c = def({ key: "c", group: "Metadata sources" });
+    const d = def({ key: "d", group: "Other" });
+    const tree = buildGroupTree([a, b, c, d]);
+    expect(tree.map((n) => n.id)).toEqual(["Metadata sources", "Other"]);
+    expect(tree[0].defs).toEqual([a, c]);
+    expect(tree[0].children).toHaveLength(1);
+    expect(tree[0].children[0]).toMatchObject({
+      id: "Metadata sources/Metron",
+      label: "Metron",
+      defs: [b],
+    });
+  });
+  it("creates intermediate nodes with no defs", () => {
+    const tree = buildGroupTree([def({ key: "x", group: "A/B" })]);
+    expect(tree[0]).toMatchObject({ id: "A", label: "A", defs: [] });
+    expect(tree[0].children[0].id).toBe("A/B");
+  });
+});
+
+describe("isModified", () => {
+  it("is true only for source db", () => {
+    expect(isModified(def({ key: "a" }), val(1, "db"))).toBe(true);
+    expect(isModified(def({ key: "a" }), val(1, "env"))).toBe(false);
+    expect(isModified(def({ key: "a" }), undefined)).toBe(false);
+  });
+});
+
+describe("filterDefs", () => {
+  const defs = [
+    def({ key: "alpha.url", label: "Server", help: "Base address" }),
+    def({ key: "beta", label: "Other" }),
+  ];
+  const values = { "alpha.url": val("x", "db"), beta: val("y") };
+  it("matches label, key, help case-insensitively", () => {
+    const q = (query: string) =>
+      filterDefs(defs, values, { query, modifiedOnly: false }).map((d) => d.key);
+    expect(q("SERVER")).toEqual(["alpha.url"]);
+    expect(q("ALPHA.")).toEqual(["alpha.url"]);
+    expect(q("base ADDR")).toEqual(["alpha.url"]);
+    expect(q("zzz")).toEqual([]);
+  });
+  it("empty or whitespace query returns everything; missing help is safe", () => {
+    expect(filterDefs(defs, values, { query: "", modifiedOnly: false })).toHaveLength(2);
+    expect(filterDefs(defs, values, { query: "   ", modifiedOnly: false })).toHaveLength(2);
+    expect(filterDefs(defs, values, { query: "other", modifiedOnly: false })).toHaveLength(1);
+  });
+  it("modifiedOnly keeps source db", () => {
+    expect(
+      filterDefs(defs, values, { query: "", modifiedOnly: true }).map((d) => d.key),
+    ).toEqual(["alpha.url"]);
+  });
+});
+
+describe("buildPatch", () => {
+  it("omits unchanged and readOnly, includes changed", () => {
+    const defs = [
+      def({ key: "s", type: "string" }),
+      def({ key: "n", type: "number" }),
+      def({ key: "ro", readOnly: true }),
+      def({ key: "same" }),
+    ];
+    const values = { s: val("a"), n: val(1), ro: val("r"), same: val("z") };
+    expect(buildPatch(defs, values, { s: "b", n: 1, ro: "changed", same: "z" }, [], [])).toEqual({ s: "b" });
+    expect(buildPatch(defs, values, { n: 2 }, [], [])).toEqual({ n: 2 });
+  });
+  it("compares lists and json by deep equality", () => {
+    const defs = [def({ key: "l", type: "list" }), def({ key: "j", type: "json" })];
+    const values = { l: val(["a", "b"]), j: val({ x: { y: 1 } }) };
+    expect(buildPatch(defs, values, { l: ["a", "b"], j: { x: { y: 1 } } }, [], [])).toEqual({});
+    expect(buildPatch(defs, values, { l: ["a"], j: { x: { y: 2 } } }, [], [])).toEqual({
+      l: ["a"],
+      j: { x: { y: 2 } },
+    });
+  });
+  it("secrets are sent only when non-empty and not the mask", () => {
+    const defs = [def({ key: "p", type: "secret" })];
+    const values = { p: { hasValue: true, source: "db" as const } };
+    expect(buildPatch(defs, values, { p: MASK }, [], [])).toEqual({});
+    expect(buildPatch(defs, values, { p: "••••••" }, [], [])).toEqual({});
+    expect(buildPatch(defs, values, { p: "" }, [], [])).toEqual({});
+    expect(buildPatch(defs, values, { p: undefined }, [], [])).toEqual({});
+    expect(buildPatch(defs, values, { p: 5 }, [], [])).toEqual({});
+    expect(buildPatch(defs, values, { p: "new" }, [], [])).toEqual({ p: "new" });
+  });
+  it("clears -> null for secrets, resets -> null for any key", () => {
+    const defs = [def({ key: "p", type: "secret" }), def({ key: "s" })];
+    const values = { p: { hasValue: true, source: "db" as const }, s: val("a", "db") };
+    expect(buildPatch(defs, values, { p: MASK, s: "a" }, ["s"], ["p"])).toEqual({ p: null, s: null });
+    expect(buildPatch(defs, values, { p: "new" }, [], ["p"])).toEqual({ p: null });
+  });
+  it("clears is ignored for non-secrets", () => {
+    const defs = [def({ key: "s" })];
+    expect(buildPatch(defs, { s: val("a") }, { s: "a" }, [], ["s"])).toEqual({});
+  });
+});
