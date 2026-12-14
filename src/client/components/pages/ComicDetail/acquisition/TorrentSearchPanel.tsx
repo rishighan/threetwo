@@ -48,15 +48,11 @@ export const TorrentSearchPanel = (props: TorrentSearchPanelProps) => {
         method: "POST",
         data: {
           prowlarrQuery: {
-            port: "9696",
-            apiKey: "38c2656e8f5d4790962037b8c4416a8f",
             offset: 0,
             categories: [7030],
             query: searchTerm.issueName,
-            host: "localhost",
             limit: 100,
             type: "search",
-            indexerIds: [2],
           },
         },
       });

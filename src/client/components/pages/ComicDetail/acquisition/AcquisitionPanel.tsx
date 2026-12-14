@@ -10,10 +10,8 @@ import { isEmpty, isNil, map } from "lodash";
 import { useStore } from "../../../../store";
 import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
-import {
-  AIRDCPP_SERVICE_BASE_URI,
-  SETTINGS_SERVICE_BASE_URI,
-} from "../../../../constants/endpoints";
+import { AIRDCPP_SERVICE_BASE_URI } from "../../../../constants/endpoints";
+import { useSettingsValues } from "../../Settings/hooks";
 import type { Socket } from "socket.io-client";
 import type { AcquisitionPanelProps } from "../../../../types";
 
@@ -94,18 +92,11 @@ export const AcquisitionPanel = (
     };
   }, []);
 
-  const {
-    data: settings,
-    isLoading,
-    isError,
-  } = useQuery({
-    queryKey: ["settings"],
-    queryFn: async () =>
-      await axios({
-        url: `${SETTINGS_SERVICE_BASE_URI}/getAllSettings`,
-        method: "GET",
-      }),
-  });
+  // Credentials stay on the server; the browser only needs to know AirDC++ is configured.
+  const { data: settingsValues } = useSettingsValues();
+  const airDCPPConfigured = !isEmpty(
+    settingsValues?.values?.["acquisition.airdcpp.hostname"]?.value,
+  );
 
   const { data: hubs } = useQuery({
     queryKey: ["hubs"],
@@ -113,11 +104,9 @@ export const AcquisitionPanel = (
       await axios({
         url: `${AIRDCPP_SERVICE_BASE_URI}/getHubs`,
         method: "POST",
-        data: {
-          host: settings?.data.directConnect?.client?.host,
-        },
+        data: {},
       }),
-    enabled: !isEmpty(settings?.data.directConnect?.client?.host),
+    enabled: airDCPPConfigured,
   });
 
   useEffect(() => {
@@ -137,12 +126,6 @@ export const AcquisitionPanel = (
     socketRef.current?.emit("call", "socket.search", {
       query: searchData,
       namespace: "/manual",
-      config: {
-        protocol: `ws`,
-        hostname: `192.168.1.119:5600`,
-        username: `admin`,
-        password: `password`,
-      },
     });
   };
 
@@ -153,7 +136,6 @@ export const AcquisitionPanel = (
     name: string,
     size: number,
     type: unknown,
-    config: Record<string, unknown>,
   ): Promise<void> => {
     socketRef.current?.emit(
       "call",
@@ -165,7 +147,6 @@ export const AcquisitionPanel = (
         name,
         size,
         type,
-        config,
       },
       (data: any) => {
         // Download initiated
@@ -397,12 +378,6 @@ export const AcquisitionPanel = (
                               name,
                               size,
                               type,
-                              {
-                                protocol: `ws`,
-                                hostname: `192.168.1.119:5600`,
-                                username: `admin`,
-                                password: `password`,
-                              },
                             )
                           }
                         >
