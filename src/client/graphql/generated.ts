@@ -499,7 +499,7 @@ export type GetVolumesInput = {
 export type HostConfig = {
   __typename?: 'HostConfig';
   hostname?: Maybe<Scalars['String']['output']>;
-  password?: Maybe<Scalars['String']['output']>;
+  passwordSet?: Maybe<Scalars['Boolean']['output']>;
   port?: Maybe<Scalars['String']['output']>;
   protocol?: Maybe<Scalars['String']['output']>;
   username?: Maybe<Scalars['String']['output']>;
@@ -1194,7 +1194,7 @@ export type Provenance = {
 
 export type ProwlarrClient = {
   __typename?: 'ProwlarrClient';
-  apiKey?: Maybe<Scalars['String']['output']>;
+  apiKeySet?: Maybe<Scalars['Boolean']['output']>;
   host?: Maybe<HostConfig>;
 };
 

@@ -81,12 +81,6 @@ export const DownloadsPanel = (): ReactElement | null => {
         method: "POST",
         data: {
           comicObjectId,
-          config: {
-            protocol: `ws`,
-            hostname: `192.168.1.119:5600`,
-            username: `admin`,
-            password: `password`,
-          },
         },
       }),
   });

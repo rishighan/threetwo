@@ -5,6 +5,7 @@ import React, {
   useState,
 } from "react";
 import ellipsize from "ellipsize";
+import { toast } from "react-toastify";
 import { Form, Field } from "react-final-form";
 import { isEmpty, isNil, map } from "lodash";
 import { useStore } from "../../../../store";
@@ -148,8 +149,13 @@ export const AcquisitionPanel = (
         size,
         type,
       },
-      (data: any) => {
-        // Download initiated
+      (err: any) => {
+        // moleculer-io acks with (error, result); surface a server-side failure.
+        if (err) {
+          toast.error(
+            `Download failed: ${err.message ?? "unknown error"}`,
+          );
+        }
       },
     );
   };

@@ -41,12 +41,6 @@ export const DownloadProgressTick: React.FC<DownloadProgressTickProps> = ({
 
     socket.emit("call", "socket.listenFileProgress", {
       namespace: "/manual",
-      config: {
-        protocol: `ws`,
-        hostname: `192.168.1.119:5600`,
-        username: `admin`,
-        password: `password`,
-      },
     });
 
     /**

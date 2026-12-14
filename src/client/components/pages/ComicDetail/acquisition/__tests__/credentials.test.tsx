@@ -11,6 +11,8 @@ import * as hooks from "../../../Settings/hooks";
 jest.mock("axios", () => ({ __esModule: true, default: jest.fn() }));
 jest.mock("../../../Settings/hooks");
 // ESM-only helpers that jest cannot parse.
+const mockToast = { error: jest.fn() };
+jest.mock("react-toastify", () => ({ toast: { error: (...a: any[]) => mockToast.error(...a) } }));
 jest.mock("ellipsize", () => ({ __esModule: true, default: (s: string) => s }));
 jest.mock("pretty-bytes", () => ({ __esModule: true, default: (n: number) => String(n) }));
 
@@ -98,9 +100,39 @@ describe("browser sends no credentials", () => {
   });
 });
 
+describe("download errors are surfaced", () => {
+  const addResult = async () => {
+    render(wrap(<AcquisitionPanel comicObjectId="c1" query={{ issue: { name: "Batman 1" } } as any} />));
+    await screen.findByText("Search DC++");
+    const handlers: Record<string, (d: any) => void> = {};
+    mockSocket.on.mock.calls.forEach(([n, h]) => (handlers[n] = h));
+    handlers.searchResultAdded({
+      result: {
+        id: "r1", type: { id: "file", str: "cbz" }, name: "Batman 1.cbz",
+        slots: { total: 1, free: 1 }, users: { user: { nicks: "n", flags: [] } }, size: 1,
+      },
+    });
+    fireEvent.click(await screen.findByText("Download"));
+    return mockSocket.emit.mock.calls.find(([, a]) => a === "socket.download")!;
+  };
+
+  it("shows a toast when the server reports an unconfigured AirDC++", async () => {
+    const call = await addResult();
+    const ack = call[3];
+    ack({ name: "MoleculerClientError", code: 422, type: "NOT_CONFIGURED", message: "AirDC++ not configured (acquisition.airdcpp.hostname)" });
+    expect(mockToast.error).toHaveBeenCalledWith(expect.stringContaining("not configured"));
+  });
+
+  it("does not toast on success", async () => {
+    const call = await addResult();
+    call[3](null, { ok: true });
+    expect(mockToast.error).not.toHaveBeenCalled();
+  });
+});
+
 describe("source files are free of credentials", () => {
   const dir = path.join(__dirname, "..");
-  for (const f of ["AcquisitionPanel.tsx", "TorrentSearchPanel.tsx"]) {
+  for (const f of ["AcquisitionPanel.tsx", "TorrentSearchPanel.tsx", "DownloadsPanel.tsx", "DownloadProgressTick.tsx"]) {
     it(`${f} has no 32-hex string or password literal`, () => {
       const src = fs.readFileSync(path.join(dir, f), "utf8");
       expect(src).not.toMatch(/[0-9a-fA-F]{32}/);
