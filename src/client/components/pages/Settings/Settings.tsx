@@ -5,7 +5,6 @@ import { QbittorrentConnectionForm } from "./QbittorrentSettings/QbittorrentConn
 import { SystemSettingsForm } from "./SystemSettings/SystemSettingsForm";
 import ProwlarrSettingsForm from "./ProwlarrSettings/ProwlarrSettingsForm";
 import DockerVars from "./DockerVars/DockerVars";
-import { ServiceStatuses } from "../ServiceStatuses/ServiceStatuses";
 import settingsObject from "../../../constants/settings/settingsMenu.json";
 import { isUndefined, map } from "lodash";
 import type { SettingsProps } from "../../../types";
@@ -23,26 +22,29 @@ interface SettingsCategory {
   children?: SettingsMenuItem[];
 }
 
+/** Maps each settings menu leaf id to the component that renders it. */
+export const getSettingsContent = (): { id: string; content: ReactElement }[] => [
+  { id: "adc-hubs", content: <AirDCPPHubsForm /> },
+  { id: "adc-connection", content: <AirDCPPSettingsForm /> },
+  { id: "gen-docker-vars", content: <DockerVars /> },
+  { id: "qbt-connection", content: <QbittorrentConnectionForm /> },
+  { id: "prwlr-connection", content: <ProwlarrSettingsForm /> },
+  { id: "flushdb", content: <SystemSettingsForm /> },
+];
+
 export const Settings = (props: SettingsProps): ReactElement => {
-  const [active, setActive] = useState("gen-db");
+  const [active, setActive] = useState("gen-docker-vars");
   const [expanded, setExpanded] = useState<Record<string, boolean>>({});
 
-  const toggleExpanded = (id: string) => {
-    setExpanded((prev) => ({
-      ...prev,
-      [id]: !prev[id],
-    }));
-  };
+  const settingsContent = getSettingsContent();
 
-  const settingsContent = [
-    { id: "adc-hubs", content: <AirDCPPHubsForm /> },
-    { id: "adc-connection", content: <AirDCPPSettingsForm /> },
-    {id: "gen-docker-vars", content: <DockerVars />},
-    { id: "qbt-connection", content: <QbittorrentConnectionForm /> },
-    { id: "prwlr-connection", content: <ProwlarrSettingsForm /> },
-    { id: "core-service", content: <>a</> },
-    { id: "flushdb", content: <SystemSettingsForm /> },
-  ];
+  const handleHeaderClick = (item: SettingsMenuItem) => {
+    const firstChild = item.children?.[0];
+    setActive(String(firstChild ? firstChild.id : item.id));
+    if (firstChild) {
+      setExpanded((prev) => ({ ...prev, [String(item.id)]: true }));
+    }
+  };
 
   return (
     <div>
@@ -92,17 +94,14 @@ export const Settings = (props: SettingsProps): ReactElement => {
                             return (
                               <li key={idx} className="mb-1">
                                 <div
-                                  onClick={() => toggleExpanded(String(item.id))}
+                                  onClick={() => handleHeaderClick(item)}
                                   className={`cursor-pointer flex justify-between items-center px-1 py-1 rounded-md transition-colors hover:bg-white/50 dark:hover:bg-slate-700 ${
                                     String(item.id) === active
                                       ? "font-semibold text-blue-600 dark:text-blue-400"
                                       : ""
                                   }`}
                                 >
-                                  <span
-                                    onClick={() => setActive(String(item.id))}
-                                    className="flex-1"
-                                  >
+                                  <span className="flex-1">
                                     {item.displayName}
                                   </span>
                                   {!isUndefined(item.children) && (

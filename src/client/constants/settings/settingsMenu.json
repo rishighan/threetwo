@@ -5,16 +5,11 @@
     "displayName": "General",
     "children": [
       {
-        "id": "gen-db",
-        "displayName": "Dashboard"
-      },
-      {
         "id": "gen-docker-vars",
         "displayName": "Docker ENV vars"
       }
     ]
   },
-
   {
     "id": 2,
     "category": "acquisition",
@@ -31,10 +26,6 @@
           {
             "id": "adc-hubs",
             "displayName": "Hubs"
-          },
-          {
-            "id": "adc-add-config",
-            "displayName": "Additional Configuration"
           }
         ]
       },
@@ -45,10 +36,6 @@
           {
             "id": "qbt-connection",
             "displayName": "Connection"
-          },
-          {
-            "id": "qbt-additional-configuration",
-            "displayName": "qbt-configuration"
           }
         ]
       },
@@ -59,42 +46,8 @@
           {
             "id": "prwlr-connection",
             "displayName": "Connection"
-          },
-          {
-            "id": "prowlarr-additional-configuration",
-            "displayName": "prowlarr-configuration"
           }
         ]
-      }
-    ]
-  },
-  {
-    "id": 3,
-    "category": "comicvine",
-    "displayName": "Comic Vine",
-    "children": [
-      {
-        "id": "api",
-        "displayName": "API"
-      },
-      {
-        "id": "options",
-        "displayName": "Options"
-      }
-    ]
-  },
-  {
-    "id": 4,
-    "category": "statuses",
-    "displayName": "Service Status",
-    "children": [
-      {
-        "id": "core-service",
-        "displayName": "Core Services"
-      },
-      {
-        "id": "metadata-service",
-        "displayName": "Metadata Services"
       }
     ]
   },
@@ -106,21 +59,6 @@
       {
         "id": "flushdb",
         "displayName": "Flush DB & Temporary folders"
-      }
-    ]
-  },
-  {
-    "id": 6,
-    "category": "acknowledgments",
-    "displayName": "Acknowledgments",
-    "children": [
-      {
-        "id": "testers",
-        "displayName": "Testers"
-      },
-      {
-        "id": "software",
-        "displayName": "Software"
       }
     ]
   }

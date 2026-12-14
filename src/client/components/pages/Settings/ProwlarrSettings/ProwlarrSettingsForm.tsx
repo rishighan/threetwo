@@ -1,28 +1,11 @@
 import React from "react";
-import { useQuery } from "@tanstack/react-query";
 import { Form, Field } from "react-final-form";
-import { PROWLARR_SERVICE_BASE_URI } from "../../../../constants/endpoints";
-import axios from "axios";
 
 interface ProwlarrSettingsFormProps {
   // Add props here if needed
 }
 
 export const ProwlarrSettingsForm = (_props: ProwlarrSettingsFormProps) => {
-  const { data } = useQuery({
-    queryFn: async () => {
-      return await axios({
-        url: `${PROWLARR_SERVICE_BASE_URI}/getIndexers`,
-        method: "POST",
-        data: {
-          host: "localhost",
-          port: "9696",
-          apiKey: "c4f42e265fb044dc81f7e88bd41c3367",
-        },
-      });
-    },
-    queryKey: ["prowlarrConnectionResult"],
-  });
   const submitHandler = () => {};
   const initialData = {};
   return (
