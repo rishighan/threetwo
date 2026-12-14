@@ -62,3 +62,10 @@ export const patchSettings = (req: ISettingsPatchRequest): Promise<ISettingsPatc
   call("patch", "POST", req);
 export const testGroup = (req: ISettingsTestRequest): Promise<ISettingsTestResponse> =>
   call("test", "POST", req);
+
+export interface IDirectoryStatus {
+  comicsDirectory?: { path?: string; exists?: boolean };
+  userdataDirectory?: { path?: string; exists?: boolean };
+}
+export const fetchDirectoryStatus = (): Promise<IDirectoryStatus> =>
+  call("getDirectoryStatus", "GET");

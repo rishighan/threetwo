@@ -22,6 +22,8 @@ export interface GroupFormProps {
   onSave(patch: Record<string, unknown>): Promise<void>;
   onTest?(): Promise<ISettingsTestResponse>;
   onReload?: () => void;
+  /** Extra badge text per setting key (e.g. "missing"). */
+  badges?: Record<string, string>;
 }
 
 // Registry keys contain dots, which final-form reads as nested paths, so
@@ -38,7 +40,7 @@ const plainField = (def: ISettingDef) => {
   }
 };
 
-export const GroupForm = ({ defs, values, onSave, onTest, onReload }: GroupFormProps): React.ReactElement => {
+export const GroupForm = ({ defs, values, onSave, onTest, onReload, badges }: GroupFormProps): React.ReactElement => {
   const rendered = defs.filter((d) => d.type !== "json");
   const nameOf: Record<string, string> = {};
   rendered.forEach((d, i) => { nameOf[d.key] = `f${i}`; });
@@ -159,7 +161,7 @@ export const GroupForm = ({ defs, values, onSave, onTest, onReload }: GroupFormP
             const errId = `${id}-error`;
             const errText = rowErrors[def.key] ?? listErrors[def.key];
             return (
-              <div key={def.key} data-testid={`row-${def.key}`} className="space-y-1">
+              <div key={def.key} data-testid={`row-${def.key}`} data-setting-key={def.key} tabIndex={-1} className="space-y-1">
                 <div className="flex flex-wrap items-center gap-2">
                   <label htmlFor={id} className="text-sm font-medium text-gray-900 dark:text-white">
                     {def.label}
@@ -169,6 +171,9 @@ export const GroupForm = ({ defs, values, onSave, onTest, onReload }: GroupFormP
                     <span className="rounded bg-amber-100 px-2 text-xs text-amber-800">restart required</span>
                   )}
                   {def.readOnly && <span className="rounded bg-gray-200 px-2 text-xs">read-only</span>}
+                  {badges?.[def.key] && (
+                    <span className="rounded bg-red-100 px-2 text-xs text-red-800">{badges[def.key]}</span>
+                  )}
                   {canReset && (
                     <button
                       type="button"
@@ -190,7 +195,7 @@ export const GroupForm = ({ defs, values, onSave, onTest, onReload }: GroupFormP
                       def.type === "secret" ? (
                         <SecretField
                           key={secretEpoch}
-                          errorId={errId}
+                          errorId={errText ? errId : undefined}
                           id={id}
                           def={def}
                           value={input.value}
@@ -204,7 +209,7 @@ export const GroupForm = ({ defs, values, onSave, onTest, onReload }: GroupFormP
                         />
                       ) : (
                         <Comp
-                          errorId={errId}
+                          errorId={errText ? errId : undefined}
                           {...(def.type === "list"
                             ? {
                                 onError: (m: string | null) =>

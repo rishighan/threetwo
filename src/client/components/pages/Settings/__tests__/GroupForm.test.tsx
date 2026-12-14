@@ -292,3 +292,12 @@ describe("GroupForm", () => {
     expect(document.getElementById(input.getAttribute("aria-describedby")!)).toHaveTextContent("Not a URL");
   });
 });
+
+describe("GroupForm a11y", () => {
+  it("does not mark a valid field as invalid", () => {
+    setup();
+    const input = screen.getByLabelText("s.url");
+    expect(input).not.toHaveAttribute("aria-invalid");
+    expect(input).not.toHaveAttribute("aria-describedby");
+  });
+});

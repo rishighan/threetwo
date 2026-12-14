@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { ISettingsPatchRequest, ISettingsTestRequest } from "threetwo-ui-typings";
-import { fetchRegistry, fetchValues, patchSettings, testGroup } from "./api";
+import { fetchDirectoryStatus, fetchRegistry, fetchValues, patchSettings, testGroup } from "./api";
 
 export const useSettingsRegistry = () =>
   useQuery({ queryKey: ["settings", "registry"], queryFn: fetchRegistry });
@@ -18,3 +18,6 @@ export const usePatchSettings = () => {
 
 export const useTestGroup = () =>
   useMutation({ mutationFn: (req: ISettingsTestRequest) => testGroup(req) });
+
+export const useDirectoryStatus = () =>
+  useQuery({ queryKey: ["settings", "directoryStatus"], queryFn: fetchDirectoryStatus });
