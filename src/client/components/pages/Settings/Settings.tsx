@@ -40,10 +40,18 @@ export const Settings = (props: SettingsProps): ReactElement => {
 
   const handleHeaderClick = (item: SettingsMenuItem) => {
     const firstChild = item.children?.[0];
-    setActive(String(firstChild ? firstChild.id : item.id));
-    if (firstChild) {
-      setExpanded((prev) => ({ ...prev, [String(item.id)]: true }));
+    if (!firstChild) {
+      setActive(String(item.id));
+      return;
     }
+    const id = String(item.id);
+    const childActive = item.children!.some((c) => String(c.id) === active);
+    if (expanded[id] && childActive) {
+      setExpanded((prev) => ({ ...prev, [id]: false }));
+      return;
+    }
+    setActive(String(firstChild.id));
+    setExpanded((prev) => ({ ...prev, [id]: true }));
   };
 
   return (

@@ -12,6 +12,11 @@ jest.mock("axios", () => {
   return { __esModule: true, default: fn };
 });
 
+jest.mock("../DockerVars/DockerVars", () => ({
+  __esModule: true,
+  default: () => <h2>Docker Environment Variables</h2>,
+}));
+
 const renderSettings = () => {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   return render(
@@ -31,6 +36,7 @@ describe("Settings", () => {
 
   it("has content for every menu leaf", () => {
     const contentIds = getSettingsContent().map((c) => c.id);
+    // group ids in the JSON are numeric category ids, not content ids
     const leaves = collectLeafIds(settingsMenu as any[]).filter(
       (id) => !/^\d+$/.test(id),
     );
@@ -48,6 +54,15 @@ describe("Settings", () => {
     fireEvent.click(screen.getByText("AirDC++"));
     expect(screen.queryByText("Docker Environment Variables")).toBeNull();
     expect(screen.getByText("Configure AirDC++")).toBeInTheDocument();
+    expect(screen.getByText("Hubs")).toBeInTheDocument();
+  });
+
+  it("collapses an expanded group when its header is clicked again", () => {
+    renderSettings();
+    fireEvent.click(screen.getByText("AirDC++"));
+    expect(screen.getByText("Hubs")).toBeInTheDocument();
+    fireEvent.click(screen.getByText("AirDC++"));
+    expect(screen.queryByText("Hubs")).toBeNull();
   });
 
   it("menu has none of the dead ids", () => {
