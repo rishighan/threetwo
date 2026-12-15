@@ -7,6 +7,7 @@ import { approvedMeta, usage } from "../DocsText";
 const sorted = [...PUBLISHERS];
 const withLogo = sorted.filter((p) => p.logo);
 const withoutLogo = sorted.filter((p) => !p.logo);
+const rasterCount = withLogo.filter((p) => p.source?.derivedFromRaster).length;
 
 /** Demo surface that matches a real one: light = slate-200 comic card, dark = slate-500 comic card. The logo sits on it with no background of its own. */
 const Tile = ({ tone, children }: { tone: "light" | "dark"; children: React.ReactElement<{ className?: string }> }) => (
@@ -48,7 +49,7 @@ export const Gallery: Story = {
     <div className="font-sans text-slate-900 dark:text-slate-100">
       <p className="mb-4 max-w-3xl text-sm text-slate-600 dark:text-slate-300">
         Publisher names mapped to monochrome SVG logos (<code>currentColor</code>, so they follow the theme).{" "}
-        {withLogo.length} of {PUBLISHERS.length} publishers have a logo; {withoutLogo.length} have none yet.
+        {withLogo.length} of {PUBLISHERS.length} publishers have a logo ({rasterCount} vectorised from a PNG, JPG or WebP); {withoutLogo.length} have none yet.
       </p>
       <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {withLogo.map((p) => (
@@ -71,6 +72,7 @@ export const Gallery: Story = {
             </p>
             <p className="mt-1 text-xs">
               Licence: {p.source!.licence}. Fetched {p.source!.fetched}.
+              {p.source!.derivedFromRaster && " Vectorised from a raster logo."}
             </p>
             {p.source!.note && <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">{p.source!.note}</p>}
           </li>
