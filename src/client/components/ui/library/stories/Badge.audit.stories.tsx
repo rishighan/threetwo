@@ -7,6 +7,8 @@ const meta: Meta = { title: "Library/Proposed/Badge", tags: ["proposed"], parame
 export default meta;
 type Story = StoryObj;
 
+const tones = ["neutral", "info", "success", "warning", "danger"] as const;
+
 export const ProposedCanonical: Story = {
   name: "Proposed (canonical)",
   render: () => (
@@ -15,22 +17,50 @@ export const ProposedCanonical: Story = {
       <Proposal
         notes={
           <>
-            One shape (<code>rounded-md px-2 py-0.5 text-xs font-medium</code>) and five tones. Neutral keeps the dominant
-            found colours (<code>bg-slate-100 text-slate-800 dark:bg-slate-400 dark:text-slate-900</code>); the coloured
-            tones reuse the found <code>bg-X-100 text-X-800 dark:bg-X-900/40 dark:text-X-300</code> maps.
+            A rounded <strong>rectangle</strong> (<code>rounded-md px-2 py-0.5 text-xs font-medium</code>) designed to be used
+            WITH a Solar bold-duotone glyph: leading icon, icon-only (requires <code>label</code>) and optional trailing count.
+            Five tones from the foundations status colours; two emphases, <code>soft</code> (default) and <code>solid</code>.
+            Statuses use Pill instead.
           </>
         }
       >
-        <Row label="Tones">
-          <Badge>Neutral</Badge>
-          <Badge tone="info">Info</Badge>
-          <Badge tone="success">Imported</Badge>
-          <Badge tone="warning">Wanted</Badge>
-          <Badge tone="danger">Missing</Badge>
+        <Row label="Soft (default), with leading glyph">
+          {tones.map((t) => (
+            <Badge key={t} tone={t} icon="icon-[solar--tag-bold-duotone]">{t}</Badge>
+          ))}
         </Row>
-        <Row label="With icon">
-          <Badge icon="icon-[solar--book-2-bold]">12 issues</Badge>
-          <Badge tone="success" icon="icon-[solar--check-circle-bold]">Matched</Badge>
+        <Row label="Solid">
+          {tones.map((t) => (
+            <Badge key={t} tone={t} emphasis="solid" icon="icon-[solar--tag-bold-duotone]">{t}</Badge>
+          ))}
+        </Row>
+        <Row label="Text only">
+          <Badge>Neutral</Badge>
+          <Badge tone="info" emphasis="solid">New</Badge>
+        </Row>
+        <Row label="Icon-only (label required)">
+          {tones.map((t) => (
+            <Badge key={t} tone={t} icon="icon-[solar--bell-bold-duotone]" label={`${t} notification`} />
+          ))}
+          <Badge tone="danger" emphasis="solid" icon="icon-[solar--danger-triangle-bold-duotone]" label="Needs attention" />
+        </Row>
+        <Row label="With count">
+          <Badge icon="icon-[solar--book-2-bold-duotone]" count={12}>Issues</Badge>
+          <Badge tone="warning" icon="icon-[solar--download-minimalistic-bold-duotone]" count={3}>Wanted</Badge>
+          <Badge tone="danger" emphasis="solid" icon="icon-[solar--bell-bold-duotone]" count={99}>Alerts</Badge>
+        </Row>
+        <Row label="Long text wraps inside a narrow container">
+          <div className="w-44">
+            <Badge tone="info" icon="icon-[solar--tag-bold-duotone]">
+              A very long category label that has to wrap rather than overflow its container
+            </Badge>
+          </div>
+        </Row>
+        <Row label="In a sentence">
+          <p className="text-sm text-slate-700 dark:text-slate-200">
+            This volume is tagged <Badge icon="icon-[solar--tag-bold-duotone]">Variant cover</Badge> and has{" "}
+            <Badge tone="info" icon="icon-[solar--book-2-bold-duotone]" count={4}>Issues</Badge> waiting in the library.
+          </p>
         </Row>
       </Proposal>
     </>

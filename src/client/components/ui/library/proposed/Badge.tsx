@@ -1,35 +1,79 @@
 /**
  * PROPOSED (not approved). Canonical Badge for the "badge" role.
  *
- * Evidence: the dominant found badge is
- * `inline-flex items-center bg-slate-50 text-slate-800 text-xs font-medium px-2 rounded-md dark:text-slate-900 dark:bg-slate-400`
- * (plus ~10 near-copies differing only in padding / bg shade), and coloured maps
- * `bg-X-100 text-X-800 dark:bg-X-900/40 dark:text-X-300` for source/status badges.
+ * Owner direction: badges are rounded RECTANGLES (`rounded-md`) used WITH a glyph (Solar bold-duotone).
+ * Statuses belong to Pill (fully rounded, dot or text-only), not Badge.
+ *
+ * Forms: leading glyph + text, text only, icon-only (needs `label`), optional trailing `count`.
+ * Emphasis: `soft` (default) or `solid` (stronger fill, for counts).
+ * Tones come from foundations.status (light + dark); neutral is slate.
  */
 import React, { ReactNode } from "react";
 import { cx } from "../../primitives/cx";
 
 export type BadgeTone = "neutral" | "info" | "success" | "warning" | "danger";
+export type BadgeEmphasis = "soft" | "solid";
 
-const tones: Record<BadgeTone, string> = {
-  neutral: "bg-slate-100 text-slate-800 dark:bg-slate-400 dark:text-slate-900",
+const soft: Record<BadgeTone, string> = {
+  neutral: "bg-slate-100 text-slate-800 dark:bg-slate-700 dark:text-slate-200",
   info: "bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300",
   success: "bg-green-100 text-green-800 dark:bg-green-900/40 dark:text-green-300",
   warning: "bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300",
   danger: "bg-red-100 text-red-800 dark:bg-red-900/40 dark:text-red-300",
 };
 
-export interface BadgeProps {
+const solid: Record<BadgeTone, string> = {
+  neutral: "bg-slate-700 text-white dark:bg-slate-300 dark:text-slate-900",
+  info: "bg-blue-700 text-white dark:bg-blue-400 dark:text-blue-950",
+  success: "bg-green-700 text-white dark:bg-green-400 dark:text-green-950",
+  warning: "bg-amber-600 text-white dark:bg-amber-400 dark:text-amber-950",
+  danger: "bg-red-700 text-white dark:bg-red-400 dark:text-red-950",
+};
+
+interface BadgeCommon {
   tone?: BadgeTone;
-  /** Full Iconify class shown before the text. */
+  emphasis?: BadgeEmphasis;
+  /** Full Iconify class (Solar bold-duotone), shown before the text. */
   icon?: string;
   className?: string;
-  children: ReactNode;
 }
 
-export const Badge = ({ tone = "neutral", icon, className, children }: BadgeProps) => (
-  <span className={cx("inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-xs font-medium", tones[tone], className)}>
-    {icon && <i aria-hidden="true" className={cx(icon, "h-3.5 w-3.5")} />}
-    {children}
-  </span>
-);
+/** Text badge (optionally with a leading glyph and a trailing count). */
+export interface TextBadgeProps extends BadgeCommon {
+  children: ReactNode;
+  /** Trailing count or short text, e.g. 12. */
+  count?: ReactNode;
+  label?: string;
+}
+
+/** Icon-only badge: `label` is required because there is no text. */
+export interface IconOnlyBadgeProps extends BadgeCommon {
+  icon: string;
+  children?: undefined;
+  count?: undefined;
+  label: string;
+}
+
+export type BadgeProps = TextBadgeProps | IconOnlyBadgeProps;
+
+export const Badge = ({ tone = "neutral", emphasis = "soft", icon, className, children, count, label }: BadgeProps) => {
+  const iconOnly = children === undefined || children === null || children === false;
+  if (iconOnly && !label && process.env.NODE_ENV !== "production") {
+    console.warn("Badge: an icon-only badge needs a `label` for assistive technology.");
+  }
+  return (
+    <span
+      className={cx(
+        "inline-flex max-w-full items-center gap-1 rounded-md py-0.5 text-xs font-medium",
+        iconOnly ? "px-1" : "px-2",
+        (emphasis === "solid" ? solid : soft)[tone],
+        className,
+      )}
+      {...(iconOnly && label ? { role: "img", "aria-label": label } : {})}
+    >
+      {icon && <i aria-hidden="true" className={cx(icon, "h-3.5 w-3.5 shrink-0")} />}
+      {!iconOnly && <span className="min-w-0">{children}</span>}
+      {count !== undefined && count !== null && <span className="shrink-0 tabular-nums opacity-80">{count}</span>}
+    </span>
+  );
+};
