@@ -73,10 +73,10 @@ export const PastImportsTable = ({ data }: PastImportsTableProps): ReactElement 
                   <span className="tag">{jobResult.sessionId}</span>
                 </td>
                 <td className="whitespace-nowrap px-4 py-2 text-slate-700 dark:text-slate-300">
-                  <Badge tone="success" icon="icon-[solar--check-circle-bold-duotone]">{jobResult.completedJobs}</Badge>
+                  <Badge size="sm" tone="success" icon="icon-[solar--check-circle-bold-duotone]">{jobResult.completedJobs}</Badge>
                 </td>
                 <td className="whitespace-nowrap px-4 py-2 text-slate-700 dark:text-slate-300">
-                  <Badge tone="danger" icon="icon-[solar--close-circle-bold-duotone]">{jobResult.failedJobs}</Badge>
+                  <Badge size="sm" tone="danger" icon="icon-[solar--close-circle-bold-duotone]">{jobResult.failedJobs}</Badge>
                 </td>
               </tr>
             ))}

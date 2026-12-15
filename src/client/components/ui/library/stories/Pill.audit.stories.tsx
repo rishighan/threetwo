@@ -32,6 +32,13 @@ export const ProposedCanonical: Story = {
           <Pill key={t} tone={t}>{l}</Pill>
         ))}
       </Row>
+      <Row label="Dark mode (softened tones on a dark surface)">
+        <div className="dark flex flex-wrap gap-2 rounded-lg bg-slate-800 p-3">
+          {(["neutral", "info", "success", "warning", "danger"] as const).map((t) => (
+            <Pill key={t} tone={t}>{t}</Pill>
+          ))}
+        </div>
+      </Row>
       <Row label="Text only">
         {items.map(([t, l]) => (
           <Pill key={t} tone={t} dot={false}>{l}</Pill>

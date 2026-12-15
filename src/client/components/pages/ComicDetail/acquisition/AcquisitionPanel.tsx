@@ -231,7 +231,7 @@ export const AcquisitionPanel = (
       </div>
       {/* configured hub */}
       {!isEmpty(hubs?.data) && (
-        <Badge tone="success" icon="icon-[solar--server-2-bold-duotone]">{hubs && hubs?.data[0].hub_url}</Badge>
+        <Badge size="sm" tone="success" icon="icon-[solar--server-2-bold-duotone]">{hubs && hubs?.data[0].hub_url}</Badge>
       )}
 
       {/* AirDC++ search instance details */}
@@ -327,11 +327,11 @@ export const AcquisitionPanel = (
                           <dd>
                             <div className="inline-flex flex-wrap gap-1">
                               {!isNil(dupe) && (
-                                <Badge icon="icon-[solar--copy-bold-duotone]">Dupe</Badge>
+                                <Badge size="sm" icon="icon-[solar--copy-bold-duotone]">Dupe</Badge>
                               )}
-                              <Badge icon="icon-[solar--user-rounded-bold-duotone]">{users.user.nicks}</Badge>
+                              <Badge size="sm" icon="icon-[solar--user-rounded-bold-duotone]">{users.user.nicks}</Badge>
                               {users.user.flags.map((flag, idx) => (
-                                <Badge key={idx} icon="icon-[solar--tag-horizontal-bold-duotone]">{flag}</Badge>
+                                <Badge size="sm" key={idx} icon="icon-[solar--tag-horizontal-bold-duotone]">{flag}</Badge>
                               ))}
                             </div>
                           </dd>
@@ -340,12 +340,12 @@ export const AcquisitionPanel = (
 
                       {/* TYPE */}
                       <td className="px-2 py-3">
-                        <Badge icon="icon-[solar--zip-file-bold-duotone]">{type.str}</Badge>
+                        <Badge size="sm" icon="icon-[solar--zip-file-bold-duotone]">{type.str}</Badge>
                       </td>
 
                       {/* SLOTS */}
                       <td className="px-2 py-3">
-                        <Badge icon="icon-[solar--settings-minimalistic-bold-duotone]">{slots.total} slots; {slots.free} free</Badge>
+                        <Badge size="sm" icon="icon-[solar--settings-minimalistic-bold-duotone]">{slots.total} slots; {slots.free} free</Badge>
                       </td>
 
                       {/* ACTIONS */}

@@ -17,7 +17,7 @@ export const ProposedCanonical: Story = {
       <Proposal approved
         notes={
           <>
-            A rounded <strong>rectangle</strong> (<code>rounded-md px-2 py-0.5 text-xs font-medium</code>) designed to be used
+            A rounded <strong>rectangle</strong> (<code>rounded-md px-2.5 py-1 text-xs font-medium</code> with a 20px glyph; <code>size="sm"</code> is the compact form for dense table cells and field headers) designed to be used
             WITH a Solar bold-duotone glyph: leading icon, icon-only (requires <code>label</code>) and optional trailing count.
             Five tones from the foundations status colours; two emphases, <code>soft</code> (default) and <code>solid</code>.
             Statuses use Pill instead.
@@ -28,6 +28,19 @@ export const ProposedCanonical: Story = {
           {tones.map((t) => (
             <Badge key={t} tone={t} icon="icon-[solar--tag-bold-duotone]">{t}</Badge>
           ))}
+        </Row>
+        <Row label="Sizes: md (default) and sm (compact)">
+          <Badge icon="icon-[solar--file-bold-duotone]">md</Badge>
+          <Badge size="sm" icon="icon-[solar--file-bold-duotone]">sm</Badge>
+          <Badge icon="icon-[solar--bell-bold-duotone]" label="md icon-only" />
+          <Badge size="sm" icon="icon-[solar--bell-bold-duotone]" label="sm icon-only" />
+        </Row>
+        <Row label="Dark mode (soft tones on a dark surface)">
+          <div className="dark flex flex-wrap gap-2 rounded-lg bg-slate-800 p-3">
+            {tones.map((t) => (
+              <Badge key={t} tone={t} icon="icon-[solar--tag-bold-duotone]">{t}</Badge>
+            ))}
+          </div>
         </Row>
         <Row label="Solid">
           {tones.map((t) => (

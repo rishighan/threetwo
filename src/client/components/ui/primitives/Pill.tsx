@@ -12,11 +12,11 @@ import { cx } from "./cx";
 export type PillTone = "neutral" | "info" | "success" | "warning" | "danger";
 
 const tones: Record<PillTone, string> = {
-  neutral: "bg-slate-100 text-slate-800 dark:bg-slate-700 dark:text-slate-200",
-  info: "bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300",
-  success: "bg-green-100 text-green-800 dark:bg-green-900/40 dark:text-green-300",
-  warning: "bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300",
-  danger: "bg-red-100 text-red-800 dark:bg-red-900/40 dark:text-red-300",
+  neutral: "bg-slate-100 text-slate-800 dark:bg-slate-600 dark:text-slate-100",
+  info: "bg-blue-100 text-blue-800 dark:bg-blue-800/50 dark:text-blue-200",
+  success: "bg-green-100 text-green-800 dark:bg-green-800/50 dark:text-green-200",
+  warning: "bg-amber-100 text-amber-800 dark:bg-amber-700/40 dark:text-amber-200",
+  danger: "bg-red-100 text-red-800 dark:bg-red-800/50 dark:text-red-200",
 };
 
 const dots: Record<PillTone, string> = {

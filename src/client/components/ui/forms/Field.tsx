@@ -17,7 +17,7 @@ export const SourceBadge = ({ source, envKey }: { source: SettingSource; envKey?
   if (source !== "env") return null;
   return (
     <span title={envKey ? `Value comes from the environment variable ${envKey}` : "Value set by an environment variable (overrides the database)"}>
-      <Badge tone="warning" icon="icon-[solar--key-bold-duotone]">
+      <Badge size="sm" tone="warning" icon="icon-[solar--key-bold-duotone]">
         <span className="sr-only">Source: </span>
         {envKey ? <span className="font-hasklig">{envKey}</span> : "From environment"}
       </Badge>

@@ -8,7 +8,7 @@ export { SectionHeading, eyebrowClass } from "./SectionHeading";
 export type { SectionHeadingProps } from "./SectionHeading";
 export { cx } from "./cx";
 export { Badge } from "./Badge";
-export type { BadgeEmphasis, BadgeProps, BadgeTone, IconOnlyBadgeProps, TextBadgeProps } from "./Badge";
+export type { BadgeEmphasis, BadgeProps, BadgeSize, BadgeTone, IconOnlyBadgeProps, TextBadgeProps } from "./Badge";
 export { Pill } from "./Pill";
 export type { PillProps, PillTone } from "./Pill";
 export { Icon } from "./Icon";
