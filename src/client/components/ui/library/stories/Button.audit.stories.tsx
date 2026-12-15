@@ -17,7 +17,7 @@ export const ProposedCanonical: Story = {
           <>
             Four variants and two sizes. Primary keeps the app's green action colour (the most repeated button today:
             <code> rounded-lg border border-green-400 bg-green-200 … focus:ring</code>); secondary, danger and ghost are
-            slate/red. Loading disables the button and sets <code>aria-busy</code>. Icon-only buttons require a label.
+            slate/red. Loading shows the approved <code>Spinner</code>, disables the button and sets <code>aria-busy</code>. Icon-only buttons require a label.
           </>
         }
       >
@@ -36,6 +36,7 @@ export const ProposedCanonical: Story = {
         <Row label="With icon / loading / disabled">
           <Button variant="primary" icon="icon-[solar--diskette-bold-duotone]">Save</Button>
           <Button variant="primary" loading>Saving</Button>
+          <Button variant="danger" loading>Deleting</Button>
           <Button disabled>Disabled</Button>
         </Row>
         <Row label="IconButton (icon-only, labelled)">

@@ -4,6 +4,7 @@ import FocusTrap from "focus-trap-react";
 import { DayPicker } from "react-day-picker";
 import { useFloating, offset, flip, autoUpdate } from "@floating-ui/react-dom";
 import styles from "react-day-picker/dist/style.module.css";
+import { Button } from "../primitives";
 
 interface DatePickerDialogProps {
   setter: Dispatch<SetStateAction<string>>;
@@ -51,15 +52,17 @@ export const DatePickerDialog = (props: DatePickerDialogProps) => {
   return (
     <div>
       <div ref={refs.setReference}>
-        <button
+        <Button
           ref={buttonRef}
           type="button"
+          variant="primary"
+          size="sm"
           aria-label="Pick a date"
           onClick={handleButtonClick}
-          className="flex space-x-1 mb-2 sm:mt-0 sm:flex-row sm:items-center rounded-lg border border-green-400 dark:border-green-200 bg-green-200 px-2 py-1 text-slate-500 hover:bg-transparent hover:text-green-600 focus:outline-none focus:ring active:text-indigo-500"
+          className="mb-2"
         >
           Pick a date
-        </button>
+        </Button>
       </div>
       {isPopperOpen && (
         <FocusTrap

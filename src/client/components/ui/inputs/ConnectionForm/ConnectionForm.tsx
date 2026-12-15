@@ -2,6 +2,7 @@ import React, { ReactElement } from "react";
 import { Form, Field } from "react-final-form";
 import { hostNameValidator } from "../../../../shared/utils/validator.utils";
 import { isEmpty } from "lodash";
+import { Button } from "../../primitives";
 
 interface ConnectionFormProps {
   initialData?: Record<string, unknown>;
@@ -137,24 +138,18 @@ export const ConnectionForm = ({
               </div>
             </div>
             <div className="flex flex-row gap-2">
-              <button
-                className="flex space-x-1 sm:mt-5 sm:flex-row sm:items-center rounded-lg border border-green-400 dark:border-green-200 bg-green-200 px-4 py-2 text-slate-500 hover:bg-transparent hover:text-green-600 focus:outline-none focus:ring active:text-indigo-500"
+              <Button
+                variant="primary"
                 type="submit"
+                icon="icon-[solar--diskette-bold-duotone]"
+                className="sm:mt-5"
               >
-                <span>
-                  {!isEmpty(initialData) ? "Update" : "Save"}
-                </span>
-                <span className="w-6 h-6">
-                  <i className="h-6 w-6 icon-[solar--diskette-bold-duotone]"></i>
-                </span>
-              </button>
+                {!isEmpty(initialData) ? "Update" : "Save"}
+              </Button>
 
-              <button
-                type="submit"
-                className="flex space-x-1 sm:mt-5 sm:flex-row sm:items-center rounded-lg border border-red-400 dark:border-red-200 bg-red-200 px-4 py-2 text-slate-500 hover:bg-transparent hover:text-red-600 focus:outline-none focus:ring active:text-indigo-500"
-              >
+              <Button variant="danger" type="submit" className="sm:mt-5">
                 {!isEmpty(initialData) && "Delete"}
-              </button>
+              </Button>
             </div>
           </form>
         )}

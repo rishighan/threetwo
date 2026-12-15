@@ -8,18 +8,19 @@
  * icon `p-1.5 rounded-md text-slate-400 hover:text-slate-600 hover:bg-slate-100`).
  * Proposal keeps the green as "primary" (it is the app's recognisable action colour) and makes everything else slate.
  */
-import React, { ButtonHTMLAttributes, ReactNode } from "react";
+import React, { ComponentPropsWithRef, ReactNode } from "react";
 import { cx } from "./cx";
+import { Spinner } from "./Spinner";
 
 export type ButtonVariant = "primary" | "secondary" | "danger" | "ghost";
 export type ButtonSize = "sm" | "md";
 
-export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+export interface ButtonProps extends ComponentPropsWithRef<"button"> {
   variant?: ButtonVariant;
   size?: ButtonSize;
   /** Full Iconify class, e.g. "icon-[solar--diskette-bold-duotone]" (must be a literal so Tailwind sees it). */
   icon?: string;
-  /** Shows a spinner, sets aria-busy and disables the button. */
+  /** Shows the approved Spinner in place of the icon, sets aria-busy and disables the button. */
   loading?: boolean;
   children: ReactNode;
 }
@@ -61,7 +62,10 @@ export const Button = ({
     {...rest}
   >
     {loading ? (
-      <span aria-hidden="true" className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
+      // aria-hidden: the button's own text stays its accessible name; aria-busy announces the pending state.
+      <span aria-hidden="true" className="inline-flex">
+        <Spinner size="sm" />
+      </span>
     ) : (
       icon && <i aria-hidden="true" className={cx(icon, "h-4 w-4")} />
     )}
@@ -69,7 +73,7 @@ export const Button = ({
   </button>
 );
 
-export interface IconButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+export interface IconButtonProps extends ComponentPropsWithRef<"button"> {
   /** Full Iconify class. */
   icon: string;
   /** Required: icon-only buttons need an accessible name. */

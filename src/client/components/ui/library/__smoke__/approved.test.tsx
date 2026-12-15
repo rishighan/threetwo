@@ -15,6 +15,8 @@ describe("approved primitives", () => {
     const b = screen.getByRole("button", { name: "Saving" });
     expect(b).toBeDisabled();
     expect(b).toHaveAttribute("aria-busy", "true");
+    // Loading uses the approved Spinner (role="status"), hidden from the button's accessible name.
+    expect(b.querySelector('[role="status"]')).not.toBeNull();
     render(<IconButton icon="icon-[solar--close-circle-bold]" label="Close" />);
     expect(screen.getByRole("button", { name: "Close" })).toBeInTheDocument();
   });

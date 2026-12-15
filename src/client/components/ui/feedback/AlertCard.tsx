@@ -7,6 +7,7 @@
 
 import { ReactElement, ReactNode } from "react";
 import type { AlertVariant, AlertCardProps } from "../../types";
+import { IconButton } from "../primitives";
 
 const variantStyles: Record<AlertVariant, {
   container: string;
@@ -86,12 +87,12 @@ export function AlertCard({
           </div>
         </div>
         {onDismiss && (
-          <button
+          <IconButton
+            icon="icon-[solar--close-circle-bold]"
+            label="Dismiss"
             onClick={onDismiss}
-            className={`${styles.icon} hover:opacity-70 transition-opacity`}
-          >
-            <i className="h-5 w-5 icon-[solar--close-circle-bold]"></i>
-          </button>
+            className="shrink-0"
+          />
         )}
       </div>
     </div>

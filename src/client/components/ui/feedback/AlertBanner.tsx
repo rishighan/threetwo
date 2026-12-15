@@ -4,6 +4,7 @@
  */
 
 import { ReactElement, ReactNode } from "react";
+import { IconButton } from "../primitives";
 
 /**
  * Alert severity levels that determine styling.
@@ -111,15 +112,12 @@ export const AlertBanner = ({
           <div className={`text-sm ${config.textColor} mt-1`}>{children}</div>
         </div>
         {onClose && (
-          <button
+          <IconButton
+            icon="icon-[solar--close-circle-bold]"
+            label="Close alert"
             onClick={onClose}
-            className={`${config.iconColor} hover:opacity-70`}
-            aria-label="Close alert"
-          >
-            <span className="w-5 h-5">
-              <i className="h-5 w-5 icon-[solar--close-circle-bold]"></i>
-            </span>
-          </button>
+            className="shrink-0"
+          />
         )}
       </div>
     </div>
