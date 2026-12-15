@@ -8,27 +8,21 @@ import { cx } from "../primitives/cx";
 /** Where a setting's current value comes from (settings registry: database, environment, or built-in default). */
 export type SettingSource = "db" | "env" | "default";
 
-const sourceStyle: Record<Exclude<SettingSource, "default">, { label: string; title: string; className: string }> = {
-  db: {
-    label: "Saved",
-    title: "Value saved in the database",
-    className: "bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-200",
-  },
-  env: {
-    label: "From environment",
-    title: "Value set by an environment variable (overrides the database)",
-    className: "bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300",
-  },
-};
+const envClass = "bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300";
 
-/** Renders nothing for `default`: no badge means the built-in default. */
-export const SourceBadge = ({ source }: { source: SettingSource }) => {
-  if (source === "default") return null;
-  const s = sourceStyle[source];
+/**
+ * Only an environment-sourced value gets a badge (`db` and `default` render nothing: the Reset button marks
+ * customised rows). The env badge names the variable (`envKey`, monospace); never the value.
+ */
+export const SourceBadge = ({ source, envKey }: { source: SettingSource; envKey?: string }) => {
+  if (source !== "env") return null;
   return (
-    <span title={s.title} className={cx("inline-flex items-center rounded-md px-1.5 py-0.5 text-xs font-medium", s.className)}>
+    <span
+      title={envKey ? `Value comes from the environment variable ${envKey}` : "Value set by an environment variable (overrides the database)"}
+      className={cx("inline-flex items-center rounded-md px-1.5 py-0.5 text-xs font-medium", envKey && "font-hasklig", envClass)}
+    >
       <span className="sr-only">Source: </span>
-      {s.label}
+      {envKey ?? "From environment"}
     </span>
   );
 };
@@ -50,6 +44,8 @@ export interface FieldProps {
   disabled?: boolean;
   /** Built-in source badge (db/env/default). */
   source?: SettingSource;
+  /** Environment variable name shown on the `env` badge. */
+  envKey?: string;
   /** Custom badge content instead of `source`. Sits right after the label. */
   badge?: ReactNode;
   /** Row action (e.g. Reset) aligned to the right end of the label row, apart from the badges. */
@@ -74,7 +70,7 @@ export const useFieldWiring = ({ help, error, required, disabled }: Pick<FieldPr
   return { id, helpId, errorId, control };
 };
 
-export const Field = ({ label, help, error, required, disabled, source, badge, action, children }: FieldProps) => {
+export const Field = ({ label, help, error, required, disabled, source, envKey, badge, action, children }: FieldProps) => {
   const { id, helpId, errorId, control: wiring } = useFieldWiring({ help, error, required, disabled });
   return (
     <div className="space-y-1.5">
@@ -88,7 +84,7 @@ export const Field = ({ label, help, error, required, disabled, source, badge, a
               </span>
             )}
           </label>
-          {badge ?? (source && <SourceBadge source={source} />)}
+          {badge ?? (source && <SourceBadge source={source} envKey={envKey} />)}
         </div>
         {action}
       </div>

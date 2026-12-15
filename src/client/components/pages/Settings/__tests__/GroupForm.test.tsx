@@ -15,7 +15,7 @@ const d = (o: Partial<ISettingDef> & { key: string; type: ISettingDef["type"] })
 });
 const defs: ISettingDef[] = [
   d({ key: "s.text", type: "string" }),
-  d({ key: "s.path", type: "path" }),
+  d({ key: "s.path", type: "path", env: "S_PATH" }),
   d({ key: "s.url", type: "url" }),
   d({ key: "s.secret", type: "secret" }),
   d({ key: "s.num", type: "number" }),
@@ -115,10 +115,10 @@ describe("GroupForm", () => {
     const btn = within(row("s.text")).getByRole("button", { name: "Reset s.text" });
     expect(btn).toHaveTextContent("Reset to default");
     expect(btn.querySelector("i")).toBeNull();
-    const badge = within(row("s.text")).getByTitle("Value saved in the database");
-    expect(badge.parentElement?.contains(btn)).toBe(false);
-    // Badge group sits right after the label, in the same wrapper.
-    expect(row("s.text").querySelector("label")?.parentElement).toBe(badge.parentElement);
+    // db rows carry no badge; the button is not inside the label's wrapper (where badges go).
+    expect(row("s.text").querySelector("label")?.parentElement?.contains(btn)).toBe(false);
+    const badge = within(row("s.path")).getByTitle(/environment variable S_PATH/);
+    expect(row("s.path").querySelector("label")?.parentElement).toBe(badge.parentElement);
     expect(within(row("s.url")).queryByRole("button", { name: /Reset/ })).toBeNull();
   });
 
@@ -143,9 +143,9 @@ describe("GroupForm", () => {
   it("shows restart badge, source, and read-only treatment", () => {
     setup();
     expect(within(row("s.dur")).getByText("restart required")).toBeInTheDocument();
-    // Source badge: nothing for default, "Saved" for db, "From environment" for env; sr-only "Source: " prefix.
-    expect(within(row("s.text")).getByTitle("Value saved in the database")).toHaveTextContent("Source: Saved");
-    expect(within(row("s.path")).getByTitle(/environment variable/)).toHaveTextContent("Source: From environment");
+    // Source badge: only env gets one, showing the variable name; db and default render nothing.
+    expect(within(row("s.text")).queryByText(/Source:|Saved/)).toBeNull();
+    expect(within(row("s.path")).getByTitle(/environment variable S_PATH/)).toHaveTextContent("Source: S_PATH");
     expect(within(row("s.url")).queryByText(/Source:|Saved|From environment|Default/)).toBeNull();
     expect(within(row("s.ro")).getByText("read-only")).toBeInTheDocument();
     expect(within(row("s.ro")).queryByRole("textbox")).toBeNull();

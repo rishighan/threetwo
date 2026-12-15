@@ -10,7 +10,7 @@ If a story's title or tag disagrees with this file, this file wins.
 | Spinner (+ Skeleton) | skeleton-spinner | 2026-12-15 | Spinner has `role="status"`; Skeleton has no current uses, approved as proposed. `ui/primitives/Spinner.tsx` |
 | PageHeader | page-header | 2026-12-15 | h1 with subtitle and actions. `ui/primitives/PageHeader.tsx` |
 | SectionHeading | section-heading | 2026-12-15 | h2/h3 title or eyebrow, optional rule and actions. `ui/primitives/SectionHeading.tsx` |
-| Field | form field | 2026-12-15 | Label, help, error, source badge slot; boxed style (flat/underline alternative rejected). `ui/forms/Field.tsx` |
+| Field | form field | 2026-12-15 | Label, help, error, source badge slot (env-only badge showing the env var name via `envKey`; no badge for db/default); boxed style (flat/underline alternative rejected). `ui/forms/Field.tsx` |
 | Input | form control | 2026-12-15 | Boxed. `ui/forms/Input.tsx` |
 | TextArea | form control | 2026-12-15 | Boxed. `ui/forms/TextArea.tsx` |
 | Select | form control | 2026-12-15 | Boxed, native select. `ui/forms/Select.tsx` |

@@ -197,7 +197,7 @@ export const GroupForm = ({ defs, values, onSave, onTest, onReload, badges }: Gr
                   disabled={disabled}
                   badge={
                     <>
-                      <SourceBadge source={view?.source ?? "default"} />
+                      <SourceBadge source={view?.source ?? "default"} envKey={def.env} />
                       {pendingReset && <span className={`${pill} ${status.info}`}>will reset on save</span>}
                       {def.apply === "restart" && <span className={`${pill} ${status.warning}`}>restart required</span>}
                       {def.readOnly && <span className={`${pill} ${neutralPill}`}>read-only</span>}

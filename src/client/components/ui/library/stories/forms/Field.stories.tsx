@@ -43,7 +43,7 @@ export const BadgesBesideLabel: Story = {
       <Field label="Hostname" source="db" action={<Button variant="ghost" size="sm">Reset to default</Button>}>
         {(c) => <Input {...c} defaultValue="airdcpp.local" />}
       </Field>
-      <Field label="Library path" source="env">
+      <Field label="Library path" source="env" envKey="LIBRARY_PATH">
         {(c) => <Input {...c} defaultValue="/comics" />}
       </Field>
       <Field label="Timeout" source="default">
@@ -53,8 +53,8 @@ export const BadgesBesideLabel: Story = {
   ),
   play: async ({ canvasElement }) => {
     const c = within(canvasElement);
-    await expect(c.getByText("Saved")).toBeVisible();
-    await expect(c.getByText("From environment")).toBeVisible();
+    await expect(c.queryByText("Saved")).toBeNull();
+    await expect(c.getByText("LIBRARY_PATH")).toBeVisible();
     await expect(c.queryByText("Default")).toBeNull();
   },
 };

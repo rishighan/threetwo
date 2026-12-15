@@ -48,14 +48,19 @@ describe("approved forms", () => {
     expect((input.getAttribute("aria-describedby") ?? "").split(" ")).toHaveLength(2);
   });
 
-  it("source badge: nothing for default, Saved / From environment otherwise", () => {
+  it("source badge: nothing for default/db; env shows the variable name", () => {
     const { container, rerender } = render(<SourceBadge source="default" />);
     expect(container).toBeEmptyDOMElement();
     rerender(<SourceBadge source="db" />);
-    expect(container).toHaveTextContent("Source: Saved");
+    expect(container).toBeEmptyDOMElement();
+    rerender(<SourceBadge source="env" envKey="COMICVINE_API_KEY" />);
+    expect(container).toHaveTextContent("Source: COMICVINE_API_KEY");
+    expect(container.firstElementChild?.className).toContain("font-hasklig");
+    expect(container.firstElementChild?.className).toContain("text-xs");
+    expect(container.firstElementChild).toHaveAttribute("title", "Value comes from the environment variable COMICVINE_API_KEY");
     rerender(<SourceBadge source="env" />);
     expect(container).toHaveTextContent("Source: From environment");
-    expect(container.firstElementChild?.className).toContain("text-xs");
+    expect(container.firstElementChild?.className).not.toContain("font-hasklig");
   });
 
   it("number Input hides spinners but stays type=number", () => {
