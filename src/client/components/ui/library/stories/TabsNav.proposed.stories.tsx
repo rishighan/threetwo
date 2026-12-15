@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import React, { useState } from "react";
 import { SideNav, Tabs } from "../proposed/TabsNav";
-import { AsFound, ElementCounts, Proposal, RoleSummary, Row, auditParameters, proposedBanner } from "./AuditKit";
+import { Description, Row, proposedParameters } from "./ProposedKit";
 
-const meta: Meta = { title: "Proposed/TabsNav", tags: ["proposed"], parameters: auditParameters, decorators: [proposedBanner] };
+const meta: Meta = { title: "Proposed/TabsNav", tags: ["proposed"], parameters: proposedParameters };
 export default meta;
 type Story = StoryObj;
 
@@ -42,38 +42,19 @@ const SideNavDemo = () => {
   );
 };
 
-export const ProposedCanonical: Story = {
-  name: "Proposed (canonical)",
+export const Default: Story = {
   render: () => (
     <>
-      <RoleSummary role="tabs-nav" />
-      <Proposal
-        notes={
-          <>
-            Tabs: real <code>role="tablist"/"tab"</code>, <code>aria-selected</code>, roving tabindex, Left/Right/Home/End keys
-            (TabControls today uses <code>&lt;a&gt;</code> without href and marks every tab <code>aria-current</code>). SideNav:
-            vertical buttons with <code>aria-current="page"</code>, nested one level (Settings).
-          </>
-        }
-      >
-        <Row label="Tabs (try the arrow keys)">
-          <TabsDemo />
-        </Row>
-        <Row label="SideNav">
-          <SideNavDemo />
-        </Row>
-      </Proposal>
-    </>
-  ),
-};
-
-export const AsFoundCallSites: Story = {
-  name: "As found",
-  render: () => (
-    <>
-      <RoleSummary role="tabs-nav" />
-      <ElementCounts tags={["nav"]} />
-      <AsFound role="tabs-nav" context="className" />
+      <Description>
+        Switch views within a page (Tabs) or between sections (SideNav). Tabs use <code>role="tablist"/"tab"</code>, <code>aria-selected</code>, a roving
+        tabindex and Left/Right/Home/End keys. SideNav is a vertical list of buttons with <code>aria-current="page"</code>, nested one level.
+      </Description>
+      <Row label="Tabs (try the arrow keys)">
+        <TabsDemo />
+      </Row>
+      <Row label="SideNav">
+        <SideNavDemo />
+      </Row>
     </>
   ),
 };

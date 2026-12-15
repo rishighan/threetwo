@@ -1,12 +1,11 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import React from "react";
 import { Badge, Pill } from "../../primitives";
-import { Proposal, auditParameters } from "./AuditKit";
 
 const meta: Meta = {
   title: "Components/Badge vs Pill",
   tags: ["approved", "autodocs"],
-  parameters: auditParameters,
+  parameters: { layout: "padded", docs: { description: { component: "Badges are rounded rectangles used with glyphs; pills are fully rounded, for statuses, with a dot or text only." } } },
 };
 export default meta;
 type Story = StoryObj;
@@ -14,7 +13,7 @@ type Story = StoryObj;
 export const WhenToUseWhich: Story = {
   name: "Decision table",
   render: () => (
-    <Proposal approved notes={<>Owner direction: badges are rounded rectangles used with glyphs; pills are fully rounded, for statuses, with a dot or text only.</>}>
+    <>
       <table className="w-full max-w-3xl text-sm text-slate-700 dark:text-slate-200">
         <thead>
           <tr className="border-b border-slate-200 text-left text-xs font-semibold dark:border-slate-700">
@@ -51,6 +50,6 @@ export const WhenToUseWhich: Story = {
           </tr>
         </tbody>
       </table>
-    </Proposal>
+    </>
   ),
 };

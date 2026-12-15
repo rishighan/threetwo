@@ -6,8 +6,8 @@ import { MemoryRouter } from "react-router-dom";
 import "../src/app.css";
 
 // Mirrors src/client/hooks/useDarkMode.tsx: toggles the `dark` class on <html>.
-// Docs pages are always light (Storybook's docs chrome has no dark theme, so dark-styled examples on a light page were
-// unreadable); the Theme toolbar toggle applies to the Canvas, and stories show dark-surface rows explicitly.
+// Docs pages are always light (Storybook's docs chrome has no dark theme); the Theme toolbar toggle applies to the Canvas,
+// and stories show dark-surface rows explicitly.
 const ThemeWrapper = ({
   theme,
   children,
@@ -69,7 +69,7 @@ const preview: Preview = {
   ],
   parameters: {
     options: {
-      // Sidebar order = the Storybook convention in src/client/components/ui/APPROVED.md.
+      // Sidebar order.
       storySort: {
         order: [
           "Design System",
@@ -93,8 +93,6 @@ const preview: Preview = {
           "Patterns",
           "Pages",
           "Proposed",
-          "Audit",
-          ["Overview"],
         ],
       },
     },

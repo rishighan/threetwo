@@ -13,8 +13,8 @@ const config: StorybookConfig = {
     options: {},
   },
   staticDirs: ["../public"],
-  // @tailwindcss/vite is already picked up: the framework loads vite.config.js.
-  // Compat shim: MetadataPanel.stories.tsx imports stale paths (components/shared/{MetadataPanel,Carda}, App.scss); remove once the story is fixed.
+  // @tailwindcss/vite is picked up from vite.config.js.
+  // Aliases for the legacy MetadataPanel story, which imports older paths (components/shared/*, App.scss).
   async viteFinal(viteConfig) {
     const { resolve } = await import("node:path");
     const aliases = Array.isArray(viteConfig.resolve?.alias)
