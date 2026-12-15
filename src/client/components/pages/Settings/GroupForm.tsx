@@ -15,12 +15,10 @@ import { ToggleField } from "./fields/ToggleField";
 import { SelectField } from "./fields/SelectField";
 import { DurationField } from "./fields/DurationField";
 import { ListField } from "./fields/ListField";
-import { Button } from "../../ui/primitives";
+import { Button, Pill } from "../../ui/primitives";
 import { Field as UIField, SourceBadge } from "../../ui/forms";
 import { border, status, surface, text } from "../../ui/foundations";
 
-const pill = "inline-flex items-center rounded-md px-1.5 py-0.5 text-xs font-medium";
-const neutralPill = "bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-200";
 const divider = "divide-slate-200 dark:divide-slate-700";
 
 export interface GroupFormProps {
@@ -234,9 +232,9 @@ export const GroupForm = ({ defs, values, onSave, onTest, onReload, badges, labe
                   badge={
                     <>
                       {!(labelByEnv && def.env) && <SourceBadge source={view?.source ?? "default"} envKey={def.env} />}
-                      {pendingReset && <span className={`${pill} ${status.info}`}>will reset on save</span>}
-                      {def.readOnly && <span className={`${pill} ${neutralPill}`}>read-only</span>}
-                      {badges?.[def.key] && <span className={`${pill} ${status.danger}`}>{badges[def.key]}</span>}
+                      {pendingReset && <Pill tone="info">will reset on save</Pill>}
+                      {def.readOnly && <Pill tone="neutral">read-only</Pill>}
+                      {badges?.[def.key] && <Pill tone="danger">{badges[def.key]}</Pill>}
                     </>
                   }
                 >
