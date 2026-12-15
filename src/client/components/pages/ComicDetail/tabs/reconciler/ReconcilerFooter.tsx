@@ -1,6 +1,7 @@
 import React, { ReactElement } from "react"
 import { CanonicalRecord } from "./useReconciler"
-import { Button, Icon } from "../../../../ui/primitives";
+import { Button, Pill } from "../../../../ui/primitives";
+import { border, theme } from "../../../../ui/foundations";
 
 /**
  * Props for the ReconcilerFooter component.
@@ -46,32 +47,23 @@ export function ReconcilerFooter({
   const allResolved = unresolvedCount === 0
 
   return (
-    <div className="flex-none border-t border-slate-200 dark:border-slate-700 px-4 py-3 flex items-center justify-between bg-theme-light-accent dark:bg-theme-dark-accent">
-      {/* Status indicator */}
-      <div className="text-sm">
-        {allResolved ? (
-          <span className="flex items-center gap-1.5 text-green-600 dark:text-green-400">
-            <Icon icon="icon-[solar--check-circle-bold-duotone]" size="sm" />
-            All conflicts resolved
-          </span>
-        ) : (
-          <span className="flex items-center gap-1.5 text-amber-600 dark:text-amber-400">
-            <Icon icon="icon-[solar--danger-triangle-bold-duotone]" size="sm" />
-            {unresolvedCount} field{unresolvedCount !== 1 ? "s" : ""} still need a value
-          </span>
-        )}
-      </div>
+    <div className={`flex-none border-t px-4 py-3 flex flex-wrap items-center gap-3 ${border.base} ${theme.accent}`}>
+      {/* Action buttons: primary first, then the secondary action (same order as the Settings group bar) */}
+      <Button variant="primary" onClick={() => onSave(canonicalRecord)} disabled={!allResolved}>
+        Save Canonical Record
+      </Button>
+      <Button onClick={onCancel}>Cancel</Button>
 
-      {/* Action buttons */}
-      <div className="flex items-center gap-2">
-        <Button variant="ghost" onClick={onCancel}>
-          Cancel
-        </Button>
-        <Button variant="primary" onClick={() => onSave(canonicalRecord)} disabled={!allResolved}>
-          Save Canonical Record
-        </Button>
+      {/* Status indicator */}
+      <div className="ml-auto">
+        {allResolved ? (
+          <Pill tone="success">All conflicts resolved</Pill>
+        ) : (
+          <Pill tone="warning">
+            {unresolvedCount} field{unresolvedCount !== 1 ? "s" : ""} still need a value
+          </Pill>
+        )}
       </div>
     </div>
   )
 }
-

@@ -1,10 +1,10 @@
 import React, { ReactElement } from "react"
 import { SourceKey } from "./useReconciler"
-import { Button, IconButton } from "../../../../ui/primitives"
+import { Badge, Button, IconButton, SectionHeading } from "../../../../ui/primitives"
+import { ChoiceChip } from "../../../../ui/forms"
 import {
   FilterMode,
   SourceBadge,
-  ConflictBadge,
 } from "./reconciler.utils"
 import { Icon } from "../../../../ui/primitives";
 
@@ -69,57 +69,50 @@ export function ReconcilerHeader({
   }
 
   return (
-    <div className="flex-none border-b border-slate-200 dark:border-slate-700 shadow-sm">
+    <div className="flex-none border-b border-slate-200 dark:border-slate-700 px-4 pt-3 pb-3">
       {/* Title + controls */}
-      <div className="flex items-center justify-between px-4 py-3">
-        <div className="flex items-center gap-3">
-          <span className="font-semibold text-slate-800 dark:text-slate-100 text-lg">
-            Reconcile Metadata
-          </span>
-        </div>
+      <SectionHeading
+        actions={
+          <>
+            <fieldset className="flex min-w-0 items-center gap-2 border-0 p-0">
+              <legend className="sr-only">Show fields</legend>
+              {filterModes.map((mode) => (
+                <ChoiceChip
+                  key={mode}
+                  name="reconciler-filter"
+                  value={mode}
+                  checked={filter === mode}
+                  onChange={() => onFilterChange(mode)}
+                  className="capitalize"
+                  label={
+                    <span className="inline-flex items-center gap-1.5">
+                      <Icon icon={filterModeIcons[mode]} size="sm" className="block" />
+                      {mode}
+                      {mode === "unresolved" && unresolvedCount > 0 && (
+                        <Badge size="sm" tone="warning" emphasis="solid">
+                          {unresolvedCount}
+                        </Badge>
+                      )}
+                    </span>
+                  }
+                />
+              ))}
+            </fieldset>
 
-        <div className="flex items-center gap-2">
-          {/* Filter pill */}
-          <div className="inline-flex h-9 items-center rounded-lg bg-slate-100 dark:bg-slate-800 p-1 gap-0.5">
-            {filterModes.map((mode) => (
-              <button
-                key={mode}
-                type="button"
-                onClick={() => onFilterChange(mode)}
-                aria-pressed={filter === mode}
-                className={`group inline-flex h-7 items-center justify-center gap-1.5 whitespace-nowrap rounded-md px-3 align-middle text-xs font-semibold capitalize transition-all duration-300 ease-in-out ${
-                  filter === mode
-                    ? "bg-white dark:bg-slate-700 text-slate-950 dark:text-slate-100 shadow-sm"
-                    : "bg-transparent text-slate-500 hover:text-slate-700 dark:hover:text-slate-300"
-                }`}
-              >
-                <Icon icon={filterModeIcons[mode]} size="sm" className="block" />
-                {mode}
-                {mode === "unresolved" && unresolvedCount > 0 && (
-                  <span className="inline-flex items-center justify-center min-w-[1.1rem] p-0.5 rounded-sm text-xs font-semibold bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300">
-                    {unresolvedCount}
-                  </span>
-                )}
-              </button>
-            ))}
-          </div>
+            <Button onClick={onReset} title="Reset all selections">
+              Reset
+            </Button>
 
-          <Button size="sm" onClick={onReset} title="Reset all selections">
-            Reset
-          </Button>
-
-          <IconButton icon="icon-[solar--close-square-bold-duotone]" label="Close" onClick={onClose} />
-        </div>
-      </div>
+            <IconButton icon="icon-[solar--close-square-bold-duotone]" label="Close" onClick={onClose} />
+          </>
+        }
+      >
+        Reconcile Metadata
+      </SectionHeading>
 
       {/* Source column headers */}
-      <div
-        className="px-4 pb-3"
-        style={{ display: "grid", gridTemplateColumns: gridCols, gap: "8px" }}
-      >
-        <div className="text-xs font-medium text-slate-400 dark:text-slate-500 uppercase flex items-end pb-0.5">
-
-        </div>
+      <div className="grid gap-2" style={{ gridTemplateColumns: gridCols }}>
+        <div aria-hidden="true" />
         {activeSources.map((src) => (
           <div key={src} className="flex flex-col gap-1.5">
             <SourceBadge source={src} />

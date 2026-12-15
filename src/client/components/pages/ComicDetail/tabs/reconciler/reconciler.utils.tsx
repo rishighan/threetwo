@@ -4,33 +4,8 @@ import cvLogo from "../../../../../assets/img/cvlogo.svg"
 import locgLogo from "../../../../../assets/img/locglogo.svg"
 import gcdLogo from "../../../../../assets/img/gcd_logo.png"
 import metronLogo from "../../../../../assets/img/metron_logo.png"
-import { Pill, Icon, cx } from "../../../../ui/primitives";
-
-/**
- * Tailwind classes for source badge styling.
- * Each source has distinct colors for visual identification.
- */
-export const SOURCE_BADGE: Record<SourceKey, string> = {
-  comicvine: "bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300",
-  metron: "bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-300",
-  gcd: "bg-orange-100 text-orange-800 dark:bg-orange-900/40 dark:text-orange-300",
-  locg: "bg-teal-100 text-teal-800 dark:bg-teal-900/40 dark:text-teal-300",
-  comicInfo: "bg-slate-100 text-slate-700 dark:bg-slate-700/60 dark:text-slate-300",
-  inferredMetadata: "bg-slate-100 text-slate-700 dark:bg-slate-700/60 dark:text-slate-300",
-}
-
-/**
- * Tailwind classes for selected state styling.
- * Applied when a user selects a value from a specific source.
- */
-export const SOURCE_SELECTED: Record<SourceKey, string> = {
-  comicvine: "ring-2 ring-blue-400 bg-blue-50 dark:bg-blue-900/20",
-  metron: "ring-2 ring-purple-400 bg-purple-50 dark:bg-purple-900/20",
-  gcd: "ring-2 ring-orange-400 bg-orange-50 dark:bg-orange-900/20",
-  locg: "ring-2 ring-teal-400 bg-teal-50 dark:bg-teal-900/20",
-  comicInfo: "ring-2 ring-slate-400 bg-slate-50 dark:bg-slate-700/40",
-  inferredMetadata: "ring-2 ring-slate-400 bg-slate-50 dark:bg-slate-700/40",
-}
+import { Badge, Pill, Icon, cx } from "../../../../ui/primitives";
+import { surface, text } from "../../../../ui/foundations";
 
 /**
  * Abbreviated source names for compact badge display.
@@ -100,16 +75,16 @@ export type FilterMode = "all" | "conflicts" | "unresolved"
  */
 export function getFieldCellClasses(
   isSelected: boolean,
-  source: SourceKey,
+  _source: SourceKey,
   fitContent = false,
 ): string {
-  const baseClasses = `${fitContent ? "w-fit" : "w-full"} text-left text-sm px-2 py-1.5 rounded-md border transition-all`
+  const baseClasses = `${fitContent ? "w-fit" : "w-full"} text-left text-sm px-2 py-1.5 rounded-md border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 dark:focus-visible:ring-slate-300`
 
   if (isSelected) {
-    return `${baseClasses} border-transparent ${SOURCE_SELECTED[source]}`
+    return `${baseClasses} border-slate-700 bg-slate-50 dark:border-slate-300 dark:bg-slate-700/40`
   }
 
-  return `${baseClasses} border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-750`
+  return `${baseClasses} border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 ${surface.base} hover:bg-slate-50 dark:hover:bg-slate-700`
 }
 
 /**
@@ -120,7 +95,7 @@ export function getFieldCellClasses(
  */
 export function getItemClasses(selected: boolean): string {
   const baseClasses =
-    "inline-flex items-center gap-1.5 px-2 py-1 rounded-md border cursor-pointer transition-all text-sm select-none"
+    "inline-flex items-center gap-1.5 px-2 py-1 rounded-md border cursor-pointer transition-colors text-sm select-none"
 
   if (selected) {
     return `${baseClasses} border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-800`
@@ -137,7 +112,7 @@ export function getItemClasses(selected: boolean): string {
  */
 export function getCreditItemClasses(selected: boolean): string {
   const baseClasses =
-    "inline-flex items-center gap-2 px-2 py-1.5 rounded-md border cursor-pointer transition-all text-sm select-none"
+    "inline-flex items-center gap-2 px-2 py-1.5 rounded-md border cursor-pointer transition-colors text-sm select-none"
 
   if (selected) {
     return `${baseClasses} border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-800`
@@ -171,20 +146,19 @@ export function SourceBadge({ source, short = false }: SourceBadgeProps): ReactE
   const label = short ? SOURCE_SHORT[source] : SOURCE_LABELS[source]
   const iconValue = SOURCE_ICONS[source]
   const isIconClass = iconValue.startsWith("icon-[")
-  const bgColor = SOURCE_BG_COLORS[source]
 
   return (
     <span
-      className={`inline-flex items-center w-fit ${bgColor} text-slate-800 text-xs font-medium px-2 rounded-md dark:text-slate-100`}
+      className={`inline-flex items-center w-fit ${surface.subtleStrong} ${text.secondary} text-xs font-medium px-2 py-1 gap-1 rounded-md`}
     >
-      <span className="pr-1 pt-1">
+      <span className="inline-flex shrink-0 items-center">
         {isIconClass ? (
           <Icon icon={iconValue} size="sm" />
         ) : (
           <img src={iconValue} alt={label} className="w-5 h-5 object-contain" />
         )}
       </span>
-      <span className="text-slate-500 dark:text-slate-100">{label}</span>
+      <span>{label}</span>
     </span>
   )
 }
@@ -194,7 +168,7 @@ export function SourceBadge({ source, short = false }: SourceBadgeProps): ReactE
  */
 export function EmptyCell(): ReactElement {
   return (
-    <span className="text-slate-300 dark:text-slate-600 text-sm px-2 pt-1.5 block">—</span>
+    <span className="text-slate-400 dark:text-slate-500 text-sm px-2 pt-1.5 block">—</span>
   )
 }
 
@@ -239,10 +213,8 @@ export function ConflictBadge({ count }: ConflictBadgeProps): ReactElement {
  */
 export function ConflictWarning(): ReactElement {
   return (
-    <span className="inline-flex items-center gap-0.5 text-xs text-amber-600 dark:text-amber-400 mt-0.5">
-      <Icon icon="icon-[solar--danger-triangle-bold-duotone]" size="sm" />
+    <Badge size="sm" tone="warning" icon="icon-[solar--danger-triangle-bold-duotone]" className="w-fit">
       conflict
-    </span>
+    </Badge>
   )
 }
-

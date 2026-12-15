@@ -7,8 +7,11 @@ import {
   ArrayFieldRow,
   CreditsFieldRow,
   UnsupportedFieldRow,
+  reconcilerLabelId,
 } from "./ReconcilerFieldRows"
-import { Icon } from "../../../../ui/primitives";
+import { Icon, SectionHeading } from "../../../../ui/primitives";
+import { border, text } from "../../../../ui/foundations";
+
 
 /**
  * Props for the ReconcilerBody component.
@@ -114,7 +117,7 @@ export function ReconcilerBody({
   if (!hasVisibleFields) {
     return (
       <div className="flex-1 overflow-y-auto">
-        <div className="flex flex-col items-center justify-center py-24 gap-3 text-slate-400 dark:text-slate-500">
+        <div className={`flex flex-col items-center justify-center py-24 gap-3 ${text.muted}`}>
           <Icon icon="icon-[solar--check-circle-bold-duotone]" size="lg" className="text-green-400" />
           <span className="text-sm">
             {filter === "unresolved"
@@ -141,10 +144,10 @@ export function ReconcilerBody({
         return (
           <div key={group}>
             {/* Group sticky header */}
-            <div className="sticky top-0 z-10 px-4 py-2 bg-slate-50 dark:bg-slate-800/90 backdrop-blur-sm border-b border-slate-200 dark:border-slate-700">
-              <span className="font-semibold text-slate-400 dark:text-slate-500">
+            <div className={`sticky top-0 z-10 px-4 pt-3 bg-slate-50 dark:bg-slate-800/90 backdrop-blur-sm border-b ${border.base}`}>
+              <SectionHeading level={3} variant="eyebrow">
                 {group}
-              </span>
+              </SectionHeading>
             </div>
 
             {/* Field rows */}
@@ -157,16 +160,12 @@ export function ReconcilerBody({
               return (
                 <div
                   key={fieldKey}
-                  className={`border-b border-slate-100 dark:border-slate-800/60 transition-colors ${
+                  role="group"
+                  aria-labelledby={reconcilerLabelId(fieldKey)}
+                  className={`grid items-start gap-2 px-4 py-3 border-b border-slate-100 dark:border-slate-800/60 transition-colors ${
                     isUnresolved ? "bg-amber-50/50 dark:bg-amber-950/20" : ""
                   }`}
-                  style={{
-                    display: "grid",
-                    gridTemplateColumns: gridCols,
-                    gap: "8px",
-                    padding: "10px 16px",
-                    alignItems: "start",
-                  }}
+                  style={{ gridTemplateColumns: gridCols }}
                 >
                   {fieldState.kind === "scalar" ? (
                     <ScalarFieldRow
@@ -193,7 +192,7 @@ export function ReconcilerBody({
                       onToggle={onToggleItem}
                     />
                   ) : (
-                    <UnsupportedFieldRow fieldConfig={fieldCfg} />
+                    <UnsupportedFieldRow fieldKey={fieldKey} fieldConfig={fieldCfg} />
                   )}
                 </div>
               )

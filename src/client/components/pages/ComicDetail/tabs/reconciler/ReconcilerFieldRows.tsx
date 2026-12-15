@@ -1,6 +1,8 @@
 import React, { ReactElement } from "react"
 import { SourceKey } from "./useReconciler"
 import { Checkbox } from "../../../../ui/forms"
+import { Badge } from "../../../../ui/primitives"
+import { surface, text, type } from "../../../../ui/foundations"
 import type { FieldConfig } from "./reconciler.fieldConfig"
 import {
   getFieldCellClasses,
@@ -9,9 +11,39 @@ import {
   EmptyCell,
   CheckIcon,
   ConflictWarning,
-  SOURCE_BADGE,
   SOURCE_SHORT,
 } from "./reconciler.utils"
+
+// ── Row label ──────────────────────────────────────────────────────────────────
+
+/** Id of a row's label; the row wrapper in ReconcilerBody points `aria-labelledby` at it. */
+export const reconcilerLabelId = (fieldKey: string): string => `reconciler-${fieldKey}-label`
+
+/**
+ * Label column shared by every row: the Field label recipe (text-sm medium) with the ComicInfo key as help text
+ * (text-xs muted, code font). A group of choices has no single control for `htmlFor`, so the row is a labelled group.
+ */
+function RowLabel({
+  fieldKey,
+  fieldConfig,
+  children,
+}: {
+  fieldKey: string
+  fieldConfig: FieldConfig
+  children?: React.ReactNode
+}): ReactElement {
+  return (
+    <div className="flex flex-col items-start gap-1 pt-1.5 pr-2">
+      <span id={reconcilerLabelId(fieldKey)} className={`${type.body} ${type.weightLabel} ${text.secondary} leading-tight`}>
+        {fieldConfig.label}
+      </span>
+      {fieldConfig.comicInfoKey && (
+        <span className={`${type.label} ${type.code} ${text.muted} leading-none`}>{fieldConfig.comicInfoKey}</span>
+      )}
+      {children}
+    </div>
+  )
+}
 
 // ── Scalar Field Types ─────────────────────────────────────────────────────────
 
@@ -62,21 +94,23 @@ function ScalarFieldCell({
 
   return (
     <button
+      type="button"
       onClick={onClick}
+      aria-pressed={isSelected}
       className={getFieldCellClasses(isSelected, candidate.source, isImage)}
     >
       {isImage ? (
         <img
           src={candidate.value}
           alt="cover"
-          className="w-50 h-auto object-contain rounded bg-slate-100 dark:bg-slate-900"
+          className={`w-50 h-auto object-contain rounded ${surface.subtleStrong}`}
           onError={(e) => {
             ;(e.target as HTMLImageElement).style.display = "none"
           }}
         />
       ) : (
         <span
-          className={`block text-slate-700 dark:text-slate-300 ${
+          className={`block ${text.secondary} ${
             isLongtext ? "line-clamp-3 whitespace-normal text-xs leading-relaxed" : "truncate"
           }`}
         >
@@ -140,17 +174,9 @@ export function ScalarFieldRow({
   return (
     <>
       {/* Label column */}
-      <div className="flex flex-col gap-0.5 pt-1.5 pr-2">
-        <span className="text-sm font-medium text-slate-700 dark:text-slate-300 leading-tight">
-          {fieldConfig.label}
-        </span>
-        {fieldConfig.comicInfoKey && (
-          <span className="text-xs text-slate-400 font-hasklig leading-none">
-            {fieldConfig.comicInfoKey}
-          </span>
-        )}
+      <RowLabel fieldKey={fieldKey} fieldConfig={fieldConfig}>
         {isUnresolved && <ConflictWarning />}
-      </div>
+      </RowLabel>
 
       {/* Value cells - one per active source */}
       {activeSources.map((src) => {
@@ -227,21 +253,12 @@ export function ArrayFieldRow({
   return (
     <>
       {/* Label column */}
-      <div className="flex flex-col gap-0.5 pt-1.5 pr-2">
-        <span className="text-sm font-medium text-slate-700 dark:text-slate-300 leading-tight">
-          {fieldConfig.label}
-        </span>
-        {fieldConfig.comicInfoKey && (
-          <span className="text-xs text-slate-400 font-hasklig leading-none">
-            {fieldConfig.comicInfoKey}
-          </span>
-        )}
-      </div>
+      <RowLabel fieldKey={fieldKey} fieldConfig={fieldConfig} />
 
       {/* Items spanning all source columns */}
       <div className="flex flex-wrap gap-1.5" style={{ gridColumn: "2 / -1" }}>
         {items.length === 0 ? (
-          <span className="text-slate-400 dark:text-slate-500 text-sm">No data</span>
+          <span className={`${text.muted} text-sm`}>No data</span>
         ) : (
           items.map((item) => (
             <div key={item.itemKey} className={getItemClasses(item.selected)}>
@@ -251,10 +268,8 @@ export function ArrayFieldRow({
                 onChange={(e) => onToggle(fieldKey, item.itemKey, e.target.checked)}
                 label={
                   <span className="flex items-center gap-1.5">
-                    <span className="text-slate-700 dark:text-slate-300">{item.displayValue}</span>
-                    <span className={`text-xs px-1.5 py-0.5 rounded font-medium ${SOURCE_BADGE[item.source]}`}>
-                      {SOURCE_SHORT[item.source]}
-                    </span>
+                    <span className={text.secondary}>{item.displayValue}</span>
+                    <Badge size="sm">{SOURCE_SHORT[item.source]}</Badge>
                   </span>
                 }
               />
@@ -318,21 +333,12 @@ export function CreditsFieldRow({
   return (
     <>
       {/* Label column */}
-      <div className="flex flex-col gap-0.5 pt-1.5 pr-2">
-        <span className="text-sm font-medium text-slate-700 dark:text-slate-300 leading-tight">
-          {fieldConfig.label}
-        </span>
-        {fieldConfig.comicInfoKey && (
-          <span className="text-xs text-slate-400 font-hasklig leading-none">
-            {fieldConfig.comicInfoKey}
-          </span>
-        )}
-      </div>
+      <RowLabel fieldKey={fieldKey} fieldConfig={fieldConfig} />
 
       {/* Credit items spanning all source columns */}
       <div className="flex flex-col gap-1" style={{ gridColumn: "2 / -1" }}>
         {items.length === 0 ? (
-          <span className="text-slate-400 dark:text-slate-500 text-sm">No data</span>
+          <span className={`${text.muted} text-sm`}>No data</span>
         ) : (
           items.map((item) => (
             <div key={item.itemKey} className={getCreditItemClasses(item.selected)}>
@@ -342,12 +348,12 @@ export function CreditsFieldRow({
                 onChange={(e) => onToggle(fieldKey, item.itemKey, e.target.checked)}
                 label={
                   <span className="flex items-center gap-2">
-                    <span className="font-medium text-slate-700 dark:text-slate-300">{item.name}</span>
-                    <span className="text-slate-400 dark:text-slate-500">·</span>
-                    <span className="text-slate-500 dark:text-slate-400 text-xs">{item.role}</span>
-                    <span className={`ml-auto text-xs px-1.5 py-0.5 rounded font-medium flex-none ${SOURCE_BADGE[item.source]}`}>
+                    <span className={`font-medium ${text.secondary}`}>{item.name}</span>
+                    <span className={text.muted}>·</span>
+                    <span className={`${text.muted} text-xs`}>{item.role}</span>
+                    <Badge size="sm" className="ml-auto flex-none">
                       {SOURCE_SHORT[item.source]}
-                    </span>
+                    </Badge>
                   </span>
                 }
               />
@@ -365,6 +371,8 @@ export function CreditsFieldRow({
  * Props for UnsupportedFieldRow component.
  */
 interface UnsupportedFieldRowProps {
+  /** Unique field key */
+  fieldKey: string
   /** Field configuration */
   fieldConfig: FieldConfig
 }
@@ -373,24 +381,15 @@ interface UnsupportedFieldRowProps {
  * Placeholder row for field types that don't yet have editors.
  * Currently used for GTIN and other complex structured types.
  */
-export function UnsupportedFieldRow({ fieldConfig }: UnsupportedFieldRowProps): ReactElement {
+export function UnsupportedFieldRow({ fieldKey, fieldConfig }: UnsupportedFieldRowProps): ReactElement {
   return (
     <>
       {/* Label column */}
-      <div className="flex flex-col gap-0.5 pt-1.5 pr-2">
-        <span className="text-sm font-medium text-slate-700 dark:text-slate-300 leading-tight">
-          {fieldConfig.label}
-        </span>
-        {fieldConfig.comicInfoKey && (
-          <span className="text-xs text-slate-400 font-hasklig leading-none">
-            {fieldConfig.comicInfoKey}
-          </span>
-        )}
-      </div>
+      <RowLabel fieldKey={fieldKey} fieldConfig={fieldConfig} />
 
       {/* Placeholder message */}
       <div className="pt-1.5" style={{ gridColumn: "2 / -1" }}>
-        <span className="text-slate-400 dark:text-slate-500 text-sm italic">
+        <span className={`${text.muted} text-sm italic`}>
           Structured field — editor coming soon
         </span>
       </div>
