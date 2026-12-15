@@ -7,7 +7,7 @@
  * T2Table keeps its pagination and sticky header; this is the plain table for everything else.
  */
 import React, { ReactNode } from "react";
-import { cx } from "./cx";
+import { cx } from "../../primitives/cx";
 
 export interface Column<T> {
   key: string;

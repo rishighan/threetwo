@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import React from "react";
-import { Button } from "../proposed/Button";
+import { Button } from "../../primitives";
 import { EmptyState } from "../proposed/EmptyState";
 import { AsFound, Proposal, RoleSummary, auditParameters } from "./AuditKit";
 

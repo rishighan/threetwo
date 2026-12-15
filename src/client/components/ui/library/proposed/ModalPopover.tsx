@@ -7,7 +7,7 @@
  * Proposal: native <dialog> (focus trap, Esc and inert background for free) and a small disclosure popover.
  */
 import React, { ReactNode, useEffect, useId, useRef, useState } from "react";
-import { cx } from "./cx";
+import { cx } from "../../primitives/cx";
 
 export interface ModalProps {
   open: boolean;

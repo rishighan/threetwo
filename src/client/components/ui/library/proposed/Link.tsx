@@ -6,7 +6,7 @@
  * Pass `as={RouterLink}` style composition later; for now this styles an <a>.
  */
 import React, { AnchorHTMLAttributes } from "react";
-import { cx } from "./cx";
+import { cx } from "../../primitives/cx";
 
 export const linkClass =
   "text-slate-700 underline underline-offset-2 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 dark:text-slate-200 dark:hover:text-white";

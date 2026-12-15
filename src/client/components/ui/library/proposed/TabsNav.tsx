@@ -6,7 +6,7 @@
  * Settings side nav (`w-full rounded-md px-1 py-1 text-left hover:bg-white/50 dark:hover:bg-slate-700`).
  */
 import React, { KeyboardEvent, ReactNode, useId, useRef } from "react";
-import { cx } from "./cx";
+import { cx } from "../../primitives/cx";
 
 export interface TabItem {
   id: string;

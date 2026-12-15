@@ -1,5 +1,5 @@
 /**
- * PROPOSED (not approved). Canonical SectionHeading for the "section-heading" role.
+ * APPROVED 2026-12-15 (see ui/APPROVED.md). Canonical SectionHeading for the "section-heading" role.
  *
  * Evidence: `mb-3 text-xl font-semibold text-slate-700 dark:text-slate-200` (Settings), `text-lg font-semibold`,
  * uppercase eyebrows `text-xs font-semibold|bold uppercase tracking-wide|wider|widest text-slate-400|500`,

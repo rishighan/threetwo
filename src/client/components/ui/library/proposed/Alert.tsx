@@ -4,7 +4,7 @@
  * except success = emerald vs green and warning border amber-500 vs amber-300).
  */
 import React, { ReactNode } from "react";
-import { cx } from "./cx";
+import { cx } from "../../primitives/cx";
 
 export type AlertTone = "error" | "warning" | "info" | "success";
 

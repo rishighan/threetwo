@@ -1,5 +1,5 @@
 /**
- * PROPOSED (not approved). Canonical PageHeader for the "page-header" role.
+ * APPROVED 2026-12-15 (see ui/APPROVED.md). Canonical PageHeader for the "page-header" role.
  *
  * Evidence: 7 of 9 h1s use `text-2xl font-bold text-gray-900 dark:text-white sm:text-3xl` (two token orders);
  * proposal swaps gray-900 for slate-900.

@@ -26,8 +26,8 @@ Only steps 1 and 2 are planned in detail. Steps 3 to 7 wait for your review.
 - I record decisions in APPROVED.md and trim the component list.
 
 ## Step 4 to 7, planned after your review
-- Step 4: build the approved components with stories and play tests. They stay proposed.
-- Step 5: your review pass 2 on the built versions; approved ones move to Library/Approved.
+- Step 4 (done 2026-12-15 for the approved set): build the approved components with stories and play tests.
+- Step 5 (done 2026-12-15 for the approved set): review pass 2; approved ones moved to Library/Approved.
 - Step 6: write ui/README.md with the rules I follow: build only from Approved, propose missing roles story-first.
 - Step 7: separate task, rebuild the Settings page visuals on the approved set.
 

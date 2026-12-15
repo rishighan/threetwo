@@ -1,20 +1,19 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import React from "react";
-import { Button } from "../proposed/Button";
-import { PageHeader } from "../proposed/PageHeader";
+import { Button, PageHeader } from "../../primitives";
 import { AsFound, ElementCounts, LiveExisting, Proposal, RoleSummary, auditParameters } from "./AuditKit";
 import { Header } from "../../layout/Header";
 
-const meta: Meta = { title: "Library/Proposed/PageHeader", tags: ["proposed"], parameters: auditParameters };
+const meta: Meta = { title: "Library/Approved/PageHeader", tags: ["approved"], parameters: auditParameters };
 export default meta;
 type Story = StoryObj;
 
 export const ProposedCanonical: Story = {
-  name: "Proposed (canonical)",
+  name: "Approved (canonical)",
   render: () => (
     <>
       <RoleSummary role="page-header" />
-      <Proposal notes={<>The h1 most pages already use, with gray-900 replaced by slate-900, plus an optional subtitle and actions.</>}>
+      <Proposal approved notes={<>The h1 most pages already use, with gray-900 replaced by slate-900, plus an optional subtitle and actions.</>}>
         <PageHeader title="Import" subtitle="Scan your comics folder and add new files to the library." actions={<Button variant="primary">Start import</Button>} />
         <PageHeader title="Settings" />
       </Proposal>

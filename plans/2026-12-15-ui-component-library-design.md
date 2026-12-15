@@ -1,13 +1,13 @@
 # ThreeTwo! UI component library (Storybook-audited) — design
 
-Status: APPROVED by owner 2026-12-15. Nothing below is built yet.
+Status: APPROVED by owner 2026-12-15. Steps 1-5 are built for the approved set (see call 6).
 
 ## Intent and the why
 
 The Settings page (built by an agent from raw Tailwind `gray/amber/red` utilities) does not look like the rest of
 the app. The app has no shared primitives: ~95 component files each restyle buttons, inputs, badges and panels
-with ad-hoc classes (slate ≈ 690 uses, gray ≈ 220, only 3 distinct `<button className>` strings, no `<input>`
-styling at all, a handful of `card-*` colour tokens, and `theme.light/dark.{bg,accent,heading}` + source-brand
+with ad-hoc classes (slate ≈ 690 uses, gray ≈ 220, 33 distinct class strings across 46 button sites, `<input>` styled on 21 of 27
+elements but in 34 different ways, a handful of `card-*` colour tokens, and `theme.light/dark.{bg,accent,heading}` + source-brand
 colours in `tailwind.config.ts`).
 
 Goal: extract the app's real visual conventions into a small, **owner-audited** component library that lives in the
@@ -86,6 +86,8 @@ Claude's calls (override by commenting):
    stories, all `proposed`); (3) **owner review pass #1** — approve/reject/tweak per role; (4) build the approved
    canonical components with stories + interaction tests; (5) owner review pass #2 on built versions;
    (6) write `ui/README.md` usage rules for Claude; (7) *separate task:* rebuild Settings visuals on the library.
+   **Status 2026-12-15:** steps 4 and 5 are done for the approved set (Button, Spinner/Skeleton, PageHeader, SectionHeading,
+   boxed form controls, Foundations typography and colours/themes); the other roles stay proposed.
 
 ## Left to the builder
 
@@ -117,6 +119,6 @@ role list (call 5).
 12. **Plan scope:** the implementation plan details steps 1–2 only; steps 3–7 are gated outlines, planned after review pass #1.
 13. **Interaction tests:** `play` functions are exercised in the Storybook UI; no Storybook test-runner dependency in
    this slice. Logic helpers get jest tests as today.
-14. **Forms primitives have no "as found" source** (the app has no styled `<input>`s): Field/Input/TextArea/Select/Toggle
-   are designed from scratch in the app's slate language and presented as 2 alternatives for the owner to pick —
+14. **Forms primitives have no "as found" source** (the app's inputs are styled inconsistently (21 of 27 `<input>`s, 34 distinct class strings)): Field/Input/TextArea/Select/Toggle
+   are designed from scratch in the app's slate language and presented as 2 alternatives for the owner to pick (owner chose A, boxed; B rejected) —
    an explicit exemption from the "≥2 call sites" rule. *(Owner confirmed 2026-12-15.)*

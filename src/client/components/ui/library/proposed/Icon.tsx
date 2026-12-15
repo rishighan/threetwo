@@ -6,7 +6,7 @@
  * generates them; pass the full class, never build it from a name.
  */
 import React from "react";
-import { cx } from "./cx";
+import { cx } from "../../primitives/cx";
 
 export type IconSize = "sm" | "md" | "lg";
 const sizes: Record<IconSize, string> = { sm: "h-4 w-4", md: "h-5 w-5", lg: "h-6 w-6" };

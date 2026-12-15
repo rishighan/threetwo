@@ -35,19 +35,19 @@ export const elementsData = patterns.elements as Record<string, { count: number;
 export const roleData = (role: RoleKey): RoleData => patterns.roles[role] as RoleData;
 
 /** Display names, story titles and one-line "when to use" for every role shown in the library. */
-export const ROLE_INFO: { key: RoleKey; name: string; when: string; proposal: string }[] = [
-  { key: "button", name: "Button", when: "Any clickable action that is not navigation.", proposal: "proposed/Button.tsx (Button, IconButton)" },
-  { key: "field", name: "Field", when: "Labelled form input with help, error and source badge.", proposal: "proposed/forms (Alternative A or B)" },
+export const ROLE_INFO: { key: RoleKey; name: string; when: string; proposal: string; approved?: boolean }[] = [
+  { key: "button", name: "Button", when: "Any clickable action that is not navigation.", proposal: "ui/primitives/Button.tsx (Button, IconButton)", approved: true },
+  { key: "field", name: "Field", when: "Labelled form input with help, error and source badge.", proposal: "ui/forms/ (Field, Input, TextArea, Select, Toggle)", approved: true },
   { key: "badge", name: "Badge", when: "Short status or metadata label inline with text.", proposal: "proposed/Badge.tsx" },
   { key: "panel", name: "Panel", when: "A bordered surface grouping related content, with optional header/footer.", proposal: "proposed/Panel.tsx" },
-  { key: "page-header", name: "PageHeader", when: "The single title (h1) at the top of a page, with subtitle and actions.", proposal: "proposed/PageHeader.tsx" },
-  { key: "section-heading", name: "SectionHeading", when: "Title of a section inside a page or panel (h2/h3, or eyebrow).", proposal: "proposed/SectionHeading.tsx" },
+  { key: "page-header", name: "PageHeader", when: "The single title (h1) at the top of a page, with subtitle and actions.", proposal: "ui/primitives/PageHeader.tsx", approved: true },
+  { key: "section-heading", name: "SectionHeading", when: "Title of a section inside a page or panel (h2/h3, or eyebrow).", proposal: "ui/primitives/SectionHeading.tsx", approved: true },
   { key: "alert", name: "Alert", when: "Inline status message: error, warning, info, success.", proposal: "proposed/Alert.tsx (folds AlertBanner + AlertCard)" },
   { key: "empty-state", name: "EmptyState", when: "A list or area has nothing to show yet.", proposal: "proposed/EmptyState.tsx" },
   { key: "tabs-nav", name: "TabsNav", when: "Switch views within a page (Tabs) or between sections (SideNav).", proposal: "proposed/TabsNav.tsx (Tabs, SideNav)" },
   { key: "table", name: "Table", when: "Rows of records with column headers.", proposal: "proposed/Table.tsx (T2Table keeps pagination/sticky)" },
   { key: "modal-popover", name: "ModalPopover", when: "Content above the page: dialog (Modal) or anchored panel (Popover).", proposal: "proposed/ModalPopover.tsx" },
-  { key: "skeleton-spinner", name: "SkeletonSpinner", when: "Something is loading.", proposal: "proposed/SkeletonSpinner.tsx" },
+  { key: "skeleton-spinner", name: "SkeletonSpinner", when: "Something is loading.", proposal: "ui/primitives/Spinner.tsx (Spinner, Skeleton)", approved: true },
   { key: "progress", name: "Progress", when: "Known progress of a long task.", proposal: "proposed/Progress.tsx (folds ProgressBar)" },
   { key: "link", name: "Link", when: "Inline navigation in text.", proposal: "proposed/Link.tsx" },
   { key: "icon", name: "Icon", when: "Iconify icon with a consistent size scale.", proposal: "proposed/Icon.tsx" },
@@ -235,14 +235,21 @@ export const AsFound = ({ role, context }: { role: RoleKey; context?: "className
 export const RoleSummary = ({ role }: { role: RoleKey }) => {
   const data = roleData(role);
   const info = ROLE_INFO.find((r) => r.key === role);
+  const approved = info?.approved ?? false;
   const rules = new Map<string, number>();
   for (const v of data.variants) for (const r of v.rules) rules.set(r, (rules.get(r) ?? 0) + v.count);
   return (
     <div className="mb-4 rounded-lg border border-slate-200 bg-slate-50 p-3 text-sm text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
       <p>
         <strong>{info?.name ?? role}</strong>: {data.total} call sites, {data.distinct} distinct class strings. Status:{" "}
-        <span className="rounded bg-amber-100 px-1.5 py-0.5 text-xs font-medium text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">
-          proposed
+        <span
+          className={
+            approved
+              ? "rounded bg-green-100 px-1.5 py-0.5 text-xs font-medium text-green-800 dark:bg-green-900/40 dark:text-green-300"
+              : "rounded bg-amber-100 px-1.5 py-0.5 text-xs font-medium text-amber-800 dark:bg-amber-900/40 dark:text-amber-300"
+          }
+        >
+          {approved ? "approved 2026-12-15" : "proposed"}
         </span>
       </p>
       {info && <p className="mt-1">When to use: {info.when}</p>}
@@ -283,9 +290,23 @@ export const ElementCounts = ({ tags }: { tags: string[] }) => (
 );
 
 /** Frame for the proposed canonical version. */
-export const Proposal = ({ notes, children }: { notes: ReactNode; children: ReactNode }) => (
-  <section className="mb-6 rounded-lg border-2 border-dashed border-amber-400 p-4 dark:border-amber-500">
-    <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-amber-700 dark:text-amber-300">Proposed canonical version (not approved)</p>
+export const Proposal = ({ notes, children, approved = false }: { notes: ReactNode; children: ReactNode; approved?: boolean }) => (
+  <section
+    className={
+      approved
+        ? "mb-6 rounded-lg border-2 border-green-400 p-4 dark:border-green-500"
+        : "mb-6 rounded-lg border-2 border-dashed border-amber-400 p-4 dark:border-amber-500"
+    }
+  >
+    <p
+      className={
+        approved
+          ? "mb-1 text-xs font-semibold uppercase tracking-wide text-green-700 dark:text-green-300"
+          : "mb-1 text-xs font-semibold uppercase tracking-wide text-amber-700 dark:text-amber-300"
+      }
+    >
+      {approved ? "Approved canonical version (2026-12-15)" : "Proposed canonical version (not approved)"}
+    </p>
     <div className="mb-4 text-sm text-slate-600 dark:text-slate-300">{notes}</div>
     <div className="space-y-4">{children}</div>
   </section>

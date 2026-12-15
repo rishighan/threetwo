@@ -1,9 +1,9 @@
 /**
- * PROPOSED (not approved). Shared wiring for both form-control alternatives (design call 14):
- * ids, aria-describedby/aria-invalid, and the setting-source badge.
+ * APPROVED 2026-12-15 (see ui/APPROVED.md). Field: label + control + help + error + source badge slot.
+ * Also holds the shared wiring (ids, aria-describedby/aria-invalid) and the setting-source badge.
  */
 import React, { ReactNode, useId } from "react";
-import { cx } from "../cx";
+import { cx } from "../primitives/cx";
 
 /** Where a setting's current value comes from (settings registry: database, environment, or built-in default). */
 export type SettingSource = "db" | "env" | "default";
@@ -59,7 +59,7 @@ export interface FieldProps {
   children: (control: ControlProps) => ReactNode;
 }
 
-/** Compute ids and aria wiring once; both alternatives use it. */
+/** Compute ids and aria wiring once; every control uses it. */
 export const useFieldWiring = ({ help, error, required, disabled }: Pick<FieldProps, "help" | "error" | "required" | "disabled">) => {
   const id = useId();
   const helpId = help ? `${id}-help` : undefined;
@@ -73,4 +73,35 @@ export const useFieldWiring = ({ help, error, required, disabled }: Pick<FieldPr
     disabled,
   };
   return { id, helpId, errorId, control };
+};
+
+export const Field = ({ label, help, error, required, disabled, source, badge, children }: FieldProps) => {
+  const { id, helpId, errorId, control: wiring } = useFieldWiring({ help, error, required, disabled });
+  return (
+    <div className="space-y-1.5">
+      <div className="flex items-center justify-between gap-2">
+        <label htmlFor={id} className="text-sm font-medium text-slate-700 dark:text-slate-200">
+          {label}
+          {required && (
+            <span aria-hidden="true" className="ml-0.5 text-red-600 dark:text-red-400">
+              *
+            </span>
+          )}
+        </label>
+        {badge ?? (source && <SourceBadge source={source} />)}
+      </div>
+      {children(wiring)}
+      {error && (
+        <p id={errorId} className="flex items-center gap-1 text-xs text-red-600 dark:text-red-400">
+          <i aria-hidden="true" className="icon-[solar--danger-circle-bold] h-4 w-4" />
+          {error}
+        </p>
+      )}
+      {help && (
+        <p id={helpId} className="text-xs text-slate-500 dark:text-slate-400">
+          {help}
+        </p>
+      )}
+    </div>
+  );
 };

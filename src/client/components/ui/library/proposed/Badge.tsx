@@ -7,7 +7,7 @@
  * `bg-X-100 text-X-800 dark:bg-X-900/40 dark:text-X-300` for source/status badges.
  */
 import React, { ReactNode } from "react";
-import { cx } from "./cx";
+import { cx } from "../../primitives/cx";
 
 export type BadgeTone = "neutral" | "info" | "success" | "warning" | "danger";
 

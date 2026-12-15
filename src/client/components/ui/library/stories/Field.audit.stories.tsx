@@ -1,47 +1,35 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import React from "react";
-import * as A from "../proposed/forms/AlternativeA";
-import * as B from "../proposed/forms/AlternativeB";
+import { Field, Input } from "../../forms";
 import { AsFound, ElementCounts, LiveExisting, Proposal, RoleSummary, auditParameters } from "./AuditKit";
 import { ConnectionForm } from "../../inputs/ConnectionForm/ConnectionForm";
 
-const meta: Meta = { title: "Library/Proposed/Field", tags: ["proposed"], parameters: auditParameters };
+const meta: Meta = { title: "Library/Approved/Field", tags: ["approved"], parameters: auditParameters };
 export default meta;
 type Story = StoryObj;
 
-const Sample = ({ alt }: { alt: typeof A }) => (
-  <div className="w-80 space-y-4">
-    <alt.Field label="Hostname" source="db" help="Without protocol.">
-      {(c) => <alt.Input {...c} defaultValue="airdcpp.local" />}
-    </alt.Field>
-    <alt.Field label="Port" required error="Enter a number between 1 and 65535">
-      {(c) => <alt.Input {...c} defaultValue="abc" />}
-    </alt.Field>
-  </div>
-);
-
-export const ProposedAlternatives: Story = {
-  name: "Proposed (two alternatives)",
+export const ApprovedCanonical: Story = {
+  name: "Approved (canonical)",
   render: () => (
     <>
       <RoleSummary role="field" />
       <Proposal
+        approved
         notes={
           <>
-            Design call 14: the app has no consistent input style to extract, so Field/Input/TextArea/Select/Toggle are built from
-            scratch in two alternatives. Pick one in review pass 1. Full state grids are under <b>Library/Proposed/Forms</b>.
+            Design call 14: the app had no consistent input style to extract, so Field/Input/TextArea/Select/Toggle were built from
+            scratch; the owner approved the boxed style on 2026-12-15 (the flat/underline alternative was rejected). Full state grids are
+            under <b>Library/Approved/Forms</b>.
           </>
         }
       >
-        <div className="flex flex-wrap gap-10">
-          <div>
-            <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500">Alternative A: boxed</p>
-            <Sample alt={A} />
-          </div>
-          <div>
-            <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500">Alternative B: flat / underline</p>
-            <Sample alt={B} />
-          </div>
+        <div className="w-80 space-y-4">
+          <Field label="Hostname" source="db" help="Without protocol.">
+            {(c) => <Input {...c} defaultValue="airdcpp.local" />}
+          </Field>
+          <Field label="Port" required error="Enter a number between 1 and 65535">
+            {(c) => <Input {...c} defaultValue="abc" />}
+          </Field>
         </div>
       </Proposal>
     </>

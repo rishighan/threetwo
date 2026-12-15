@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import React, { Suspense, useState } from "react";
-import { Button } from "../proposed/Button";
+import { Button } from "../../primitives";
 import { Modal, Popover } from "../proposed/ModalPopover";
 import { AsFound, ElementCounts, LiveExisting, Proposal, RoleSummary, Row, auditParameters } from "./AuditKit";
 import PopoverButton from "../../inputs/PopoverButton";

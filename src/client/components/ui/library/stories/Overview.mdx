@@ -5,8 +5,10 @@ import { Findings, OverviewTable, Snapshot } from "./DocsKit";
 
 # ThreeTwo! UI library: overview
 
-Every component below is **proposed**. None is approved yet, and no app code imports anything from
-`src/client/components/ui/library/`. This page, the Foundations page and every `Library/Proposed/*` story are generated
+Approved on 2026-12-15 (see `src/client/components/ui/APPROVED.md`): **Button, Spinner/Skeleton, PageHeader, SectionHeading,
+the form controls (Field, Input, TextArea, Select, Toggle; boxed style)** and the Foundations for typography and colours/themes. They
+live in `ui/primitives` and `ui/forms` and appear as `Library/Approved/*`. Every other role is still **proposed**, and no app code
+imports anything from `src/client/components/ui/library/`. This page, the Foundations page and every `Library/*` story are generated
 from one catalogue: `audit/patterns.generated.json`, written by `audit/collect-patterns.mjs`.
 
 <Snapshot />
@@ -28,17 +30,17 @@ the file:line lists under each specimen can drift as code changes.
 
 ## How to read a role story
 
-Each `Library/Proposed/<Role>` entry has:
+Each `Library/Approved/<Role>` or `Library/Proposed/<Role>` entry has:
 
-- **Proposed (canonical)**: the one version Claude proposes for the role, built in `library/proposed/<Role>.tsx`
-  (slate-first, `dark:` slate variants, existing `theme-*` / `card-*` tokens, no `gray-*`).
+- **Proposed (canonical)** or **Approved (canonical)**: the one version for the role, in `library/proposed/<Role>.tsx` while proposed and in
+  `ui/primitives` / `ui/forms` once approved (slate-first, `dark:` slate variants, existing `theme-*` / `card-*` tokens, no `gray-*`).
 - **As found**: every distinct class string in that role, rendered with its real classes on a stubbed element, with the
   call-site count, the rule that classified it, any tokens that generate no CSS, and its `file:line` call sites. Dynamic
   strings (`${…}`) are rendered with their static parts plus the first branch of each condition.
 - **Live: …** (where one exists): the existing self-contained component imported where it stands, unchanged.
 
-Form controls (Field, Input, TextArea, Select, Toggle) have two from-scratch alternatives each under
-`Library/Proposed/Forms` (design call 14). Pick A or B.
+Form controls (Field, Input, TextArea, Select, Toggle) are built from scratch (design call 14); the boxed style was approved and is
+shown under `Library/Approved/Forms`. The flat/underline alternative was rejected and removed.
 
 ## How classification works
 

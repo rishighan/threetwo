@@ -1,0 +1,85 @@
+/** Smoke tests for the approved library components (ui/primitives, ui/forms, ui/foundations). */
+import React, { useState } from "react";
+import { fireEvent, render, screen } from "@testing-library/react";
+import { Button, IconButton, PageHeader, SectionHeading, Skeleton, Spinner } from "../../primitives";
+import { Field, Input, Select, TextArea, Toggle } from "../../forms";
+import * as foundations from "../../foundations";
+
+describe("approved primitives", () => {
+  it("renders Button variants, loading and IconButton label", () => {
+    const onClick = jest.fn();
+    const { rerender } = render(<Button variant="primary" onClick={onClick}>Save</Button>);
+    fireEvent.click(screen.getByRole("button", { name: "Save" }));
+    expect(onClick).toHaveBeenCalledTimes(1);
+    rerender(<Button loading>Saving</Button>);
+    const b = screen.getByRole("button", { name: "Saving" });
+    expect(b).toBeDisabled();
+    expect(b).toHaveAttribute("aria-busy", "true");
+    render(<IconButton icon="icon-[solar--close-circle-bold]" label="Close" />);
+    expect(screen.getByRole("button", { name: "Close" })).toBeInTheDocument();
+  });
+
+  it("renders Spinner status, Skeleton, PageHeader and SectionHeading", () => {
+    render(
+      <>
+        <Spinner label="Loading matches" />
+        <Skeleton />
+        <PageHeader title="Settings" subtitle="Sub" actions={<Button>Go</Button>} />
+        <SectionHeading>Section</SectionHeading>
+      </>,
+    );
+    expect(screen.getByRole("status")).toHaveTextContent("Loading matches");
+    expect(screen.getByRole("heading", { level: 1, name: "Settings" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: "Section" })).toBeInTheDocument();
+  });
+});
+
+describe("approved forms", () => {
+  it("wires label, help and error to the control", () => {
+    render(
+      <Field label="Port" required error="Bad port" help="Default 5600">
+        {(c) => <Input {...c} />}
+      </Field>,
+    );
+    const input = screen.getByLabelText(/Port/);
+    expect(input).toHaveAttribute("aria-invalid", "true");
+    expect((input.getAttribute("aria-describedby") ?? "").split(" ")).toHaveLength(2);
+  });
+
+  it("renders TextArea and Select", () => {
+    render(
+      <>
+        <TextArea aria-label="Notes" />
+        <Select aria-label="Protocol" defaultValue="http">
+          <option value="http">http</option>
+          <option value="https">https</option>
+        </Select>
+      </>,
+    );
+    fireEvent.change(screen.getByLabelText("Protocol"), { target: { value: "https" } });
+    expect((screen.getByLabelText("Protocol") as HTMLSelectElement).value).toBe("https");
+    expect(screen.getByLabelText("Notes").tagName).toBe("TEXTAREA");
+  });
+
+  it("toggles the switch on click", () => {
+    const Demo = () => {
+      const [on, setOn] = useState(false);
+      return <Toggle aria-label="Watch" checked={on} onChange={setOn} />;
+    };
+    render(<Demo />);
+    const sw = screen.getByRole("switch", { name: "Watch" });
+    expect(sw).toHaveAttribute("aria-checked", "false");
+    fireEvent.click(sw);
+    expect(sw).toHaveAttribute("aria-checked", "true");
+  });
+});
+
+describe("foundations recipes", () => {
+  it("are slate-only (no gray-*) and carry a dark variant for neutrals", () => {
+    const all = JSON.stringify(foundations);
+    expect(all).not.toMatch(/gray-/);
+    expect(foundations.text.primary).toContain("dark:text-white");
+    expect(foundations.surface.base).toContain("dark:bg-slate-800");
+    expect(foundations.border.base).toContain("dark:border-slate-700");
+  });
+});

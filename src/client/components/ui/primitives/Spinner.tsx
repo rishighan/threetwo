@@ -1,5 +1,5 @@
 /**
- * PROPOSED (not approved). Canonical Spinner and Skeleton for the "skeleton-spinner" role.
+ * APPROVED 2026-12-15 (see ui/APPROVED.md). Canonical Spinner and Skeleton for the "skeleton-spinner" role.
  *
  * Evidence: only 3 sites: MatchPanel `animate-spin rounded-full h-4|h-8 w-4|w-8 border-b-2 border-green-600`
  * and a spinning icon in MatchResultCard. No skeletons exist today (Skeleton is a proposal with no call sites).

@@ -1,18 +1,18 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import React from "react";
-import { Button, IconButton } from "../proposed/Button";
+import { Button, IconButton } from "../../primitives";
 import { AsFound, ElementCounts, Proposal, RoleSummary, Row, auditParameters } from "./AuditKit";
 
-const meta: Meta = { title: "Library/Proposed/Button", tags: ["proposed"], parameters: auditParameters };
+const meta: Meta = { title: "Library/Approved/Button", tags: ["approved"], parameters: auditParameters };
 export default meta;
 type Story = StoryObj;
 
 export const ProposedCanonical: Story = {
-  name: "Proposed (canonical)",
+  name: "Approved (canonical)",
   render: () => (
     <>
       <RoleSummary role="button" />
-      <Proposal
+      <Proposal approved
         notes={
           <>
             Four variants and two sizes. Primary keeps the app's green action colour (the most repeated button today:

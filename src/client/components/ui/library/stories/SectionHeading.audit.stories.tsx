@@ -1,19 +1,18 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import React from "react";
-import { Button } from "../proposed/Button";
-import { SectionHeading } from "../proposed/SectionHeading";
+import { Button, SectionHeading } from "../../primitives";
 import { AsFound, ElementCounts, Proposal, RoleSummary, auditParameters } from "./AuditKit";
 
-const meta: Meta = { title: "Library/Proposed/SectionHeading", tags: ["proposed"], parameters: auditParameters };
+const meta: Meta = { title: "Library/Approved/SectionHeading", tags: ["approved"], parameters: auditParameters };
 export default meta;
 type Story = StoryObj;
 
 export const ProposedCanonical: Story = {
-  name: "Proposed (canonical)",
+  name: "Approved (canonical)",
   render: () => (
     <>
       <RoleSummary role="section-heading" />
-      <Proposal notes={<>Title (h2 text-xl / h3 text-lg, font-semibold, slate-700), the uppercase eyebrow, and the ruled heading found in ConnectionForm / PastImportsTable.</>}>
+      <Proposal approved notes={<>Title (h2 text-xl / h3 text-lg, font-semibold, slate-700), the uppercase eyebrow, and the ruled heading found in ConnectionForm / PastImportsTable.</>}>
         <SectionHeading>Connection</SectionHeading>
         <SectionHeading level={3}>Hubs</SectionHeading>
         <SectionHeading variant="eyebrow">Metadata sources</SectionHeading>

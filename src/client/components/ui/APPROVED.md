@@ -6,6 +6,17 @@ If a story's title or tag disagrees with this file, this file wins.
 
 | Component | Role | Date approved | Notes |
 | --- | --- | --- | --- |
+| Button (+ IconButton) | button | 2026-12-15 | Primary green, secondary, danger, ghost; sm/md; icon; loading. `ui/primitives/Button.tsx` |
+| Spinner (+ Skeleton) | skeleton-spinner | 2026-12-15 | Spinner has `role="status"`; Skeleton has no current uses, approved as proposed. `ui/primitives/Spinner.tsx` |
+| PageHeader | page-header | 2026-12-15 | h1 with subtitle and actions. `ui/primitives/PageHeader.tsx` |
+| SectionHeading | section-heading | 2026-12-15 | h2/h3 title or eyebrow, optional rule and actions. `ui/primitives/SectionHeading.tsx` |
+| Field | form field | 2026-12-15 | Label, help, error, source badge slot; boxed style (flat/underline alternative rejected). `ui/forms/Field.tsx` |
+| Input | form control | 2026-12-15 | Boxed. `ui/forms/Input.tsx` |
+| TextArea | form control | 2026-12-15 | Boxed. `ui/forms/TextArea.tsx` |
+| Select | form control | 2026-12-15 | Boxed, native select. `ui/forms/Select.tsx` |
+| Toggle | form control | 2026-12-15 | `role="switch"` button, slate. `ui/forms/Toggle.tsx` |
+| Foundations: typography | foundations | 2026-12-15 | Sizes xs/sm/lg/xl/2xl-3xl, weights medium/semibold/bold, `font-sans` and `font-hasklig`. Recipes in `ui/foundations.ts` (`type`) |
+| Foundations: colours and themes | foundations | 2026-12-15 | Slate neutrals only; status red/amber/blue/green; `card-*` and `theme-*` tokens; source colours for source marks only; light/dark mapping table. Recipes in `ui/foundations.ts` (`text`, `surface`, `border`, `status`, `card`, `sourceMark`, `theme`) |
 
 ## How to approve
 
@@ -17,3 +28,4 @@ If a story's title or tag disagrees with this file, this file wins.
    its story `tags` from `proposed` to `approved`.
 4. A rejected component gets no row; its proposal is removed or reworked.
 5. Components rebuilt in Step 4 stay proposed until review pass 2; the row records the reviewed version.
+6. Import approved components only from `ui/primitives` and `ui/forms` (barrels); never from `library/`.

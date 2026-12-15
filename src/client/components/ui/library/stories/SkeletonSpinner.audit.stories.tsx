@@ -1,18 +1,18 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import React from "react";
-import { Skeleton, Spinner } from "../proposed/SkeletonSpinner";
+import { Skeleton, Spinner } from "../../primitives";
 import { AsFound, Proposal, RoleSummary, Row, auditParameters } from "./AuditKit";
 
-const meta: Meta = { title: "Library/Proposed/SkeletonSpinner", tags: ["proposed"], parameters: auditParameters };
+const meta: Meta = { title: "Library/Approved/SkeletonSpinner", tags: ["approved"], parameters: auditParameters };
 export default meta;
 type Story = StoryObj;
 
 export const ProposedCanonical: Story = {
-  name: "Proposed (canonical)",
+  name: "Approved (canonical)",
   render: () => (
     <>
       <RoleSummary role="skeleton-spinner" />
-      <Proposal
+      <Proposal approved
         notes={
           <>
             Spinner: slate ring with a darker top segment, <code>role="status"</code> and a screen-reader label (found spinners

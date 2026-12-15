@@ -18,6 +18,7 @@ export const Snapshot = () => (
 );
 
 const pill = "rounded bg-amber-100 px-1.5 py-0.5 text-xs font-medium text-amber-800 dark:bg-amber-900/40 dark:text-amber-300";
+const approvedPill = "rounded bg-green-100 px-1.5 py-0.5 text-xs font-medium text-green-800 dark:bg-green-900/40 dark:text-green-300";
 
 export const OverviewTable = () => (
   <table className="w-full text-sm">
@@ -38,7 +39,7 @@ export const OverviewTable = () => (
           <tr key={r.key} className="border-t border-slate-200 align-top dark:border-slate-700">
             <td className="py-1 pr-3 font-medium">{r.name}</td>
             <td className="py-1 pr-3">
-              <span className={pill}>proposed</span>
+              <span className={r.approved ? approvedPill : pill}>{r.approved ? "approved" : "proposed"}</span>
             </td>
             <td className="py-1 pr-3">{d.total}</td>
             <td className="py-1 pr-3">{d.distinct}</td>
@@ -51,10 +52,10 @@ export const OverviewTable = () => (
         <tr key={c} className="border-t border-slate-200 align-top dark:border-slate-700">
           <td className="py-1 pr-3 font-medium">Forms / {c}</td>
           <td className="py-1 pr-3">
-            <span className={pill}>proposed</span>
+            <span className={approvedPill}>approved</span>
           </td>
           <td className="py-1 pr-3" colSpan={2}>
-            from scratch (design call 14); see Field row for what exists
+            from scratch (design call 14), boxed style; see Field row for what exists
           </td>
           <td className="py-1 pr-3">
             {c === "Field"
@@ -67,7 +68,7 @@ export const OverviewTable = () => (
                     ? "Multi-line text."
                     : "Single-line text, number, password."}
           </td>
-          <td className="py-1 font-hasklig text-xs">proposed/forms/Alternative A or B</td>
+          <td className="py-1 font-hasklig text-xs">ui/forms/{c}.tsx</td>
         </tr>
       ))}
     </tbody>
@@ -97,7 +98,7 @@ export const Findings = () => {
       </li>
       <li>
         {roleData("unstyled").total} sites ({dead} token uses) carry classes that generate no CSS: Bulma leftovers, Font Awesome, and
-        Tailwind-3-only names such as <code>text-md</code>. See Library/Proposed/Unstyled.
+        Tailwind-3-only names such as <code>text-md</code>. See Library/Proposed/Unstyled (finding).
       </li>
       <li>
         {foundationsData.darkVariantSites} of {foundationsData.totalSites} sites use a <code>dark:</code> variant.

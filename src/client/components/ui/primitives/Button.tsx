@@ -1,5 +1,5 @@
 /**
- * PROPOSED (not approved). Canonical Button for the "button" role.
+ * APPROVED 2026-12-15 (see ui/APPROVED.md). Canonical Button for the "button" role.
  *
  * Evidence (audit): the app's most repeated action button is the bordered green pill
  * (`rounded-lg border border-green-400 bg-green-200 px-* py-* ... focus:ring`) and the

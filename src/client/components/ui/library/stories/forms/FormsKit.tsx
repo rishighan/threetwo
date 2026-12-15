@@ -1,19 +1,13 @@
 /**
- * Story-only helper: renders one form control of one alternative in every state the owner needs to judge.
- * Not part of the library.
+ * Story-only helper: renders one approved form control in every state. Not part of the library.
  */
 import React, { ReactNode, useState } from "react";
-import * as A from "../../proposed/forms/AlternativeA";
-import * as B from "../../proposed/forms/AlternativeB";
+import { Field, Input, Select, TextArea, Toggle } from "../../../forms";
+import type { ToggleProps } from "../../../forms";
 
-export type Alt = typeof A;
 export type ControlName = "Field" | "Input" | "TextArea" | "Select" | "Toggle";
-export const ALTERNATIVES: Record<"A" | "B", Alt> = { A, B };
 
-export const ALT_NOTES: Record<"A" | "B", string> = {
-  A: "Alternative A, boxed: bordered box, label above, slate focus ring, slate switch.",
-  B: "Alternative B, flat / underline: filled slate background, bottom rule that darkens on focus, uppercase label, green On/Off switch.",
-};
+export const NOTE = "Boxed style: bordered box, label above, slate focus ring, slate switch.";
 
 type State = "default" | "focus" | "filled" | "disabled" | "error" | "help";
 const STATES: { state: State; label: string }[] = [
@@ -25,14 +19,13 @@ const STATES: { state: State; label: string }[] = [
   { state: "help", label: "With help text" },
 ];
 
-const ToggleDemo = ({ alt, initial, ...rest }: { alt: Alt; initial: boolean } & Omit<Parameters<Alt["Toggle"]>[0], "checked" | "onChange">) => {
+const ToggleDemo = ({ initial, ...rest }: { initial: boolean } & Omit<ToggleProps, "checked" | "onChange">) => {
   const [on, setOn] = useState(initial);
-  return <alt.Toggle checked={on} onChange={setOn} {...rest} />;
+  return <Toggle checked={on} onChange={setOn} {...rest} />;
 };
 
-/** One control in one state, wrapped in the alternative's Field (except the bare-control specimen). */
-const Cell = ({ alt, control, state }: { alt: Alt; control: ControlName; state: State }) => {
-  const { Field, Input, TextArea, Select } = alt;
+/** One control in one state, wrapped in a Field. */
+const Cell = ({ control, state }: { control: ControlName; state: State }) => {
   const filled = state === "filled" || state === "error" || state === "help";
   const fieldProps = {
     label: control === "Toggle" ? "Watch folder" : control === "TextArea" ? "Notes" : control === "Select" ? "Protocol" : "Hostname",
@@ -57,7 +50,7 @@ const Cell = ({ alt, control, state }: { alt: Alt; control: ControlName; state: 
       case "Toggle": {
         // A switch is a button: it has no `required`; the rest of the wiring applies unchanged.
         const { required: _required, ...wiring } = c;
-        return <ToggleDemo alt={alt} initial={filled} {...wiring} />;
+        return <ToggleDemo initial={filled} {...wiring} />;
       }
       default:
         return <Input {...c} placeholder="localhost" defaultValue={filled ? "airdcpp.local" : undefined} />;
@@ -66,14 +59,14 @@ const Cell = ({ alt, control, state }: { alt: Alt; control: ControlName; state: 
   return <Field {...fieldProps}>{render}</Field>;
 };
 
-export const StatesGrid = ({ alt, control }: { alt: "A" | "B"; control: Exclude<ControlName, "Field"> }) => (
+export const StatesGrid = ({ control }: { control: Exclude<ControlName, "Field"> }) => (
   <div>
-    <p className="mb-4 text-sm text-slate-600 dark:text-slate-300">{ALT_NOTES[alt]} Status: proposed.</p>
+    <p className="mb-4 text-sm text-slate-600 dark:text-slate-300">{NOTE} Status: approved 2026-12-15.</p>
     <div className="grid max-w-3xl grid-cols-1 gap-6 sm:grid-cols-2">
       {STATES.map(({ state, label }) => (
         <div key={state} data-state={state}>
           <p className="mb-2 font-hasklig text-xs text-slate-400">{label}</p>
-          <Cell alt={ALTERNATIVES[alt]} control={control} state={state} />
+          <Cell control={control} state={state} />
         </div>
       ))}
     </div>
@@ -81,12 +74,11 @@ export const StatesGrid = ({ alt, control }: { alt: "A" | "B"; control: Exclude<
 );
 
 /** Field wrapper states: label, required, source badges, help, error. */
-export const FieldGrid = ({ alt }: { alt: "A" | "B" }) => {
-  const { Field, Input, Select } = ALTERNATIVES[alt];
+export const FieldGrid = () => {
   return (
     <div>
       <p className="mb-4 text-sm text-slate-600 dark:text-slate-300">
-        {ALT_NOTES[alt]} Field = label + control + help + error + a source badge slot (db / env / default, or any custom badge). Status: proposed.
+        {NOTE} Field = label + control + help + error + a source badge slot (db / env / default, or any custom badge). Status: approved 2026-12-15.
       </p>
       <div className="grid max-w-3xl grid-cols-1 gap-6 sm:grid-cols-2">
         <div data-state="default">

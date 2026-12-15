@@ -6,7 +6,7 @@
  * (bg-card-wanted, bg-card-missing, ...) used by Carda and LibraryStatistics.
  */
 import React, { ReactNode } from "react";
-import { cx } from "./cx";
+import { cx } from "../../primitives/cx";
 
 export type PanelState = "wanted" | "delete" | "scraped" | "uncompressed" | "imported" | "missing" | "info";
 
