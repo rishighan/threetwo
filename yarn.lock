@@ -10798,10 +10798,10 @@ test-exclude@^6.0.0:
     glob "^7.1.4"
     minimatch "^3.0.4"
 
-threetwo-ui-typings@^1.0.14:
-  version "1.0.14"
-  resolved "https://registry.npmjs.org/threetwo-ui-typings/-/threetwo-ui-typings-1.0.14.tgz"
-  integrity sha512-nfOi2T9Pr35Bry7Y9q0r6ZnuLdGqfJY45Xu0lDGJl/oA8RLBS19FZtxsVQzYnm5jfm0tO2Q6t/JY7JnU8a9olw==
+threetwo-ui-typings@^1.0.15:
+  version "1.0.15"
+  resolved "https://registry.npmjs.org/threetwo-ui-typings/-/threetwo-ui-typings-1.0.15.tgz"
+  integrity sha512-Ju/oGX7fsh53rdXpWzay2hCcCFKTNTJLALjENtXFdAA1XWLv0elg1ueTYjQqDwKHXNA5XDU9VUFIU99hzLoTTw==
   dependencies:
     typescript "^4.3.2"
 
