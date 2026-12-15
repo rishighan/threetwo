@@ -9,7 +9,6 @@ import axios from "axios";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import useEmblaCarousel from "embla-carousel-react";
 import { LIBRARY_SERVICE_BASE_URI } from "../../../../constants/endpoints";
-import { Form } from "react-final-form";
 import DatePickerDialog from "../../../ui/inputs/DatePicker";
 import { format } from "date-fns";
 import { LocgMetadata, useGetWeeklyPullListQuery } from "../../../../graphql/generated";
@@ -110,26 +109,15 @@ export const PullList = (): ReactElement => {
         <div className="flex flex-row gap-5 mb-3">
           {/* select week */}
           <div className="flex flex-row gap-4 my-3">
-            <Form
-              onSubmit={() => {}}
-              render={({ handleSubmit }) => (
-                <form>
-                  <div className="flex flex-col gap-2">
-                    {/* week selection for pull list */}
-                    <DatePickerDialog
-                      inputValue={inputValue}
-                      setter={setInputValue}
-                    />
-                    {inputValue && (
-                      <div className="text-sm">
-                        Showing pull list for{" "}
-                        <Badge icon="icon-[solar--calendar-bold-duotone]" className="mb-2">{inputValue}</Badge>
-                      </div>
-                    )}
-                  </div>
-                </form>
+            <div role="group" aria-label="Pull list week" className="flex flex-col gap-2">
+              <DatePickerDialog inputValue={inputValue} setter={setInputValue} />
+              {inputValue && (
+                <div className="text-sm">
+                  Showing pull list for{" "}
+                  <Badge icon="icon-[solar--calendar-bold-duotone]" className="mb-2">{inputValue}</Badge>
+                </div>
               )}
-            />
+            </div>
           </div>
         </div>
       <div className="mr-[calc(-1*(1rem+max(0px,(100vw-80rem)/2)))] sm:mr-[calc(-1*(1.5rem+max(0px,(100vw-80rem)/2)))] lg:mr-[calc(-1*(2rem+max(0px,(100vw-80rem)/2)))]">

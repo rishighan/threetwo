@@ -234,7 +234,7 @@ export const Search = ({}: SearchPageProps): ReactElement => {
               ...formData,
             }}
             render={({ handleSubmit, form, submitting, pristine, values }) => (
-              <form onSubmit={handleSubmit}>
+              <form onSubmit={handleSubmit} role="search">
                 <div className="flex flex-row w-full">
                   <div className="relative flex flex-1">
                     <Icon icon="icon-[solar--magnifer-bold-duotone]" className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-slate-400" />
@@ -257,7 +257,7 @@ export const Search = ({}: SearchPageProps): ReactElement => {
                   </Button>
                 </div>
                 {/* resource type selection: volume, issue etc. */}
-                <div className="flex flex-row gap-3 mt-4">
+                <div role="radiogroup" aria-label="Search for" className="flex flex-row gap-3 mt-4">
                   <Field name="resource" type="radio" value="volume">
                     {({ input: volumesInput, meta }) => (
                       <div className="w-fit rounded-xl">

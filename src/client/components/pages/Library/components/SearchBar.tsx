@@ -16,11 +16,11 @@ export const SearchBar = (props: SearchBarProps): ReactElement => {
       onSubmit={searchHandler}
       initialValues={{}}
       render={({ handleSubmit, form, submitting, pristine, values }) => (
-        <form onSubmit={handleSubmit}>
+        <form onSubmit={handleSubmit} role="search">
           <Field name="search">
             {({ input, meta }) => {
               return (
-                <div className="flex flex-row w-[28rem]">
+                <div className="flex flex-row w-full max-w-md">
                   <div className="relative flex flex-1">
                     <Icon icon="icon-[solar--magnifer-bold-duotone]" className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-slate-400" />
                     <Input

@@ -35,6 +35,7 @@ export const Menu = (props: MenuProps): ReactElement => {
       }
       styles={customStyles}
       name="actions"
+      aria-label="Actions"
       isSearchable={false}
       options={filteredActionOptions}
       onChange={handleActionSelection}
