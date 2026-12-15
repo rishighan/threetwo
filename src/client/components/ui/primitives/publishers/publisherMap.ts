@@ -22,6 +22,11 @@ export interface PublisherLogoFile {
   file: string;
   /** viewBox width / height, so the logo can reserve its width before the SVG loads. */
   aspect: number;
+  /**
+   * Smallest size at which the mark is legible (checked on the real-size contact sheet). Below it `PublisherLogo`
+   * renders the plain name instead of an illegible blob. Omitted when the mark reads fine at 16px (`sm`).
+   */
+  minSize?: "md" | "lg";
 }
 
 export interface PublisherSource {
@@ -102,7 +107,7 @@ export const PUBLISHERS: PublisherEntry[] = [
     id: "image",
     name: "Image Comics",
     aliases: ["Image", "Image Comics", "Image Comics Inc"],
-    logo: { file: "image.svg", aspect: 0.459 },
+    logo: { file: "image.svg", aspect: 0.459, minSize: "md" },
     source: commons("Image_Comics_logo.svg", "Black shape with off-white 'image' lettering: lettering is a hole in one shape."),
     missingReason: null,
   },
@@ -171,7 +176,7 @@ export const PUBLISHERS: PublisherEntry[] = [
     id: "top-cow",
     name: "Top Cow",
     aliases: ["Top Cow", "Top Cow Productions", "Topcow"],
-    logo: { file: "top-cow.svg", aspect: 1.864 },
+    logo: { file: "top-cow.svg", aspect: 1.864, minSize: "md" },
     source: raster("https://en.wikipedia.org/wiki/File:Top_Cow_Productions_logo.jpg", "JPG 188x171 (colour, low resolution)", "Colour logo flattened to a silhouette; the lettering reads at 96px high but is crowded at 24px."),
     missingReason: null,
   },
@@ -203,7 +208,7 @@ export const PUBLISHERS: PublisherEntry[] = [
     id: "seven-seas",
     name: "Seven Seas Entertainment",
     aliases: ["Seven Seas", "Seven Seas Entertainment"],
-    logo: { file: "seven-seas.svg", aspect: 1 },
+    logo: { file: "seven-seas.svg", aspect: 1, minSize: "md" },
     source: raster("https://sevenseasentertainment.com/wp-content/uploads/2017/04/cropped-SS-1-192x192.jpg", "JPG 192x192, the publisher's site icon", "Ship in a framed square; the 'Seven Seas' caption in the larger site logo was not used because that file is only 48x74. No wordmark."),
     missingReason: null,
   },
@@ -211,7 +216,7 @@ export const PUBLISHERS: PublisherEntry[] = [
     id: "titan",
     name: "Titan Comics",
     aliases: ["Titan", "Titan Comics", "Titan Books", "Titan Publishing"],
-    logo: { file: "titan.svg", aspect: 5.273 },
+    logo: { file: "titan.svg", aspect: 5.273, minSize: "lg" },
     source: raster("https://en.wikipedia.org/wiki/File:Titan_Publishing_Group_logo.png", "PNG 717x139, black on transparent", "Titan Publishing Group (parent of Titan Comics) diamond mark with wordmark and tagline; the tagline is too small to read at 24px."),
     missingReason: null,
   },
@@ -235,7 +240,7 @@ export const PUBLISHERS: PublisherEntry[] = [
     id: "aftershock",
     name: "AfterShock Comics",
     aliases: ["AfterShock", "AfterShock Comics", "After Shock"],
-    logo: { file: "aftershock.svg", aspect: 1.011 },
+    logo: { file: "aftershock.svg", aspect: 1.011, minSize: "md" },
     source: raster("https://en.wikipedia.org/wiki/File:Aftershock_Comics_Logo.jpg", "JPG 225x225, red on white", "Shattered AFTERSHOCK lettering; the cracks are holes in the letters."),
     missingReason: null,
   },
@@ -243,7 +248,7 @@ export const PUBLISHERS: PublisherEntry[] = [
     id: "mad-cave",
     name: "Mad Cave Studios",
     aliases: ["Mad Cave", "Mad Cave Studios"],
-    logo: { file: "mad-cave.svg", aspect: 0.551 },
+    logo: { file: "mad-cave.svg", aspect: 0.551, minSize: "lg" },
     source: raster("https://en.wikipedia.org/wiki/File:Mad_Cave_Studios_Corporate_Logo.png", "PNG 252x395, white on black", "Light-on-dark in the original; the cat mark and MAD CAVE lettering are the shape."),
     missingReason: null,
   },
@@ -267,7 +272,7 @@ export const PUBLISHERS: PublisherEntry[] = [
     id: "zenescope",
     name: "Zenescope Entertainment",
     aliases: ["Zenescope", "Zenescope Entertainment"],
-    logo: { file: "zenescope.svg", aspect: 2.821 },
+    logo: { file: "zenescope.svg", aspect: 2.821, minSize: "lg" },
     source: raster("https://en.wikipedia.org/wiki/File:Zenescope_logo_black.jpg", "JPG 512x194, black on white (with a soft drop shadow that is dropped)", "Dragon and zenescope wordmark with TM."),
     missingReason: null,
   },
@@ -299,7 +304,7 @@ export const PUBLISHERS: PublisherEntry[] = [
     id: "source-point",
     name: "Source Point Press",
     aliases: ["Source Point Press", "Source Point"],
-    logo: { file: "source-point.svg", aspect: 0.765 },
+    logo: { file: "source-point.svg", aspect: 0.765, minSize: "lg" },
     source: raster("https://sourcepointpress.com/wp-content/uploads/2025/08/Source-Point-logo-transp.png", "PNG 600x786, transparent (alpha used as the mask), from the publisher's site header", "Arrow-and-SP mark with the SOURCE POINT PRESS line; the small line is hard to read at 24px."),
     missingReason: null,
   },
@@ -323,7 +328,7 @@ export const PUBLISHERS: PublisherEntry[] = [
     id: "drawn-and-quarterly",
     name: "Drawn & Quarterly",
     aliases: ["Drawn & Quarterly", "Drawn and Quarterly", "Drawn Quarterly"],
-    logo: { file: "drawn-and-quarterly.svg", aspect: 0.926 },
+    logo: { file: "drawn-and-quarterly.svg", aspect: 0.926, minSize: "md" },
     source: raster("https://en.wikipedia.org/wiki/File:DQlogo_sm.jpg", "JPG 150x163, black on white", "Globe seal; the black disc with D&Q and the ring lettering knocked out."),
     missingReason: null,
   },

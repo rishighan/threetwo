@@ -361,7 +361,7 @@ const VolumeDetails = (_props: VolumeDetailsProps): ReactElement => {
                   <div className="control">
                     <div className="tags">
                       <span className="tag">Publisher</span>
-                      <span className="tag gap-2">
+                      <span className="tag inline-flex items-center gap-2">
                         <PublisherLogo
                           name={
                             sourcedMetadata.comicvine.volumeInformation.publisher

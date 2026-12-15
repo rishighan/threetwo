@@ -100,9 +100,18 @@ describe("PublisherLogo is a transparent silhouette", () => {
     expect(logo.className).toMatch(/text-slate-900 dark:text-slate-100/);
   });
 
-  it("lets a site override the colour", () => {
-    render(<PublisherLogo name="Marvel" className="text-slate-900 dark:text-white" />);
-    expect(screen.getByRole("img", { name: "Marvel Comics" }).className).toMatch(/dark:text-white/);
+  it("lets a site override the colour with colorClassName, which replaces the default pair", () => {
+    render(<PublisherLogo name="Marvel" colorClassName="text-slate-900" />);
+    const cls = screen.getByRole("img", { name: "Marvel Comics" }).className;
+    expect(cls).toMatch(/text-slate-900/);
+    expect(cls).not.toMatch(/dark:text-slate-100/);
+  });
+
+  it("keeps the default colour when only className (layout) is given", () => {
+    render(<PublisherLogo name="Marvel" className="mt-2" />);
+    const cls = screen.getByRole("img", { name: "Marvel Comics" }).className;
+    expect(cls).toMatch(/mt-2/);
+    expect(cls).toMatch(/text-slate-900 dark:text-slate-100/);
   });
 });
 
@@ -150,5 +159,37 @@ describe("publisher logo assets", () => {
     const mapped = new Set(PUBLISHERS.flatMap((p) => (p.logo ? [p.logo.file] : [])));
     for (const f of files) expect(mapped.has(f)).toBe(true);
     for (const p of PUBLISHERS.filter((e) => !e.logo)) expect(p.missingReason).toBeTruthy();
+  });
+});
+
+describe("PublisherLogo minSize (a logo too small to read renders as its name)", () => {
+  it("renders the name below the minimum size and the mark at or above it", () => {
+    const { rerender } = render(<PublisherLogo name="Mad Cave Studios" size="md" />);
+    expect(screen.queryByRole("img")).toBeNull();
+    expect(screen.getByText("Mad Cave Studios")).toBeInTheDocument();
+    rerender(<PublisherLogo name="Mad Cave Studios" size="lg" />);
+    expect(screen.getByRole("img", { name: "Mad Cave Studios" })).toBeInTheDocument();
+    rerender(<PublisherLogo name="Image Comics" size="sm" />);
+    expect(screen.queryByRole("img")).toBeNull();
+    rerender(<PublisherLogo name="Image Comics" size="md" />);
+    expect(screen.getByRole("img", { name: "Image Comics" })).toBeInTheDocument();
+  });
+
+  it("renders nothing for a decorative logo below its minimum size", () => {
+    const { container } = render(<PublisherLogo name="Mad Cave Studios" size="sm" decorative />);
+    expect(container.firstChild).toBeNull();
+  });
+
+  it("leaves marks that read at 16px unflagged", () => {
+    for (const id of ["dc", "marvel", "idw", "viz"]) expect(resolvePublisher(id)?.logo?.minSize).toBeUndefined();
+  });
+});
+
+describe("PublisherLogo text fallback", () => {
+  it("inherits font and wraps instead of truncating", () => {
+    render(<PublisherLogo name="Unknown Publisher Of Very Long Name" size="sm" />);
+    const el = screen.getByText("Unknown Publisher Of Very Long Name");
+    expect(el.className).not.toMatch(/truncate|max-w-|text-sm|font-semibold/);
+    expect(el.className).toMatch(/break-words/);
   });
 });

@@ -138,11 +138,13 @@ export const PullList = (): ReactElement => {
                     >
                       <div className="px-1">
                         <div className="mb-2">
-                          <PublisherLogo
-                            name={issue.publisher || 'Unknown Publisher'}
-                            size="sm"
-                            className="text-slate-900 dark:text-white"
-                          />
+                          {issue.publisher && (
+                            <PublisherLogo
+                              name={issue.publisher}
+                              size="sm"
+                              colorClassName="text-slate-900 dark:text-white"
+                            />
+                          )}
                         </div>
                         <div className="flex flex-row justify-end">
                           <Button

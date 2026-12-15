@@ -72,7 +72,8 @@ The approved set itself is in `src/client/components/ui/APPROVED.md`.
 - **Logos are transparent silhouettes: no plate, no tile, no background of any kind.** Lettering cut out of a solid mark shows the surface behind it.
 - **Never hot-linked, never traced by hand.** Source URL, licence and fetch date are recorded per publisher in `publisherMap.ts`.
 - **Logo alone, everywhere.** The logo is never shown side by side with the name. The name is the accessible name and the `title` tooltip; the plain-name text appears only when the publisher has no logo. Lead-in words such as "published by" stay and only the name is replaced.
-- **Colour:** `text-slate-900 dark:text-slate-100` by default; a site overrides with `className` only when its surface needs it (`dark:text-white` on the dark slate-500 comic cards, 4.75:1; slate-100 would be 4.34:1).
+- **Colour:** `text-slate-900 dark:text-slate-100` by default; a site overrides with `colorClassName` (it replaces the default; `className` is layout only) only when its surface needs it (`text-slate-900` alone on `bg-card-wanted`, pale yellow in both themes) (`dark:text-white` on the dark slate-500 comic cards, 4.75:1; slate-100 would be 4.34:1).
+- **A logo too small to read renders as its name.** A map entry may carry `minSize: "md" | "lg"`, set from the real-size contact sheet (sm = 16px, md = 20px, `max-w-24`, on the real surfaces). Below that size the component shows the plain name, which inherits the surrounding font, wraps and is never truncated. Marks that read at 16px have no flag. The gallery marks flagged marks 'text below md/lg'.
 - **Never for a search or filter input value or inside an editable field.**
 
 ## Settings page patterns

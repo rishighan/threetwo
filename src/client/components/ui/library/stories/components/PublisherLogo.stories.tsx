@@ -10,11 +10,11 @@ const withoutLogo = sorted.filter((p) => !p.logo);
 const rasterCount = withLogo.filter((p) => p.source?.derivedFromRaster).length;
 
 /** Demo surface that matches a real one: light = slate-200 comic card, dark = slate-500 comic card. The logo sits on it with no background of its own. */
-const Tile = ({ tone, children }: { tone: "light" | "dark"; children: React.ReactElement<{ className?: string }> }) => (
+const Tile = ({ tone, children }: { tone: "light" | "dark"; children: React.ReactElement<{ colorClassName?: string }> }) => (
   <div
     className={`flex h-16 items-center justify-center rounded-md px-3 ${tone === "light" ? "bg-slate-200" : "bg-slate-500"}`}
   >
-    {React.cloneElement(children, { className: tone === "light" ? "text-slate-900" : "text-white" })}
+    {React.cloneElement(children, { colorClassName: tone === "light" ? "text-slate-900" : "text-white" })}
   </div>
 );
 
@@ -28,7 +28,8 @@ const meta: Meta<{ name: string }> = {
       useWhen: [
         "Wherever the app shows a publisher name: badges, card footers, table cells, detail headers. Keep the name reachable: the logo carries it as accessible name and `title` tooltip.",
         "Logo alone at every site, including a 'published by' line or a header (keep the lead-in words, replace only the name). The name is the accessible name and `title` tooltip; the plain-name text shows only when the publisher has no logo.",
-        "The logo is a transparent silhouette: no plate, tile or background. Default colour `text-slate-900 dark:text-slate-100`; override with `className` only when the surface needs it (`dark:text-white` on the slate-500 comic cards).",
+        "The logo is a transparent silhouette: no plate, tile or background. Default colour `text-slate-900 dark:text-slate-100`; override with `colorClassName` (it replaces the default; `className` is layout only) only when the surface needs it (`dark:text-white` on the slate-500 comic cards, `text-slate-900` alone on the `bg-card-wanted` card, which is pale yellow in both themes).",
+        "A logo too small to read renders as its name: a map entry with `minSize` (\"md\" or \"lg\", set from a real-size contact sheet) shows the plain name below that size. Marks that read at 16px have no flag. The gallery marks them 'text below md/lg'.",
         "`sm` in dense rows and badges, `md` in headers.",
       ],
       dont: [
@@ -62,7 +63,31 @@ export const Gallery: Story = {
                 <PublisherLogo name={p.name} size="lg" />
               </Tile>
             </div>
-            <h3 className="text-base font-semibold">{p.name}</h3>
+            <div className="mb-3 grid grid-cols-2 gap-2">
+              {(["light", "dark"] as const).map((tone) => (
+                <div
+                  key={tone}
+                  className={`flex h-16 items-center justify-center rounded-md px-3 ${tone === "light" ? "bg-slate-200" : "bg-slate-500"}`}
+                >
+                  <span className="flex items-center gap-4">
+                    {(["sm", "md"] as const).map((size) => (
+                      <span key={size} className="flex flex-col items-center gap-1">
+                        <PublisherLogo name={p.name} size={size} colorClassName={tone === "light" ? "text-slate-900" : "text-white"} />
+                        <span className={`text-[10px] ${tone === "light" ? "text-slate-700" : "text-white"}`}>{size}</span>
+                      </span>
+                    ))}
+                  </span>
+                </div>
+              ))}
+            </div>
+            <h3 className="text-base font-semibold">
+              {p.name}
+              {p.logo!.minSize && (
+                <span className="ml-2 rounded bg-slate-100 px-1.5 py-0.5 align-middle text-xs font-normal text-slate-700 dark:bg-slate-700 dark:text-slate-100">
+                  text below {p.logo!.minSize}
+                </span>
+              )}
+            </h3>
             <p className="mt-1 text-xs">Aliases: {p.aliases.join(", ")}</p>
             <p className="mt-1 text-xs">
               Source:{" "}

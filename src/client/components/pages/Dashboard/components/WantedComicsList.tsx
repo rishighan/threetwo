@@ -77,7 +77,7 @@ export const WantedComicsList = ({
                         {ellipsize(issueName, 20)}
                         {publisher && (
                           <p>
-                            <PublisherLogo name={publisher} size="sm" className="text-slate-900 dark:text-white" />
+                            <PublisherLogo name={publisher} size="sm" colorClassName="text-slate-900" />
                           </p>
                         )}
                       </Link>

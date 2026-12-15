@@ -40,7 +40,7 @@ describe("LibraryStatistics top publisher", () => {
   });
 });
 
-describe("PublisherLogo in a badge slot (logo only)", () => {
+describe("PublisherLogo alone, no badge", () => {
   it("exposes the publisher name as accessible name and tooltip", () => {
     render(<PublisherLogo name="DC Comics" size="sm" />);
     const el = screen.getByRole("img", { name: "DC Comics" });

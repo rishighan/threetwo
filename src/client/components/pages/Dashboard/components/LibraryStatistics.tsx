@@ -89,7 +89,7 @@ export const LibraryStatistics = ({ stats }: LibraryStatisticsProps): ReactEleme
         {topPublisher && (
           <div className="flex flex-col h-fit text-lg rounded-lg bg-card-info px-4 py-3 text-slate-700">
             <span>
-              <PublisherLogo name={topPublisher.id} size="md" className="text-slate-900" />
+              <PublisherLogo name={topPublisher.id} size="md" colorClassName="text-slate-900" />
             </span>
             {" has the most issues "}
             <span>{topPublisher.count}</span>
