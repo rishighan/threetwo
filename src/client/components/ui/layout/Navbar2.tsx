@@ -1,6 +1,7 @@
 import React, { ReactElement, useState } from "react";
 import { Link } from "react-router-dom";
 import { useDarkMode } from "../../../hooks/useDarkMode";
+import { Toggle } from "../forms";
 
 export const Navbar2 = (): ReactElement => {
   const [theme, setTheme] = useDarkMode();
@@ -99,24 +100,12 @@ export const Navbar2 = (): ReactElement => {
                   {/* Light/Dark Mode toggle */}
                   <div className="flex items-center space-x-2">
                     <span className="text-slate-600 dark:text-white">Light</span>
-                    <label
-                      htmlFor="toggle"
-                      className="relative inline-flex items-center"
-                    >
-                      <input
-                        type="checkbox"
-                        id="toggle"
-                        className="sr-only"
-                        checked={darkMode}
-                        onChange={toggleDarkMode}
-                      />
-                      <span className="bg-slate-300 w-10 h-6 rounded-full"></span>
-                      <span
-                        className={`bg-white w-4 h-4 rounded-full absolute left-1 top-1 transition-transform duration-300 ease-in-out ${
-                          darkMode ? "translate-x-4" : ""
-                        }`}
-                      ></span>
-                    </label>
+                    <Toggle
+                      id="toggle"
+                      aria-label="Dark mode"
+                      checked={darkMode}
+                      onChange={toggleDarkMode}
+                    />
                     <span className="text-slate-600 dark:text-white">Dark</span>
                   </div>
                 </li>

@@ -2,6 +2,7 @@ import { debounce, isEmpty, map } from "lodash";
 import React, { ReactElement, useCallback, useState } from "react";
 import axios from "axios";
 import Card from "../shared/Carda";
+import { Input } from "../../ui/forms";
 
 import MetadataPanel from "../shared/MetadataPanel";
 import { SEARCH_SERVICE_BASE_URI } from "../../../constants/endpoints";
@@ -29,8 +30,8 @@ export const SearchBar = (data: GlobalSearchBarProps): ReactElement => {
   return (
     <>
       <div className="control">
-        <input
-          className="input mt-2"
+        <Input
+          className="mt-2"
           placeholder="Search Library"
           onChange={(e) => performSearch(e)}
         />

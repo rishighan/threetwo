@@ -3,6 +3,7 @@ import { Form, Field } from "react-final-form";
 import { hostNameValidator } from "../../../../shared/utils/validator.utils";
 import { isEmpty } from "lodash";
 import { Button } from "../../primitives";
+import { Field as FormField, Input, Select } from "../../forms";
 
 interface ConnectionFormProps {
   initialData?: Record<string, unknown>;
@@ -53,89 +54,75 @@ export const ConnectionForm = ({
               <span className="h-px flex-1 bg-slate-200 dark:bg-slate-400"></span>
             </span>
 
-            <div className="flex flex-row mt-4">
-              <div className="relative">
-                {/* protocol */}
-                <label className="block py-1">Protocol</label>
-                <Field
-                  name="protocol"
-                  component="select"
-                  className="appearance-none dark:bg-slate-400 bg-slate-100 h-10 rounded-md border-none text-slate-700 dark:text-slate-200 py-1 pr-7 pl-3 sm:leading-5 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-300"
-                >
-                  <option>Protocol</option>
-                  <option value="http">http://</option>
-                  <option value="https">https://</option>
+            <div className="mt-4 flex flex-row gap-4">
+              {/* protocol */}
+              <div className="w-36">
+                <Field name="protocol">
+                  {({ input }) => (
+                    <FormField label="Protocol">
+                      {(wiring) => (
+                        <Select {...input} {...wiring}>
+                          <option>Protocol</option>
+                          <option value="http">http://</option>
+                          <option value="https">https://</option>
+                        </Select>
+                      )}
+                    </FormField>
+                  )}
                 </Field>
-                <div className="absolute h-7 w-7 right-0 px-1 top-11 pointer-events-none">
-                  <i className="icon-[solar--alt-arrow-down-bold]" />
-                </div>
               </div>
               {/* hostname */}
               <Field name="hostname" validate={hostNameValidator}>
                 {({ input, meta }) => (
-                  <div className="flex flex-col">
-                    <label className="block px-2 py-1">Hostname</label>
-                    <input
-                      {...input}
-                      type="text"
-                      placeholder="Hostname"
-                      className="ml-2 dark:bg-slate-400 bg-slate-100 py-2 px-2 rounded-md border-slate-300 h-10 dark:text-slate-200 sm:leading-5 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-300"
-                    />
-                    <div>
-                      {meta.error && meta.touched && (
-                        <span className="text-sm text-red-400 px-2">
-                          {meta.error}
-                        </span>
-                      )}
-                    </div>
-                  </div>
+                  <FormField label="Hostname" error={meta.error && meta.touched ? meta.error : undefined}>
+                    {(wiring) => <Input {...input} {...wiring} type="text" placeholder="Hostname" />}
+                  </FormField>
                 )}
               </Field>
 
               {/* port */}
-              <div className="flex flex-col">
-                <label className="block px-2 py-1">Port</label>
-                <Field
-                  name="port"
-                  component="input"
-                  className="ml-2 dark:bg-slate-400 bg-slate-100 px-2 block h-10 rounded-md sm:leading-5 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-300"
-                  placeholder="Port"
-                />
+              <div className="w-28">
+                <Field name="port">
+                  {({ input }) => (
+                    <FormField label="Port">
+                      {(wiring) => <Input {...input} {...wiring} placeholder="Port" />}
+                    </FormField>
+                  )}
+                </Field>
               </div>
             </div>
 
-            <div className="flex flex-row mt-5">
-              <div>
-                <label className="block py-1">Username</label>
-                <div className="relative">
-                  <Field
-                    name="username"
-                    component="input"
-                    className="h-10 dark:bg-slate-500 bg-slate-200 rounded-md text-slate-700 dark:text-slate-200 py-1 px-10 mr-5 sm:leading-5 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-300"
-                    placeholder="Username"
-                  />
-                  <span className="absolute h-6 w-6 left-2 top-2 inset-y-0 flex items-center px-0 pointer-events-none">
-                    <i className="icon-[solar--user-bold-duotone] h-6 w-6 dark:text-slate-200" />
-                  </span>
-                </div>
-              </div>
-              <div>
-                <div>
-                  <label className="block py-1">Password</label>
-                  <div className="relative">
-                    <Field
-                      name="password"
-                      component="input"
-                      type="password"
-                      className="h-10 dark:bg-slate-500 bg-slate-200 rounded-md text-slate-700 dark:text-slate-200 py-1 px-10 sm:leading-5 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-300"
-                      placeholder="Password"
-                    />
-                    <span className="absolute left-2 top-2 inset-y-0 flex items-center px-0 pointer-events-none h-6 w-6">
-                      <i className="icon-[solar--lock-password-bold-duotone] h-6 w-6 dark:text-slate-200" />
-                    </span>
-                  </div>
-                </div>
-              </div>
+            <div className="mt-5 flex flex-row gap-4">
+              <Field name="username">
+                {({ input }) => (
+                  <FormField label="Username">
+                    {(wiring) => (
+                      <div className="relative">
+                        <Input {...input} {...wiring} placeholder="Username" className="pl-10" />
+                        <i
+                          aria-hidden="true"
+                          className="icon-[solar--user-bold-duotone] pointer-events-none absolute top-1/2 left-3 h-5 w-5 -translate-y-1/2 text-slate-400"
+                        />
+                      </div>
+                    )}
+                  </FormField>
+                )}
+              </Field>
+              <Field name="password" type="password">
+                {({ input }) => (
+                  <FormField label="Password">
+                    {(wiring) => (
+                      <div className="relative">
+                        <Input {...input} {...wiring} type="password" placeholder="Password" className="pl-10" />
+                        <i
+                          aria-hidden="true"
+                          className="icon-[solar--lock-password-bold-duotone] pointer-events-none absolute top-1/2 left-3 h-5 w-5 -translate-y-1/2 text-slate-400"
+                        />
+                      </div>
+                    )}
+                  </FormField>
+                )}
+              </Field>
             </div>
             <div className="flex flex-row gap-2">
               <Button

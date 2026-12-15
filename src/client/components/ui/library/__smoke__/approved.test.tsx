@@ -2,7 +2,7 @@
 import React, { useState } from "react";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { Button, IconButton, PageHeader, SectionHeading, Skeleton, Spinner } from "../../primitives";
-import { Field, Input, Select, TextArea, Toggle } from "../../forms";
+import { Field, Input, Select, TextArea, Toggle, textAreaClassName } from "../../forms";
 import * as foundations from "../../foundations";
 
 describe("approved primitives", () => {
@@ -61,6 +61,7 @@ describe("approved forms", () => {
     fireEvent.change(screen.getByLabelText("Protocol"), { target: { value: "https" } });
     expect((screen.getByLabelText("Protocol") as HTMLSelectElement).value).toBe("https");
     expect(screen.getByLabelText("Notes").tagName).toBe("TEXTAREA");
+    expect(screen.getByLabelText("Notes").className).toBe(textAreaClassName(false));
   });
 
   it("toggles the switch on click", () => {
