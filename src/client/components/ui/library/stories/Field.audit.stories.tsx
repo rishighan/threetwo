@@ -1,10 +1,10 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import React from "react";
 import { Field, Input } from "../../forms";
-import { AsFound, ElementCounts, LiveExisting, Proposal, RoleSummary, auditParameters } from "./AuditKit";
+import { AsFound, ElementCounts, LiveExisting, Proposal, RoleSummary, auditParameters, historicalBanner } from "./AuditKit";
 import { ConnectionForm } from "../../inputs/ConnectionForm/ConnectionForm";
 
-const meta: Meta = { title: "Library/Approved/Field", tags: ["approved"], parameters: auditParameters };
+const meta: Meta = { title: "Audit/Field", tags: ["audit"], parameters: auditParameters, decorators: [historicalBanner] };
 export default meta;
 type Story = StoryObj;
 
@@ -19,7 +19,7 @@ export const ApprovedCanonical: Story = {
           <>
             Design call 14: the app had no consistent input style to extract, so Field/Input/TextArea/Select/Toggle were built from
             scratch; the owner approved the boxed style on 2026-12-15 (the flat/underline alternative was rejected). Full state grids are
-            under <b>Library/Approved/Forms</b>.
+            under <b>Components/Field</b>, <b>Components/Input</b> and the other form controls.
           </>
         }
       >

@@ -1,10 +1,10 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import React from "react";
 import { Progress } from "../proposed/Progress";
-import { AsFound, ElementCounts, LiveExisting, Proposal, RoleSummary, auditParameters } from "./AuditKit";
+import { AsFound, ElementCounts, LiveExisting, Proposal, RoleSummary, auditParameters, proposedBanner } from "./AuditKit";
 import { ProgressBar } from "../../feedback/ProgressBar";
 
-const meta: Meta = { title: "Library/Proposed/Progress", tags: ["proposed"], parameters: auditParameters };
+const meta: Meta = { title: "Proposed/Progress", tags: ["proposed"], parameters: auditParameters, decorators: [proposedBanner] };
 export default meta;
 type Story = StoryObj;
 

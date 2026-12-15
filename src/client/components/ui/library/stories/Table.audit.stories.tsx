@@ -3,10 +3,10 @@ import type { ColumnDef } from "@tanstack/react-table";
 import React from "react";
 import { Badge } from "../../primitives";
 import { Table } from "../proposed/Table";
-import { AsFound, ElementCounts, LiveExisting, Proposal, RoleSummary, auditParameters } from "./AuditKit";
+import { AsFound, ElementCounts, LiveExisting, Proposal, RoleSummary, auditParameters, proposedBanner } from "./AuditKit";
 import { T2Table } from "../../data-display/T2Table";
 
-const meta: Meta = { title: "Library/Proposed/Table", tags: ["proposed"], parameters: auditParameters };
+const meta: Meta = { title: "Proposed/Table", tags: ["proposed"], parameters: auditParameters, decorators: [proposedBanner] };
 export default meta;
 type Story = StoryObj;
 

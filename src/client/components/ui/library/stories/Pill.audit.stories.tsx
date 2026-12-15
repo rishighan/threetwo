@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import React from "react";
 import { Pill } from "../../primitives";
-import { Proposal, Row, auditParameters } from "./AuditKit";
+import { Proposal, Row, auditParameters, historicalBanner } from "./AuditKit";
 
-const meta: Meta = { title: "Library/Approved/Pill", tags: ["approved"], parameters: auditParameters };
+const meta: Meta = { title: "Audit/Pill", tags: ["audit"], parameters: auditParameters, decorators: [historicalBanner] };
 export default meta;
 type Story = StoryObj;
 

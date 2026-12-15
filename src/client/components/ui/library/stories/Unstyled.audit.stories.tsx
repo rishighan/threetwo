@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react";
 import React from "react";
 import { AsFound, RoleSummary, auditParameters, foundationsData } from "./AuditKit";
 
-const meta: Meta = { title: "Library/Proposed/Unstyled (finding)", tags: ["proposed"], parameters: auditParameters };
+const meta: Meta = { title: "Audit/Unstyled (finding)", tags: ["audit"], parameters: auditParameters, decorators: [historicalBanner] };
 export default meta;
 type Story = StoryObj;
 

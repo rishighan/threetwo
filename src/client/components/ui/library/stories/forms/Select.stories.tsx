@@ -5,7 +5,7 @@ import { Field, Select } from "../../../forms";
 import { StatesGrid, focusPlay } from "./FormsKit";
 
 const meta: Meta = {
-  title: "Library/Approved/Forms/Select",
+  title: "Components/Select",
   tags: ["approved"],
   parameters: { layout: "padded" },
 };

@@ -1,10 +1,10 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import React from "react";
 import { Button, PageHeader } from "../../primitives";
-import { AsFound, ElementCounts, LiveExisting, Proposal, RoleSummary, auditParameters } from "./AuditKit";
+import { AsFound, ElementCounts, LiveExisting, Proposal, RoleSummary, auditParameters, historicalBanner } from "./AuditKit";
 import { Header } from "../../layout/Header";
 
-const meta: Meta = { title: "Library/Approved/PageHeader", tags: ["approved"], parameters: auditParameters };
+const meta: Meta = { title: "Audit/PageHeader", tags: ["audit"], parameters: auditParameters, decorators: [historicalBanner] };
 export default meta;
 type Story = StoryObj;
 

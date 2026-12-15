@@ -2,11 +2,11 @@ import type { Meta, StoryObj } from "@storybook/react";
 import React from "react";
 import { Button } from "../../primitives";
 import { Panel } from "../proposed/Panel";
-import { AsFound, ElementCounts, LiveExisting, Proposal, RoleSummary, Row, auditParameters } from "./AuditKit";
+import { AsFound, ElementCounts, LiveExisting, Proposal, RoleSummary, Row, auditParameters, proposedBanner } from "./AuditKit";
 import StatsCard from "../../feedback/StatsCard";
 import Card from "../../data-display/Carda";
 
-const meta: Meta = { title: "Library/Proposed/Panel", tags: ["proposed"], parameters: auditParameters };
+const meta: Meta = { title: "Proposed/Panel", tags: ["proposed"], parameters: auditParameters, decorators: [proposedBanner] };
 export default meta;
 type Story = StoryObj;
 

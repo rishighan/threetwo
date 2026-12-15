@@ -346,3 +346,38 @@ export const LiveExisting = ({
 
 /** Shared meta parameters for audit stories. */
 export const auditParameters = { layout: "padded" } as const;
+
+const Banner = ({ tone, children }: { tone: "audit" | "proposed"; children: ReactNode }) => (
+  <div
+    role="note"
+    className={`mb-4 rounded-lg px-4 py-3 text-sm ${
+      tone === "proposed"
+        ? "bg-amber-100 text-amber-900 dark:bg-amber-900/40 dark:text-amber-200"
+        : "bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-200"
+    }`}
+  >
+    {children}
+  </div>
+);
+
+/** Decorator for `Audit/*` pages: evidence only. */
+export const historicalBanner = (Story: React.ComponentType) => (
+  <>
+    <Banner tone="audit">
+      <strong>Historical snapshot.</strong> This page shows what the app looked like when it was audited, before the design system was
+      approved. It is evidence, not a reference: for how to build things, use <b>Design System</b> and <b>Components</b>.
+    </Banner>
+    <Story />
+  </>
+);
+
+/** Decorator for `Proposed/*` pages: awaiting owner review, not for use. */
+export const proposedBanner = (Story: React.ComponentType) => (
+  <>
+    <Banner tone="proposed">
+      <strong>Proposed, not approved.</strong> Do not build with this component. The owner reviews it here; on approval it moves to{" "}
+      <b>Components</b>. The &quot;As found&quot; specimens are a historical snapshot of the audit.
+    </Banner>
+    <Story />
+  </>
+);

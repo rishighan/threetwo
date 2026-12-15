@@ -17,7 +17,7 @@ Only steps 1 and 2 are planned in detail. Steps 3 to 7 wait for your review.
 - An Overview page lists every role, its status, its call-site count, and a one-line "when to use".
 - Existing components (PopoverButton, DatePicker, ConnectionForm, AlertBanner, AlertCard, T2Table) get story-only wrappers, with no file moves.
 - Form controls (Field, Input, TextArea, Select, Toggle) have nothing to extract, so each gets two from-scratch alternatives in the slate look.
-- Everything lands under Library/Proposed. Nothing is imported by app code.
+- Everything lands under Proposed (story titles `Proposed/<Name>`). Nothing is imported by app code.
 - Create components/ui/APPROVED.md with an empty table.
 - Check: Storybook builds, the jest suite stays green, and no app files changed.
 
@@ -27,7 +27,7 @@ Only steps 1 and 2 are planned in detail. Steps 3 to 7 wait for your review.
 
 ## Step 4 to 7, planned after your review
 - Step 4 (done 2026-12-15 for the approved set): build the approved components with stories and play tests.
-- Step 5 (done 2026-12-15 for the approved set): review pass 2; approved ones moved to Library/Approved.
+- Step 5 (done 2026-12-15 for the approved set): review pass 2; approved ones moved to Components (title `Components/<Name>`, tag `approved`).
 - Step 6: write ui/README.md with the rules I follow: build only from Approved, propose missing roles story-first.
 - Step 7: separate task, rebuild the Settings page visuals on the approved set.
 

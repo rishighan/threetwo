@@ -21,14 +21,23 @@ If a story's title or tag disagrees with this file, this file wins.
 | Foundations: typography | foundations | 2026-12-15 | Sizes xs/sm/lg/xl/2xl-3xl, weights medium/semibold/bold, `font-sans` and `font-hasklig`. Recipes in `ui/foundations.ts` (`type`) |
 | Foundations: colours and themes | foundations | 2026-12-15 | Slate neutrals only; status red/amber/blue/green; `card-*` and `theme-*` tokens; source colours for source marks only; light/dark mapping table. Recipes in `ui/foundations.ts` (`text`, `surface`, `border`, `status` (banners), `statusSoft` (chips), `card`, `sourceMark`, `theme`) |
 
+## Storybook convention
+
+One convention, used everywhere: the sidebar order is `Design System` (Introduction, Foundations, Decisions), `Components/<Name>`
+(approved, tag `approved`), `Patterns/*`, `Pages/*`, `Proposed/<Name>` (awaiting review, tag `proposed`), then `Audit/*`
+(historical snapshot, tag `audit`). The order is set by `storySort` in `.storybook/preview.tsx`. Claude builds only from the
+`Components/*` entries listed in the table above.
+
 ## How to approve
 
-1. Review the component in Storybook under `Library/Proposed/<Role>` (and `Library/Proposed/Forms/*` for form controls).
-   `Library/Overview` lists every role with its call-site count.
+1. Review the component in Storybook under `Proposed/<Role>` (form controls were reviewed as `Proposed/Forms/*`).
+   `Audit/Overview` lists every role with its call-site count.
 2. Approve, reject or ask for a change. Only the owner approves; Claude adds a row here only on the owner's explicit word.
 3. When a row is added, in the same commit: move the component file out of `library/proposed/` into its final folder
-   (`ui/primitives`, `ui/forms`, …), change its story `title` from `Library/Proposed/…` to `Library/Approved/…`, and change
-   its story `tags` from `proposed` to `approved`.
+   (`ui/primitives`, `ui/forms`, …), change its story `title` from `Proposed/<Name>` to `Components/<Name>`, change
+   its story `tags` from `proposed` to `approved`, add `autodocs` and a usage/"Don't" description, add the component to the
+   `Components` list in `storySort`, and record the decision in `Design System/Decisions`.
 4. A rejected component gets no row; its proposal is removed or reworked.
 5. Components rebuilt in Step 4 stay proposed until review pass 2; the row records the reviewed version.
 6. Import approved components only from `ui/primitives` and `ui/forms` (barrels); never from `library/`.
+7. A test (`library/__smoke__/stories-titles.test.ts`) fails if a `Components/*` story is not tagged `approved` or a `Proposed/*` story is not tagged `proposed`.

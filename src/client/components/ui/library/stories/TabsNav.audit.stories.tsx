@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import React, { useState } from "react";
 import { SideNav, Tabs } from "../proposed/TabsNav";
-import { AsFound, ElementCounts, Proposal, RoleSummary, Row, auditParameters } from "./AuditKit";
+import { AsFound, ElementCounts, Proposal, RoleSummary, Row, auditParameters, proposedBanner } from "./AuditKit";
 
-const meta: Meta = { title: "Library/Proposed/TabsNav", tags: ["proposed"], parameters: auditParameters };
+const meta: Meta = { title: "Proposed/TabsNav", tags: ["proposed"], parameters: auditParameters, decorators: [proposedBanner] };
 export default meta;
 type Story = StoryObj;
 

@@ -66,6 +66,36 @@ const preview: Preview = {
     },
   ],
   parameters: {
+    options: {
+      // Sidebar order = the Storybook convention in src/client/components/ui/APPROVED.md.
+      storySort: {
+        order: [
+          "Design System",
+          ["Introduction", "Foundations", "Decisions"],
+          "Components",
+          [
+            "Button",
+            "Spinner and Skeleton",
+            "PageHeader",
+            "SectionHeading",
+            "Field",
+            "Input",
+            "TextArea",
+            "Select",
+            "Toggle",
+            "Badge",
+            "Pill",
+            "Badge vs Pill",
+            "Icon",
+          ],
+          "Patterns",
+          "Pages",
+          "Proposed",
+          "Audit",
+          ["Overview"],
+        ],
+      },
+    },
     backgrounds: { disable: true },
     actions: { argTypesRegex: "^on[A-Z].*" },
     controls: {

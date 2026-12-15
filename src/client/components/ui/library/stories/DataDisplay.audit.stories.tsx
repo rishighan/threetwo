@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import React from "react";
-import { LiveExisting, auditParameters } from "./AuditKit";
+import { LiveExisting, auditParameters, historicalBanner } from "./AuditKit";
 import { Canvas } from "../../data-display/Canvas";
 
-const meta: Meta = { title: "Library/Proposed/DataDisplay", tags: ["proposed"], parameters: auditParameters };
+const meta: Meta = { title: "Audit/DataDisplay", tags: ["audit"], parameters: auditParameters, decorators: [historicalBanner] };
 export default meta;
 type Story = StoryObj;
 

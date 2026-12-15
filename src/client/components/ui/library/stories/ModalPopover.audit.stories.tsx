@@ -2,11 +2,11 @@ import type { Meta, StoryObj } from "@storybook/react";
 import React, { Suspense, useState } from "react";
 import { Button } from "../../primitives";
 import { Modal, Popover } from "../proposed/ModalPopover";
-import { AsFound, ElementCounts, LiveExisting, Proposal, RoleSummary, Row, auditParameters } from "./AuditKit";
+import { AsFound, ElementCounts, LiveExisting, Proposal, RoleSummary, Row, auditParameters, proposedBanner } from "./AuditKit";
 import PopoverButton from "../../inputs/PopoverButton";
 import DatePickerDialog from "../../inputs/DatePicker";
 
-const meta: Meta = { title: "Library/Proposed/ModalPopover", tags: ["proposed"], parameters: auditParameters };
+const meta: Meta = { title: "Proposed/ModalPopover", tags: ["proposed"], parameters: auditParameters, decorators: [proposedBanner] };
 export default meta;
 type Story = StoryObj;
 

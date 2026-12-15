@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import React from "react";
 import { Alert } from "../proposed/Alert";
-import { AsFound, ElementCounts, LiveExisting, Proposal, RoleSummary, auditParameters } from "./AuditKit";
+import { AsFound, ElementCounts, LiveExisting, Proposal, RoleSummary, auditParameters, proposedBanner } from "./AuditKit";
 import { AlertBanner } from "../../feedback/AlertBanner";
 import { AlertCard } from "../../feedback/AlertCard";
 
-const meta: Meta = { title: "Library/Proposed/Alert", tags: ["proposed"], parameters: auditParameters };
+const meta: Meta = { title: "Proposed/Alert", tags: ["proposed"], parameters: auditParameters, decorators: [proposedBanner] };
 export default meta;
 type Story = StoryObj;
 

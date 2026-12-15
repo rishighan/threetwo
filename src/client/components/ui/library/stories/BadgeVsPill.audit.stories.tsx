@@ -4,7 +4,7 @@ import { Badge, Pill } from "../../primitives";
 import { Proposal, auditParameters } from "./AuditKit";
 
 const meta: Meta = {
-  title: "Library/Approved/Badge and Pill — when to use which",
+  title: "Components/Badge vs Pill",
   tags: ["approved"],
   parameters: auditParameters,
 };

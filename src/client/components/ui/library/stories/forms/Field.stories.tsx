@@ -6,7 +6,7 @@ import { Button } from "../../../primitives";
 import { FieldGrid, focusPlay } from "./FormsKit";
 
 const meta: Meta = {
-  title: "Library/Approved/Forms/Field",
+  title: "Components/Field",
   tags: ["approved"],
   parameters: { layout: "padded" },
 };

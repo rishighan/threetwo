@@ -1,5 +1,5 @@
 /**
- * Story-only helpers for the Library/Overview and Library/Foundations MDX pages.
+ * Story-only helpers for the Audit/Overview and Design System/Foundations MDX pages.
  * Every number comes from audit/patterns.generated.json. Not part of the library.
  */
 import React from "react";
@@ -98,7 +98,7 @@ export const Findings = () => {
       </li>
       <li>
         {roleData("unstyled").total} sites ({dead} token uses) carry classes that generate no CSS: Bulma leftovers, Font Awesome, and
-        Tailwind-3-only names such as <code>text-md</code>. See Library/Proposed/Unstyled (finding).
+        Tailwind-3-only names such as <code>text-md</code>. See Audit/Unstyled (finding).
       </li>
       <li>
         {foundationsData.darkVariantSites} of {foundationsData.totalSites} sites use a <code>dark:</code> variant.

@@ -5,7 +5,7 @@ import { Input } from "../../../forms";
 import { StatesGrid, focusPlay } from "./FormsKit";
 
 const meta: Meta = {
-  title: "Library/Approved/Forms/Input",
+  title: "Components/Input",
   tags: ["approved"],
   parameters: { layout: "padded" },
 };

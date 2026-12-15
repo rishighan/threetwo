@@ -1,14 +1,18 @@
 import { Meta } from "@storybook/blocks";
 import { Findings, OverviewTable, Snapshot } from "./DocsKit";
 
-<Meta title="Library/Overview" />
+<Meta title="Audit/Overview" />
 
-# ThreeTwo! UI library: overview
+# Audit overview (historical snapshot)
+
+> **Historical snapshot.** This is the evidence the design system was built from, kept for reference. For what was decided and how to
+> build, read **Design System / Introduction**, **Design System / Decisions** and **Components**. Where this page and
+> `src/client/components/ui/APPROVED.md` disagree, `APPROVED.md` wins.
 
 Approved on 2026-12-15 (see `src/client/components/ui/APPROVED.md`): **Button, Spinner/Skeleton, PageHeader, SectionHeading,
 Badge, Pill, Icon, the form controls (Field, Input, TextArea, Select, Toggle; boxed style)** and the Foundations for typography and colours/themes. They
-live in `ui/primitives` and `ui/forms` and appear as `Library/Approved/*`. Every other role is still **proposed**, and no app code
-imports anything from `src/client/components/ui/library/`. This page, the Foundations page and every `Library/*` story are generated
+live in `ui/primitives` and `ui/forms` and appear under `Components/*`. Every other role is still **proposed** (`Proposed/*`), and no app code
+imports anything from `src/client/components/ui/library/`. This page and every `Audit/*` and `Proposed/*` story are generated
 from one catalogue: `audit/patterns.generated.json`, written by `audit/collect-patterns.mjs`.
 
 <Snapshot />
@@ -30,7 +34,7 @@ the file:line lists under each specimen can drift as code changes.
 
 ## How to read a role story
 
-Each `Library/Approved/<Role>` or `Library/Proposed/<Role>` entry has:
+Each `Audit/<Role>` (approved roles) or `Proposed/<Role>` (roles awaiting review) page has:
 
 - **Proposed (canonical)** or **Approved (canonical)**: the one version for the role, in `library/proposed/<Role>.tsx` while proposed and in
   `ui/primitives` / `ui/forms` once approved (slate-first, `dark:` slate variants, existing `theme-*` / `card-*` tokens, no `gray-*`).
@@ -40,7 +44,7 @@ Each `Library/Approved/<Role>` or `Library/Proposed/<Role>` entry has:
 - **Live: …** (where one exists): the existing self-contained component imported where it stands, unchanged.
 
 Form controls (Field, Input, TextArea, Select, Toggle) are built from scratch (design call 14); the boxed style was approved and is
-shown under `Library/Approved/Forms`. The flat/underline alternative was rejected and removed.
+shown under `Components/Field`, `Components/Input` and the other form controls. The flat/underline alternative was rejected and removed.
 
 ## How classification works
 
@@ -61,12 +65,5 @@ node src/client/components/ui/library/audit/collect-patterns.mjs
 
 ## How approval works
 
-1. You review a role and say approve, reject, or tweak (review pass 1 is per role, plus A or B for forms).
-2. On your word, the decision is recorded as a row in `src/client/components/ui/APPROVED.md`
-   (component, role, date approved, notes). **That file is the source of truth.**
-3. An approved component moves together: its file goes from `library/proposed/` to its final folder
-   (`ui/primitives`, `ui/forms`, …), its story `title` changes from `Library/Proposed/…` to `Library/Approved/…`, and its
-   `tags` change from `proposed` to `approved`. If a title or tag disagrees with `APPROVED.md`, `APPROVED.md` wins.
-4. Components built in Step 4 stay `proposed` until review pass 2 approves the built version.
-5. Claude builds new screens only from components listed in `APPROVED.md`. A missing role is proposed story-first, never
-   invented inline.
+See **Design System / Introduction** (the approval gate and how to promote a component). The source of truth is
+`src/client/components/ui/APPROVED.md`.

@@ -3,7 +3,7 @@ import React from "react";
 import { StatesGrid, focusPlay } from "./FormsKit";
 
 const meta: Meta = {
-  title: "Library/Approved/Forms/TextArea",
+  title: "Components/TextArea",
   tags: ["approved"],
   parameters: { layout: "padded" },
 };

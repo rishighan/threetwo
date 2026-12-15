@@ -5,7 +5,7 @@ import { Toggle } from "../../../forms";
 import { StatesGrid, focusPlay } from "./FormsKit";
 
 const meta: Meta = {
-  title: "Library/Approved/Forms/Toggle",
+  title: "Components/Toggle",
   tags: ["approved"],
   parameters: { layout: "padded" },
 };

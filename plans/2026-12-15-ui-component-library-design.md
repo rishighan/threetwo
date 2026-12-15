@@ -64,15 +64,15 @@ Owner decided: approach A; the owner audits and approves components before Claud
 
 Claude's calls (override by commenting):
 1. **Gate mechanism:** every story is tagged `proposed` or `approved` via Storybook `tags`; sidebar groups are
-   `Library/Proposed/*` and `Library/Approved/*` (a component is *moved*, not copied, on approval). A
-   `Library/Overview` MDX page lists every component, its status, call-site count and a one-line "when to use".
+   `Proposed/*` and `Components/*` (originally `Library/Proposed/*` and `Library/Approved/*`; renamed 2026-12-15) (a component is *moved*, not copied, on approval). A
+   `Audit/Overview` MDX page lists every component, its status, call-site count and a one-line "when to use".
    Approval is recorded by the owner (or by Claude on the owner's explicit word) in a committed
    `components/ui/APPROVED.md` table (name, date, notes) — that file is the source of truth Claude reads.
 2. **Location:** library code in `src/client/components/ui/{primitives,forms,layout,feedback,data-display}/`
    (existing `ui/` folders kept; new primitives go in `primitives/` and `forms/`), one folder per component with
    `Component.tsx` + `Component.stories.tsx`.
 3. **Token base:** slate-first, using existing `theme.light/dark` and `card-*`; no `gray-*` in library components.
-   Spacing/radius/type scale are documented on a `Library/Foundations` page extracted from the audit (most common
+   Spacing/radius/type scale are documented on a `Design System/Foundations` page extracted from the audit (most common
    values win; outliers listed for the owner to rule on).
 4. **Storybook fixes first:** import the app stylesheet + fonts in `preview.ts`, add a light/dark toolbar toggle
    (`class` strategy), wrap stories in the providers the components need (react-query, router) via decorators.
@@ -104,7 +104,7 @@ role list (call 5).
 7. **Audit evidence:** a grep-driven catalogue over all ~95 component files, shown as *static snippets of the real class
    strings* with `file:line` call sites and counts (not live renders, not screenshots). Live renders only where the
    original component is self-contained. Snippets can drift; the Overview page records the commit they were taken at.
-8. **Approval mechanics:** a component's file path + story `title` (`Library/Proposed/…` → `Library/Approved/…`) and its
+8. **Approval mechanics:** a component's file path + story `title` (`Proposed/…` → `Components/…`) and its
    `tags` change together; if they disagree with `APPROVED.md`, `APPROVED.md` wins. Proposed components are never
    imported by app code. Components built in step 4 stay `proposed` until review pass #2 approves them.
 9. **Existing components:** "re-presented" means story-only wrappers; no file moves, no import changes. Existing folders
