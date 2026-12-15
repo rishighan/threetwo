@@ -22,7 +22,7 @@ const SOURCE_CONFIGS: Record<MetadataSource, SourceConfig> = {
   comicvine: {
     displayName: "ComicVine",
     shortName: "CV",
-    iconClass: "icon-[simple-icons--gamespot]",
+    iconClass: "icon-[solar--library-bold-duotone]",
     emptyMessage: "ComicVine match results are an approximation. If you see no results or poor quality ones, you can override the search query parameters to get better matches.",
     accentColor: "text-red-500",
   },
