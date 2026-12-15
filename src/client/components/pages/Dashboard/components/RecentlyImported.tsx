@@ -85,7 +85,7 @@ export const RecentlyImported = (
                 <div>
                   <dd className="text-sm my-1 flex flex-row gap-1">
                     {/* Issue number */}
-                    <Badge icon="icon-[solar--hashtag-bold-duotone]">{inferredMetadata?.issue?.number}</Badge>
+                    <Badge icon="icon-[solar--ticket-bold-duotone]">{inferredMetadata?.issue?.number}</Badge>
                     {/* File extension */}
                     <Badge icon="icon-[solar--file-bold-duotone]">{rawFileDetails?.extension}</Badge>
                     {/* Uncompressed status  */}
