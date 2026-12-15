@@ -6,6 +6,8 @@ import { MemoryRouter } from "react-router-dom";
 import "../src/app.css";
 
 // Mirrors src/client/hooks/useDarkMode.tsx: toggles the `dark` class on <html>.
+// Docs pages are always light (Storybook's docs chrome has no dark theme, so dark-styled examples on a light page were
+// unreadable); the Theme toolbar toggle applies to the Canvas, and stories show dark-surface rows explicitly.
 const ThemeWrapper = ({
   theme,
   children,
@@ -55,7 +57,7 @@ const preview: Preview = {
           }),
       );
       return (
-        <ThemeWrapper theme={context.globals.theme ?? "light"}>
+        <ThemeWrapper theme={context.viewMode === "docs" ? "light" : (context.globals.theme ?? "light")}>
           <QueryClientProvider client={queryClient}>
             <MemoryRouter>
               <Story />
