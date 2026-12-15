@@ -42,6 +42,8 @@ export const PullList = (): ReactElement => {
       startDate: inputValue,
       pageSize: 15,
       currentPage: 1,
+      // Base covers only for now: paginate by issue, variants are classified upstream but not shown here yet.
+      groupVariants: true,
     },
   });
 

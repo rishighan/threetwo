@@ -1830,6 +1830,8 @@ export type WantedVolumeInput = {
 
 export type WeeklyPullListInput = {
   currentPage: Scalars['Int']['input'];
+  /** Paginate by issue: one primary cover per issue, its variants in 'variants'. Default false. */
+  groupVariants?: InputMaybe<Scalars['Boolean']['input']>;
   pageSize: Scalars['Int']['input'];
   startDate: Scalars['String']['input'];
 };
