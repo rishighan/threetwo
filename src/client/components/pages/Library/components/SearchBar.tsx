@@ -2,6 +2,7 @@ import React, { ReactElement } from "react";
 import PropTypes from "prop-types";
 import { Form, Field } from "react-final-form";
 import { Link } from "react-router-dom";
+import { Button } from "../../../ui/primitives";
 
 interface SearchBarProps {
   searchHandler: (values: Record<string, unknown>) => void;
@@ -33,12 +34,9 @@ export const SearchBar = (props: SearchBarProps): ReactElement => {
                     />
                   </div>
 
-                  <button
-                    className="sm:mt-0 rounded-r-lg border border-green-400 dark:border-green-200 bg-green-200 px-3 py-1 text-slate-500 hover:bg-transparent hover:text-green-600 focus:outline-none focus:ring active:text-indigo-500"
-                    type="submit"
-                  >
+                  <Button variant="primary" type="submit" className="rounded-l-none">
                     Search
-                  </button>
+                  </Button>
                 </div>
               );
             }}

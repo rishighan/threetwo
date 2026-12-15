@@ -1,5 +1,5 @@
 import React, { ReactElement, useState } from "react";
-import { Spinner } from "../../../ui/primitives";
+import { Button, Spinner } from "../../../ui/primitives";
 import { map } from "lodash";
 import Card from "../../../ui/data-display/Carda";
 import Header from "../../../ui/layout/Header";
@@ -155,13 +155,15 @@ export const PullList = (): ReactElement => {
                           {issue.publisher || 'Unknown Publisher'}
                         </span>
                         <div className="flex flex-row justify-end">
-                          <button
-                            className="flex space-x-1 mb-2 sm:mt-0 sm:flex-row sm:items-center rounded-lg border border-green-400 dark:border-green-200 bg-green-200 px-2 py-1 text-slate-500 hover:bg-transparent hover:text-green-600 focus:outline-none focus:ring active:text-indigo-500"
+                          <Button
+                            variant="primary"
+                            size="sm"
+                            icon="icon-[solar--add-square-bold-duotone]"
+                            className="mb-2"
                             onClick={() => addToLibrary({ sourceName: "locg", metadata: { locg: issue } })}
                           >
-                            <i className="icon-[solar--add-square-bold-duotone] w-5 h-5 mr-2"></i>{" "}
                             Want
-                          </button>
+                          </Button>
                         </div>
                       </div>
                     </Card>

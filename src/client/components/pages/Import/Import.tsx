@@ -21,6 +21,7 @@ import {
   SETTINGS_SERVICE_BASE_URI,
 } from "../../../constants/endpoints";
 import type { DirectoryStatus, DirectoryIssue } from "./import.types";
+import { Button } from "../../ui/primitives";
 
 /**
  * Import page component for managing comic library imports.
@@ -306,25 +307,22 @@ export const Import = (): ReactElement => {
           {/* Force Re-Import Button */}
           {canStartImport && (
             <div className="my-6 max-w-screen-lg">
-              <button
-                className="flex space-x-1 sm:mt-0 sm:flex-row sm:items-center rounded-lg border border-orange-400 dark:border-orange-200 bg-orange-200 px-5 py-3 text-slate-700 hover:bg-transparent hover:text-orange-600 focus:outline-none focus:ring active:text-orange-500 disabled:opacity-50 disabled:cursor-not-allowed"
+              <Button
+                variant="danger"
+                icon="icon-[solar--refresh-bold-duotone]"
                 onClick={handleForceReImport}
-                disabled={isForceReImporting || hasActiveSession || !hasAllDirectories}
+                loading={isForceReImporting}
+                disabled={hasActiveSession || !hasAllDirectories}
                 title={
                   !hasAllDirectories
                     ? "Cannot import: Required directories are missing"
                     : "Re-import all files to fix Elasticsearch indexing issues"
                 }
               >
-                <span className="font-medium">
-                  {isForceReImporting
-                    ? "Starting Re-Import..."
-                    : "Force Re-Import All Files"}
-                </span>
-                <span className="w-6 h-6">
-                  <i className="h-6 w-6 icon-[solar--refresh-bold-duotone]"></i>
-                </span>
-              </button>
+                {isForceReImporting
+                  ? "Starting Re-Import..."
+                  : "Force Re-Import All Files"}
+              </Button>
             </div>
           )}
 

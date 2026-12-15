@@ -1,5 +1,5 @@
 import React, { ReactElement, useState } from "react";
-import { Spinner } from "../../ui/primitives";
+import { Button, Spinner } from "../../ui/primitives";
 import { isNil, isEmpty, isUndefined } from "lodash";
 import { detectIssueTypes } from "../../../shared/utils/tradepaperback.utils";
 import { Form, Field } from "react-final-form";
@@ -253,12 +253,9 @@ export const Search = ({}: SearchPageProps): ReactElement => {
                     </Field>
                   </div>
 
-                  <button
-                    className="sm:mt-0 rounded-r-lg border border-green-400 dark:border-green-200 bg-green-200 px-3 py-1 text-slate-500 hover:bg-transparent hover:text-green-600 focus:outline-none focus:ring active:text-indigo-500"
-                    type="submit"
-                  >
+                  <Button variant="primary" type="submit" className="rounded-l-none">
                     Search
-                  </button>
+                  </Button>
                 </div>
                 {/* resource type selection: volume, issue etc. */}
                 <div className="flex flex-row gap-3 mt-4">

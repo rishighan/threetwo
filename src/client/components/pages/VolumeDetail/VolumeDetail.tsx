@@ -12,6 +12,7 @@ import {
   LIBRARY_SERVICE_BASE_URI,
 } from "../../../constants/endpoints";
 import axios from "axios";
+import { Button } from "../../ui/primitives";
 
 interface VolumeDetailsProps {
   [key: string]: unknown;
@@ -159,9 +160,9 @@ const VolumeDetails = (_props: VolumeDetailsProps): ReactElement => {
   const IssuesInVolume = () => (
     <>
       {!isUndefined(issuesForSeries) ? (
-        <div className="button" onClick={() => analyzeIssues(issuesForSeries?.data || [])}>
+        <Button onClick={() => analyzeIssues(issuesForSeries?.data || [])}>
           Analyze Library
-        </div>
+        </Button>
       ) : null}
       <>
         {isSuccess &&
@@ -257,9 +258,9 @@ const VolumeDetails = (_props: VolumeDetailsProps): ReactElement => {
       name: "Story Arcs",
       content: (
         <div key={3}>
-          <button onClick={() => getStoryArcs(comicObject?.data)}>
+          <Button onClick={() => getStoryArcs(comicObject?.data)}>
             Get story arcs
-          </button>
+          </Button>
           {status === "pending" && <>{status}</>}
           {!isEmpty(storyArcsData) && status === "success" && (
             <>

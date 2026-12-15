@@ -5,7 +5,7 @@
  * @module components/Import/RealTimeImportStats
  */
 
-import { Spinner } from "../../../ui/primitives";
+import { Button, Spinner } from "../../../ui/primitives";
 import { ReactElement, useState } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -157,14 +157,14 @@ export const RealTimeImportStats = (): ReactElement => {
       )}
 
       {hasNewFiles && !importSession.isActive && (
-        <button
+        <Button
+          variant="primary"
+          icon="icon-[solar--file-left-bold-duotone]"
           onClick={handleStartImport}
-          disabled={isStartingImport}
-          className="flex items-center gap-2 rounded-lg bg-green-500 hover:bg-green-600 disabled:bg-slate-400 px-6 py-3 text-white font-medium transition-colors disabled:cursor-not-allowed"
+          loading={isStartingImport}
         >
-          <i className="h-6 w-6 icon-[solar--file-left-bold-duotone]"></i>
-          <span>{isStartingImport ? "Starting Import..." : buttonText}</span>
-        </button>
+          {isStartingImport ? "Starting Import..." : buttonText}
+        </Button>
       )}
 
       {showProgressBar && (
