@@ -101,25 +101,13 @@ describe("GroupForm", () => {
     await waitFor(() => expect(onSave).toHaveBeenCalledWith({ "s.secret": null }));
   });
 
-  it("per-row reset sends null; only for db rows that are not read-only", async () => {
-    const { onSave } = setup();
-    expect(screen.queryByRole("button", { name: "Reset s.path" })).toBeNull();
-    expect(screen.queryByRole("button", { name: "Reset s.ro" })).toBeNull();
-    fireEvent.click(screen.getByRole("button", { name: "Reset s.text" }));
-    fireEvent.click(screen.getByRole("button", { name: "Save" }));
-    await waitFor(() => expect(onSave).toHaveBeenCalledWith({ "s.text": null }));
-  });
-
-  it("row Reset is a text button beside the label row, outside the badge group, only for db", () => {
+  it("rows have no per-row Reset buttons, even for db rows", () => {
     setup();
-    const btn = within(row("s.text")).getByRole("button", { name: "Reset s.text" });
-    expect(btn).toHaveTextContent("Reset to default");
-    expect(btn.querySelector("i")).toBeNull();
-    // db rows carry no badge; the button is not inside the label's wrapper (where badges go).
-    expect(row("s.text").querySelector("label")?.parentElement?.contains(btn)).toBe(false);
-    const badge = within(row("s.path")).getByTitle(/environment variable S_PATH/);
-    expect(row("s.path").querySelector("label")?.parentElement).toBe(badge.parentElement);
-    expect(within(row("s.url")).queryByRole("button", { name: /Reset/ })).toBeNull();
+    for (const el of Array.from(document.querySelectorAll("[data-setting-key]"))) {
+      expect(within(el as HTMLElement).queryByRole("button", { name: /^Reset / })).toBeNull();
+    }
+    expect(screen.queryByRole("button", { name: "Reset s.text" })).toBeNull();
+    expect(screen.getByRole("button", { name: "Reset group" })).toBeInTheDocument();
   });
 
   it("number input has no spinner and stays type=number", () => {
@@ -317,7 +305,8 @@ describe("GroupForm", () => {
       .mockResolvedValue(undefined);
     const onReload = jest.fn();
     setup({ onSave, onReload });
-    fireEvent.click(screen.getByRole("button", { name: "Reset s.num" }));
+    fireEvent.click(screen.getByRole("button", { name: "Reset group" }));
+    expect(screen.getAllByText("will reset on save").length).toBeGreaterThan(0);
     fireEvent.change(screen.getByLabelText("s.text"), { target: { value: "z" } });
     fireEvent.click(screen.getByRole("button", { name: "Save" }));
     await screen.findByText(/Settings changed elsewhere/);

@@ -201,7 +201,6 @@ export const GroupForm = ({ defs, values, onSave, onTest, onReload, badges }: Gr
               : undefined;
             const depOff = !!def.dependsOn && parent !== def.dependsOn.equals;
             const disabled = !!def.readOnly || depOff;
-            const canReset = !def.readOnly && view?.source === "db";
             const Comp = plainField(def) as React.ComponentType<any>;
             const errText = rowErrors[def.key] ?? listErrors[def.key];
             const pendingReset = resets.includes(def.key);
@@ -225,19 +224,6 @@ export const GroupForm = ({ defs, values, onSave, onTest, onReload, badges }: Gr
                       {def.readOnly && <span className={`${pill} ${neutralPill}`}>read-only</span>}
                       {badges?.[def.key] && <span className={`${pill} ${status.danger}`}>{badges[def.key]}</span>}
                     </>
-                  }
-                  action={
-                    canReset ? (
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        aria-label={`Reset ${def.label}`}
-                        title="Reset to default on save"
-                        onClick={() => setResets((r) => (r.includes(def.key) ? r : [...r, def.key]))}
-                      >
-                        Reset to default
-                      </Button>
-                    ) : undefined
                   }
                 >
                   {(wiring) =>
