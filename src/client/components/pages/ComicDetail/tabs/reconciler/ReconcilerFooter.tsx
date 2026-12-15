@@ -1,7 +1,6 @@
 import React, { ReactElement } from "react"
 import { CanonicalRecord } from "./useReconciler"
-import { Button } from "../../../../ui/primitives"
-import { Icon } from "../../../../ui/primitives";
+import { Button, Icon } from "../../../../ui/primitives";
 
 /**
  * Props for the ReconcilerFooter component.

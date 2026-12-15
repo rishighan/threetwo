@@ -4,8 +4,7 @@ import cvLogo from "../../../../../assets/img/cvlogo.svg"
 import locgLogo from "../../../../../assets/img/locglogo.svg"
 import gcdLogo from "../../../../../assets/img/gcd_logo.png"
 import metronLogo from "../../../../../assets/img/metron_logo.png"
-import { Pill } from "../../../../ui/primitives"
-import { Icon } from "../../../../ui/primitives";
+import { Pill, Icon, cx } from "../../../../ui/primitives";
 
 /**
  * Tailwind classes for source badge styling.
@@ -212,7 +211,7 @@ interface CheckIconProps {
  */
 export function CheckIcon({ className = "" }: CheckIconProps): ReactElement {
   return (
-    <Icon icon="icon-[solar--check-circle-bold-duotone]" size="sm" className="text-green-500 mt-0.5 block ${className}" />
+    <Icon icon="icon-[solar--check-circle-bold-duotone]" size="sm" className={cx("text-green-500 mt-0.5 block", className)} />
   )
 }
 

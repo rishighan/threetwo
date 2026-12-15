@@ -180,9 +180,9 @@ export const Library = (): ReactElement => {
         <Badge icon="icon-[solar--bookmark-square-minimalistic-bold-duotone]" className="w-fit max-w-full overflow-hidden">{ellipsize(value.data.series[0], 25)}</Badge>
         <div className="flex flex-row flex-wrap mt-1 sm:mt-2 gap-1 sm:gap-2">
           <Badge icon="icon-[solar--notebook-minimalistic-bold-duotone]">Pages: {value.data.pagecount[0]}</Badge>
-          <Badge icon="icon-[solar--ticket-bold-duotone]">
-            {!isNil(value.data.number) && parseInt(value.data.number[0], 10)}
-          </Badge>
+          {!isNil(value.data.number) && (
+            <Badge icon="icon-[solar--ticket-bold-duotone]">{parseInt(value.data.number[0], 10)}</Badge>
+          )}
         </div>
       </dl>
     );

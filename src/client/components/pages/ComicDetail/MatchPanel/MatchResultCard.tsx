@@ -187,9 +187,9 @@ export const MatchResultCard: React.FC<MatchResultCardProps> = ({
           
           {/* Core badges: issue number, cover date */}
           <span className="flex flex-row gap-2 mb-2 flex-wrap">
-            <Badge icon="icon-[solar--ticket-bold-duotone]">
-              {match.issue.number}
-            </Badge>
+            {match.issue.number != null && match.issue.number !== "" && (
+              <Badge icon="icon-[solar--ticket-bold-duotone]">{match.issue.number}</Badge>
+            )}
             
             {match.issue.coverDate && (
               <Badge icon="icon-[solar--calendar-mark-bold-duotone]">

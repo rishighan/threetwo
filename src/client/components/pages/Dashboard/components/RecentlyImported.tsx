@@ -85,9 +85,13 @@ export const RecentlyImported = (
                 <div>
                   <dd className="text-sm my-1 flex flex-row gap-1">
                     {/* Issue number */}
-                    <Badge icon="icon-[solar--ticket-bold-duotone]">{inferredMetadata?.issue?.number}</Badge>
+                    {inferredMetadata?.issue?.number != null && String(inferredMetadata.issue.number) !== "" && (
+                      <Badge icon="icon-[solar--ticket-bold-duotone]">{inferredMetadata.issue.number}</Badge>
+                    )}
                     {/* File extension */}
-                    <Badge icon="icon-[solar--file-bold-duotone]">{rawFileDetails?.extension}</Badge>
+                    {rawFileDetails?.extension != null && rawFileDetails.extension !== "" && (
+                      <Badge icon="icon-[solar--file-bold-duotone]">{rawFileDetails.extension}</Badge>
+                    )}
                     {/* Uncompressed status  */}
                     {rawFileDetails?.archive?.uncompressed ? (
                       <Badge icon="icon-[solar--bookmark-bold-duotone]" label="Uncompressed archive" />
@@ -100,7 +104,7 @@ export const RecentlyImported = (
                     {/* ComicInfo.xml presence */}
                     {!isNil(comicInfo) && !isEmpty(comicInfo) && (
                       <div className="mt-1">
-                        <Icon icon="icon-[solar--code-file-bold-duotone]" size="lg" className="text-slate-500 dark:text-white-300" />
+                        <Icon icon="icon-[solar--code-file-bold-duotone]" size="lg" label="ComicInfo.xml detected" className="text-slate-500 dark:text-slate-300" />
                       </div>
                     )}
                     {/* ComicVine metadata presence */}

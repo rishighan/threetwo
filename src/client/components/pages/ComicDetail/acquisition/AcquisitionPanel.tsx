@@ -228,7 +228,7 @@ export const AcquisitionPanel = (
       </div>
       {/* configured hub */}
       {!isEmpty(hubs?.data) && (
-        <Badge size="sm" tone="success" icon="icon-[solar--server-2-bold-duotone]">{hubs && hubs?.data[0].hub_url}</Badge>
+        <Badge size="sm" tone="success" icon="icon-[solar--server-2-bold-duotone]"><span className="break-all">{hubs && hubs?.data[0].hub_url}</span></Badge>
       )}
 
       {/* AirDC++ search instance details */}

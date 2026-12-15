@@ -3,9 +3,7 @@
  * Also holds the shared wiring (ids, aria-describedby/aria-invalid) and the setting-source badge.
  */
 import React, { ReactNode, useId } from "react";
-import { Badge } from "../primitives/Badge";
-import { cx } from "../primitives/cx";
-import { Icon } from "../primitives";
+import { Badge, Icon, cx } from "../primitives";
 
 /** Where a setting's current value comes from (settings registry: database, environment, or built-in default). */
 export type SettingSource = "db" | "env" | "default";
@@ -20,7 +18,7 @@ export const SourceBadge = ({ source, envKey }: { source: SettingSource; envKey?
     <span title={envKey ? `Value comes from the environment variable ${envKey}` : "Value set by an environment variable (overrides the database)"}>
       <Badge size="sm" tone="warning" icon="icon-[solar--key-bold-duotone]">
         <span className="sr-only">Source: </span>
-        {envKey ? <span className="font-hasklig">{envKey}</span> : "From environment"}
+        {envKey ? <span className="font-hasklig break-all">{envKey}</span> : "From environment"}
       </Badge>
     </span>
   );
