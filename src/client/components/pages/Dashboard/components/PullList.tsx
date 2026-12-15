@@ -1,7 +1,9 @@
 import React, { ReactElement, useState } from "react";
-import { Badge, Spinner, Icon } from "../../../ui/primitives";
+import { Badge, Button, Spinner, Icon, PublisherLogo } from "../../../ui/primitives";
 import { map } from "lodash";
+import Card from "../../../ui/data-display/Carda";
 import Header from "../../../ui/layout/Header";
+import ellipsize from "ellipsize";
 
 import axios from "axios";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -9,8 +11,7 @@ import useEmblaCarousel from "embla-carousel-react";
 import { LIBRARY_SERVICE_BASE_URI } from "../../../../constants/endpoints";
 import DatePickerDialog from "../../../ui/inputs/DatePicker";
 import { format } from "date-fns";
-import { useGetWeeklyPullListQuery } from "../../../../graphql/generated";
-import { PullListIssueCard, type PullListIssue } from "./PullListIssueCard";
+import { LocgMetadata, useGetWeeklyPullListQuery } from "../../../../graphql/generated";
 import type { PullListProps } from "../../../../types";
 
 export const PullList = (): ReactElement => {
@@ -125,20 +126,44 @@ export const PullList = (): ReactElement => {
         {isSuccess && !isLoading && (
           <div className="overflow-hidden" ref={emblaRef}>
             <div className="flex">
-              {map(pullList?.data.result, (issue: PullListIssue, idx: number) => (
-                <div
-                  key={idx}
-                  className="flex-[0_0_200px] min-w-0 sm:flex-[0_0_220px] md:flex-[0_0_240px] lg:flex-[0_0_260px] xl:flex-[0_0_280px] pr-[15px]"
-                >
-                  {/* The Want action applies to the issue (its base cover); variants are not wanted separately. */}
-                  <PullListIssueCard
-                    issue={issue}
-                    onWant={({ name, publisher, cover, url }) =>
-                      addToLibrary({ sourceName: "locg", metadata: { locg: { name, publisher, cover, url } } })
-                    }
-                  />
-                </div>
-              ))}
+              {map(pullList?.data.result, (issue: LocgMetadata, idx: number) => {
+                return (
+                  <div
+                    key={idx}
+                    className="flex-[0_0_200px] min-w-0 sm:flex-[0_0_220px] md:flex-[0_0_240px] lg:flex-[0_0_260px] xl:flex-[0_0_280px] pr-[15px]"
+                  >
+                    <Card
+                      orientation={"vertical-2"}
+                      imageUrl={issue.cover || undefined}
+                      hasDetails
+                      title={ellipsize(issue.name || 'Unknown', 25)}
+                    >
+                      <div className="px-1">
+                        <div className="mb-2">
+                          {issue.publisher && (
+                            <PublisherLogo
+                              name={issue.publisher}
+                              size="sm"
+                              colorClassName="text-slate-900 dark:text-white"
+                            />
+                          )}
+                        </div>
+                        <div className="flex flex-row justify-end">
+                          <Button
+                            variant="primary"
+                            size="sm"
+                            icon="icon-[solar--add-square-bold-duotone]"
+                            className="mb-2"
+                            onClick={() => addToLibrary({ sourceName: "locg", metadata: { locg: issue } })}
+                          >
+                            Want
+                          </Button>
+                        </div>
+                      </div>
+                    </Card>
+                  </div>
+                );
+              })}
             </div>
           </div>
         )}
