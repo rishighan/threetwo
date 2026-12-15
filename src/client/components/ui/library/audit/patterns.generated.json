@@ -1,12 +1,10 @@
 {
  "snapshot": {
-  "commit": "4e766b7",
+  "commit": "c9440e8",
   "dirtyWorkingTree": false,
-  "filesScanned": 142,
+  "filesScanned": 140,
   "files": [
    "src/client/components/App.tsx",
-   "src/client/components/ComicDetail/Tabs/ReconcilerDrawer.tsx",
-   "src/client/components/features/GlobalSearchBar/SearchBar.tsx",
    "src/client/components/pages/ComicDetail/acquisition/AcquisitionPanel.tsx",
    "src/client/components/pages/ComicDetail/acquisition/AirDCPPBundles.tsx",
    "src/client/components/pages/ComicDetail/acquisition/DownloadProgressTick.tsx",
@@ -147,15 +145,15 @@
    "src/client/types/search.types.ts",
    "src/client/types/shared.types.ts"
   ],
-  "totalSites": 1389,
-  "classNameSites": 1144,
-  "constantSites": 245
+  "totalSites": 1310,
+  "classNameSites": 1081,
+  "constantSites": 229
  },
  "roles": {
   "button": {
    "role": "button",
-   "total": 8,
-   "distinct": 8,
+   "total": 7,
+   "distinct": 7,
    "variants": [
     {
      "display": "cx( \"inline-flex items-center justify-center rounded-md p-1.5 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 disabled:opacity-50 dark:hover:bg-slate-800 dark:hover:text-slate-300\", className, )",
@@ -305,59 +303,14 @@
      "refs": [
       "src/client/components/pages/ComicDetail/MatchPanel/MatchSearchForm.tsx:38"
      ]
-    },
-    {
-     "display": "px-3 py-1 rounded-md text-xs font-medium transition-colors capitalize ${…}",
-     "specimen": "px-3 py-1 rounded-md text-xs font-medium transition-colors capitalize bg-white dark:bg-slate-700 text-slate-800 dark:text-slate-100 shadow-sm",
-     "count": 1,
-     "dynamic": true,
-     "contexts": [
-      "className"
-     ],
-     "tags": [
-      "button"
-     ],
-     "names": [],
-     "rules": [
-      "button element"
-     ],
-     "via": [],
-     "dead": [],
-     "refs": [
-      "src/client/components/ComicDetail/Tabs/ReconcilerDrawer.tsx:632"
-     ]
     }
    ]
   },
   "field": {
    "role": "field",
-   "total": 30,
-   "distinct": 21,
+   "total": 26,
+   "distinct": 19,
    "variants": [
-    {
-     "display": "w-3 h-3 rounded accent-slate-600 flex-none",
-     "specimen": "w-3 h-3 rounded accent-slate-600 flex-none",
-     "count": 4,
-     "dynamic": false,
-     "contexts": [
-      "className"
-     ],
-     "tags": [
-      "input"
-     ],
-     "names": [],
-     "rules": [
-      "form element"
-     ],
-     "via": [],
-     "dead": [],
-     "refs": [
-      "src/client/components/ComicDetail/Tabs/ReconcilerDrawer.tsx:839",
-      "src/client/components/ComicDetail/Tabs/ReconcilerDrawer.tsx:883",
-      "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerFieldRows.tsx:251",
-      "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerFieldRows.tsx:339"
-     ]
-    },
     {
      "display": "block cursor-pointer select-none rounded-xl p-2 text-center peer-checked:bg-blue-500 peer-checked:font-semibold peer-checked:text-white",
      "specimen": "block cursor-pointer select-none rounded-xl p-2 text-center peer-checked:bg-blue-500 peer-checked:font-semibold peer-checked:text-white",
@@ -491,6 +444,28 @@
      ]
     },
     {
+     "display": "w-3 h-3 rounded accent-slate-600 flex-none",
+     "specimen": "w-3 h-3 rounded accent-slate-600 flex-none",
+     "count": 2,
+     "dynamic": false,
+     "contexts": [
+      "className"
+     ],
+     "tags": [
+      "input"
+     ],
+     "names": [],
+     "rules": [
+      "form element"
+     ],
+     "via": [],
+     "dead": [],
+     "refs": [
+      "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerFieldRows.tsx:251",
+      "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerFieldRows.tsx:339"
+     ]
+    },
+    {
      "display": "block text-sm font-medium ${…}",
      "specimen": "block text-sm font-medium",
      "count": 1,
@@ -556,7 +531,7 @@
      ]
     },
     {
-     "display": "cx(control, rest[\"aria-invalid\"] ? bad : ok, className)",
+     "display": "cx(control, rest[\"aria-invalid\"] ? bad : ok, rest.type === \"number\" && noSpinner, className)",
      "specimen": "",
      "count": 1,
      "dynamic": true,
@@ -572,10 +547,11 @@
      ],
      "via": [],
      "dead": [
-      "aria-invalid"
+      "aria-invalid",
+      "number"
      ],
      "refs": [
-      "src/client/components/ui/forms/Input.tsx:9"
+      "src/client/components/ui/forms/Input.tsx:14"
      ]
     },
     {
@@ -602,69 +578,6 @@
      ]
     },
     {
-     "display": "inline-flex items-center gap-1.5 px-2 py-1 rounded-md border cursor-pointer transition-all text-sm select-none ${…}",
-     "specimen": "inline-flex items-center gap-1.5 px-2 py-1 rounded-md border cursor-pointer transition-all text-sm select-none border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-800",
-     "count": 1,
-     "dynamic": true,
-     "contexts": [
-      "className"
-     ],
-     "tags": [
-      "label"
-     ],
-     "names": [],
-     "rules": [
-      "form element"
-     ],
-     "via": [],
-     "dead": [],
-     "refs": [
-      "src/client/components/ComicDetail/Tabs/ReconcilerDrawer.tsx:823"
-     ]
-    },
-    {
-     "display": "inline-flex items-center gap-2 px-2 py-1.5 rounded-md border cursor-pointer transition-all text-sm select-none ${…}",
-     "specimen": "inline-flex items-center gap-2 px-2 py-1.5 rounded-md border cursor-pointer transition-all text-sm select-none border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-800",
-     "count": 1,
-     "dynamic": true,
-     "contexts": [
-      "className"
-     ],
-     "tags": [
-      "label"
-     ],
-     "names": [],
-     "rules": [
-      "form element"
-     ],
-     "via": [],
-     "dead": [],
-     "refs": [
-      "src/client/components/ComicDetail/Tabs/ReconcilerDrawer.tsx:867"
-     ]
-    },
-    {
-     "display": "mt-2",
-     "specimen": "mt-2",
-     "count": 1,
-     "dynamic": false,
-     "contexts": [
-      "className"
-     ],
-     "tags": [
-      "Input"
-     ],
-     "names": [],
-     "rules": [
-      "form element"
-     ],
-     "via": [],
-     "dead": [],
-     "refs": [
-      "src/client/components/features/GlobalSearchBar/SearchBar.tsx:34"
-     ]
-    },
-    {
      "display": "pl-9",
      "specimen": "pl-9",
      "count": 1,
@@ -682,7 +595,7 @@
      "via": [],
      "dead": [],
      "refs": [
-      "src/client/components/pages/Settings/Settings.tsx:185"
+      "src/client/components/pages/Settings/Settings.tsx:196"
      ]
     },
     {
@@ -745,7 +658,7 @@
      "via": [],
      "dead": [],
      "refs": [
-      "src/client/components/pages/Settings/Settings.tsx:189"
+      "src/client/components/pages/Settings/Settings.tsx:200"
      ]
     },
     {
@@ -766,7 +679,7 @@
      "via": [],
      "dead": [],
      "refs": [
-      "src/client/components/ui/forms/Field.tsx:83"
+      "src/client/components/ui/forms/Field.tsx:79"
      ]
     },
     {
@@ -789,13 +702,34 @@
      "refs": [
       "src/client/components/pages/ComicDetail/components/EditMetadataPanel.tsx:87"
      ]
+    },
+    {
+     "display": "w-40",
+     "specimen": "w-40",
+     "count": 1,
+     "dynamic": false,
+     "contexts": [
+      "className"
+     ],
+     "tags": [
+      "Input"
+     ],
+     "names": [],
+     "rules": [
+      "form element"
+     ],
+     "via": [],
+     "dead": [],
+     "refs": [
+      "src/client/components/pages/Settings/fields/NumberField.tsx:10"
+     ]
     }
    ]
   },
   "badge": {
    "role": "badge",
-   "total": 72,
-   "distinct": 36,
+   "total": 60,
+   "distinct": 35,
    "variants": [
     {
      "display": "inline-flex items-center bg-slate-50 text-slate-800 text-xs font-medium px-2 rounded-md dark:text-slate-900 dark:bg-slate-400",
@@ -853,55 +787,6 @@
      ]
     },
     {
-     "display": "${…} ${…}",
-     "specimen": "inline-flex items-center rounded-md px-1.5 py-0.5 text-xs font-medium",
-     "count": 4,
-     "dynamic": true,
-     "contexts": [
-      "className"
-     ],
-     "tags": [
-      "span"
-     ],
-     "names": [],
-     "rules": [
-      "small text + rounded + padding"
-     ],
-     "via": [],
-     "dead": [],
-     "refs": [
-      "src/client/components/pages/Settings/GroupForm.tsx:200",
-      "src/client/components/pages/Settings/GroupForm.tsx:201",
-      "src/client/components/pages/Settings/GroupForm.tsx:202",
-      "src/client/components/pages/Settings/GroupForm.tsx:203"
-     ]
-    },
-    {
-     "display": "bg-slate-100 text-slate-700 dark:bg-slate-700/60 dark:text-slate-300",
-     "specimen": "bg-slate-100 text-slate-700 dark:bg-slate-700/60 dark:text-slate-300",
-     "count": 4,
-     "dynamic": false,
-     "contexts": [
-      "constant"
-     ],
-     "tags": [],
-     "names": [
-      "comicInfo",
-      "inferredMetadata"
-     ],
-     "rules": [
-      "colour map (-100 bg + -700/800 text)"
-     ],
-     "via": [],
-     "dead": [],
-     "refs": [
-      "src/client/components/ComicDetail/Tabs/ReconcilerDrawer.tsx:370",
-      "src/client/components/ComicDetail/Tabs/ReconcilerDrawer.tsx:372",
-      "src/client/components/pages/ComicDetail/tabs/reconciler/reconciler.utils.tsx:17",
-      "src/client/components/pages/ComicDetail/tabs/reconciler/reconciler.utils.tsx:18"
-     ]
-    },
-    {
      "display": "inline-flex items-center bg-slate-50 text-slate-800 text-xs font-medium px-2.5 py-0.5 rounded-md dark:text-slate-900 dark:bg-slate-400",
      "specimen": "inline-flex items-center bg-slate-50 text-slate-800 text-xs font-medium px-2.5 py-0.5 rounded-md dark:text-slate-900 dark:bg-slate-400",
      "count": 4,
@@ -926,9 +811,55 @@
      ]
     },
     {
+     "display": "${…} ${…}",
+     "specimen": "inline-flex items-center rounded-md px-1.5 py-0.5 text-xs font-medium",
+     "count": 3,
+     "dynamic": true,
+     "contexts": [
+      "className"
+     ],
+     "tags": [
+      "span"
+     ],
+     "names": [],
+     "rules": [
+      "small text + rounded + padding"
+     ],
+     "via": [],
+     "dead": [],
+     "refs": [
+      "src/client/components/pages/Settings/GroupForm.tsx:237",
+      "src/client/components/pages/Settings/GroupForm.tsx:238",
+      "src/client/components/pages/Settings/GroupForm.tsx:239"
+     ]
+    },
+    {
+     "display": "bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300",
+     "specimen": "bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300",
+     "count": 2,
+     "dynamic": false,
+     "contexts": [
+      "constant"
+     ],
+     "tags": [],
+     "names": [
+      "envClass",
+      "warning"
+     ],
+     "rules": [
+      "colour map (-100 bg + -700/800 text)"
+     ],
+     "via": [],
+     "dead": [],
+     "refs": [
+      "src/client/components/ui/forms/Field.tsx:11",
+      "src/client/components/ui/foundations.ts:31"
+     ]
+    },
+    {
      "display": "bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300",
      "specimen": "bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300",
-     "count": 3,
+     "count": 2,
      "dynamic": false,
      "contexts": [
       "constant"
@@ -944,14 +875,13 @@
      "via": [],
      "dead": [],
      "refs": [
-      "src/client/components/ComicDetail/Tabs/ReconcilerDrawer.tsx:364",
       "src/client/components/pages/ComicDetail/tabs/reconciler/reconciler.utils.tsx:13",
       "src/client/components/ui/foundations.ts:32"
      ]
     },
     {
-     "display": "bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300",
-     "specimen": "bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300",
+     "display": "bg-slate-100 text-slate-700 dark:bg-slate-700/60 dark:text-slate-300",
+     "specimen": "bg-slate-100 text-slate-700 dark:bg-slate-700/60 dark:text-slate-300",
      "count": 2,
      "dynamic": false,
      "contexts": [
@@ -959,8 +889,8 @@
      ],
      "tags": [],
      "names": [
-      "className",
-      "warning"
+      "comicInfo",
+      "inferredMetadata"
      ],
      "rules": [
       "colour map (-100 bg + -700/800 text)"
@@ -968,97 +898,8 @@
      "via": [],
      "dead": [],
      "refs": [
-      "src/client/components/ui/forms/Field.tsx:20",
-      "src/client/components/ui/foundations.ts:31"
-     ]
-    },
-    {
-     "display": "bg-orange-100 text-orange-800 dark:bg-orange-900/40 dark:text-orange-300",
-     "specimen": "bg-orange-100 text-orange-800 dark:bg-orange-900/40 dark:text-orange-300",
-     "count": 2,
-     "dynamic": false,
-     "contexts": [
-      "constant"
-     ],
-     "tags": [],
-     "names": [
-      "gcd"
-     ],
-     "rules": [
-      "colour map (-100 bg + -700/800 text)"
-     ],
-     "via": [],
-     "dead": [],
-     "refs": [
-      "src/client/components/ComicDetail/Tabs/ReconcilerDrawer.tsx:367",
-      "src/client/components/pages/ComicDetail/tabs/reconciler/reconciler.utils.tsx:15"
-     ]
-    },
-    {
-     "display": "bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-300",
-     "specimen": "bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-300",
-     "count": 2,
-     "dynamic": false,
-     "contexts": [
-      "constant"
-     ],
-     "tags": [],
-     "names": [
-      "metron"
-     ],
-     "rules": [
-      "colour map (-100 bg + -700/800 text)"
-     ],
-     "via": [],
-     "dead": [],
-     "refs": [
-      "src/client/components/ComicDetail/Tabs/ReconcilerDrawer.tsx:366",
-      "src/client/components/pages/ComicDetail/tabs/reconciler/reconciler.utils.tsx:14"
-     ]
-    },
-    {
-     "display": "bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-200",
-     "specimen": "bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-200",
-     "count": 2,
-     "dynamic": false,
-     "contexts": [
-      "constant"
-     ],
-     "tags": [],
-     "names": [
-      "className",
-      "neutralPill"
-     ],
-     "rules": [
-      "colour map (-100 bg + -700/800 text)"
-     ],
-     "via": [],
-     "dead": [],
-     "refs": [
-      "src/client/components/pages/Settings/GroupForm.tsx:23",
-      "src/client/components/ui/forms/Field.tsx:15"
-     ]
-    },
-    {
-     "display": "bg-teal-100 text-teal-800 dark:bg-teal-900/40 dark:text-teal-300",
-     "specimen": "bg-teal-100 text-teal-800 dark:bg-teal-900/40 dark:text-teal-300",
-     "count": 2,
-     "dynamic": false,
-     "contexts": [
-      "constant"
-     ],
-     "tags": [],
-     "names": [
-      "locg"
-     ],
-     "rules": [
-      "colour map (-100 bg + -700/800 text)"
-     ],
-     "via": [],
-     "dead": [],
-     "refs": [
-      "src/client/components/ComicDetail/Tabs/ReconcilerDrawer.tsx:368",
-      "src/client/components/pages/ComicDetail/tabs/reconciler/reconciler.utils.tsx:16"
+      "src/client/components/pages/ComicDetail/tabs/reconciler/reconciler.utils.tsx:17",
+      "src/client/components/pages/ComicDetail/tabs/reconciler/reconciler.utils.tsx:18"
      ]
     },
     {
@@ -1106,28 +947,6 @@
      ]
     },
     {
-     "display": "inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300",
-     "specimen": "inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300",
-     "count": 2,
-     "dynamic": false,
-     "contexts": [
-      "className"
-     ],
-     "tags": [
-      "span"
-     ],
-     "names": [],
-     "rules": [
-      "small text + rounded + padding"
-     ],
-     "via": [],
-     "dead": [],
-     "refs": [
-      "src/client/components/ComicDetail/Tabs/ReconcilerDrawer.tsx:618",
-      "src/client/components/pages/ComicDetail/tabs/reconciler/reconciler.utils.tsx:232"
-     ]
-    },
-    {
      "display": "inline-flex items-center w-fit bg-slate-50 text-slate-800 text-xs px-2 rounded-md dark:text-slate-900 dark:bg-slate-400 whitespace-nowrap",
      "specimen": "inline-flex items-center w-fit bg-slate-50 text-slate-800 text-xs px-2 rounded-md dark:text-slate-900 dark:bg-slate-400 whitespace-nowrap",
      "count": 2,
@@ -1172,50 +991,6 @@
      ]
     },
     {
-     "display": "ml-auto text-xs px-1.5 py-0.5 rounded font-medium flex-none ${…}",
-     "specimen": "ml-auto text-xs px-1.5 py-0.5 rounded font-medium flex-none",
-     "count": 2,
-     "dynamic": true,
-     "contexts": [
-      "className"
-     ],
-     "tags": [
-      "span"
-     ],
-     "names": [],
-     "rules": [
-      "small text + rounded + padding"
-     ],
-     "via": [],
-     "dead": [],
-     "refs": [
-      "src/client/components/ComicDetail/Tabs/ReconcilerDrawer.tsx:895",
-      "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerFieldRows.tsx:347"
-     ]
-    },
-    {
-     "display": "text-xs px-1.5 py-0.5 rounded font-medium ${…}",
-     "specimen": "text-xs px-1.5 py-0.5 rounded font-medium",
-     "count": 2,
-     "dynamic": true,
-     "contexts": [
-      "className"
-     ],
-     "tags": [
-      "span"
-     ],
-     "names": [],
-     "rules": [
-      "small text + rounded + padding"
-     ],
-     "via": [],
-     "dead": [],
-     "refs": [
-      "src/client/components/ComicDetail/Tabs/ReconcilerDrawer.tsx:845",
-      "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerFieldRows.tsx:254"
-     ]
-    },
-    {
      "display": "bg-green-100 text-green-800 dark:bg-green-900/40 dark:text-green-300",
      "specimen": "bg-green-100 text-green-800 dark:bg-green-900/40 dark:text-green-300",
      "count": 1,
@@ -1234,6 +1009,48 @@
      "dead": [],
      "refs": [
       "src/client/components/ui/foundations.ts:33"
+     ]
+    },
+    {
+     "display": "bg-orange-100 text-orange-800 dark:bg-orange-900/40 dark:text-orange-300",
+     "specimen": "bg-orange-100 text-orange-800 dark:bg-orange-900/40 dark:text-orange-300",
+     "count": 1,
+     "dynamic": false,
+     "contexts": [
+      "constant"
+     ],
+     "tags": [],
+     "names": [
+      "gcd"
+     ],
+     "rules": [
+      "colour map (-100 bg + -700/800 text)"
+     ],
+     "via": [],
+     "dead": [],
+     "refs": [
+      "src/client/components/pages/ComicDetail/tabs/reconciler/reconciler.utils.tsx:15"
+     ]
+    },
+    {
+     "display": "bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-300",
+     "specimen": "bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-300",
+     "count": 1,
+     "dynamic": false,
+     "contexts": [
+      "constant"
+     ],
+     "tags": [],
+     "names": [
+      "metron"
+     ],
+     "rules": [
+      "colour map (-100 bg + -700/800 text)"
+     ],
+     "via": [],
+     "dead": [],
+     "refs": [
+      "src/client/components/pages/ComicDetail/tabs/reconciler/reconciler.utils.tsx:14"
      ]
     },
     {
@@ -1258,7 +1075,49 @@
      ]
     },
     {
-     "display": "cx(\"inline-flex items-center rounded-md px-1.5 py-0.5 text-[0.65rem] font-semibold uppercase tracking-wide\", s.className)",
+     "display": "bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-200",
+     "specimen": "bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-200",
+     "count": 1,
+     "dynamic": false,
+     "contexts": [
+      "constant"
+     ],
+     "tags": [],
+     "names": [
+      "neutralPill"
+     ],
+     "rules": [
+      "colour map (-100 bg + -700/800 text)"
+     ],
+     "via": [],
+     "dead": [],
+     "refs": [
+      "src/client/components/pages/Settings/GroupForm.tsx:23"
+     ]
+    },
+    {
+     "display": "bg-teal-100 text-teal-800 dark:bg-teal-900/40 dark:text-teal-300",
+     "specimen": "bg-teal-100 text-teal-800 dark:bg-teal-900/40 dark:text-teal-300",
+     "count": 1,
+     "dynamic": false,
+     "contexts": [
+      "constant"
+     ],
+     "tags": [],
+     "names": [
+      "locg"
+     ],
+     "rules": [
+      "colour map (-100 bg + -700/800 text)"
+     ],
+     "via": [],
+     "dead": [],
+     "refs": [
+      "src/client/components/pages/ComicDetail/tabs/reconciler/reconciler.utils.tsx:16"
+     ]
+    },
+    {
+     "display": "cx(\"inline-flex items-center rounded-md px-1.5 py-0.5 text-xs font-medium\", envKey && \"font-hasklig\", envClass)",
      "specimen": "",
      "count": 1,
      "dynamic": true,
@@ -1275,7 +1134,7 @@
      "via": [],
      "dead": [],
      "refs": [
-      "src/client/components/ui/forms/Field.tsx:32"
+      "src/client/components/ui/forms/Field.tsx:22"
      ]
     },
     {
@@ -1447,6 +1306,27 @@
      ]
     },
     {
+     "display": "inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300",
+     "specimen": "inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300",
+     "count": 1,
+     "dynamic": false,
+     "contexts": [
+      "className"
+     ],
+     "tags": [
+      "span"
+     ],
+     "names": [],
+     "rules": [
+      "small text + rounded + padding"
+     ],
+     "via": [],
+     "dead": [],
+     "refs": [
+      "src/client/components/pages/ComicDetail/tabs/reconciler/reconciler.utils.tsx:232"
+     ]
+    },
+    {
      "display": "inline-flex items-center rounded-md bg-red-100 px-2 py-1 text-xs font-semibold text-red-700 ring-1 ring-inset ring-red-600/20",
      "specimen": "inline-flex items-center rounded-md bg-red-100 px-2 py-1 text-xs font-semibold text-red-700 ring-1 ring-inset ring-red-600/20",
      "count": 1,
@@ -1573,8 +1453,8 @@
      ]
     },
     {
-     "display": "text-xs font-semibold px-2 py-0.5 rounded w-fit ${…}",
-     "specimen": "text-xs font-semibold px-2 py-0.5 rounded w-fit",
+     "display": "ml-auto text-xs px-1.5 py-0.5 rounded font-medium flex-none ${…}",
+     "specimen": "ml-auto text-xs px-1.5 py-0.5 rounded font-medium flex-none",
      "count": 1,
      "dynamic": true,
      "contexts": [
@@ -1590,15 +1470,36 @@
      "via": [],
      "dead": [],
      "refs": [
-      "src/client/components/ComicDetail/Tabs/ReconcilerDrawer.tsx:671"
+      "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerFieldRows.tsx:347"
+     ]
+    },
+    {
+     "display": "text-xs px-1.5 py-0.5 rounded font-medium ${…}",
+     "specimen": "text-xs px-1.5 py-0.5 rounded font-medium",
+     "count": 1,
+     "dynamic": true,
+     "contexts": [
+      "className"
+     ],
+     "tags": [
+      "span"
+     ],
+     "names": [],
+     "rules": [
+      "small text + rounded + padding"
+     ],
+     "via": [],
+     "dead": [],
+     "refs": [
+      "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerFieldRows.tsx:254"
      ]
     }
    ]
   },
   "panel": {
    "role": "panel",
-   "total": 67,
-   "distinct": 51,
+   "total": 64,
+   "distinct": 50,
    "variants": [
     {
      "display": "bg-card-missing",
@@ -1876,50 +1777,6 @@
      "refs": [
       "src/client/components/pages/Settings/AirDCPPSettings/AirDCPPHubsForm.tsx:164",
       "src/client/components/pages/Settings/ReconciliationPanel.tsx:240"
-     ]
-    },
-    {
-     "display": "flex-none border-t border-slate-200 dark:border-slate-700 px-4 py-3 flex items-center justify-between bg-theme-light-accent dark:bg-theme-dark-accent",
-     "specimen": "flex-none border-t border-slate-200 dark:border-slate-700 px-4 py-3 flex items-center justify-between bg-theme-light-accent dark:bg-theme-dark-accent",
-     "count": 2,
-     "dynamic": false,
-     "contexts": [
-      "className"
-     ],
-     "tags": [
-      "div"
-     ],
-     "names": [],
-     "rules": [
-      "rounded/bordered surface + padding"
-     ],
-     "via": [],
-     "dead": [],
-     "refs": [
-      "src/client/components/ComicDetail/Tabs/ReconcilerDrawer.tsx:939",
-      "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerFooter.tsx:49"
-     ]
-    },
-    {
-     "display": "sticky top-0 z-10 px-4 py-2 bg-slate-50 dark:bg-slate-800/90 backdrop-blur-sm border-b border-slate-200 dark:border-slate-700",
-     "specimen": "sticky top-0 z-10 px-4 py-2 bg-slate-50 dark:bg-slate-800/90 backdrop-blur-sm border-b border-slate-200 dark:border-slate-700",
-     "count": 2,
-     "dynamic": false,
-     "contexts": [
-      "className"
-     ],
-     "tags": [
-      "div"
-     ],
-     "names": [],
-     "rules": [
-      "rounded/bordered surface + padding"
-     ],
-     "via": [],
-     "dead": [],
-     "refs": [
-      "src/client/components/ComicDetail/Tabs/ReconcilerDrawer.tsx:695",
-      "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerBody.tsx:143"
      ]
     },
     {
@@ -2216,7 +2073,7 @@
      "via": [],
      "dead": [],
      "refs": [
-      "src/client/components/pages/Settings/Settings.tsx:119"
+      "src/client/components/pages/Settings/Settings.tsx:124"
      ]
     },
     {
@@ -2325,27 +2182,6 @@
      ]
     },
     {
-     "display": "flex items-center bg-slate-100 dark:bg-slate-800 rounded-lg p-0.5 gap-0.5",
-     "specimen": "flex items-center bg-slate-100 dark:bg-slate-800 rounded-lg p-0.5 gap-0.5",
-     "count": 1,
-     "dynamic": false,
-     "contexts": [
-      "className"
-     ],
-     "tags": [
-      "div"
-     ],
-     "names": [],
-     "rules": [
-      "rounded/bordered surface + padding"
-     ],
-     "via": [],
-     "dead": [],
-     "refs": [
-      "src/client/components/ComicDetail/Tabs/ReconcilerDrawer.tsx:626"
-     ]
-    },
-    {
      "display": "flex min-h-[38px] flex-1 items-center gap-2 rounded-lg border px-3 py-2 text-sm ${…} ${…} ${…}",
      "specimen": "flex min-h-[38px] flex-1 items-center gap-2 rounded-lg border px-3 py-2 text-sm text-red-700 dark:text-red-300",
      "count": 1,
@@ -2364,6 +2200,27 @@
      "dead": [],
      "refs": [
       "src/client/components/pages/Settings/fields/SecretField.tsx:55"
+     ]
+    },
+    {
+     "display": "flex-none border-t border-slate-200 dark:border-slate-700 px-4 py-3 flex items-center justify-between bg-theme-light-accent dark:bg-theme-dark-accent",
+     "specimen": "flex-none border-t border-slate-200 dark:border-slate-700 px-4 py-3 flex items-center justify-between bg-theme-light-accent dark:bg-theme-dark-accent",
+     "count": 1,
+     "dynamic": false,
+     "contexts": [
+      "className"
+     ],
+     "tags": [
+      "div"
+     ],
+     "names": [],
+     "rules": [
+      "rounded/bordered surface + padding"
+     ],
+     "via": [],
+     "dead": [],
+     "refs": [
+      "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerFooter.tsx:49"
      ]
     },
     {
@@ -2552,7 +2409,7 @@
      "via": [],
      "dead": [],
      "refs": [
-      "src/client/components/pages/Settings/GroupForm.tsx:291"
+      "src/client/components/pages/Settings/GroupForm.tsx:314"
      ]
     },
     {
@@ -2657,7 +2514,28 @@
      "via": [],
      "dead": [],
      "refs": [
-      "src/client/components/pages/Settings/Settings.tsx:172"
+      "src/client/components/pages/Settings/Settings.tsx:183"
+     ]
+    },
+    {
+     "display": "sticky top-0 z-10 px-4 py-2 bg-slate-50 dark:bg-slate-800/90 backdrop-blur-sm border-b border-slate-200 dark:border-slate-700",
+     "specimen": "sticky top-0 z-10 px-4 py-2 bg-slate-50 dark:bg-slate-800/90 backdrop-blur-sm border-b border-slate-200 dark:border-slate-700",
+     "count": 1,
+     "dynamic": false,
+     "contexts": [
+      "className"
+     ],
+     "tags": [
+      "div"
+     ],
+     "names": [],
+     "rules": [
+      "rounded/bordered surface + padding"
+     ],
+     "via": [],
+     "dead": [],
+     "refs": [
+      "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerBody.tsx:143"
      ]
     },
     {
@@ -2802,8 +2680,8 @@
   },
   "section-heading": {
    "role": "section-heading",
-   "total": 12,
-   "distinct": 8,
+   "total": 10,
+   "distinct": 6,
    "variants": [
     {
      "display": "name mb-1",
@@ -2917,48 +2795,6 @@
      ]
     },
     {
-     "display": "text-xs font-medium text-slate-400 dark:text-slate-500 uppercase tracking-wider flex items-end pb-0.5",
-     "specimen": "text-xs font-medium text-slate-400 dark:text-slate-500 uppercase tracking-wider flex items-end pb-0.5",
-     "count": 1,
-     "dynamic": false,
-     "contexts": [
-      "className"
-     ],
-     "tags": [
-      "div"
-     ],
-     "names": [],
-     "rules": [
-      "uppercase eyebrow"
-     ],
-     "via": [],
-     "dead": [],
-     "refs": [
-      "src/client/components/ComicDetail/Tabs/ReconcilerDrawer.tsx:665"
-     ]
-    },
-    {
-     "display": "text-xs font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-widest",
-     "specimen": "text-xs font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-widest",
-     "count": 1,
-     "dynamic": false,
-     "contexts": [
-      "className"
-     ],
-     "tags": [
-      "span"
-     ],
-     "names": [],
-     "rules": [
-      "uppercase eyebrow"
-     ],
-     "via": [],
-     "dead": [],
-     "refs": [
-      "src/client/components/ComicDetail/Tabs/ReconcilerDrawer.tsx:696"
-     ]
-    },
-    {
      "display": "text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400",
      "specimen": "text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400",
      "count": 1,
@@ -2983,7 +2819,7 @@
   },
   "alert": {
    "role": "alert",
-   "total": 79,
+   "total": 78,
    "distinct": 51,
    "variants": [
     {
@@ -3011,7 +2847,7 @@
       "src/client/components/pages/Settings/ReconciliationPanel.tsx:226",
       "src/client/components/pages/Settings/ReconciliationPanel.tsx:231",
       "src/client/components/pages/Settings/ReconciliationPanel.tsx:236",
-      "src/client/components/pages/Settings/Settings.tsx:142"
+      "src/client/components/pages/Settings/Settings.tsx:150"
      ]
     },
     {
@@ -3105,28 +2941,6 @@
      "refs": [
       "src/client/components/ui/feedback/AlertBanner.tsx:45",
       "src/client/components/ui/feedback/AlertCard.tsx:21"
-     ]
-    },
-    {
-     "display": "border-b border-slate-100 dark:border-slate-800/60 transition-colors ${…}",
-     "specimen": "border-b border-slate-100 dark:border-slate-800/60 transition-colors bg-amber-50/50 dark:bg-amber-950/20",
-     "count": 2,
-     "dynamic": true,
-     "contexts": [
-      "className"
-     ],
-     "tags": [
-      "div"
-     ],
-     "names": [],
-     "rules": [
-      "tinted -50 bg + padding/border"
-     ],
-     "via": [],
-     "dead": [],
-     "refs": [
-      "src/client/components/ComicDetail/Tabs/ReconcilerDrawer.tsx:715",
-      "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerBody.tsx:159"
      ]
     },
     {
@@ -3578,6 +3392,27 @@
      ]
     },
     {
+     "display": "border-b border-slate-100 dark:border-slate-800/60 transition-colors ${…}",
+     "specimen": "border-b border-slate-100 dark:border-slate-800/60 transition-colors bg-amber-50/50 dark:bg-amber-950/20",
+     "count": 1,
+     "dynamic": true,
+     "contexts": [
+      "className"
+     ],
+     "tags": [
+      "div"
+     ],
+     "names": [],
+     "rules": [
+      "tinted -50 bg + padding/border"
+     ],
+     "via": [],
+     "dead": [],
+     "refs": [
+      "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerBody.tsx:159"
+     ]
+    },
+    {
      "display": "border-emerald-500",
      "specimen": "border-emerald-500",
      "count": 1,
@@ -3742,7 +3577,7 @@
      "via": [],
      "dead": [],
      "refs": [
-      "src/client/components/pages/Settings/GroupForm.tsx:148"
+      "src/client/components/pages/Settings/GroupForm.tsx:167"
      ]
     },
     {
@@ -3763,7 +3598,7 @@
      "via": [],
      "dead": [],
      "refs": [
-      "src/client/components/pages/Settings/GroupForm.tsx:166"
+      "src/client/components/pages/Settings/GroupForm.tsx:185"
      ]
     },
     {
@@ -3784,7 +3619,7 @@
      "via": [],
      "dead": [],
      "refs": [
-      "src/client/components/pages/Settings/GroupForm.tsx:315"
+      "src/client/components/pages/Settings/GroupForm.tsx:338"
      ]
     },
     {
@@ -4106,13 +3941,13 @@
   },
   "empty-state": {
    "role": "empty-state",
-   "total": 10,
+   "total": 8,
    "distinct": 7,
    "variants": [
     {
      "display": "text-slate-400 dark:text-slate-500 text-sm",
      "specimen": "text-slate-400 dark:text-slate-500 text-sm",
-     "count": 4,
+     "count": 2,
      "dynamic": false,
      "contexts": [
       "className"
@@ -4127,8 +3962,6 @@
      "via": [],
      "dead": [],
      "refs": [
-      "src/client/components/ComicDetail/Tabs/ReconcilerDrawer.tsx:816",
-      "src/client/components/ComicDetail/Tabs/ReconcilerDrawer.tsx:860",
       "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerFieldRows.tsx:243",
       "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerFieldRows.tsx:331"
      ]
@@ -4151,7 +3984,7 @@
      "via": [],
      "dead": [],
      "refs": [
-      "src/client/components/pages/Settings/Settings.tsx:153"
+      "src/client/components/pages/Settings/Settings.tsx:161"
      ]
     },
     {
@@ -4263,8 +4096,8 @@
   },
   "tabs-nav": {
    "role": "tabs-nav",
-   "total": 18,
-   "distinct": 10,
+   "total": 16,
+   "distinct": 9,
    "variants": [
     {
      "display": "text-slate-500 transition hover:text-slate-500/75 dark:text-white dark:hover:text-white/75",
@@ -4341,31 +4174,6 @@
      ]
     },
     {
-     "display": "w-full text-left text-sm px-2 py-1.5 rounded-md border transition-all ${…}",
-     "specimen": "w-full text-left text-sm px-2 py-1.5 rounded-md border transition-all border-transparent",
-     "count": 2,
-     "dynamic": true,
-     "contexts": [
-      "className"
-     ],
-     "tags": [
-      "button"
-     ],
-     "names": [],
-     "rules": [
-      "full-width left-aligned button (side-nav item)"
-     ],
-     "via": [],
-     "dead": [
-      "comicvine",
-      "dark:hover:bg-slate-750"
-     ],
-     "refs": [
-      "src/client/components/ComicDetail/Tabs/ReconcilerDrawer.tsx:473",
-      "src/client/components/ComicDetail/Tabs/ReconcilerDrawer.tsx:775"
-     ]
-    },
-    {
      "display": "border-t pt-2 ${…}",
      "specimen": "border-t pt-2",
      "count": 1,
@@ -4383,7 +4191,7 @@
      "via": [],
      "dead": [],
      "refs": [
-      "src/client/components/pages/Settings/Settings.tsx:194"
+      "src/client/components/pages/Settings/Settings.tsx:205"
      ]
     },
     {
@@ -5132,75 +4940,9 @@
   },
   "modal-popover": {
    "role": "modal-popover",
-   "total": 9,
+   "total": 6,
    "distinct": 6,
    "variants": [
-    {
-     "display": "fixed inset-0 bg-black/50 z-40",
-     "specimen": "fixed inset-0 bg-black/50 z-40",
-     "count": 2,
-     "dynamic": false,
-     "contexts": [
-      "className"
-     ],
-     "tags": [
-      "Drawer.Overlay"
-     ],
-     "names": [],
-     "rules": [
-      "overlay component"
-     ],
-     "via": [],
-     "dead": [],
-     "refs": [
-      "src/client/components/ComicDetail/Tabs/ReconcilerDrawer.tsx:599",
-      "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerDrawer.tsx:105"
-     ]
-    },
-    {
-     "display": "fixed inset-0 z-50 flex flex-col bg-theme-light-bg dark:bg-theme-dark-bg outline-none",
-     "specimen": "fixed inset-0 z-50 flex flex-col bg-theme-light-bg dark:bg-theme-dark-bg outline-none",
-     "count": 2,
-     "dynamic": false,
-     "contexts": [
-      "className"
-     ],
-     "tags": [
-      "Drawer.Content"
-     ],
-     "names": [],
-     "rules": [
-      "overlay component"
-     ],
-     "via": [],
-     "dead": [],
-     "refs": [
-      "src/client/components/ComicDetail/Tabs/ReconcilerDrawer.tsx:602",
-      "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerDrawer.tsx:108"
-     ]
-    },
-    {
-     "display": "sr-only",
-     "specimen": "sr-only",
-     "count": 2,
-     "dynamic": false,
-     "contexts": [
-      "className"
-     ],
-     "tags": [
-      "Drawer.Title"
-     ],
-     "names": [],
-     "rules": [
-      "overlay component"
-     ],
-     "via": [],
-     "dead": [],
-     "refs": [
-      "src/client/components/ComicDetail/Tabs/ReconcilerDrawer.tsx:604",
-      "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerDrawer.tsx:110"
-     ]
-    },
     {
      "display": "bg-slate-400 dark:bg-slate-500",
      "specimen": "bg-slate-400 dark:bg-slate-500",
@@ -5223,6 +4965,48 @@
      ]
     },
     {
+     "display": "fixed inset-0 bg-black/50 z-40",
+     "specimen": "fixed inset-0 bg-black/50 z-40",
+     "count": 1,
+     "dynamic": false,
+     "contexts": [
+      "className"
+     ],
+     "tags": [
+      "Drawer.Overlay"
+     ],
+     "names": [],
+     "rules": [
+      "overlay component"
+     ],
+     "via": [],
+     "dead": [],
+     "refs": [
+      "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerDrawer.tsx:105"
+     ]
+    },
+    {
+     "display": "fixed inset-0 z-50 flex flex-col bg-theme-light-bg dark:bg-theme-dark-bg outline-none",
+     "specimen": "fixed inset-0 z-50 flex flex-col bg-theme-light-bg dark:bg-theme-dark-bg outline-none",
+     "count": 1,
+     "dynamic": false,
+     "contexts": [
+      "className"
+     ],
+     "tags": [
+      "Drawer.Content"
+     ],
+     "names": [],
+     "rules": [
+      "overlay component"
+     ],
+     "via": [],
+     "dead": [],
+     "refs": [
+      "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerDrawer.tsx:108"
+     ]
+    },
+    {
      "display": "fixed top-0 z-20",
      "specimen": "fixed top-0 z-20",
      "count": 1,
@@ -5241,6 +5025,27 @@
      "dead": [],
      "refs": [
       "src/client/components/ui/data-display/T2Table.tsx:137"
+     ]
+    },
+    {
+     "display": "sr-only",
+     "specimen": "sr-only",
+     "count": 1,
+     "dynamic": false,
+     "contexts": [
+      "className"
+     ],
+     "tags": [
+      "Drawer.Title"
+     ],
+     "names": [],
+     "rules": [
+      "overlay component"
+     ],
+     "via": [],
+     "dead": [],
+     "refs": [
+      "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerDrawer.tsx:110"
      ]
     },
     {
@@ -5457,8 +5262,8 @@
   },
   "icon": {
    "role": "icon",
-   "total": 142,
-   "distinct": 110,
+   "total": 134,
+   "distinct": 107,
    "variants": [
     {
      "display": "icon-[solar--arrow-right-up-outline] w-4 h-4",
@@ -5505,7 +5310,7 @@
      "dead": [],
      "refs": [
       "src/client/components/pages/Settings/AirDCPPSettings/AirDCPPHubsForm.tsx:168",
-      "src/client/components/pages/Settings/GroupForm.tsx:295",
+      "src/client/components/pages/Settings/GroupForm.tsx:318",
       "src/client/components/pages/Settings/ReconciliationPanel.tsx:244",
       "src/client/components/ui/inputs/ConnectionForm/ConnectionForm.tsx:131"
      ]
@@ -5560,6 +5365,29 @@
       "src/client/components/pages/ComicDetail/components/SlidingPanelContent.tsx:196",
       "src/client/components/pages/ComicDetail/MatchPanel/hooks/useMatchSource.ts:32",
       "src/client/components/ui/data-display/MetadataPanel.tsx:97"
+     ]
+    },
+    {
+     "display": "icon-[solar--info-circle-bold] h-4 w-4 shrink-0",
+     "specimen": "icon-[solar--info-circle-bold] h-4 w-4 shrink-0",
+     "count": 3,
+     "dynamic": false,
+     "contexts": [
+      "className"
+     ],
+     "tags": [
+      "i"
+     ],
+     "names": [],
+     "rules": [
+      "icon-[…]"
+     ],
+     "via": [],
+     "dead": [],
+     "refs": [
+      "src/client/components/pages/Settings/GroupForm.tsx:195",
+      "src/client/components/pages/Settings/GroupForm.tsx:308",
+      "src/client/components/pages/Settings/SystemSettings/SystemSettingsForm.tsx:47"
      ]
     },
     {
@@ -5632,72 +5460,6 @@
      ]
     },
     {
-     "display": "icon-[solar--check-circle-bold] w-10 h-10 text-green-400",
-     "specimen": "icon-[solar--check-circle-bold] w-10 h-10 text-green-400",
-     "count": 2,
-     "dynamic": false,
-     "contexts": [
-      "className"
-     ],
-     "tags": [
-      "i"
-     ],
-     "names": [],
-     "rules": [
-      "icon-[…]"
-     ],
-     "via": [],
-     "dead": [],
-     "refs": [
-      "src/client/components/ComicDetail/Tabs/ReconcilerDrawer.tsx:928",
-      "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerBody.tsx:117"
-     ]
-    },
-    {
-     "display": "icon-[solar--check-circle-bold] w-3.5 h-3.5 text-green-500 mt-0.5 block",
-     "specimen": "icon-[solar--check-circle-bold] w-3.5 h-3.5 text-green-500 mt-0.5 block",
-     "count": 2,
-     "dynamic": false,
-     "contexts": [
-      "className"
-     ],
-     "tags": [
-      "i"
-     ],
-     "names": [],
-     "rules": [
-      "icon-[…]"
-     ],
-     "via": [],
-     "dead": [],
-     "refs": [
-      "src/client/components/ComicDetail/Tabs/ReconcilerDrawer.tsx:496",
-      "src/client/components/ComicDetail/Tabs/ReconcilerDrawer.tsx:804"
-     ]
-    },
-    {
-     "display": "icon-[solar--check-circle-bold] w-4 h-4",
-     "specimen": "icon-[solar--check-circle-bold] w-4 h-4",
-     "count": 2,
-     "dynamic": false,
-     "contexts": [
-      "className"
-     ],
-     "tags": [
-      "i"
-     ],
-     "names": [],
-     "rules": [
-      "icon-[…]"
-     ],
-     "via": [],
-     "dead": [],
-     "refs": [
-      "src/client/components/ComicDetail/Tabs/ReconcilerDrawer.tsx:943",
-      "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerFooter.tsx:54"
-     ]
-    },
-    {
      "display": "icon-[solar--close-circle-bold]",
      "specimen": "icon-[solar--close-circle-bold]",
      "count": 2,
@@ -5722,30 +5484,6 @@
      ]
     },
     {
-     "display": "icon-[solar--close-square-outline]",
-     "specimen": "icon-[solar--close-square-outline]",
-     "count": 2,
-     "dynamic": false,
-     "contexts": [
-      "constant"
-     ],
-     "tags": [
-      "IconButton"
-     ],
-     "names": [
-      "icon"
-     ],
-     "rules": [
-      "icon-[…]"
-     ],
-     "via": [],
-     "dead": [],
-     "refs": [
-      "src/client/components/ComicDetail/Tabs/ReconcilerDrawer.tsx:649",
-      "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerHeader.tsx:110"
-     ]
-    },
-    {
      "display": "icon-[solar--danger-triangle-bold] mt-0.5 h-4 w-4 shrink-0",
      "specimen": "icon-[solar--danger-triangle-bold] mt-0.5 h-4 w-4 shrink-0",
      "count": 2,
@@ -5765,50 +5503,6 @@
      "refs": [
       "src/client/components/pages/Settings/AirDCPPSettings/AirDCPPHubsForm.tsx:87",
       "src/client/components/pages/Settings/AirDCPPSettings/AirDCPPHubsForm.tsx:178"
-     ]
-    },
-    {
-     "display": "icon-[solar--danger-triangle-outline] w-3 h-3",
-     "specimen": "icon-[solar--danger-triangle-outline] w-3 h-3",
-     "count": 2,
-     "dynamic": false,
-     "contexts": [
-      "className"
-     ],
-     "tags": [
-      "i"
-     ],
-     "names": [],
-     "rules": [
-      "icon-[…]"
-     ],
-     "via": [],
-     "dead": [],
-     "refs": [
-      "src/client/components/ComicDetail/Tabs/ReconcilerDrawer.tsx:740",
-      "src/client/components/pages/ComicDetail/tabs/reconciler/reconciler.utils.tsx:244"
-     ]
-    },
-    {
-     "display": "icon-[solar--danger-triangle-outline] w-4 h-4",
-     "specimen": "icon-[solar--danger-triangle-outline] w-4 h-4",
-     "count": 2,
-     "dynamic": false,
-     "contexts": [
-      "className"
-     ],
-     "tags": [
-      "i"
-     ],
-     "names": [],
-     "rules": [
-      "icon-[…]"
-     ],
-     "via": [],
-     "dead": [],
-     "refs": [
-      "src/client/components/ComicDetail/Tabs/ReconcilerDrawer.tsx:948",
-      "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerFooter.tsx:59"
      ]
     },
     {
@@ -5907,28 +5601,6 @@
      ]
     },
     {
-     "display": "icon-[solar--info-circle-bold] h-4 w-4 shrink-0",
-     "specimen": "icon-[solar--info-circle-bold] h-4 w-4 shrink-0",
-     "count": 2,
-     "dynamic": false,
-     "contexts": [
-      "className"
-     ],
-     "tags": [
-      "i"
-     ],
-     "names": [],
-     "rules": [
-      "icon-[…]"
-     ],
-     "via": [],
-     "dead": [],
-     "refs": [
-      "src/client/components/pages/Settings/GroupForm.tsx:285",
-      "src/client/components/pages/Settings/SystemSettings/SystemSettingsForm.tsx:47"
-     ]
-    },
-    {
      "display": "icon-[solar--mirror-right-bold-duotone] w-5 h-5",
      "specimen": "icon-[solar--mirror-right-bold-duotone] w-5 h-5",
      "count": 2,
@@ -5995,7 +5667,7 @@
      "dead": [],
      "refs": [
       "src/client/components/pages/Settings/AirDCPPSettings/AirDCPPHubsForm.tsx:146",
-      "src/client/components/pages/Settings/GroupForm.tsx:154"
+      "src/client/components/pages/Settings/GroupForm.tsx:173"
      ]
     },
     {
@@ -6041,7 +5713,7 @@
      "via": [],
      "dead": [],
      "refs": [
-      "src/client/components/pages/Settings/GroupForm.tsx:319"
+      "src/client/components/pages/Settings/GroupForm.tsx:342"
      ]
     },
     {
@@ -6513,6 +6185,27 @@
      ]
     },
     {
+     "display": "icon-[solar--check-circle-bold] w-10 h-10 text-green-400",
+     "specimen": "icon-[solar--check-circle-bold] w-10 h-10 text-green-400",
+     "count": 1,
+     "dynamic": false,
+     "contexts": [
+      "className"
+     ],
+     "tags": [
+      "i"
+     ],
+     "names": [],
+     "rules": [
+      "icon-[…]"
+     ],
+     "via": [],
+     "dead": [],
+     "refs": [
+      "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerBody.tsx:117"
+     ]
+    },
+    {
      "display": "icon-[solar--check-circle-bold] w-3.5 h-3.5 text-green-500 mt-0.5 block ${…}",
      "specimen": "icon-[solar--check-circle-bold] w-3.5 h-3.5 text-green-500 mt-0.5 block",
      "count": 1,
@@ -6531,6 +6224,27 @@
      "dead": [],
      "refs": [
       "src/client/components/pages/ComicDetail/tabs/reconciler/reconciler.utils.tsx:214"
+     ]
+    },
+    {
+     "display": "icon-[solar--check-circle-bold] w-4 h-4",
+     "specimen": "icon-[solar--check-circle-bold] w-4 h-4",
+     "count": 1,
+     "dynamic": false,
+     "contexts": [
+      "className"
+     ],
+     "tags": [
+      "i"
+     ],
+     "names": [],
+     "rules": [
+      "icon-[…]"
+     ],
+     "via": [],
+     "dead": [],
+     "refs": [
+      "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerFooter.tsx:54"
      ]
     },
     {
@@ -6573,6 +6287,29 @@
      "dead": [],
      "refs": [
       "src/client/components/pages/Import/components/PastImportsTable.tsx:87"
+     ]
+    },
+    {
+     "display": "icon-[solar--close-square-outline]",
+     "specimen": "icon-[solar--close-square-outline]",
+     "count": 1,
+     "dynamic": false,
+     "contexts": [
+      "constant"
+     ],
+     "tags": [
+      "IconButton"
+     ],
+     "names": [
+      "icon"
+     ],
+     "rules": [
+      "icon-[…]"
+     ],
+     "via": [],
+     "dead": [],
+     "refs": [
+      "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerHeader.tsx:110"
      ]
     },
     {
@@ -6656,7 +6393,7 @@
      "via": [],
      "dead": [],
      "refs": [
-      "src/client/components/ui/forms/Field.tsx:96"
+      "src/client/components/ui/forms/Field.tsx:94"
      ]
     },
     {
@@ -6740,7 +6477,7 @@
      "via": [],
      "dead": [],
      "refs": [
-      "src/client/components/pages/Settings/GroupForm.tsx:149"
+      "src/client/components/pages/Settings/GroupForm.tsx:168"
      ]
     },
     {
@@ -6762,6 +6499,48 @@
      "dead": [],
      "refs": [
       "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerHeader.tsx:66"
+     ]
+    },
+    {
+     "display": "icon-[solar--danger-triangle-outline] w-3 h-3",
+     "specimen": "icon-[solar--danger-triangle-outline] w-3 h-3",
+     "count": 1,
+     "dynamic": false,
+     "contexts": [
+      "className"
+     ],
+     "tags": [
+      "i"
+     ],
+     "names": [],
+     "rules": [
+      "icon-[…]"
+     ],
+     "via": [],
+     "dead": [],
+     "refs": [
+      "src/client/components/pages/ComicDetail/tabs/reconciler/reconciler.utils.tsx:244"
+     ]
+    },
+    {
+     "display": "icon-[solar--danger-triangle-outline] w-4 h-4",
+     "specimen": "icon-[solar--danger-triangle-outline] w-4 h-4",
+     "count": 1,
+     "dynamic": false,
+     "contexts": [
+      "className"
+     ],
+     "tags": [
+      "i"
+     ],
+     "names": [],
+     "rules": [
+      "icon-[…]"
+     ],
+     "via": [],
+     "dead": [],
+     "refs": [
+      "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerFooter.tsx:59"
      ]
     },
     {
@@ -7296,7 +7075,7 @@
      "via": [],
      "dead": [],
      "refs": [
-      "src/client/components/pages/Settings/Settings.tsx:177"
+      "src/client/components/pages/Settings/Settings.tsx:188"
      ]
     },
     {
@@ -7403,7 +7182,7 @@
      "via": [],
      "dead": [],
      "refs": [
-      "src/client/components/pages/Settings/GroupForm.tsx:307"
+      "src/client/components/pages/Settings/GroupForm.tsx:330"
      ]
     },
     {
@@ -7430,27 +7209,6 @@
      ]
     },
     {
-     "display": "icon-[solar--refresh-circle-outline] w-5 h-5 text-slate-500 dark:text-slate-400",
-     "specimen": "icon-[solar--refresh-circle-outline] w-5 h-5 text-slate-500 dark:text-slate-400",
-     "count": 1,
-     "dynamic": false,
-     "contexts": [
-      "className"
-     ],
-     "tags": [
-      "i"
-     ],
-     "names": [],
-     "rules": [
-      "icon-[…]"
-     ],
-     "via": [],
-     "dead": [],
-     "refs": [
-      "src/client/components/ComicDetail/Tabs/ReconcilerDrawer.tsx:613"
-     ]
-    },
-    {
      "display": "icon-[solar--refresh-outline]",
      "specimen": "icon-[solar--refresh-outline]",
      "count": 1,
@@ -7474,8 +7232,8 @@
      ]
     },
     {
-     "display": "icon-[solar--restart-linear]",
-     "specimen": "icon-[solar--restart-linear]",
+     "display": "icon-[solar--restart-bold-duotone]",
+     "specimen": "icon-[solar--restart-bold-duotone]",
      "count": 1,
      "dynamic": false,
      "contexts": [
@@ -7493,7 +7251,7 @@
      "via": [],
      "dead": [],
      "refs": [
-      "src/client/components/pages/Settings/GroupForm.tsx:302"
+      "src/client/components/pages/Settings/GroupForm.tsx:325"
      ]
     },
     {
@@ -7734,29 +7492,6 @@
      ]
     },
     {
-     "display": "icon-[solar--undo-left-linear]",
-     "specimen": "icon-[solar--undo-left-linear]",
-     "count": 1,
-     "dynamic": false,
-     "contexts": [
-      "constant"
-     ],
-     "tags": [
-      "Button"
-     ],
-     "names": [
-      "icon"
-     ],
-     "rules": [
-      "icon-[…]"
-     ],
-     "via": [],
-     "dead": [],
-     "refs": [
-      "src/client/components/pages/Settings/GroupForm.tsx:209"
-     ]
-    },
-    {
      "display": "icon-[solar--user-bold-duotone] pointer-events-none absolute top-1/2 left-3 h-5 w-5 -translate-y-1/2 text-slate-400",
      "specimen": "icon-[solar--user-bold-duotone] pointer-events-none absolute top-1/2 left-3 h-5 w-5 -translate-y-1/2 text-slate-400",
      "count": 1,
@@ -7908,7 +7643,7 @@
      "via": [],
      "dead": [],
      "refs": [
-      "src/client/components/pages/Settings/GroupForm.tsx:170"
+      "src/client/components/pages/Settings/GroupForm.tsx:199"
      ]
     },
     {
@@ -7999,8 +7734,8 @@
   },
   "unstyled": {
    "role": "unstyled",
-   "total": 95,
-   "distinct": 27,
+   "total": 93,
+   "distinct": 26,
    "variants": [
     {
      "display": "tag",
@@ -8087,7 +7822,7 @@
     {
      "display": "control",
      "specimen": "control",
-     "count": 13,
+     "count": 12,
      "dynamic": false,
      "contexts": [
       "className"
@@ -8105,7 +7840,6 @@
       "control"
      ],
      "refs": [
-      "src/client/components/features/GlobalSearchBar/SearchBar.tsx:32",
       "src/client/components/pages/ComicDetail/components/EditMetadataPanel.tsx:127",
       "src/client/components/pages/ComicDetail/components/EditMetadataPanel.tsx:151",
       "src/client/components/pages/ComicDetail/components/EditMetadataPanel.tsx:175",
@@ -8467,30 +8201,6 @@
      ]
     },
     {
-     "display": "columns box",
-     "specimen": "columns box",
-     "count": 1,
-     "dynamic": false,
-     "contexts": [
-      "className"
-     ],
-     "tags": [
-      "div"
-     ],
-     "names": [],
-     "rules": [
-      "no token generates CSS"
-     ],
-     "via": [],
-     "dead": [
-      "box",
-      "columns"
-     ],
-     "refs": [
-      "src/client/components/features/GlobalSearchBar/SearchBar.tsx:46"
-     ]
-    },
-    {
      "display": "comic-detail issue-metadata",
      "specimen": "comic-detail issue-metadata",
      "count": 1,
@@ -8704,8 +8414,8 @@
   },
   "layout": {
    "role": "layout",
-   "total": 397,
-   "distinct": 207,
+   "total": 386,
+   "distinct": 209,
    "variants": [
     {
      "display": "pr-1 pt-1",
@@ -8754,38 +8464,6 @@
      ]
     },
     {
-     "display": "flex items-center gap-2",
-     "specimen": "flex items-center gap-2",
-     "count": 11,
-     "dynamic": false,
-     "contexts": [
-      "className"
-     ],
-     "tags": [
-      "div",
-      "dt"
-     ],
-     "names": [],
-     "rules": [
-      "layout-only utilities"
-     ],
-     "via": [],
-     "dead": [],
-     "refs": [
-      "src/client/components/ComicDetail/Tabs/ReconcilerDrawer.tsx:624",
-      "src/client/components/ComicDetail/Tabs/ReconcilerDrawer.tsx:955",
-      "src/client/components/pages/ComicDetail/MatchPanel/MatchPanel.tsx:51",
-      "src/client/components/pages/ComicDetail/MatchPanel/MatchPanel.tsx:66",
-      "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerFooter.tsx:66",
-      "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerHeader.tsx:80",
-      "src/client/components/pages/Settings/fields/DurationField.tsx:8",
-      "src/client/components/pages/Settings/fields/SecretField.tsx:21",
-      "src/client/components/pages/Settings/fields/SecretField.tsx:53",
-      "src/client/components/ui/data-display/MetadataPanel.tsx:73",
-      "src/client/components/ui/primitives/PageHeader.tsx:22"
-     ]
-    },
-    {
      "display": "mt-2",
      "specimen": "mt-2",
      "count": 11,
@@ -8819,16 +8497,16 @@
      ]
     },
     {
-     "display": "flex-1",
-     "specimen": "flex-1",
-     "count": 8,
+     "display": "flex items-center gap-2",
+     "specimen": "flex items-center gap-2",
+     "count": 9,
      "dynamic": false,
      "contexts": [
       "className"
      ],
      "tags": [
       "div",
-      "span"
+      "dt"
      ],
      "names": [],
      "rules": [
@@ -8837,14 +8515,15 @@
      "via": [],
      "dead": [],
      "refs": [
-      "src/client/components/pages/ComicDetail/MatchPanel/MatchResultCard.tsx:199",
-      "src/client/components/pages/ComicDetail/MatchPanel/MatchResultCard.tsx:274",
-      "src/client/components/pages/Settings/AirDCPPSettings/AirDCPPHubsForm.tsx:143",
-      "src/client/components/pages/Settings/fields/DurationField.tsx:9",
-      "src/client/components/pages/Settings/fields/SecretField.tsx:22",
-      "src/client/components/pages/Settings/GroupForm.tsx:150",
-      "src/client/components/ui/data-display/MetadataPanel.tsx:174",
-      "src/client/components/ui/feedback/AlertBanner.tsx:110"
+      "src/client/components/pages/ComicDetail/MatchPanel/MatchPanel.tsx:51",
+      "src/client/components/pages/ComicDetail/MatchPanel/MatchPanel.tsx:66",
+      "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerFooter.tsx:66",
+      "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerHeader.tsx:80",
+      "src/client/components/pages/Settings/fields/DurationField.tsx:8",
+      "src/client/components/pages/Settings/fields/SecretField.tsx:21",
+      "src/client/components/pages/Settings/fields/SecretField.tsx:53",
+      "src/client/components/ui/data-display/MetadataPanel.tsx:73",
+      "src/client/components/ui/primitives/PageHeader.tsx:22"
      ]
     },
     {
@@ -8877,6 +8556,34 @@
       "src/client/components/pages/Dashboard/components/RecentlyImported.tsx:34",
       "src/client/components/pages/Dashboard/components/VolumeGroups.tsx:38",
       "src/client/components/pages/Dashboard/components/WantedComicsList.tsx:37"
+     ]
+    },
+    {
+     "display": "flex-1",
+     "specimen": "flex-1",
+     "count": 7,
+     "dynamic": false,
+     "contexts": [
+      "className"
+     ],
+     "tags": [
+      "div",
+      "span"
+     ],
+     "names": [],
+     "rules": [
+      "layout-only utilities"
+     ],
+     "via": [],
+     "dead": [],
+     "refs": [
+      "src/client/components/pages/ComicDetail/MatchPanel/MatchResultCard.tsx:199",
+      "src/client/components/pages/ComicDetail/MatchPanel/MatchResultCard.tsx:274",
+      "src/client/components/pages/Settings/AirDCPPSettings/AirDCPPHubsForm.tsx:143",
+      "src/client/components/pages/Settings/fields/SecretField.tsx:22",
+      "src/client/components/pages/Settings/GroupForm.tsx:169",
+      "src/client/components/ui/data-display/MetadataPanel.tsx:174",
+      "src/client/components/ui/feedback/AlertBanner.tsx:110"
      ]
     },
     {
@@ -9064,31 +8771,6 @@
      ]
     },
     {
-     "display": "flex flex-col gap-0.5 pt-1.5 pr-2",
-     "specimen": "flex flex-col gap-0.5 pt-1.5 pr-2",
-     "count": 5,
-     "dynamic": false,
-     "contexts": [
-      "className"
-     ],
-     "tags": [
-      "div"
-     ],
-     "names": [],
-     "rules": [
-      "layout-only utilities"
-     ],
-     "via": [],
-     "dead": [],
-     "refs": [
-      "src/client/components/ComicDetail/Tabs/ReconcilerDrawer.tsx:729",
-      "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerFieldRows.tsx:142",
-      "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerFieldRows.tsx:229",
-      "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerFieldRows.tsx:317",
-      "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerFieldRows.tsx:377"
-     ]
-    },
-    {
      "display": "inline-flex flex-row items-center gap-2",
      "specimen": "inline-flex flex-row items-center gap-2",
      "count": 5,
@@ -9160,6 +8842,30 @@
       "src/client/components/pages/Dashboard/components/RecentlyImported.tsx:38",
       "src/client/components/pages/Dashboard/components/VolumeGroups.tsx:43",
       "src/client/components/pages/Dashboard/components/WantedComicsList.tsx:42"
+     ]
+    },
+    {
+     "display": "flex flex-col gap-0.5 pt-1.5 pr-2",
+     "specimen": "flex flex-col gap-0.5 pt-1.5 pr-2",
+     "count": 4,
+     "dynamic": false,
+     "contexts": [
+      "className"
+     ],
+     "tags": [
+      "div"
+     ],
+     "names": [],
+     "rules": [
+      "layout-only utilities"
+     ],
+     "via": [],
+     "dead": [],
+     "refs": [
+      "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerFieldRows.tsx:142",
+      "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerFieldRows.tsx:229",
+      "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerFieldRows.tsx:317",
+      "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerFieldRows.tsx:377"
      ]
     },
     {
@@ -9328,7 +9034,7 @@
       "src/client/components/pages/Import/components/RealTimeImportStats.tsx:143",
       "src/client/components/pages/Settings/AirDCPPSettings/AirDCPPHubsForm.tsx:83",
       "src/client/components/pages/Settings/ReconciliationPanel.tsx:140",
-      "src/client/components/pages/Settings/Settings.tsx:151"
+      "src/client/components/pages/Settings/Settings.tsx:159"
      ]
     },
     {
@@ -9444,29 +9150,6 @@
       "src/client/components/pages/ComicDetail/MatchPanel/MatchPanel.tsx:105",
       "src/client/components/pages/Import/components/PastImportsTable.tsx:27",
       "src/client/components/ui/inputs/ConnectionForm/ConnectionForm.tsx:50"
-     ]
-    },
-    {
-     "display": "flex-1 overflow-y-auto",
-     "specimen": "flex-1 overflow-y-auto",
-     "count": 3,
-     "dynamic": false,
-     "contexts": [
-      "className"
-     ],
-     "tags": [
-      "div"
-     ],
-     "names": [],
-     "rules": [
-      "layout-only utilities"
-     ],
-     "via": [],
-     "dead": [],
-     "refs": [
-      "src/client/components/ComicDetail/Tabs/ReconcilerDrawer.tsx:684",
-      "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerBody.tsx:115",
-      "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerBody.tsx:129"
      ]
     },
     {
@@ -9632,50 +9315,6 @@
      ]
     },
     {
-     "display": "flex flex-col gap-1",
-     "specimen": "flex flex-col gap-1",
-     "count": 2,
-     "dynamic": false,
-     "contexts": [
-      "className"
-     ],
-     "tags": [
-      "div"
-     ],
-     "names": [],
-     "rules": [
-      "layout-only utilities"
-     ],
-     "via": [],
-     "dead": [],
-     "refs": [
-      "src/client/components/ComicDetail/Tabs/ReconcilerDrawer.tsx:856",
-      "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerFieldRows.tsx:329"
-     ]
-    },
-    {
-     "display": "flex flex-col gap-1.5",
-     "specimen": "flex flex-col gap-1.5",
-     "count": 2,
-     "dynamic": false,
-     "contexts": [
-      "className"
-     ],
-     "tags": [
-      "div"
-     ],
-     "names": [],
-     "rules": [
-      "layout-only utilities"
-     ],
-     "via": [],
-     "dead": [],
-     "refs": [
-      "src/client/components/ComicDetail/Tabs/ReconcilerDrawer.tsx:669",
-      "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerHeader.tsx:123"
-     ]
-    },
-    {
      "display": "flex flex-row gap-2 mb-2 flex-wrap",
      "specimen": "flex flex-row gap-2 mb-2 flex-wrap",
      "count": 2,
@@ -9695,50 +9334,6 @@
      "refs": [
       "src/client/components/pages/ComicDetail/MatchPanel/MatchResultCard.tsx:209",
       "src/client/components/pages/ComicDetail/MatchPanel/MatchResultCard.tsx:223"
-     ]
-    },
-    {
-     "display": "flex flex-wrap gap-1.5",
-     "specimen": "flex flex-wrap gap-1.5",
-     "count": 2,
-     "dynamic": false,
-     "contexts": [
-      "className"
-     ],
-     "tags": [
-      "div"
-     ],
-     "names": [],
-     "rules": [
-      "layout-only utilities"
-     ],
-     "via": [],
-     "dead": [],
-     "refs": [
-      "src/client/components/ComicDetail/Tabs/ReconcilerDrawer.tsx:812",
-      "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerFieldRows.tsx:241"
-     ]
-    },
-    {
-     "display": "flex items-center gap-3",
-     "specimen": "flex items-center gap-3",
-     "count": 2,
-     "dynamic": false,
-     "contexts": [
-      "className"
-     ],
-     "tags": [
-      "div"
-     ],
-     "names": [],
-     "rules": [
-      "layout-only utilities"
-     ],
-     "via": [],
-     "dead": [],
-     "refs": [
-      "src/client/components/ComicDetail/Tabs/ReconcilerDrawer.tsx:612",
-      "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerHeader.tsx:74"
      ]
     },
     {
@@ -9764,28 +9359,6 @@
      ]
     },
     {
-     "display": "flex items-center justify-between px-4 py-3",
-     "specimen": "flex items-center justify-between px-4 py-3",
-     "count": 2,
-     "dynamic": false,
-     "contexts": [
-      "className"
-     ],
-     "tags": [
-      "div"
-     ],
-     "names": [],
-     "rules": [
-      "layout-only utilities"
-     ],
-     "via": [],
-     "dead": [],
-     "refs": [
-      "src/client/components/ComicDetail/Tabs/ReconcilerDrawer.tsx:611",
-      "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerHeader.tsx:73"
-     ]
-    },
-    {
      "display": "flex items-start gap-3",
      "specimen": "flex items-start gap-3",
      "count": 2,
@@ -9805,6 +9378,28 @@
      "refs": [
       "src/client/components/ui/feedback/AlertBanner.tsx:106",
       "src/client/components/ui/feedback/AlertCard.tsx:77"
+     ]
+    },
+    {
+     "display": "flex-1 overflow-y-auto",
+     "specimen": "flex-1 overflow-y-auto",
+     "count": 2,
+     "dynamic": false,
+     "contexts": [
+      "className"
+     ],
+     "tags": [
+      "div"
+     ],
+     "names": [],
+     "rules": [
+      "layout-only utilities"
+     ],
+     "via": [],
+     "dead": [],
+     "refs": [
+      "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerBody.tsx:115",
+      "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerBody.tsx:129"
      ]
     },
     {
@@ -10051,28 +9646,6 @@
      ]
     },
     {
-     "display": "pt-1.5",
-     "specimen": "pt-1.5",
-     "count": 2,
-     "dynamic": false,
-     "contexts": [
-      "className"
-     ],
-     "tags": [
-      "div"
-     ],
-     "names": [],
-     "rules": [
-      "layout-only utilities"
-     ],
-     "via": [],
-     "dead": [],
-     "refs": [
-      "src/client/components/ComicDetail/Tabs/ReconcilerDrawer.tsx:906",
-      "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerFieldRows.tsx:389"
-     ]
-    },
-    {
      "display": "px-1 ${…}",
      "specimen": "px-1",
      "count": 2,
@@ -10092,50 +9665,6 @@
      "refs": [
       "src/client/components/pages/Settings/ReconciliationPanel.tsx:177",
       "src/client/components/pages/Settings/ReconciliationPanel.tsx:199"
-     ]
-    },
-    {
-     "display": "px-4 pb-3",
-     "specimen": "px-4 pb-3",
-     "count": 2,
-     "dynamic": false,
-     "contexts": [
-      "className"
-     ],
-     "tags": [
-      "div"
-     ],
-     "names": [],
-     "rules": [
-      "layout-only utilities"
-     ],
-     "via": [],
-     "dead": [],
-     "refs": [
-      "src/client/components/ComicDetail/Tabs/ReconcilerDrawer.tsx:658",
-      "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerHeader.tsx:116"
-     ]
-    },
-    {
-     "display": "self-start",
-     "specimen": "self-start",
-     "count": 2,
-     "dynamic": false,
-     "contexts": [
-      "className"
-     ],
-     "tags": [
-      "Button"
-     ],
-     "names": [],
-     "rules": [
-      "layout-only utilities"
-     ],
-     "via": [],
-     "dead": [],
-     "refs": [
-      "src/client/components/ComicDetail/Tabs/ReconcilerDrawer.tsx:675",
-      "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerHeader.tsx:125"
      ]
     },
     {
@@ -10223,7 +9752,7 @@
      "dead": [],
      "refs": [
       "src/client/components/pages/Settings/AirDCPPSettings/AirDCPPHubsForm.tsx:122",
-      "src/client/components/ui/forms/Field.tsx:81"
+      "src/client/components/ui/forms/Field.tsx:76"
      ]
     },
     {
@@ -10267,7 +9796,7 @@
      "via": [],
      "dead": [],
      "refs": [
-      "src/client/components/ui/forms/Field.tsx:33",
+      "src/client/components/ui/forms/Field.tsx:24",
       "src/client/components/ui/primitives/Spinner.tsx:24"
      ]
     },
@@ -10406,7 +9935,7 @@
      "dead": [],
      "refs": [
       "src/client/components/pages/ComicDetail/tabs/reconciler/reconciler.utils.tsx:105",
-      "src/client/components/pages/Settings/Settings.tsx:112"
+      "src/client/components/pages/Settings/Settings.tsx:117"
      ]
     },
     {
@@ -10431,8 +9960,8 @@
      ]
     },
     {
-     "display": "${…} block px-3 pt-3 pb-1",
-     "specimen": "block px-3 pt-3 pb-1",
+     "display": "${…} block px-3 pt-4 pb-1.5",
+     "specimen": "block px-3 pt-4 pb-1.5",
      "count": 1,
      "dynamic": true,
      "contexts": [
@@ -10448,7 +9977,7 @@
      "via": [],
      "dead": [],
      "refs": [
-      "src/client/components/pages/Settings/Settings.tsx:125"
+      "src/client/components/pages/Settings/Settings.tsx:130"
      ]
     },
     {
@@ -10469,7 +9998,7 @@
      "via": [],
      "dead": [],
      "refs": [
-      "src/client/components/pages/Settings/Settings.tsx:136"
+      "src/client/components/pages/Settings/Settings.tsx:144"
      ]
     },
     {
@@ -10494,8 +10023,8 @@
      ]
     },
     {
-     "display": "${…} px-3 pt-3 pb-1",
-     "specimen": "px-3 pt-3 pb-1",
+     "display": "${…} px-3 pt-4 pb-1.5",
+     "specimen": "px-3 pt-4 pb-1.5",
      "count": 1,
      "dynamic": true,
      "contexts": [
@@ -10511,7 +10040,7 @@
      "via": [],
      "dead": [],
      "refs": [
-      "src/client/components/pages/Settings/Settings.tsx:198"
+      "src/client/components/pages/Settings/Settings.tsx:209"
      ]
     },
     {
@@ -10554,6 +10083,27 @@
      "dead": [],
      "refs": [
       "src/client/components/ui/data-display/MetadataPanel.tsx:40"
+     ]
+    },
+    {
+     "display": "${…} w-full max-w-2xl",
+     "specimen": "w-full max-w-2xl",
+     "count": 1,
+     "dynamic": true,
+     "contexts": [
+      "className"
+     ],
+     "tags": [
+      "section"
+     ],
+     "names": [],
+     "rules": [
+      "layout-only utilities"
+     ],
+     "via": [],
+     "dead": [],
+     "refs": [
+      "src/client/components/pages/Settings/Settings.tsx:93"
      ]
     },
     {
@@ -10706,6 +10256,48 @@
      ]
     },
     {
+     "display": "flex flex-col gap-1",
+     "specimen": "flex flex-col gap-1",
+     "count": 1,
+     "dynamic": false,
+     "contexts": [
+      "className"
+     ],
+     "tags": [
+      "div"
+     ],
+     "names": [],
+     "rules": [
+      "layout-only utilities"
+     ],
+     "via": [],
+     "dead": [],
+     "refs": [
+      "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerFieldRows.tsx:329"
+     ]
+    },
+    {
+     "display": "flex flex-col gap-1.5",
+     "specimen": "flex flex-col gap-1.5",
+     "count": 1,
+     "dynamic": false,
+     "contexts": [
+      "className"
+     ],
+     "tags": [
+      "div"
+     ],
+     "names": [],
+     "rules": [
+      "layout-only utilities"
+     ],
+     "via": [],
+     "dead": [],
+     "refs": [
+      "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerHeader.tsx:123"
+     ]
+    },
+    {
      "display": "flex flex-col gap-2",
      "specimen": "flex flex-col gap-2",
      "count": 1,
@@ -10828,7 +10420,7 @@
      "via": [],
      "dead": [],
      "refs": [
-      "src/client/components/pages/Settings/Settings.tsx:170"
+      "src/client/components/pages/Settings/Settings.tsx:181"
      ]
     },
     {
@@ -11315,15 +10907,15 @@
      ]
     },
     {
-     "display": "flex flex-wrap items-center justify-end gap-1.5",
-     "specimen": "flex flex-wrap items-center justify-end gap-1.5",
+     "display": "flex flex-wrap gap-1.5",
+     "specimen": "flex flex-wrap gap-1.5",
      "count": 1,
      "dynamic": false,
      "contexts": [
       "className"
      ],
      "tags": [
-      "span"
+      "div"
      ],
      "names": [],
      "rules": [
@@ -11332,7 +10924,7 @@
      "via": [],
      "dead": [],
      "refs": [
-      "src/client/components/pages/Settings/GroupForm.tsx:199"
+      "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerFieldRows.tsx:241"
      ]
     },
     {
@@ -11441,6 +11033,27 @@
      ]
     },
     {
+     "display": "flex items-center gap-3",
+     "specimen": "flex items-center gap-3",
+     "count": 1,
+     "dynamic": false,
+     "contexts": [
+      "className"
+     ],
+     "tags": [
+      "div"
+     ],
+     "names": [],
+     "rules": [
+      "layout-only utilities"
+     ],
+     "via": [],
+     "dead": [],
+     "refs": [
+      "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerHeader.tsx:74"
+     ]
+    },
+    {
      "display": "flex items-center gap-4",
      "specimen": "flex items-center gap-4",
      "count": 1,
@@ -11542,7 +11155,28 @@
      "via": [],
      "dead": [],
      "refs": [
-      "src/client/components/ui/forms/Field.tsx:82"
+      "src/client/components/ui/forms/Field.tsx:77"
+     ]
+    },
+    {
+     "display": "flex items-center justify-between px-4 py-3",
+     "specimen": "flex items-center justify-between px-4 py-3",
+     "count": 1,
+     "dynamic": false,
+     "contexts": [
+      "className"
+     ],
+     "tags": [
+      "div"
+     ],
+     "names": [],
+     "rules": [
+      "layout-only utilities"
+     ],
+     "via": [],
+     "dead": [],
+     "refs": [
+      "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerHeader.tsx:73"
      ]
     },
     {
@@ -11648,6 +11282,27 @@
      "dead": [],
      "refs": [
       "src/client/components/pages/ComicDetail/MatchPanel/MatchResultCard.tsx:302"
+     ]
+    },
+    {
+     "display": "flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1",
+     "specimen": "flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1",
+     "count": 1,
+     "dynamic": false,
+     "contexts": [
+      "className"
+     ],
+     "tags": [
+      "div"
+     ],
+     "names": [],
+     "rules": [
+      "layout-only utilities"
+     ],
+     "via": [],
+     "dead": [],
+     "refs": [
+      "src/client/components/ui/forms/Field.tsx:78"
      ]
     },
     {
@@ -12134,6 +11789,27 @@
      ]
     },
     {
+     "display": "max-w-xs",
+     "specimen": "max-w-xs",
+     "count": 1,
+     "dynamic": false,
+     "contexts": [
+      "className"
+     ],
+     "tags": [
+      "div"
+     ],
+     "names": [],
+     "rules": [
+      "layout-only utilities"
+     ],
+     "via": [],
+     "dead": [],
+     "refs": [
+      "src/client/components/pages/Settings/fields/SelectField.tsx:6"
+     ]
+    },
+    {
      "display": "mb-3 flex items-center gap-4",
      "specimen": "mb-3 flex items-center gap-4",
      "count": 1,
@@ -12172,7 +11848,7 @@
      "via": [],
      "dead": [],
      "refs": [
-      "src/client/components/pages/Settings/Settings.tsx:188"
+      "src/client/components/pages/Settings/Settings.tsx:199"
      ]
     },
     {
@@ -12235,7 +11911,7 @@
      "via": [],
      "dead": [],
      "refs": [
-      "src/client/components/pages/Settings/Settings.tsx:208"
+      "src/client/components/pages/Settings/Settings.tsx:219"
      ]
     },
     {
@@ -12445,7 +12121,7 @@
      "via": [],
      "dead": [],
      "refs": [
-      "src/client/components/pages/Settings/Settings.tsx:197"
+      "src/client/components/pages/Settings/Settings.tsx:208"
      ]
     },
     {
@@ -12655,7 +12331,7 @@
      "via": [],
      "dead": [],
      "refs": [
-      "src/client/components/pages/Settings/Settings.tsx:168"
+      "src/client/components/pages/Settings/Settings.tsx:179"
      ]
     },
     {
@@ -12871,6 +12547,27 @@
      ]
     },
     {
+     "display": "pt-1.5",
+     "specimen": "pt-1.5",
+     "count": 1,
+     "dynamic": false,
+     "contexts": [
+      "className"
+     ],
+     "tags": [
+      "div"
+     ],
+     "names": [],
+     "rules": [
+      "layout-only utilities"
+     ],
+     "via": [],
+     "dead": [],
+     "refs": [
+      "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerFieldRows.tsx:389"
+     ]
+    },
+    {
      "display": "px-1",
      "specimen": "px-1",
      "count": 1,
@@ -12931,6 +12628,27 @@
      "dead": [],
      "refs": [
       "src/client/components/ui/data-display/Carda.tsx:184"
+     ]
+    },
+    {
+     "display": "px-4 pb-3",
+     "specimen": "px-4 pb-3",
+     "count": 1,
+     "dynamic": false,
+     "contexts": [
+      "className"
+     ],
+     "tags": [
+      "div"
+     ],
+     "names": [],
+     "rules": [
+      "layout-only utilities"
+     ],
+     "via": [],
+     "dead": [],
+     "refs": [
+      "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerHeader.tsx:116"
      ]
     },
     {
@@ -13035,7 +12753,28 @@
      "via": [],
      "dead": [],
      "refs": [
-      "src/client/components/pages/Settings/Settings.tsx:174"
+      "src/client/components/pages/Settings/Settings.tsx:185"
+     ]
+    },
+    {
+     "display": "self-start",
+     "specimen": "self-start",
+     "count": 1,
+     "dynamic": false,
+     "contexts": [
+      "className"
+     ],
+     "tags": [
+      "Button"
+     ],
+     "names": [],
+     "rules": [
+      "layout-only utilities"
+     ],
+     "via": [],
+     "dead": [],
+     "refs": [
+      "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerHeader.tsx:125"
      ]
     },
     {
@@ -13077,7 +12816,7 @@
      "via": [],
      "dead": [],
      "refs": [
-      "src/client/components/pages/Settings/Settings.tsx:199"
+      "src/client/components/pages/Settings/Settings.tsx:210"
      ]
     },
     {
@@ -13273,13 +13012,13 @@
   },
   "text": {
    "role": "text",
-   "total": 245,
-   "distinct": 125,
+   "total": 229,
+   "distinct": 124,
    "variants": [
     {
      "display": "text-sm",
      "specimen": "text-sm",
-     "count": 19,
+     "count": 17,
      "dynamic": false,
      "contexts": [
       "className",
@@ -13302,8 +13041,6 @@
      "via": [],
      "dead": [],
      "refs": [
-      "src/client/components/ComicDetail/Tabs/ReconcilerDrawer.tsx:929",
-      "src/client/components/ComicDetail/Tabs/ReconcilerDrawer.tsx:940",
       "src/client/components/pages/ComicDetail/acquisition/TorrentDownloads.tsx:50",
       "src/client/components/pages/ComicDetail/acquisition/TorrentDownloads.tsx:51",
       "src/client/components/pages/ComicDetail/metadata-matching/comicvine/ComicVineDetails.tsx:62",
@@ -13586,9 +13323,38 @@
      ]
     },
     {
+     "display": "font-hasklig",
+     "specimen": "font-hasklig",
+     "count": 4,
+     "dynamic": false,
+     "contexts": [
+      "className",
+      "constant"
+     ],
+     "tags": [
+      "code",
+      "span"
+     ],
+     "names": [
+      "code"
+     ],
+     "rules": [
+      "code element",
+      "typography/colour only"
+     ],
+     "via": [],
+     "dead": [],
+     "refs": [
+      "src/client/components/pages/ComicDetail/acquisition/AcquisitionPanel.tsx:421",
+      "src/client/components/pages/ComicDetail/acquisition/AcquisitionPanel.tsx:422",
+      "src/client/components/pages/Settings/GroupForm.tsx:224",
+      "src/client/components/ui/foundations.ts:74"
+     ]
+    },
+    {
      "display": "text-sm font-medium text-slate-700 dark:text-slate-300 leading-tight",
      "specimen": "text-sm font-medium text-slate-700 dark:text-slate-300 leading-tight",
-     "count": 5,
+     "count": 4,
      "dynamic": false,
      "contexts": [
       "className"
@@ -13603,7 +13369,6 @@
      "via": [],
      "dead": [],
      "refs": [
-      "src/client/components/ComicDetail/Tabs/ReconcilerDrawer.tsx:730",
       "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerFieldRows.tsx:143",
       "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerFieldRows.tsx:230",
       "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerFieldRows.tsx:318",
@@ -13613,7 +13378,7 @@
     {
      "display": "text-xs text-slate-400 font-hasklig leading-none",
      "specimen": "text-xs text-slate-400 font-hasklig leading-none",
-     "count": 5,
+     "count": 4,
      "dynamic": false,
      "contexts": [
       "className"
@@ -13628,7 +13393,6 @@
      "via": [],
      "dead": [],
      "refs": [
-      "src/client/components/ComicDetail/Tabs/ReconcilerDrawer.tsx:734",
       "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerFieldRows.tsx:147",
       "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerFieldRows.tsx:234",
       "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerFieldRows.tsx:322",
@@ -13660,33 +13424,6 @@
      ]
     },
     {
-     "display": "font-hasklig",
-     "specimen": "font-hasklig",
-     "count": 3,
-     "dynamic": false,
-     "contexts": [
-      "className",
-      "constant"
-     ],
-     "tags": [
-      "code"
-     ],
-     "names": [
-      "code"
-     ],
-     "rules": [
-      "code element",
-      "typography/colour only"
-     ],
-     "via": [],
-     "dead": [],
-     "refs": [
-      "src/client/components/pages/ComicDetail/acquisition/AcquisitionPanel.tsx:421",
-      "src/client/components/pages/ComicDetail/acquisition/AcquisitionPanel.tsx:422",
-      "src/client/components/ui/foundations.ts:74"
-     ]
-    },
-    {
      "display": "font-medium",
      "specimen": "font-medium",
      "count": 3,
@@ -13713,29 +13450,6 @@
      ]
     },
     {
-     "display": "font-medium text-slate-700 dark:text-slate-300",
-     "specimen": "font-medium text-slate-700 dark:text-slate-300",
-     "count": 3,
-     "dynamic": false,
-     "contexts": [
-      "className"
-     ],
-     "tags": [
-      "span"
-     ],
-     "names": [],
-     "rules": [
-      "typography/colour only"
-     ],
-     "via": [],
-     "dead": [],
-     "refs": [
-      "src/client/components/ComicDetail/Tabs/ReconcilerDrawer.tsx:885",
-      "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerFieldRows.tsx:341",
-      "src/client/components/ui/feedback/ProgressBar.tsx:39"
-     ]
-    },
-    {
      "display": "mt-1 text-sm text-slate-900 dark:text-slate-400",
      "specimen": "mt-1 text-sm text-slate-900 dark:text-slate-400",
      "count": 3,
@@ -13756,55 +13470,6 @@
       "src/client/components/pages/ComicDetail/components/RawFileDetails.tsx:101",
       "src/client/components/pages/ComicDetail/components/RawFileDetails.tsx:114",
       "src/client/components/pages/ComicDetail/components/RawFileDetails.tsx:167"
-     ]
-    },
-    {
-     "display": "text-slate-300 dark:text-slate-600 text-sm px-2 pt-1.5 block",
-     "specimen": "text-slate-300 dark:text-slate-600 text-sm px-2 pt-1.5 block",
-     "count": 3,
-     "dynamic": false,
-     "contexts": [
-      "className"
-     ],
-     "tags": [
-      "span"
-     ],
-     "names": [],
-     "rules": [
-      "typography/colour only"
-     ],
-     "via": [],
-     "dead": [],
-     "refs": [
-      "src/client/components/ComicDetail/Tabs/ReconcilerDrawer.tsx:464",
-      "src/client/components/ComicDetail/Tabs/ReconcilerDrawer.tsx:764",
-      "src/client/components/pages/ComicDetail/tabs/reconciler/reconciler.utils.tsx:196"
-     ]
-    },
-    {
-     "display": "text-slate-400 dark:text-slate-500",
-     "specimen": "text-slate-400 dark:text-slate-500",
-     "count": 3,
-     "dynamic": false,
-     "contexts": [
-      "className",
-      "constant"
-     ],
-     "tags": [
-      "span"
-     ],
-     "names": [
-      "placeholder"
-     ],
-     "rules": [
-      "typography/colour only"
-     ],
-     "via": [],
-     "dead": [],
-     "refs": [
-      "src/client/components/ComicDetail/Tabs/ReconcilerDrawer.tsx:888",
-      "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerFieldRows.tsx:344",
-      "src/client/components/pages/Settings/AirDCPPSettings/AirDCPPHubsForm.tsx:28"
      ]
     },
     {
@@ -13831,94 +13496,6 @@
      ]
     },
     {
-     "display": "block text-slate-700 dark:text-slate-300 ${…}",
-     "specimen": "block text-slate-700 dark:text-slate-300 line-clamp-3 whitespace-normal",
-     "count": 2,
-     "dynamic": true,
-     "contexts": [
-      "className"
-     ],
-     "tags": [
-      "span"
-     ],
-     "names": [],
-     "rules": [
-      "typography/colour only"
-     ],
-     "via": [],
-     "dead": [],
-     "refs": [
-      "src/client/components/ComicDetail/Tabs/ReconcilerDrawer.tsx:490",
-      "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerFieldRows.tsx:78"
-     ]
-    },
-    {
-     "display": "flex flex-col items-center justify-center py-24 gap-3 text-slate-400 dark:text-slate-500",
-     "specimen": "flex flex-col items-center justify-center py-24 gap-3 text-slate-400 dark:text-slate-500",
-     "count": 2,
-     "dynamic": false,
-     "contexts": [
-      "className"
-     ],
-     "tags": [
-      "div"
-     ],
-     "names": [],
-     "rules": [
-      "typography/colour only"
-     ],
-     "via": [],
-     "dead": [],
-     "refs": [
-      "src/client/components/ComicDetail/Tabs/ReconcilerDrawer.tsx:927",
-      "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerBody.tsx:116"
-     ]
-    },
-    {
-     "display": "flex items-center gap-1.5 text-amber-600 dark:text-amber-400",
-     "specimen": "flex items-center gap-1.5 text-amber-600 dark:text-amber-400",
-     "count": 2,
-     "dynamic": false,
-     "contexts": [
-      "className"
-     ],
-     "tags": [
-      "span"
-     ],
-     "names": [],
-     "rules": [
-      "typography/colour only"
-     ],
-     "via": [],
-     "dead": [],
-     "refs": [
-      "src/client/components/ComicDetail/Tabs/ReconcilerDrawer.tsx:947",
-      "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerFooter.tsx:58"
-     ]
-    },
-    {
-     "display": "flex items-center gap-1.5 text-green-600 dark:text-green-400",
-     "specimen": "flex items-center gap-1.5 text-green-600 dark:text-green-400",
-     "count": 2,
-     "dynamic": false,
-     "contexts": [
-      "className"
-     ],
-     "tags": [
-      "span"
-     ],
-     "names": [],
-     "rules": [
-      "typography/colour only"
-     ],
-     "via": [],
-     "dead": [],
-     "refs": [
-      "src/client/components/ComicDetail/Tabs/ReconcilerDrawer.tsx:942",
-      "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerFooter.tsx:53"
-     ]
-    },
-    {
      "display": "font-medium dark:text-slate-100",
      "specimen": "font-medium dark:text-slate-100",
      "count": 2,
@@ -13942,6 +13519,28 @@
      ]
     },
     {
+     "display": "font-medium text-slate-700 dark:text-slate-300",
+     "specimen": "font-medium text-slate-700 dark:text-slate-300",
+     "count": 2,
+     "dynamic": false,
+     "contexts": [
+      "className"
+     ],
+     "tags": [
+      "span"
+     ],
+     "names": [],
+     "rules": [
+      "typography/colour only"
+     ],
+     "via": [],
+     "dead": [],
+     "refs": [
+      "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerFieldRows.tsx:341",
+      "src/client/components/ui/feedback/ProgressBar.tsx:39"
+     ]
+    },
+    {
      "display": "font-semibold ${…}",
      "specimen": "font-semibold",
      "count": 2,
@@ -13961,28 +13560,6 @@
      "refs": [
       "src/client/components/ui/feedback/AlertBanner.tsx:111",
       "src/client/components/ui/feedback/AlertCard.tsx:83"
-     ]
-    },
-    {
-     "display": "inline-flex items-center gap-0.5 text-xs text-amber-600 dark:text-amber-400 mt-0.5",
-     "specimen": "inline-flex items-center gap-0.5 text-xs text-amber-600 dark:text-amber-400 mt-0.5",
-     "count": 2,
-     "dynamic": false,
-     "contexts": [
-      "className"
-     ],
-     "tags": [
-      "span"
-     ],
-     "names": [],
-     "rules": [
-      "typography/colour only"
-     ],
-     "via": [],
-     "dead": [],
-     "refs": [
-      "src/client/components/ComicDetail/Tabs/ReconcilerDrawer.tsx:739",
-      "src/client/components/pages/ComicDetail/tabs/reconciler/reconciler.utils.tsx:243"
      ]
     },
     {
@@ -14031,25 +13608,28 @@
      ]
     },
     {
-     "display": "text-slate-400 dark:text-slate-500 text-sm italic",
-     "specimen": "text-slate-400 dark:text-slate-500 text-sm italic",
+     "display": "text-slate-400 dark:text-slate-500",
+     "specimen": "text-slate-400 dark:text-slate-500",
      "count": 2,
      "dynamic": false,
      "contexts": [
-      "className"
+      "className",
+      "constant"
      ],
      "tags": [
       "span"
      ],
-     "names": [],
+     "names": [
+      "placeholder"
+     ],
      "rules": [
       "typography/colour only"
      ],
      "via": [],
      "dead": [],
      "refs": [
-      "src/client/components/ComicDetail/Tabs/ReconcilerDrawer.tsx:909",
-      "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerFieldRows.tsx:390"
+      "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerFieldRows.tsx:344",
+      "src/client/components/pages/Settings/AirDCPPSettings/AirDCPPHubsForm.tsx:28"
      ]
     },
     {
@@ -14072,28 +13652,6 @@
      "refs": [
       "src/client/components/pages/ComicDetail/tabs/reconciler/reconciler.utils.tsx:186",
       "src/client/components/pages/ComicDetail/tabs/VolumeInformation.tsx:109"
-     ]
-    },
-    {
-     "display": "text-slate-500 dark:text-slate-400 text-xs",
-     "specimen": "text-slate-500 dark:text-slate-400 text-xs",
-     "count": 2,
-     "dynamic": false,
-     "contexts": [
-      "className"
-     ],
-     "tags": [
-      "span"
-     ],
-     "names": [],
-     "rules": [
-      "typography/colour only"
-     ],
-     "via": [],
-     "dead": [],
-     "refs": [
-      "src/client/components/ComicDetail/Tabs/ReconcilerDrawer.tsx:891",
-      "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerFieldRows.tsx:345"
      ]
     },
     {
@@ -14187,28 +13745,6 @@
      "refs": [
       "src/client/components/pages/Settings/AirDCPPSettings/AirDCPPHubsForm.tsx:41",
       "src/client/components/ui/foundations.ts:10"
-     ]
-    },
-    {
-     "display": "text-slate-700 dark:text-slate-300",
-     "specimen": "text-slate-700 dark:text-slate-300",
-     "count": 2,
-     "dynamic": false,
-     "contexts": [
-      "className"
-     ],
-     "tags": [
-      "span"
-     ],
-     "names": [],
-     "rules": [
-      "typography/colour only"
-     ],
-     "via": [],
-     "dead": [],
-     "refs": [
-      "src/client/components/ComicDetail/Tabs/ReconcilerDrawer.tsx:841",
-      "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerFieldRows.tsx:253"
      ]
     },
     {
@@ -14322,7 +13858,7 @@
      "dead": [],
      "refs": [
       "src/client/components/pages/ComicDetail/acquisition/AirDCPPBundles.tsx:53",
-      "src/client/components/ui/forms/Field.tsx:101"
+      "src/client/components/ui/forms/Field.tsx:99"
      ]
     },
     {
@@ -14454,6 +13990,48 @@
      ]
     },
     {
+     "display": "block text-slate-700 dark:text-slate-300 ${…}",
+     "specimen": "block text-slate-700 dark:text-slate-300 line-clamp-3 whitespace-normal text-xs leading-relaxed",
+     "count": 1,
+     "dynamic": true,
+     "contexts": [
+      "className"
+     ],
+     "tags": [
+      "span"
+     ],
+     "names": [],
+     "rules": [
+      "typography/colour only"
+     ],
+     "via": [],
+     "dead": [],
+     "refs": [
+      "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerFieldRows.tsx:78"
+     ]
+    },
+    {
+     "display": "flex flex-col items-center justify-center py-24 gap-3 text-slate-400 dark:text-slate-500",
+     "specimen": "flex flex-col items-center justify-center py-24 gap-3 text-slate-400 dark:text-slate-500",
+     "count": 1,
+     "dynamic": false,
+     "contexts": [
+      "className"
+     ],
+     "tags": [
+      "div"
+     ],
+     "names": [],
+     "rules": [
+      "typography/colour only"
+     ],
+     "via": [],
+     "dead": [],
+     "refs": [
+      "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerBody.tsx:116"
+     ]
+    },
+    {
      "display": "flex flex-row gap-3 my-5 font-hasklig",
      "specimen": "flex flex-row gap-3 my-5 font-hasklig",
      "count": 1,
@@ -14492,7 +14070,49 @@
      "via": [],
      "dead": [],
      "refs": [
-      "src/client/components/ui/forms/Field.tsx:95"
+      "src/client/components/ui/forms/Field.tsx:93"
+     ]
+    },
+    {
+     "display": "flex items-center gap-1.5 text-amber-600 dark:text-amber-400",
+     "specimen": "flex items-center gap-1.5 text-amber-600 dark:text-amber-400",
+     "count": 1,
+     "dynamic": false,
+     "contexts": [
+      "className"
+     ],
+     "tags": [
+      "span"
+     ],
+     "names": [],
+     "rules": [
+      "typography/colour only"
+     ],
+     "via": [],
+     "dead": [],
+     "refs": [
+      "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerFooter.tsx:58"
+     ]
+    },
+    {
+     "display": "flex items-center gap-1.5 text-green-600 dark:text-green-400",
+     "specimen": "flex items-center gap-1.5 text-green-600 dark:text-green-400",
+     "count": 1,
+     "dynamic": false,
+     "contexts": [
+      "className"
+     ],
+     "tags": [
+      "span"
+     ],
+     "names": [],
+     "rules": [
+      "typography/colour only"
+     ],
+     "via": [],
+     "dead": [],
+     "refs": [
+      "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerFooter.tsx:53"
      ]
     },
     {
@@ -14597,7 +14217,7 @@
      "via": [],
      "dead": [],
      "refs": [
-      "src/client/components/pages/Settings/Settings.tsx:114"
+      "src/client/components/pages/Settings/Settings.tsx:119"
      ]
     },
     {
@@ -14811,27 +14431,6 @@
      ]
     },
     {
-     "display": "font-semibold text-slate-800 dark:text-slate-100 text-base",
-     "specimen": "font-semibold text-slate-800 dark:text-slate-100 text-base",
-     "count": 1,
-     "dynamic": false,
-     "contexts": [
-      "className"
-     ],
-     "tags": [
-      "span"
-     ],
-     "names": [],
-     "rules": [
-      "typography/colour only"
-     ],
-     "via": [],
-     "dead": [],
-     "refs": [
-      "src/client/components/ComicDetail/Tabs/ReconcilerDrawer.tsx:614"
-     ]
-    },
-    {
      "display": "font-semibold text-slate-900 dark:text-white",
      "specimen": "font-semibold text-slate-900 dark:text-white",
      "count": 1,
@@ -14874,6 +14473,27 @@
      ]
     },
     {
+     "display": "inline-flex items-center gap-0.5 text-xs text-amber-600 dark:text-amber-400 mt-0.5",
+     "specimen": "inline-flex items-center gap-0.5 text-xs text-amber-600 dark:text-amber-400 mt-0.5",
+     "count": 1,
+     "dynamic": false,
+     "contexts": [
+      "className"
+     ],
+     "tags": [
+      "span"
+     ],
+     "names": [],
+     "rules": [
+      "typography/colour only"
+     ],
+     "via": [],
+     "dead": [],
+     "refs": [
+      "src/client/components/pages/ComicDetail/tabs/reconciler/reconciler.utils.tsx:243"
+     ]
+    },
+    {
      "display": "ml-0.5 text-red-600 dark:text-red-400",
      "specimen": "ml-0.5 text-red-600 dark:text-red-400",
      "count": 1,
@@ -14891,7 +14511,7 @@
      "via": [],
      "dead": [],
      "refs": [
-      "src/client/components/ui/forms/Field.tsx:86"
+      "src/client/components/ui/forms/Field.tsx:82"
      ]
     },
     {
@@ -15380,6 +15000,69 @@
      ]
     },
     {
+     "display": "text-slate-300 dark:text-slate-600 text-sm px-2 pt-1.5 block",
+     "specimen": "text-slate-300 dark:text-slate-600 text-sm px-2 pt-1.5 block",
+     "count": 1,
+     "dynamic": false,
+     "contexts": [
+      "className"
+     ],
+     "tags": [
+      "span"
+     ],
+     "names": [],
+     "rules": [
+      "typography/colour only"
+     ],
+     "via": [],
+     "dead": [],
+     "refs": [
+      "src/client/components/pages/ComicDetail/tabs/reconciler/reconciler.utils.tsx:196"
+     ]
+    },
+    {
+     "display": "text-slate-400 dark:text-slate-500 text-sm italic",
+     "specimen": "text-slate-400 dark:text-slate-500 text-sm italic",
+     "count": 1,
+     "dynamic": false,
+     "contexts": [
+      "className"
+     ],
+     "tags": [
+      "span"
+     ],
+     "names": [],
+     "rules": [
+      "typography/colour only"
+     ],
+     "via": [],
+     "dead": [],
+     "refs": [
+      "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerFieldRows.tsx:390"
+     ]
+    },
+    {
+     "display": "text-slate-500 dark:text-slate-400 text-xs",
+     "specimen": "text-slate-500 dark:text-slate-400 text-xs",
+     "count": 1,
+     "dynamic": false,
+     "contexts": [
+      "className"
+     ],
+     "tags": [
+      "span"
+     ],
+     "names": [],
+     "rules": [
+      "typography/colour only"
+     ],
+     "via": [],
+     "dead": [],
+     "refs": [
+      "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerFieldRows.tsx:345"
+     ]
+    },
+    {
      "display": "text-slate-600 dark:text-slate-300 font-medium",
      "specimen": "text-slate-600 dark:text-slate-300 font-medium",
      "count": 1,
@@ -15398,6 +15081,27 @@
      "dead": [],
      "refs": [
       "src/client/components/pages/ComicDetail/components/SlidingPanelContent.tsx:47"
+     ]
+    },
+    {
+     "display": "text-slate-700 dark:text-slate-300",
+     "specimen": "text-slate-700 dark:text-slate-300",
+     "count": 1,
+     "dynamic": false,
+     "contexts": [
+      "className"
+     ],
+     "tags": [
+      "span"
+     ],
+     "names": [],
+     "rules": [
+      "typography/colour only"
+     ],
+     "via": [],
+     "dead": [],
+     "refs": [
+      "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerFieldRows.tsx:253"
      ]
     },
     {
@@ -15460,7 +15164,7 @@
      "via": [],
      "dead": [],
      "refs": [
-      "src/client/components/pages/Settings/fields/DurationField.tsx:12"
+      "src/client/components/pages/Settings/fields/DurationField.tsx:10"
      ]
     },
     {
@@ -16076,8 +15780,8 @@
   },
   "other": {
    "role": "other",
-   "total": 131,
-   "distinct": 103,
+   "total": 119,
+   "distinct": 100,
    "variants": [
     {
      "display": "bg-slate-200 dark:bg-slate-500",
@@ -16103,31 +15807,6 @@
       "src/client/components/pages/VolumeDetail/VolumeDetail.tsx:318",
       "src/client/components/pages/Volumes/Volumes.tsx:180",
       "src/client/components/pages/WantedComics/WantedComics.tsx:190"
-     ]
-    },
-    {
-     "display": "ring-2 ring-slate-400 bg-slate-50 dark:bg-slate-700/40",
-     "specimen": "ring-2 ring-slate-400 bg-slate-50 dark:bg-slate-700/40",
-     "count": 4,
-     "dynamic": false,
-     "contexts": [
-      "constant"
-     ],
-     "tags": [],
-     "names": [
-      "comicInfo",
-      "inferredMetadata"
-     ],
-     "rules": [
-      "no rule matched"
-     ],
-     "via": [],
-     "dead": [],
-     "refs": [
-      "src/client/components/ComicDetail/Tabs/ReconcilerDrawer.tsx:384",
-      "src/client/components/ComicDetail/Tabs/ReconcilerDrawer.tsx:385",
-      "src/client/components/pages/ComicDetail/tabs/reconciler/reconciler.utils.tsx:30",
-      "src/client/components/pages/ComicDetail/tabs/reconciler/reconciler.utils.tsx:31"
      ]
     },
     {
@@ -16270,74 +15949,6 @@
      ]
     },
     {
-     "display": "card",
-     "specimen": "",
-     "count": 2,
-     "dynamic": true,
-     "contexts": [
-      "className"
-     ],
-     "tags": [
-      "section"
-     ],
-     "names": [],
-     "rules": [
-      "empty className"
-     ],
-     "via": [],
-     "dead": [],
-     "refs": [
-      "src/client/components/pages/Settings/Settings.tsx:89",
-      "src/client/components/pages/Settings/Settings.tsx:159"
-     ]
-    },
-    {
-     "display": "flex-none border-b border-slate-200 dark:border-slate-700 shadow-sm",
-     "specimen": "flex-none border-b border-slate-200 dark:border-slate-700 shadow-sm",
-     "count": 2,
-     "dynamic": false,
-     "contexts": [
-      "className"
-     ],
-     "tags": [
-      "div"
-     ],
-     "names": [],
-     "rules": [
-      "no rule matched"
-     ],
-     "via": [],
-     "dead": [],
-     "refs": [
-      "src/client/components/ComicDetail/Tabs/ReconcilerDrawer.tsx:609",
-      "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerHeader.tsx:71"
-     ]
-    },
-    {
-     "display": "icon mt-2",
-     "specimen": "icon mt-2",
-     "count": 2,
-     "dynamic": false,
-     "contexts": [
-      "className"
-     ],
-     "tags": [
-      "span"
-     ],
-     "names": [],
-     "rules": [
-      "no rule matched"
-     ],
-     "via": [],
-     "dead": [
-      "icon"
-     ],
-     "refs": [
-      "src/client/components/features/GlobalSearchBar/SearchBar.tsx:40",
-      "src/client/components/pages/ComicDetail/components/EditMetadataPanel.tsx:254"
-     ]
-    },
-    {
      "display": "inline-flex items-center bg-slate-50 text-sm text-slate-800 font-medium px-2 rounded-md dark:text-slate-900 dark:bg-slate-400",
      "specimen": "inline-flex items-center bg-slate-50 text-sm text-slate-800 font-medium px-2 rounded-md dark:text-slate-900 dark:bg-slate-400",
      "count": 2,
@@ -16382,8 +15993,8 @@
      ]
     },
     {
-     "display": "ring-2 ring-blue-400 bg-blue-50 dark:bg-blue-900/20",
-     "specimen": "ring-2 ring-blue-400 bg-blue-50 dark:bg-blue-900/20",
+     "display": "ring-2 ring-slate-400 bg-slate-50 dark:bg-slate-700/40",
+     "specimen": "ring-2 ring-slate-400 bg-slate-50 dark:bg-slate-700/40",
      "count": 2,
      "dynamic": false,
      "contexts": [
@@ -16391,7 +16002,8 @@
      ],
      "tags": [],
      "names": [
-      "comicvine"
+      "comicInfo",
+      "inferredMetadata"
      ],
      "rules": [
       "no rule matched"
@@ -16399,74 +16011,8 @@
      "via": [],
      "dead": [],
      "refs": [
-      "src/client/components/ComicDetail/Tabs/ReconcilerDrawer.tsx:380",
-      "src/client/components/pages/ComicDetail/tabs/reconciler/reconciler.utils.tsx:26"
-     ]
-    },
-    {
-     "display": "ring-2 ring-orange-400 bg-orange-50 dark:bg-orange-900/20",
-     "specimen": "ring-2 ring-orange-400 bg-orange-50 dark:bg-orange-900/20",
-     "count": 2,
-     "dynamic": false,
-     "contexts": [
-      "constant"
-     ],
-     "tags": [],
-     "names": [
-      "gcd"
-     ],
-     "rules": [
-      "no rule matched"
-     ],
-     "via": [],
-     "dead": [],
-     "refs": [
-      "src/client/components/ComicDetail/Tabs/ReconcilerDrawer.tsx:382",
-      "src/client/components/pages/ComicDetail/tabs/reconciler/reconciler.utils.tsx:28"
-     ]
-    },
-    {
-     "display": "ring-2 ring-purple-400 bg-purple-50 dark:bg-purple-900/20",
-     "specimen": "ring-2 ring-purple-400 bg-purple-50 dark:bg-purple-900/20",
-     "count": 2,
-     "dynamic": false,
-     "contexts": [
-      "constant"
-     ],
-     "tags": [],
-     "names": [
-      "metron"
-     ],
-     "rules": [
-      "no rule matched"
-     ],
-     "via": [],
-     "dead": [],
-     "refs": [
-      "src/client/components/ComicDetail/Tabs/ReconcilerDrawer.tsx:381",
-      "src/client/components/pages/ComicDetail/tabs/reconciler/reconciler.utils.tsx:27"
-     ]
-    },
-    {
-     "display": "ring-2 ring-teal-400 bg-teal-50 dark:bg-teal-900/20",
-     "specimen": "ring-2 ring-teal-400 bg-teal-50 dark:bg-teal-900/20",
-     "count": 2,
-     "dynamic": false,
-     "contexts": [
-      "constant"
-     ],
-     "tags": [],
-     "names": [
-      "locg"
-     ],
-     "rules": [
-      "no rule matched"
-     ],
-     "via": [],
-     "dead": [],
-     "refs": [
-      "src/client/components/ComicDetail/Tabs/ReconcilerDrawer.tsx:383",
-      "src/client/components/pages/ComicDetail/tabs/reconciler/reconciler.utils.tsx:29"
+      "src/client/components/pages/ComicDetail/tabs/reconciler/reconciler.utils.tsx:30",
+      "src/client/components/pages/ComicDetail/tabs/reconciler/reconciler.utils.tsx:31"
      ]
     },
     {
@@ -16598,6 +16144,30 @@
      "dead": [],
      "refs": [
       "src/client/components/pages/ComicDetail/MatchPanel/MatchResultCard.tsx:188"
+     ]
+    },
+    {
+     "display": "${…} w-full ${…}",
+     "specimen": "w-full max-w-4xl",
+     "count": 1,
+     "dynamic": true,
+     "contexts": [
+      "className"
+     ],
+     "tags": [
+      "section"
+     ],
+     "names": [],
+     "rules": [
+      "no rule matched"
+     ],
+     "via": [],
+     "dead": [
+      "Status",
+      "System/Service"
+     ],
+     "refs": [
+      "src/client/components/pages/Settings/Settings.tsx:169"
      ]
     },
     {
@@ -16962,29 +16532,6 @@
      ]
     },
     {
-     "display": "block text-slate-700 dark:text-slate-300 ${…}",
-     "specimen": "block text-slate-700 dark:text-slate-300 line-clamp-3 whitespace-normal text-xs leading-relaxed",
-     "count": 1,
-     "dynamic": true,
-     "contexts": [
-      "className"
-     ],
-     "tags": [
-      "span"
-     ],
-     "names": [],
-     "rules": [
-      "no rule matched"
-     ],
-     "via": [],
-     "dead": [
-      "longtext"
-     ],
-     "refs": [
-      "src/client/components/ComicDetail/Tabs/ReconcilerDrawer.tsx:794"
-     ]
-    },
-    {
      "display": "border border-green-400 bg-green-200 text-slate-800 hover:bg-green-300 dark:border-green-300 dark:bg-green-300 dark:text-slate-900 dark:hover:bg-green-200",
      "specimen": "border border-green-400 bg-green-200 text-slate-800 hover:bg-green-300 dark:border-green-300 dark:bg-green-300 dark:text-slate-900 dark:hover:bg-green-200",
      "count": 1,
@@ -17066,27 +16613,6 @@
      "dead": [],
      "refs": [
       "src/client/components/pages/ComicDetail/MatchPanel/CollapsibleSearchForm.tsx:42"
-     ]
-    },
-    {
-     "display": "border border-slate-300 text-slate-500 dark:border-slate-600 dark:text-slate-400",
-     "specimen": "border border-slate-300 text-slate-500 dark:border-slate-600 dark:text-slate-400",
-     "count": 1,
-     "dynamic": false,
-     "contexts": [
-      "constant"
-     ],
-     "tags": [],
-     "names": [
-      "className"
-     ],
-     "rules": [
-      "no rule matched"
-     ],
-     "via": [],
-     "dead": [],
-     "refs": [
-      "src/client/components/ui/forms/Field.tsx:25"
      ]
     },
     {
@@ -17326,6 +16852,27 @@
      ]
     },
     {
+     "display": "flex-none border-b border-slate-200 dark:border-slate-700 shadow-sm",
+     "specimen": "flex-none border-b border-slate-200 dark:border-slate-700 shadow-sm",
+     "count": 1,
+     "dynamic": false,
+     "contexts": [
+      "className"
+     ],
+     "tags": [
+      "div"
+     ],
+     "names": [],
+     "rules": [
+      "no rule matched"
+     ],
+     "via": [],
+     "dead": [],
+     "refs": [
+      "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerHeader.tsx:71"
+     ]
+    },
+    {
      "display": "getCreditItemClasses(item.selected)",
      "specimen": "",
      "count": 1,
@@ -17433,6 +16980,29 @@
      ]
     },
     {
+     "display": "icon mt-2",
+     "specimen": "icon mt-2",
+     "count": 1,
+     "dynamic": false,
+     "contexts": [
+      "className"
+     ],
+     "tags": [
+      "span"
+     ],
+     "names": [],
+     "rules": [
+      "no rule matched"
+     ],
+     "via": [],
+     "dead": [
+      "icon"
+     ],
+     "refs": [
+      "src/client/components/pages/ComicDetail/components/EditMetadataPanel.tsx:254"
+     ]
+    },
+    {
      "display": "inline-flex items-center bg-slate-50 text-slate-800 font-medium px-2.5 py-0.5 rounded-md dark:text-slate-600 dark:bg-slate-400",
      "specimen": "inline-flex items-center bg-slate-50 text-slate-800 font-medium px-2.5 py-0.5 rounded-md dark:text-slate-600 dark:bg-slate-400",
      "count": 1,
@@ -17517,6 +17087,27 @@
      ]
     },
     {
+     "display": "mb-4 flex items-center gap-2 rounded-lg px-4 py-3 text-sm ${…}",
+     "specimen": "mb-4 flex items-center gap-2 rounded-lg px-4 py-3 text-sm",
+     "count": 1,
+     "dynamic": true,
+     "contexts": [
+      "className"
+     ],
+     "tags": [
+      "p"
+     ],
+     "names": [],
+     "rules": [
+      "no rule matched"
+     ],
+     "via": [],
+     "dead": [],
+     "refs": [
+      "src/client/components/pages/Settings/GroupForm.tsx:193"
+     ]
+    },
+    {
      "display": "mt-2 list-decimal space-y-1 pl-5",
      "specimen": "mt-2 list-decimal space-y-1 pl-5",
      "count": 1,
@@ -17555,7 +17146,7 @@
      "via": [],
      "dead": [],
      "refs": [
-      "src/client/components/pages/Settings/GroupForm.tsx:283"
+      "src/client/components/pages/Settings/GroupForm.tsx:306"
      ]
     },
     {
@@ -17752,6 +17343,90 @@
      ]
     },
     {
+     "display": "ring-2 ring-blue-400 bg-blue-50 dark:bg-blue-900/20",
+     "specimen": "ring-2 ring-blue-400 bg-blue-50 dark:bg-blue-900/20",
+     "count": 1,
+     "dynamic": false,
+     "contexts": [
+      "constant"
+     ],
+     "tags": [],
+     "names": [
+      "comicvine"
+     ],
+     "rules": [
+      "no rule matched"
+     ],
+     "via": [],
+     "dead": [],
+     "refs": [
+      "src/client/components/pages/ComicDetail/tabs/reconciler/reconciler.utils.tsx:26"
+     ]
+    },
+    {
+     "display": "ring-2 ring-orange-400 bg-orange-50 dark:bg-orange-900/20",
+     "specimen": "ring-2 ring-orange-400 bg-orange-50 dark:bg-orange-900/20",
+     "count": 1,
+     "dynamic": false,
+     "contexts": [
+      "constant"
+     ],
+     "tags": [],
+     "names": [
+      "gcd"
+     ],
+     "rules": [
+      "no rule matched"
+     ],
+     "via": [],
+     "dead": [],
+     "refs": [
+      "src/client/components/pages/ComicDetail/tabs/reconciler/reconciler.utils.tsx:28"
+     ]
+    },
+    {
+     "display": "ring-2 ring-purple-400 bg-purple-50 dark:bg-purple-900/20",
+     "specimen": "ring-2 ring-purple-400 bg-purple-50 dark:bg-purple-900/20",
+     "count": 1,
+     "dynamic": false,
+     "contexts": [
+      "constant"
+     ],
+     "tags": [],
+     "names": [
+      "metron"
+     ],
+     "rules": [
+      "no rule matched"
+     ],
+     "via": [],
+     "dead": [],
+     "refs": [
+      "src/client/components/pages/ComicDetail/tabs/reconciler/reconciler.utils.tsx:27"
+     ]
+    },
+    {
+     "display": "ring-2 ring-teal-400 bg-teal-50 dark:bg-teal-900/20",
+     "specimen": "ring-2 ring-teal-400 bg-teal-50 dark:bg-teal-900/20",
+     "count": 1,
+     "dynamic": false,
+     "contexts": [
+      "constant"
+     ],
+     "tags": [],
+     "names": [
+      "locg"
+     ],
+     "rules": [
+      "no rule matched"
+     ],
+     "via": [],
+     "dead": [],
+     "refs": [
+      "src/client/components/pages/ComicDetail/tabs/reconciler/reconciler.utils.tsx:29"
+     ]
+    },
+    {
      "display": "rounded-lg border px-3 py-2 text-sm ${…} ${…} ${…}",
      "specimen": "rounded-lg border px-3 py-2 text-sm",
      "count": 1,
@@ -17792,7 +17467,7 @@
       "path"
      ],
      "refs": [
-      "src/client/components/pages/Settings/GroupForm.tsx:225"
+      "src/client/components/pages/Settings/GroupForm.tsx:248"
      ]
     },
     {
@@ -17981,7 +17656,7 @@
      "via": [],
      "dead": [],
      "refs": [
-      "src/client/components/pages/Settings/GroupForm.tsx:191"
+      "src/client/components/pages/Settings/GroupForm.tsx:219"
      ]
     },
     {
@@ -18241,48 +17916,6 @@
      ]
     },
     {
-     "display": "w-full h-24 object-contain rounded bg-slate-100 dark:bg-slate-900",
-     "specimen": "w-full h-24 object-contain rounded bg-slate-100 dark:bg-slate-900",
-     "count": 1,
-     "dynamic": false,
-     "contexts": [
-      "className"
-     ],
-     "tags": [
-      "img"
-     ],
-     "names": [],
-     "rules": [
-      "no rule matched"
-     ],
-     "via": [],
-     "dead": [],
-     "refs": [
-      "src/client/components/ComicDetail/Tabs/ReconcilerDrawer.tsx:785"
-     ]
-    },
-    {
-     "display": "w-full h-24 object-cover rounded",
-     "specimen": "w-full h-24 object-cover rounded",
-     "count": 1,
-     "dynamic": false,
-     "contexts": [
-      "className"
-     ],
-     "tags": [
-      "img"
-     ],
-     "names": [],
-     "rules": [
-      "no rule matched"
-     ],
-     "via": [],
-     "dead": [],
-     "refs": [
-      "src/client/components/ComicDetail/Tabs/ReconcilerDrawer.tsx:483"
-     ]
-    },
-    {
      "display": "w-full rounded-md",
      "specimen": "w-full rounded-md",
      "count": 1,
@@ -18308,12 +17941,9 @@
  },
  "elements": {
   "button": {
-   "count": 13,
-   "withClassName": 13,
+   "count": 10,
+   "withClassName": 10,
    "refs": [
-    "src/client/components/ComicDetail/Tabs/ReconcilerDrawer.tsx:471",
-    "src/client/components/ComicDetail/Tabs/ReconcilerDrawer.tsx:629",
-    "src/client/components/ComicDetail/Tabs/ReconcilerDrawer.tsx:772",
     "src/client/components/pages/ComicDetail/acquisition/DownloadsPanel.tsx:112",
     "src/client/components/pages/ComicDetail/acquisition/DownloadsPanel.tsx:122",
     "src/client/components/pages/ComicDetail/MatchPanel/CollapsibleSearchForm.tsx:44",
@@ -18327,16 +17957,14 @@
    ]
   },
   "input": {
-   "count": 7,
-   "withClassName": 7,
+   "count": 5,
+   "withClassName": 5,
    "refs": [
-    "src/client/components/ComicDetail/Tabs/ReconcilerDrawer.tsx:829",
-    "src/client/components/ComicDetail/Tabs/ReconcilerDrawer.tsx:873",
     "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerFieldRows.tsx:247",
     "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerFieldRows.tsx:335",
     "src/client/components/pages/Search/Search.tsx:268",
     "src/client/components/pages/Search/Search.tsx:291",
-    "src/client/components/ui/forms/Input.tsx:9"
+    "src/client/components/ui/forms/Input.tsx:13"
    ]
   },
   "select": {
@@ -18354,11 +17982,9 @@
    ]
   },
   "label": {
-   "count": 14,
-   "withClassName": 13,
+   "count": 12,
+   "withClassName": 11,
    "refs": [
-    "src/client/components/ComicDetail/Tabs/ReconcilerDrawer.tsx:821",
-    "src/client/components/ComicDetail/Tabs/ReconcilerDrawer.tsx:865",
     "src/client/components/pages/ComicDetail/components/EditMetadataPanel.tsx:123",
     "src/client/components/pages/ComicDetail/components/EditMetadataPanel.tsx:147",
     "src/client/components/pages/ComicDetail/components/EditMetadataPanel.tsx:171",
@@ -18369,8 +17995,8 @@
     "src/client/components/pages/Search/Search.tsx:276",
     "src/client/components/pages/Search/Search.tsx:299",
     "src/client/components/pages/Settings/AirDCPPSettings/AirDCPPHubsForm.tsx:123",
-    "src/client/components/pages/Settings/Settings.tsx:189",
-    "src/client/components/ui/forms/Field.tsx:83"
+    "src/client/components/pages/Settings/Settings.tsx:200",
+    "src/client/components/ui/forms/Field.tsx:79"
    ]
   },
   "Field": {
@@ -18398,7 +18024,7 @@
     "src/client/components/pages/Search/Search.tsx:244",
     "src/client/components/pages/Search/Search.tsx:264",
     "src/client/components/pages/Search/Search.tsx:287",
-    "src/client/components/pages/Settings/GroupForm.tsx:232",
+    "src/client/components/pages/Settings/GroupForm.tsx:255",
     "src/client/components/pages/Settings/ReconciliationPanel.tsx:148",
     "src/client/components/pages/Settings/ReconciliationPanel.tsx:161",
     "src/client/components/pages/Settings/ReconciliationPanel.tsx:172",
@@ -18422,7 +18048,7 @@
     "src/client/components/pages/Library/components/SearchBar.tsx:19",
     "src/client/components/pages/Search/Search.tsx:237",
     "src/client/components/pages/Settings/AirDCPPSettings/AirDCPPHubsForm.tsx:92",
-    "src/client/components/pages/Settings/GroupForm.tsx:146",
+    "src/client/components/pages/Settings/GroupForm.tsx:165",
     "src/client/components/pages/Settings/ReconciliationPanel.tsx:139",
     "src/client/components/ui/inputs/ConnectionForm/ConnectionForm.tsx:25"
    ]
@@ -18501,7 +18127,7 @@
    "refs": [
     "src/client/components/pages/ComicDetail/acquisition/DownloadsPanel.tsx:111",
     "src/client/components/pages/ComicDetail/components/TabControls.tsx:37",
-    "src/client/components/pages/Settings/Settings.tsx:194",
+    "src/client/components/pages/Settings/Settings.tsx:205",
     "src/client/components/pages/VolumeDetail/VolumeDetail.tsx:289",
     "src/client/components/ui/layout/Navbar2.tsx:23"
    ]
@@ -18601,18 +18227,16 @@
    ]
   },
   "Drawer.Root": {
-   "count": 2,
+   "count": 1,
    "withClassName": 0,
    "refs": [
-    "src/client/components/ComicDetail/Tabs/ReconcilerDrawer.tsx:597",
     "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerDrawer.tsx:103"
    ]
   },
   "Drawer.Content": {
-   "count": 2,
-   "withClassName": 2,
+   "count": 1,
+   "withClassName": 1,
    "refs": [
-    "src/client/components/ComicDetail/Tabs/ReconcilerDrawer.tsx:600",
     "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerDrawer.tsx:106"
    ]
   },
@@ -18630,7 +18254,7 @@
     "src/client/components/pages/ComicDetail/action-menu/Menu.tsx:28",
     "src/client/components/pages/Library/Library.tsx:327",
     "src/client/components/pages/Settings/AirDCPPSettings/AirDCPPHubsForm.tsx:127",
-    "src/client/components/pages/Settings/fields/SelectField.tsx:6",
+    "src/client/components/pages/Settings/fields/SelectField.tsx:7",
     "src/client/components/pages/Settings/ReconciliationPanel.tsx:150",
     "src/client/components/ui/inputs/ConnectionForm/ConnectionForm.tsx:64"
    ]
@@ -18646,7 +18270,7 @@
     "src/client/components/pages/Dashboard/components/PullList.tsx:113",
     "src/client/components/pages/Library/components/SearchBar.tsx:15",
     "src/client/components/pages/Search/Search.tsx:231",
-    "src/client/components/pages/Settings/GroupForm.tsx:139",
+    "src/client/components/pages/Settings/GroupForm.tsx:158",
     "src/client/components/ui/inputs/ConnectionForm/ConnectionForm.tsx:21"
    ]
   },
@@ -18670,8 +18294,8 @@
    "withClassName": 0,
    "refs": [
     "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerHeader.tsx:124",
-    "src/client/components/pages/Settings/GroupForm.tsx:204",
-    "src/client/components/ui/forms/Field.tsx:91"
+    "src/client/components/pages/Settings/GroupForm.tsx:236",
+    "src/client/components/ui/forms/Field.tsx:87"
    ]
   },
   "SourceKey": {
@@ -18782,15 +18406,15 @@
   "colorFamilies": [
    {
     "token": "slate",
-    "count": 947
+    "count": 846
    },
    {
     "token": "blue",
-    "count": 81
+    "count": 74
    },
    {
     "token": "white",
-    "count": 70
+    "count": 65
    },
    {
     "token": "red",
@@ -18798,35 +18422,27 @@
    },
    {
     "token": "amber",
-    "count": 54
+    "count": 48
    },
    {
     "token": "green",
-    "count": 40
+    "count": 35
    },
    {
     "token": "card-*",
     "count": 30
    },
    {
-    "token": "theme-*",
-    "count": 26
-   },
-   {
     "token": "yellow",
     "count": 23
    },
    {
+    "token": "theme-*",
+    "count": 22
+   },
+   {
     "token": "orange",
-    "count": 19
-   },
-   {
-    "token": "purple",
-    "count": 14
-   },
-   {
-    "token": "teal",
-    "count": 14
+    "count": 12
    },
    {
     "token": "emerald",
@@ -18837,12 +18453,20 @@
     "count": 9
    },
    {
+    "token": "purple",
+    "count": 7
+   },
+   {
+    "token": "teal",
+    "count": 7
+   },
+   {
     "token": "transparent",
-    "count": 8
+    "count": 6
    },
    {
     "token": "black",
-    "count": 3
+    "count": 2
    },
    {
     "token": "cyan",
@@ -18868,23 +18492,23 @@
   "colorTokens": [
    {
     "token": "text-slate-500",
-    "count": 95
+    "count": 91
    },
    {
     "token": "dark:text-slate-900",
     "count": 65
    },
    {
-    "token": "text-slate-700",
-    "count": 52
-   },
-   {
     "token": "text-slate-800",
-    "count": 49
+    "count": 47
    },
    {
     "token": "dark:bg-slate-400",
     "count": 44
+   },
+   {
+    "token": "text-slate-700",
+    "count": 43
    },
    {
     "token": "text-slate-900",
@@ -18892,82 +18516,74 @@
    },
    {
     "token": "dark:text-slate-400",
-    "count": 42
+    "count": 39
    },
    {
     "token": "bg-slate-50",
-    "count": 41
+    "count": 36
    },
    {
     "token": "dark:text-slate-300",
-    "count": 40
-   },
-   {
-    "token": "text-slate-400",
-    "count": 35
+    "count": 32
    },
    {
     "token": "dark:text-white",
     "count": 31
    },
    {
-    "token": "bg-slate-100",
-    "count": 29
-   },
-   {
     "token": "bg-slate-200",
     "count": 28
    },
    {
-    "token": "border-slate-200",
-    "count": 28
+    "token": "dark:text-slate-200",
+    "count": 27
    },
    {
-    "token": "dark:text-slate-200",
-    "count": 28
+    "token": "text-slate-400",
+    "count": 27
+   },
+   {
+    "token": "bg-slate-100",
+    "count": 24
    },
    {
     "token": "bg-white",
-    "count": 26
-   },
-   {
-    "token": "dark:border-slate-600",
-    "count": 22
-   },
-   {
-    "token": "dark:border-slate-700",
-    "count": 22
-   },
-   {
-    "token": "border-slate-300",
     "count": 21
    },
    {
-    "token": "dark:bg-slate-800",
+    "token": "border-slate-200",
     "count": 21
    },
    {
     "token": "ring-slate-400",
-    "count": 21
+    "count": 19
+   },
+   {
+    "token": "border-slate-300",
+    "count": 18
    },
    {
     "token": "dark:bg-slate-700",
-    "count": 19
-   },
-   {
-    "token": "dark:text-slate-500",
-    "count": 19
-   },
-   {
-    "token": "dark:text-slate-600",
     "count": 17
    },
    {
-    "token": "dark:text-slate-100",
+    "token": "dark:border-slate-600",
+    "count": 17
+   },
+   {
+    "token": "dark:bg-slate-800",
     "count": 16
    },
    {
+    "token": "dark:border-slate-700",
+    "count": 15
+   },
+   {
     "token": "dark:ring-slate-300",
+    "count": 15
+   },
+   {
+    "token": "dark:text-slate-600",
     "count": 15
    },
    {
@@ -18975,19 +18591,27 @@
     "count": 15
    },
    {
+    "token": "dark:text-slate-100",
+    "count": 14
+   },
+   {
     "token": "bg-blue-50",
-    "count": 13
+    "count": 12
+   },
+   {
+    "token": "dark:text-slate-500",
+    "count": 12
    },
    {
     "token": "border-blue-500",
     "count": 11
    },
    {
-    "token": "dark:bg-slate-900",
-    "count": 10
+    "token": "dark:bg-slate-500",
+    "count": 9
    },
    {
-    "token": "dark:bg-slate-500",
+    "token": "dark:bg-slate-900",
     "count": 9
    },
    {
@@ -19000,10 +18624,6 @@
    },
    {
     "token": "dark:border-blue-600",
-    "count": 8
-   },
-   {
-    "token": "dark:text-amber-400",
     "count": 8
    },
    {
@@ -19031,10 +18651,6 @@
     "count": 7
    },
    {
-    "token": "text-amber-600",
-    "count": 7
-   },
-   {
     "token": "text-slate-500/75",
     "count": 7
    },
@@ -19051,15 +18667,11 @@
     "count": 6
    },
    {
-    "token": "dark:text-blue-300",
+    "token": "dark:text-amber-400",
     "count": 6
    },
    {
     "token": "dark:text-red-400",
-    "count": 6
-   },
-   {
-    "token": "text-blue-800",
     "count": 6
    },
    {
@@ -19071,19 +18683,7 @@
     "count": 5
    },
    {
-    "token": "bg-theme-light-accent",
-    "count": 5
-   },
-   {
-    "token": "border-transparent",
-    "count": 5
-   },
-   {
     "token": "dark:bg-amber-900/40",
-    "count": 5
-   },
-   {
-    "token": "dark:bg-blue-900/20",
     "count": 5
    },
    {
@@ -19091,7 +18691,7 @@
     "count": 5
    },
    {
-    "token": "dark:bg-theme-dark-accent",
+    "token": "dark:text-blue-300",
     "count": 5
    },
    {
@@ -19103,7 +18703,15 @@
     "count": 5
    },
    {
-    "token": "text-amber-700",
+    "token": "text-amber-600",
+    "count": 5
+   },
+   {
+    "token": "text-amber-800",
+    "count": 5
+   },
+   {
+    "token": "text-blue-800",
     "count": 5
    },
    {
@@ -19123,7 +18731,7 @@
     "count": 5
    },
    {
-    "token": "accent-slate-600",
+    "token": "bg-theme-light-accent",
     "count": 4
    },
    {
@@ -19135,11 +18743,11 @@
     "count": 4
    },
    {
-    "token": "dark:bg-slate-700/40",
+    "token": "dark:bg-blue-900/20",
     "count": 4
    },
    {
-    "token": "dark:bg-slate-700/60",
+    "token": "dark:bg-theme-dark-accent",
     "count": 4
    },
    {
@@ -19155,28 +18763,12 @@
     "count": 4
    },
    {
-    "token": "dark:text-green-400",
-    "count": 4
-   },
-   {
     "token": "dark:text-red-300",
     "count": 4
    },
    {
-    "token": "text-amber-800",
+    "token": "text-amber-700",
     "count": 4
-   },
-   {
-    "token": "text-green-600",
-    "count": 4
-   },
-   {
-    "token": "text-orange-800",
-    "count": 4
-   },
-   {
-    "token": "bg-blue-100",
-    "count": 3
    },
    {
     "token": "bg-blue-500",
@@ -19203,23 +18795,15 @@
     "count": 3
    },
    {
-    "token": "bg-theme-light-bg",
-    "count": 3
-   },
-   {
-    "token": "dark:bg-blue-900/40",
-    "count": 3
-   },
-   {
-    "token": "dark:bg-slate-750",
-    "count": 3
-   },
-   {
-    "token": "dark:bg-theme-dark-bg",
+    "token": "border-transparent",
     "count": 3
    },
    {
     "token": "dark:border-red-400",
+    "count": 3
+   },
+   {
+    "token": "dark:text-green-400",
     "count": 3
    },
    {
@@ -19231,7 +18815,7 @@
     "count": 3
    },
    {
-    "token": "text-green-500",
+    "token": "text-green-600",
     "count": 3
    },
    {
@@ -19239,23 +18823,23 @@
     "count": 3
    },
    {
+    "token": "text-orange-800",
+    "count": 3
+   },
+   {
     "token": "text-red-800",
     "count": 3
    },
    {
-    "token": "text-slate-300",
-    "count": 3
+    "token": "accent-slate-600",
+    "count": 2
    },
    {
     "token": "bg-amber-50",
     "count": 2
    },
    {
-    "token": "bg-amber-50/50",
-    "count": 2
-   },
-   {
-    "token": "bg-black/50",
+    "token": "bg-blue-100",
     "count": 2
    },
    {
@@ -19291,22 +18875,6 @@
     "count": 2
    },
    {
-    "token": "bg-orange-100",
-    "count": 2
-   },
-   {
-    "token": "bg-orange-50",
-    "count": 2
-   },
-   {
-    "token": "bg-purple-100",
-    "count": 2
-   },
-   {
-    "token": "bg-purple-50",
-    "count": 2
-   },
-   {
     "token": "bg-slate-100/30",
     "count": 2
    },
@@ -19315,11 +18883,7 @@
     "count": 2
    },
    {
-    "token": "bg-teal-100",
-    "count": 2
-   },
-   {
-    "token": "bg-teal-50",
+    "token": "bg-theme-light-bg",
     "count": 2
    },
    {
@@ -19327,35 +18891,15 @@
     "count": 2
    },
    {
-    "token": "border-slate-100",
-    "count": 2
-   },
-   {
     "token": "dark:bg-amber-900/20",
     "count": 2
    },
    {
-    "token": "dark:bg-amber-950/20",
+    "token": "dark:bg-blue-900/40",
     "count": 2
    },
    {
     "token": "dark:bg-green-300",
-    "count": 2
-   },
-   {
-    "token": "dark:bg-orange-900/20",
-    "count": 2
-   },
-   {
-    "token": "dark:bg-orange-900/40",
-    "count": 2
-   },
-   {
-    "token": "dark:bg-purple-900/20",
-    "count": 2
-   },
-   {
-    "token": "dark:bg-purple-900/40",
     "count": 2
    },
    {
@@ -19367,19 +18911,15 @@
     "count": 2
    },
    {
-    "token": "dark:bg-slate-800/90",
+    "token": "dark:bg-slate-700/40",
     "count": 2
    },
    {
-    "token": "dark:bg-teal-900/20",
+    "token": "dark:bg-slate-700/60",
     "count": 2
    },
    {
-    "token": "dark:bg-teal-900/40",
-    "count": 2
-   },
-   {
-    "token": "dark:border-slate-800/60",
+    "token": "dark:bg-theme-dark-bg",
     "count": 2
    },
    {
@@ -19395,35 +18935,7 @@
     "count": 2
    },
    {
-    "token": "dark:text-orange-300",
-    "count": 2
-   },
-   {
     "token": "dark:text-orange-900",
-    "count": 2
-   },
-   {
-    "token": "dark:text-purple-300",
-    "count": 2
-   },
-   {
-    "token": "dark:text-teal-300",
-    "count": 2
-   },
-   {
-    "token": "ring-blue-400",
-    "count": 2
-   },
-   {
-    "token": "ring-orange-400",
-    "count": 2
-   },
-   {
-    "token": "ring-purple-400",
-    "count": 2
-   },
-   {
-    "token": "ring-teal-400",
     "count": 2
    },
    {
@@ -19432,18 +18944,6 @@
    },
    {
     "token": "text-emerald-700",
-    "count": 2
-   },
-   {
-    "token": "text-green-400",
-    "count": 2
-   },
-   {
-    "token": "text-purple-800",
-    "count": 2
-   },
-   {
-    "token": "text-teal-800",
     "count": 2
    },
    {
@@ -19460,6 +18960,14 @@
    },
    {
     "token": "bg-[#fff5f0]",
+    "count": 1
+   },
+   {
+    "token": "bg-amber-50/50",
+    "count": 1
+   },
+   {
+    "token": "bg-black/50",
     "count": 1
    },
    {
@@ -19507,6 +19015,22 @@
     "count": 1
    },
    {
+    "token": "bg-orange-100",
+    "count": 1
+   },
+   {
+    "token": "bg-orange-50",
+    "count": 1
+   },
+   {
+    "token": "bg-purple-100",
+    "count": 1
+   },
+   {
+    "token": "bg-purple-50",
+    "count": 1
+   },
+   {
     "token": "bg-red-200",
     "count": 1
    },
@@ -19520,6 +19044,14 @@
    },
    {
     "token": "bg-slate-700",
+    "count": 1
+   },
+   {
+    "token": "bg-teal-100",
+    "count": 1
+   },
+   {
+    "token": "bg-teal-50",
     "count": 1
    },
    {
@@ -19559,6 +19091,10 @@
     "count": 1
    },
    {
+    "token": "border-slate-100",
+    "count": 1
+   },
+   {
     "token": "border-slate-600",
     "count": 1
    },
@@ -19592,6 +19128,10 @@
    },
    {
     "token": "dark:bg-amber-900/50",
+    "count": 1
+   },
+   {
+    "token": "dark:bg-amber-950/20",
     "count": 1
    },
    {
@@ -19635,6 +19175,22 @@
     "count": 1
    },
    {
+    "token": "dark:bg-orange-900/20",
+    "count": 1
+   },
+   {
+    "token": "dark:bg-orange-900/40",
+    "count": 1
+   },
+   {
+    "token": "dark:bg-purple-900/20",
+    "count": 1
+   },
+   {
+    "token": "dark:bg-purple-900/40",
+    "count": 1
+   },
+   {
     "token": "dark:bg-red-200",
     "count": 1
    },
@@ -19655,7 +19211,23 @@
     "count": 1
    },
    {
+    "token": "dark:bg-slate-750",
+    "count": 1
+   },
+   {
+    "token": "dark:bg-slate-800/90",
+    "count": 1
+   },
+   {
     "token": "dark:bg-slate-900/40",
+    "count": 1
+   },
+   {
+    "token": "dark:bg-teal-900/20",
+    "count": 1
+   },
+   {
+    "token": "dark:bg-teal-900/40",
     "count": 1
    },
    {
@@ -19691,6 +19263,10 @@
     "count": 1
    },
    {
+    "token": "dark:border-slate-800/60",
+    "count": 1
+   },
+   {
     "token": "dark:border-t-slate-200",
     "count": 1
    },
@@ -19715,11 +19291,23 @@
     "count": 1
    },
    {
+    "token": "dark:text-orange-300",
+    "count": 1
+   },
+   {
+    "token": "dark:text-purple-300",
+    "count": 1
+   },
+   {
     "token": "dark:text-red-950",
     "count": 1
    },
    {
     "token": "dark:text-slate-800",
+    "count": 1
+   },
+   {
+    "token": "dark:text-teal-300",
     "count": 1
    },
    {
@@ -19735,11 +19323,27 @@
     "count": 1
    },
    {
+    "token": "ring-blue-400",
+    "count": 1
+   },
+   {
+    "token": "ring-orange-400",
+    "count": 1
+   },
+   {
+    "token": "ring-purple-400",
+    "count": 1
+   },
+   {
     "token": "ring-red-500",
     "count": 1
    },
    {
     "token": "ring-red-600/20",
+    "count": 1
+   },
+   {
+    "token": "ring-teal-400",
     "count": 1
    },
    {
@@ -19755,7 +19359,19 @@
     "count": 1
    },
    {
+    "token": "text-green-400",
+    "count": 1
+   },
+   {
+    "token": "text-green-500",
+    "count": 1
+   },
+   {
     "token": "text-green-700",
+    "count": 1
+   },
+   {
+    "token": "text-purple-800",
     "count": 1
    },
    {
@@ -19771,7 +19387,15 @@
     "count": 1
    },
    {
+    "token": "text-slate-300",
+    "count": 1
+   },
+   {
     "token": "text-slate-950",
+    "count": 1
+   },
+   {
+    "token": "text-teal-800",
     "count": 1
    },
    {
@@ -19794,30 +19418,26 @@
   "spacing": [
    {
     "token": "gap-2",
-    "count": 74
+    "count": 72
    },
    {
     "token": "px-4",
-    "count": 69
+    "count": 66
    },
    {
     "token": "px-2",
-    "count": 62
+    "count": 54
    },
    {
     "token": "py-2",
-    "count": 46
+    "count": 45
    },
    {
     "token": "py-3",
-    "count": 37
+    "count": 36
    },
    {
     "token": "pt-1",
-    "count": 33
-   },
-   {
-    "token": "px-3",
     "count": 33
    },
    {
@@ -19825,16 +19445,20 @@
     "count": 32
    },
    {
-    "token": "py-0.5",
-    "count": 30
-   },
-   {
-    "token": "mt-2",
-    "count": 29
+    "token": "px-3",
+    "count": 32
    },
    {
     "token": "p-4",
     "count": 28
+   },
+   {
+    "token": "mt-2",
+    "count": 27
+   },
+   {
+    "token": "py-0.5",
+    "count": 25
    },
    {
     "token": "mt-4",
@@ -19849,12 +19473,12 @@
     "count": 23
    },
    {
-    "token": "gap-3",
+    "token": "px-8",
     "count": 21
    },
    {
-    "token": "px-8",
-    "count": 21
+    "token": "gap-3",
+    "count": 19
    },
    {
     "token": "gap-4",
@@ -19869,19 +19493,15 @@
     "count": 18
    },
    {
-    "token": "py-1",
-    "count": 17
-   },
-   {
     "token": "py-4",
     "count": 17
    },
    {
-    "token": "gap-1",
+    "token": "py-1",
     "count": 15
    },
    {
-    "token": "gap-1.5",
+    "token": "gap-1",
     "count": 14
    },
    {
@@ -19893,10 +19513,6 @@
     "count": 13
    },
    {
-    "token": "px-1.5",
-    "count": 13
-   },
-   {
     "token": "mr-2",
     "count": 12
    },
@@ -19905,15 +19521,7 @@
     "count": 12
    },
    {
-    "token": "py-1.5",
-    "count": 12
-   },
-   {
     "token": "mb-3",
-    "count": 10
-   },
-   {
-    "token": "mt-0.5",
     "count": 10
    },
    {
@@ -19925,24 +19533,32 @@
     "count": 10
    },
    {
-    "token": "pt-1.5",
-    "count": 10
-   },
-   {
     "token": "px-1",
     "count": 10
    },
    {
-    "token": "gap-0.5",
+    "token": "px-1.5",
+    "count": 10
+   },
+   {
+    "token": "py-1.5",
     "count": 9
+   },
+   {
+    "token": "gap-1.5",
+    "count": 8
    },
    {
     "token": "mb-1",
     "count": 8
    },
    {
-    "token": "pr-2",
-    "count": 8
+    "token": "mb-4",
+    "count": 7
+   },
+   {
+    "token": "mt-0.5",
+    "count": 7
    },
    {
     "token": "mt-6",
@@ -19957,7 +19573,11 @@
     "count": 7
    },
    {
-    "token": "mb-4",
+    "token": "pr-2",
+    "count": 7
+   },
+   {
+    "token": "gap-0.5",
     "count": 6
    },
    {
@@ -19973,7 +19593,15 @@
     "count": 6
    },
    {
+    "token": "pt-1.5",
+    "count": 6
+   },
+   {
     "token": "my-6",
+    "count": 5
+   },
+   {
+    "token": "pt-4",
     "count": 5
    },
    {
@@ -19986,10 +19614,6 @@
    },
    {
     "token": "p-6",
-    "count": 4
-   },
-   {
-    "token": "pb-1",
     "count": 4
    },
    {
@@ -20033,10 +19657,6 @@
     "count": 3
    },
    {
-    "token": "ml-auto",
-    "count": 3
-   },
-   {
     "token": "mt-10",
     "count": 3
    },
@@ -20065,14 +19685,6 @@
     "count": 3
    },
    {
-    "token": "pt-3",
-    "count": 3
-   },
-   {
-    "token": "pt-4",
-    "count": 3
-   },
-   {
     "token": "space-x-2",
     "count": 3
    },
@@ -20082,6 +19694,10 @@
    },
    {
     "token": "ml-2",
+    "count": 2
+   },
+   {
+    "token": "ml-auto",
     "count": 2
    },
    {
@@ -20097,19 +19713,15 @@
     "count": 2
    },
    {
-    "token": "p-0.5",
-    "count": 2
-   },
-   {
     "token": "pb-0",
     "count": 2
    },
    {
-    "token": "pb-0.5",
+    "token": "pb-1",
     "count": 2
    },
    {
-    "token": "pb-3",
+    "token": "pb-1.5",
     "count": 2
    },
    {
@@ -20118,10 +19730,6 @@
    },
    {
     "token": "pt-0",
-    "count": 2
-   },
-   {
-    "token": "py-24",
     "count": 2
    },
    {
@@ -20153,7 +19761,15 @@
     "count": 1
    },
    {
+    "token": "gap-x-2",
+    "count": 1
+   },
+   {
     "token": "gap-x-4",
+    "count": 1
+   },
+   {
+    "token": "gap-y-1",
     "count": 1
    },
    {
@@ -20209,7 +19825,19 @@
     "count": 1
    },
    {
+    "token": "p-0.5",
+    "count": 1
+   },
+   {
     "token": "p-1.5",
+    "count": 1
+   },
+   {
+    "token": "pb-0.5",
+    "count": 1
+   },
+   {
+    "token": "pb-3",
     "count": 1
    },
    {
@@ -20233,6 +19861,14 @@
     "count": 1
    },
    {
+    "token": "pt-3",
+    "count": 1
+   },
+   {
+    "token": "py-24",
+    "count": 1
+   },
+   {
     "token": "space-x-1",
     "count": 1
    },
@@ -20248,7 +19884,7 @@
   "spacingScale": [
    {
     "token": "2",
-    "count": 271
+    "count": 258
    },
    {
     "token": "4",
@@ -20256,23 +19892,23 @@
    },
    {
     "token": "1",
-    "count": 153
+    "count": 149
    },
    {
     "token": "3",
-    "count": 133
-   },
-   {
-    "token": "0.5",
-    "count": 59
-   },
-   {
-    "token": "1.5",
-    "count": 59
+    "count": 126
    },
    {
     "token": "6",
     "count": 52
+   },
+   {
+    "token": "0.5",
+    "count": 46
+   },
+   {
+    "token": "1.5",
+    "count": 45
    },
    {
     "token": "8",
@@ -20284,7 +19920,7 @@
    },
    {
     "token": "auto",
-    "count": 26
+    "count": 25
    },
    {
     "token": "10",
@@ -20323,10 +19959,6 @@
     "count": 3
    },
    {
-    "token": "24",
-    "count": 2
-   },
-   {
     "token": "9",
     "count": 2
    },
@@ -20341,6 +19973,10 @@
    {
     "token": "[calc(-1*(2rem+max(0px,(100vw-80rem)/2)))]",
     "count": 1
+   },
+   {
+    "token": "24",
+    "count": 1
    }
   ],
   "radius": [
@@ -20350,15 +19986,15 @@
    },
    {
     "token": "rounded-md",
-    "count": 73
+    "count": 67
    },
    {
     "token": "rounded",
-    "count": 20
+    "count": 13
    },
    {
     "token": "rounded-full",
-    "count": 11
+    "count": 10
    },
    {
     "token": "rounded-xl",
@@ -20420,11 +20056,11 @@
   "textSize": [
    {
     "token": "text-sm",
-    "count": 147
+    "count": 136
    },
    {
     "token": "text-xs",
-    "count": 104
+    "count": 93
    },
    {
     "token": "text-xl",
@@ -20448,11 +20084,7 @@
    },
    {
     "token": "text-base",
-    "count": 3
-   },
-   {
-    "token": "text-[0.65rem]",
-    "count": 1
+    "count": 2
    },
    {
     "token": "text-4xl",
@@ -20462,11 +20094,11 @@
   "fontWeight": [
    {
     "token": "font-medium",
-    "count": 117
+    "count": 110
    },
    {
     "token": "font-semibold",
-    "count": 28
+    "count": 24
    },
    {
     "token": "font-bold",
@@ -20476,7 +20108,7 @@
   "shadow": [
    {
     "token": "shadow-sm",
-    "count": 6
+    "count": 4
    },
    {
     "token": "shadow",
@@ -20527,6 +20159,10 @@
    {
     "token": "min-h-[38px]",
     "count": 2
+   },
+   {
+    "token": "[appearance:textfield]",
+    "count": 1
    },
    {
     "token": "bg-[#1a2440]",
@@ -20589,16 +20225,12 @@
     "count": 1
    },
    {
-    "token": "text-[0.65rem]",
-    "count": 1
-   },
-   {
     "token": "w-[28rem]",
     "count": 1
    }
   ],
-  "darkVariantSites": 448,
-  "totalSites": 1389,
+  "darkVariantSites": 402,
+  "totalSites": 1310,
   "deadTokens": [
    {
     "token": "tag",
@@ -20610,7 +20242,7 @@
    },
    {
     "token": "control",
-    "count": 13
+    "count": 12
    },
    {
     "token": "column",
@@ -20622,10 +20254,6 @@
    },
    {
     "token": "icon",
-    "count": 6
-   },
-   {
-    "token": "columns",
     "count": 5
    },
    {
@@ -20633,12 +20261,12 @@
     "count": 4
    },
    {
-    "token": "label",
+    "token": "columns",
     "count": 4
    },
    {
-    "token": "dark:hover:bg-slate-750",
-    "count": 3
+    "token": "label",
+    "count": 4
    },
    {
     "token": "library",
@@ -20651,10 +20279,6 @@
    {
     "token": "section",
     "count": 3
-   },
-   {
-    "token": "box",
-    "count": 2
    },
    {
     "token": "card-content",
@@ -20674,6 +20298,10 @@
    },
    {
     "token": "basic-multi-select",
+    "count": 1
+   },
+   {
+    "token": "box",
     "count": 1
    },
    {
@@ -20705,15 +20333,15 @@
     "count": 1
    },
    {
-    "token": "comicvine",
-    "count": 1
-   },
-   {
     "token": "control-palette",
     "count": 1
    },
    {
     "token": "cropped-image",
+    "count": 1
+   },
+   {
+    "token": "dark:hover:bg-slate-750",
     "count": 1
    },
    {
@@ -20733,11 +20361,11 @@
     "count": 1
    },
    {
-    "token": "longtext",
+    "token": "message",
     "count": 1
    },
    {
-    "token": "message",
+    "token": "number",
     "count": 1
    },
    {
@@ -20758,6 +20386,14 @@
    },
    {
     "token": "search-result-details",
+    "count": 1
+   },
+   {
+    "token": "Status",
+    "count": 1
+   },
+   {
+    "token": "System/Service",
     "count": 1
    },
    {
