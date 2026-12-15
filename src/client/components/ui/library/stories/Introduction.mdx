@@ -4,28 +4,27 @@ import { Meta } from "@storybook/blocks";
 
 # ThreeTwo! design system
 
-This Storybook is the single reference for the approved UI: **what was decided, how to use it, and what is not allowed.**
+This Storybook is the reference for the approved UI: **what was decided, how to use it, and what is not allowed.**
 Everything here is rendered with the same stylesheet and components as the app. Use the Theme toolbar button to check light and dark.
 
 ## The approval gate
 
 - **`src/client/components/ui/APPROVED.md` is the source of truth.** If a story's title or tag disagrees with it, the file wins.
-- **Claude builds forms, pages, modules and sections only from components listed there**, imported from `ui/primitives` and `ui/forms`.
+- **Build forms, pages, modules and sections only from components listed there**, imported from `ui/primitives` and `ui/forms`.
   A missing role is proposed story-first and never invented inline.
-- **Proposed is for review.** A proposed component lives in `library/proposed/` and appears under `Proposed/*`. Only the owner approves; a row is added to
-  `APPROVED.md` only on the owner's explicit word.
+- **Proposed is for review.** A proposed component lives in `library/proposed/` and appears under `Proposed/*`. A row is added to
+  `APPROVED.md` only when the owner approves it.
 - **Nothing in the app imports from `ui/library/`.**
 
 ## One convention for the sidebar
 
 | Group | What it holds | Tag |
 | --- | --- | --- |
-| **Design System** | Introduction (this page), Foundations (type and colour recipes), Decisions (the dated owner decisions) | none |
+| **Design System** | Introduction (this page), Foundations (type and colour recipes), Decisions (the dated record) | none |
 | **Components** | The approved components, each with controls, usage notes and a Don't list | `approved` |
 | **Patterns** | Live compositions built only from approved components, each with Use when / Don't | `patterns` |
 | **Pages** | The finished pages, seeded without a backend (Settings, Service Status) | `page` |
 | **Proposed** | Components awaiting owner review. Do not build with them | `proposed` |
-| **Audit** | Evidence from the audit that started this work: a historical snapshot, not a reference | `audit` |
 
 The order is set by `storySort` in `.storybook/preview.tsx`. A test (`library/__smoke__/stories-titles.test.ts`) fails if a `Components/*` story is not tagged
 `approved` or a `Proposed/*` story is not tagged `proposed`.
@@ -70,17 +69,13 @@ Foundations (typography; colours and themes) are approved too: <a href="?path=/d
 - Don't hand-roll buttons, inputs, headings, chips or spinners with raw Tailwind.
 - Don't use `gray-*`, a second icon style, number steppers, a per-row reset button or a badge for `db`/`default` setting sources.
 - Don't put a glyph in a Pill or a status in a Badge.
-- Don't import from `ui/library/`, and don't build from anything under **Proposed** or **Audit**.
+- Don't import from `ui/library/`, and don't build from anything under **Proposed**.
 
 ## Add or promote a component
 
 1. **Propose it story-first.** Put the component in `ui/library/proposed/<Name>.tsx` and a story titled `Proposed/<Name>` with `tags: ["proposed"]`. Use slate-first colours, `dark:` variants and the Icon rules.
-2. **Review.** The owner looks at it under **Proposed**. Rejected means no row, and the proposal is removed or reworked.
+2. **Review.** The owner reviews it under `Proposed/<Role>`. Rejected means no row, and the proposal is removed or reworked.
 3. **Promote on the owner's word**, in one commit: move the file to `ui/primitives` or `ui/forms` and export it from the barrel; retitle its story to `Components/<Name>` with
    `tags: ["approved", "autodocs"]`, a `component`, controls, and a Use when / Don't description (copy `library/stories/components/Badge.stories.tsx`); add it to the `Components`
    list in `storySort`; add a row to `APPROVED.md`; record the decision in **Design System / Decisions**.
 4. **Sweep the app** onto it only when the owner asked for a sweep.
-
-## Pending owner decisions
-
-Open questions are listed at the bottom of <a href="?path=/docs/design-system-decisions--docs" target="_self">Decisions</a>. Until they are answered, do not guess.

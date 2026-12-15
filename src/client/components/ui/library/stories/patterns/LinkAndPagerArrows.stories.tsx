@@ -14,7 +14,7 @@ const meta: Meta = {
     ],
     dont: [
       "Don't use the duotone arrow for these; it reads as a filled triangle.",
-      "Don't add a third non-duotone icon without an owner decision and a line in the guard test.",
+      "Don't add a third non-duotone icon.",
       "Don't wrap the arrow in a sized span or use `size=\"sm\"` inside text; `inline` does the baseline alignment.",
       "Don't leave a pager button without an accessible name.",
     ],

@@ -7,7 +7,7 @@ import type { ToggleProps } from "../../../forms";
 
 export type ControlName = "Field" | "Input" | "TextArea" | "Select" | "Toggle";
 
-export const NOTE = "Boxed style: bordered box, label above, slate focus ring, slate switch.";
+export const NOTE = "Bordered box, label above, slate focus ring, slate switch.";
 
 type State = "default" | "focus" | "filled" | "disabled" | "error" | "help";
 const STATES: { state: State; label: string }[] = [
@@ -61,7 +61,7 @@ const Cell = ({ control, state }: { control: ControlName; state: State }) => {
 
 export const StatesGrid = ({ control }: { control: Exclude<ControlName, "Field"> }) => (
   <div>
-    <p className="mb-4 text-sm text-slate-600 dark:text-slate-300">{NOTE} Status: approved 2026-12-15.</p>
+    <p className="mb-4 text-sm text-slate-600 dark:text-slate-300">{NOTE}</p>
     <div className="grid max-w-3xl grid-cols-1 gap-6 sm:grid-cols-2">
       {STATES.map(({ state, label }) => (
         <div key={state} data-state={state}>
@@ -78,7 +78,7 @@ export const FieldGrid = () => {
   return (
     <div>
       <p className="mb-4 text-sm text-slate-600 dark:text-slate-300">
-        {NOTE} Field = label + control + help + error + a source badge slot (db / env / default, or any custom badge). Status: approved 2026-12-15.
+        {NOTE} Field = label + control + help + error + a source badge slot (db / env / default, or any custom badge).
       </p>
       <div className="grid max-w-3xl grid-cols-1 gap-6 sm:grid-cols-2">
         <div data-state="default">

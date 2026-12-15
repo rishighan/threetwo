@@ -17,10 +17,10 @@ const meta = {
       ],
       dont: [
         "Don't use -outline, -bold, -linear or -broken variants, or another icon set.",
-        "Only two exceptions exist (allow-listed in the guard test): the external-link arrow `solar--arrow-right-up-outline` and the pager arrows `solar--arrow-left-linear` / `solar--arrow-right-linear`. Don't add a third without an owner decision.",
+        "Only two exceptions exist (allow-listed in the guard test): the external-link arrow `solar--arrow-right-up-outline` and the pager arrows `solar--arrow-left-linear` / `solar--arrow-right-linear`. Don't add a third.",
         "Don't build the class from a name (`icon-[solar--${name}]`): Tailwind will not see it.",
         "Don't wrap an Icon in a sized `<span>`; size it with `size`.",
-        "Don't use an `xl` size: 40/64px is a pending owner decision.",
+        "Don't use an `xl` size; there is none.",
       ],
     }),
   ),

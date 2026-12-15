@@ -16,7 +16,7 @@ const meta: Meta = {
     dont: [
       "Don't hand-style headings, and don't use a second `h1`.",
       "Don't skip from `h1` to `h3`.",
-      "Don't use the page header band yet: band vs bandless is a pending owner decision (the approved PageHeader is bandless).",
+      "Don't add a background band behind the page header; PageHeader is bandless.",
     ],
   }),
 };

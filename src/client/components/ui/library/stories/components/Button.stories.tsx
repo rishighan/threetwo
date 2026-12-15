@@ -12,7 +12,7 @@ const meta = {
       intro: "The one button. Variants `primary` (green), `secondary`, `danger` (red) and `ghost`; sizes `sm` and `md`; optional leading `icon`; `loading` state. `IconButton` is the icon-only form and requires a `label`.",
       useWhen: [
         "`primary` for the single main action of a region (Save, Search); `secondary` for the other actions beside it.",
-        "`danger` for destructive actions (Delete, Force Re-Import: colour pending owner confirmation).",
+        "`danger` for destructive actions (Delete, Force Re-Import).",
         "`ghost` for quiet inline actions (Reset, Reload, table-row actions).",
         "`loading` while the action runs: it shows the approved Spinner, sets `aria-busy` and disables the button.",
       ],

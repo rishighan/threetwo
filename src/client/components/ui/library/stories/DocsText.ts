@@ -13,7 +13,6 @@ export const usage = (opts: { intro: string; useWhen: string[]; dont: string[]; 
     "### Don't",
     list(opts.dont),
     opts.notes ? `### Notes\n${opts.notes}` : "",
-    "Source of truth: `src/client/components/ui/APPROVED.md`. The decisions behind this component are in **Design System / Decisions**.",
   ]
     .filter(Boolean)
     .join("\n\n");

@@ -19,7 +19,6 @@ const meta = {
         "Don't use a Skeleton alone: it is `aria-hidden`, so nothing tells assistive technology that content is loading.",
         "Don't colour the spinner green or blue; it is slate.",
       ],
-      notes: "Skeleton has no call sites yet; it was approved as proposed.",
     }),
   ),
   argTypes: { size: { control: "inline-radio", options: ["sm", "md", "lg"] }, label: { control: "text" } },

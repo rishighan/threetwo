@@ -1,5 +1,7 @@
 # ThreeTwo! UI component library (Storybook-audited) — design
 
+Note: the `Audit/*` Storybook pages and `Audit/Overview` described below have since been removed from Storybook (see git history). The catalogue and collector remain under `src/client/components/ui/library/audit/`.
+
 Status: APPROVED by owner 2026-12-15. Steps 1-5 are built for the approved set (see call 6).
 
 ## Intent and the why

@@ -12,7 +12,7 @@ const meta: Meta<typeof Field> = {
   tags: ["approved", "autodocs"],
   ...approvedMeta(
     usage({
-      intro: 'Wraps one control with its label, help text, error and an optional source badge; wires `id`, `aria-describedby`, `aria-invalid` and `required` to the control through a render prop. Boxed style (the flat/underline alternative was rejected).',
+      intro: 'Wraps one control with its label, help text, error and an optional source badge; wires `id`, `aria-describedby`, `aria-invalid` and `required` to the control through a render prop. Boxed style.',
       useWhen: ["Every form control that needs a label: wrap it in Field and spread the `c` props onto the control.", "Settings rows: `source=\"env\"` with `envKey` shows the badge with the environment variable name beside the label.", "`help` for one line of guidance, `error` for the validation message (it is linked to the control)."],
       dont: ["Don't render a label by hand next to an Input.", "Don't show a badge for `db` or `default` sources: only env gets one, and it shows the variable name, never the value.", "Don't add a per-row reset button; reset is not part of the pattern.", "Don't stretch fields across the page: keep rows within `max-w-2xl` (42rem); number and select fields stay compact."],
     }),

@@ -1,5 +1,7 @@
 # Plan: audited UI component library in Storybook
 
+Note: the `Audit/*` Storybook pages and `Audit/Overview` described below have since been removed from Storybook (see git history). The catalogue and collector remain under `src/client/components/ui/library/audit/`.
+
 Design doc (approved, committed): plans/2026-12-15-ui-component-library-design.md.
 Only steps 1 and 2 are planned in detail. Steps 3 to 7 wait for your review.
 

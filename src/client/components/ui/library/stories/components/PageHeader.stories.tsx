@@ -16,7 +16,7 @@ const meta = {
         "Don't use more than one PageHeader per page; sections use SectionHeading.",
         "Don't put form buttons (Save) in the header; they belong to their group.",
       ],
-      notes: "Whether the header is a band or bandless is a pending owner decision (see Design System / Decisions).",
+      notes: "The header is bandless: no background band behind the title.",
     }),
   ),
   args: { title: "Settings", subtitle: "Configure how ThreeTwo! finds, imports and fetches your comics." },
