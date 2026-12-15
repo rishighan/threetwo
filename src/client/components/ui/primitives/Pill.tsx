@@ -1,5 +1,5 @@
 /**
- * PROPOSED (not approved). Pill for the "pill" role: STATUS information.
+ * APPROVED 2026-12-15 (see ui/APPROVED.md). Pill for the "pill" role: STATUS information.
  *
  * Owner direction: pills are fully rounded (`rounded-full`), used for statuses, with a leading dot or text only.
  * No icon prop: glyphs belong to Badge. The dot is decorative (aria-hidden); the text always carries the meaning,
@@ -7,7 +7,7 @@
  * the user has not asked for reduced motion (`motion-safe:`).
  */
 import React, { ReactNode } from "react";
-import { cx } from "../../primitives/cx";
+import { cx } from "./cx";
 
 export type PillTone = "neutral" | "info" | "success" | "warning" | "danger";
 

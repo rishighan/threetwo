@@ -73,3 +73,10 @@ export const type = {
   sans: "font-sans",
   code: "font-hasklig",
 } as const;
+
+/**
+ * Icon style rule (approved 2026-12-15): Solar **bold-duotone** is the single house icon style, i.e. every Iconify class
+ * matches `solar--*-bold-duotone` (e.g. `icon-[solar--settings-bold-duotone]`). Do not mix in -outline, -bold, -linear
+ * or -broken variants. Pass the full literal class so Tailwind sees it. Sizes: sm/md/lg = 16/20/24px via `Icon`.
+ */
+export const iconStyle = "solar--*-bold-duotone" as const;

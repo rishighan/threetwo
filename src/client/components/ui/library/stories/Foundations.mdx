@@ -5,7 +5,7 @@ import { CountTable, Rare, Snapshot } from "./DocsKit";
 
 # Foundations (from the audit)
 
-**Approved 2026-12-15:** Typography (sizes, weights, families) and Colours & themes. The class recipes live in
+**Approved 2026-12-15:** Typography (sizes, weights, families), Colours & themes and the Icon style rule (Solar bold-duotone only, `solar--*-bold-duotone`; exported as `iconStyle`). The class recipes live in
 `src/client/components/ui/foundations.ts`. Spacing, Radius, Shadow and Arbitrary values below are still **proposals**.
 
 Counts are **sites**: each token counts once per class string it appears in. `dark:` colour tokens are counted separately
@@ -41,6 +41,12 @@ for source marks only. No new tokens.
 **Outliers for you to rule on:** every `gray-*` token (replace with the slate equivalent), arbitrary hex backgrounds
 (listed under Arbitrary values), and `dark:bg-slate-400` / `dark:text-slate-900` "light-on-dark" chips (very common in
 badges, but they invert the dark theme; the proposed Badge keeps them for the neutral tone only).
+
+## Icon style (approved)
+
+Solar **bold-duotone** is the single house icon style: every Iconify class matches `solar--*-bold-duotone`, for example
+`icon-[solar--settings-bold-duotone]`. Outline, bold, linear and broken variants are not used. Pass the full literal class so Tailwind
+sees it. `Icon` sizes: sm / md / lg = 16 / 20 / 24px; icons are decorative unless given a label.
 
 ## Spacing (proposal)
 

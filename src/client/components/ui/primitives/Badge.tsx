@@ -1,5 +1,5 @@
 /**
- * PROPOSED (not approved). Canonical Badge for the "badge" role.
+ * APPROVED 2026-12-15 (see ui/APPROVED.md). Canonical Badge for the "badge" role.
  *
  * Owner direction: badges are rounded RECTANGLES (`rounded-md`) used WITH a glyph (Solar bold-duotone).
  * Statuses belong to Pill (fully rounded, dot or text-only), not Badge.
@@ -9,7 +9,7 @@
  * Tones come from foundations.status (light + dark); neutral is slate.
  */
 import React, { ReactNode } from "react";
-import { cx } from "../../primitives/cx";
+import { cx } from "./cx";
 
 export type BadgeTone = "neutral" | "info" | "success" | "warning" | "danger";
 export type BadgeEmphasis = "soft" | "solid";

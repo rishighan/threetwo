@@ -1,20 +1,20 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import React from "react";
-import { Badge } from "../proposed/Badge";
+import { Badge } from "../../primitives";
 import { AsFound, ElementCounts, Proposal, RoleSummary, Row, auditParameters } from "./AuditKit";
 
-const meta: Meta = { title: "Library/Proposed/Badge", tags: ["proposed"], parameters: auditParameters };
+const meta: Meta = { title: "Library/Approved/Badge", tags: ["approved"], parameters: auditParameters };
 export default meta;
 type Story = StoryObj;
 
 const tones = ["neutral", "info", "success", "warning", "danger"] as const;
 
 export const ProposedCanonical: Story = {
-  name: "Proposed (canonical)",
+  name: "Approved (canonical)",
   render: () => (
     <>
       <RoleSummary role="badge" />
-      <Proposal
+      <Proposal approved
         notes={
           <>
             A rounded <strong>rectangle</strong> (<code>rounded-md px-2 py-0.5 text-xs font-medium</code>) designed to be used

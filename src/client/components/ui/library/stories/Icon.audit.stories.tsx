@@ -1,18 +1,18 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import React from "react";
-import { Icon } from "../proposed/Icon";
+import { Icon } from "../../primitives";
 import { AsFound, Proposal, RoleSummary, Row, auditParameters } from "./AuditKit";
 
-const meta: Meta = { title: "Library/Proposed/Icon", tags: ["proposed"], parameters: auditParameters };
+const meta: Meta = { title: "Library/Approved/Icon", tags: ["approved"], parameters: auditParameters };
 export default meta;
 type Story = StoryObj;
 
 export const ProposedCanonical: Story = {
-  name: "Proposed (canonical)",
+  name: "Approved (canonical)",
   render: () => (
     <>
       <RoleSummary role="icon" />
-      <Proposal notes={<>Three sizes (h-4/h-5/h-6), decorative by default (<code>aria-hidden</code>), announced when given a label. Pass the full Iconify class literally.</>}>
+      <Proposal approved notes={<>Three sizes (h-4/h-5/h-6), decorative by default (<code>aria-hidden</code>), announced when given a label. Pass the full Iconify class literally.</>}>
         <Row label="sm / md / lg">
           <Icon icon="icon-[solar--settings-bold-duotone]" size="sm" />
           <Icon icon="icon-[solar--settings-bold-duotone]" />

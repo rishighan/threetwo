@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import React from "react";
-import { Pill } from "../proposed/Pill";
+import { Pill } from "../../primitives";
 import { Proposal, Row, auditParameters } from "./AuditKit";
 
-const meta: Meta = { title: "Library/Proposed/Pill", tags: ["proposed"], parameters: auditParameters };
+const meta: Meta = { title: "Library/Approved/Pill", tags: ["approved"], parameters: auditParameters };
 export default meta;
 type Story = StoryObj;
 
@@ -16,9 +16,9 @@ const items = [
 ] as const;
 
 export const ProposedCanonical: Story = {
-  name: "Proposed (canonical)",
+  name: "Approved (canonical)",
   render: () => (
-    <Proposal
+    <Proposal approved
       notes={
         <>
           A fully rounded (<code>rounded-full</code>) status marker. Either a leading dot or text only; no icon prop (use a Badge

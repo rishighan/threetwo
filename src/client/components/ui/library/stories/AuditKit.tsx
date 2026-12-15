@@ -38,7 +38,7 @@ export const roleData = (role: RoleKey): RoleData => patterns.roles[role] as Rol
 export const ROLE_INFO: { key: RoleKey; name: string; when: string; proposal: string; approved?: boolean }[] = [
   { key: "button", name: "Button", when: "Any clickable action that is not navigation.", proposal: "ui/primitives/Button.tsx (Button, IconButton)", approved: true },
   { key: "field", name: "Field", when: "Labelled form input with help, error and source badge.", proposal: "ui/forms/ (Field, Input, TextArea, Select, Toggle)", approved: true },
-  { key: "badge", name: "Badge", when: "Short status or metadata label inline with text.", proposal: "proposed/Badge.tsx" },
+  { key: "badge", name: "Badge", when: "Short status or metadata label inline with text.", proposal: "ui/primitives/Badge.tsx (Badge, Pill)", approved: true },
   { key: "panel", name: "Panel", when: "A bordered surface grouping related content, with optional header/footer.", proposal: "proposed/Panel.tsx" },
   { key: "page-header", name: "PageHeader", when: "The single title (h1) at the top of a page, with subtitle and actions.", proposal: "ui/primitives/PageHeader.tsx", approved: true },
   { key: "section-heading", name: "SectionHeading", when: "Title of a section inside a page or panel (h2/h3, or eyebrow).", proposal: "ui/primitives/SectionHeading.tsx", approved: true },
@@ -50,7 +50,7 @@ export const ROLE_INFO: { key: RoleKey; name: string; when: string; proposal: st
   { key: "skeleton-spinner", name: "SkeletonSpinner", when: "Something is loading.", proposal: "ui/primitives/Spinner.tsx (Spinner, Skeleton)", approved: true },
   { key: "progress", name: "Progress", when: "Known progress of a long task.", proposal: "proposed/Progress.tsx (folds ProgressBar)" },
   { key: "link", name: "Link", when: "Inline navigation in text.", proposal: "proposed/Link.tsx" },
-  { key: "icon", name: "Icon", when: "Iconify icon with a consistent size scale.", proposal: "proposed/Icon.tsx" },
+  { key: "icon", name: "Icon", when: "Iconify icon with a consistent size scale.", proposal: "ui/primitives/Icon.tsx", approved: true },
   { key: "divider", name: "Divider", when: "Separate blocks, optionally with a label.", proposal: "proposed/Divider.tsx" },
   { key: "unstyled", name: "Unstyled", when: "Finding, not a component: class strings that generate no CSS.", proposal: "none (proposal: delete these classes when pages are touched)" },
 ];

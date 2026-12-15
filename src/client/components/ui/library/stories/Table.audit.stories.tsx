@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import type { ColumnDef } from "@tanstack/react-table";
 import React from "react";
-import { Badge } from "../proposed/Badge";
+import { Badge } from "../../primitives";
 import { Table } from "../proposed/Table";
 import { AsFound, ElementCounts, LiveExisting, Proposal, RoleSummary, auditParameters } from "./AuditKit";
 import { T2Table } from "../../data-display/T2Table";

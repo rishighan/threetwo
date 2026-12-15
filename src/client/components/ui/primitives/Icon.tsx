@@ -1,5 +1,5 @@
 /**
- * PROPOSED (not approved). Canonical Icon for the "icon" role.
+ * APPROVED 2026-12-15 (see ui/APPROVED.md). Canonical Icon for the "icon" role.
  *
  * Evidence: ~120 icon sites, almost all `<i className="icon-[solar--…] h-5 w-5">` or `w-6 h-6`, frequently wrapped
  * in a redundant `<span className="w-5 h-5">`. Iconify classes must appear literally in source so Tailwind
@@ -9,7 +9,7 @@
  * `icon-[solar--settings-bold-duotone]`. Do not mix in -outline, -bold, -linear or -broken variants.
  */
 import React from "react";
-import { cx } from "../../primitives/cx";
+import { cx } from "./cx";
 
 export type IconSize = "sm" | "md" | "lg";
 const sizes: Record<IconSize, string> = { sm: "h-4 w-4", md: "h-5 w-5", lg: "h-6 w-6" };

@@ -15,6 +15,9 @@ If a story's title or tag disagrees with this file, this file wins.
 | TextArea | form control | 2026-12-15 | Boxed. `ui/forms/TextArea.tsx` |
 | Select | form control | 2026-12-15 | Boxed, native select. `ui/forms/Select.tsx` |
 | Toggle | form control | 2026-12-15 | `role="switch"` button, slate. `ui/forms/Toggle.tsx` |
+| Badge | badge | 2026-12-15 | Rounded-md rectangle, used with a Solar glyph; tones neutral/info/success/warning/danger; soft/solid; optional count; icon-only needs `label`. Statuses use Pill. `ui/primitives/Badge.tsx` |
+| Pill | pill | 2026-12-15 | Rounded-full status marker; leading dot or text only (no glyph); tones neutral/info/success/warning/danger; `pulse` for live states (motion-safe). `ui/primitives/Pill.tsx` |
+| Icon | icon | 2026-12-15 | Solar bold-duotone is THE house style (`solar--*-bold-duotone`); sizes sm/md/lg = 16/20/24px; decorative (`aria-hidden`) unless labelled; pass the FULL literal Iconify class so Tailwind sees it. `ui/primitives/Icon.tsx` |
 | Foundations: typography | foundations | 2026-12-15 | Sizes xs/sm/lg/xl/2xl-3xl, weights medium/semibold/bold, `font-sans` and `font-hasklig`. Recipes in `ui/foundations.ts` (`type`) |
 | Foundations: colours and themes | foundations | 2026-12-15 | Slate neutrals only; status red/amber/blue/green; `card-*` and `theme-*` tokens; source colours for source marks only; light/dark mapping table. Recipes in `ui/foundations.ts` (`text`, `surface`, `border`, `status`, `card`, `sourceMark`, `theme`) |
 
