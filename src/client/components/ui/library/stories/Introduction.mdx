@@ -1,0 +1,86 @@
+import { Meta } from "@storybook/blocks";
+
+<Meta title="Design System/Introduction" />
+
+# ThreeTwo! design system
+
+This Storybook is the single reference for the approved UI: **what was decided, how to use it, and what is not allowed.**
+Everything here is rendered with the same stylesheet and components as the app. Use the Theme toolbar button to check light and dark.
+
+## The approval gate
+
+- **`src/client/components/ui/APPROVED.md` is the source of truth.** If a story's title or tag disagrees with it, the file wins.
+- **Claude builds forms, pages, modules and sections only from components listed there**, imported from `ui/primitives` and `ui/forms`.
+  A missing role is proposed story-first and never invented inline.
+- **Proposed is for review.** A proposed component lives in `library/proposed/` and appears under `Proposed/*`. Only the owner approves; a row is added to
+  `APPROVED.md` only on the owner's explicit word.
+- **Nothing in the app imports from `ui/library/`.**
+
+## One convention for the sidebar
+
+| Group | What it holds | Tag |
+| --- | --- | --- |
+| **Design System** | Introduction (this page), Foundations (type and colour recipes), Decisions (the dated owner decisions) | none |
+| **Components** | The approved components, each with controls, usage notes and a Don't list | `approved` |
+| **Patterns** | Live compositions built only from approved components, each with Use when / Don't | `patterns` |
+| **Pages** | The finished pages, seeded without a backend (Settings, Service Status) | `page` |
+| **Proposed** | Components awaiting owner review. Do not build with them | `proposed` |
+| **Audit** | Evidence from the audit that started this work: a historical snapshot, not a reference | `audit` |
+
+The order is set by `storySort` in `.storybook/preview.tsx`. A test (`library/__smoke__/stories-titles.test.ts`) fails if a `Components/*` story is not tagged
+`approved` or a `Proposed/*` story is not tagged `proposed`.
+
+## Where to look
+
+- Need a component? Open **Components** and read its Use when / Don't.
+- Need to know why something looks the way it does? **Design System / Decisions**.
+- Need a type size, colour or status recipe? **Design System / Foundations** (`ui/foundations.ts`).
+- Building a whole screen area? Start from a **Pattern**, then look at the finished **Pages**.
+
+## Approved components
+
+| Component | Role | Docs |
+| --- | --- | --- |
+| Button (+ IconButton) | Every action. Primary green, secondary, danger red, ghost; sm/md; icon; loading | <a href="?path=/docs/components-button--docs" target="_self">Button</a> |
+| Spinner (+ Skeleton) | Loading indicator (`role="status"`) and placeholder block | <a href="?path=/docs/components-spinner-and-skeleton--docs" target="_self">Spinner and Skeleton</a> |
+| PageHeader | The page `h1` with subtitle and actions | <a href="?path=/docs/components-pageheader--docs" target="_self">PageHeader</a> |
+| SectionHeading | Section titles (h2/h3) and eyebrow labels, optional rule and actions | <a href="?path=/docs/components-sectionheading--docs" target="_self">SectionHeading</a> |
+| Field | Label, help, error and env-key badge around one control (boxed) | <a href="?path=/docs/components-field--docs" target="_self">Field</a> |
+| Input | Boxed text and number input | <a href="?path=/docs/components-input--docs" target="_self">Input</a> |
+| TextArea | Boxed multi-line input | <a href="?path=/docs/components-textarea--docs" target="_self">TextArea</a> |
+| Select | Boxed native select | <a href="?path=/docs/components-select--docs" target="_self">Select</a> |
+| Toggle | On/off switch (`role="switch"`) | <a href="?path=/docs/components-toggle--docs" target="_self">Toggle</a> |
+| Badge | Rounded-rectangle chip with a glyph: metadata, categories, counts | <a href="?path=/docs/components-badge--docs" target="_self">Badge</a> |
+| Pill | Fully rounded status marker: dot or text only | <a href="?path=/docs/components-pill--docs" target="_self">Pill</a>, <a href="?path=/story/components-badge-vs-pill--when-to-use-which" target="_self">Badge vs Pill</a> |
+| Icon | Solar bold-duotone glyphs; sizes sm/md/lg/inline | <a href="?path=/docs/components-icon--docs" target="_self">Icon</a> |
+
+Foundations (typography; colours and themes) are approved too: <a href="?path=/docs/design-system-foundations--docs" target="_self">Foundations</a>.
+
+## Do and don't, in one list
+
+**Do**
+
+- Build from the approved components and the `foundations.ts` recipes; pass full literal Iconify classes.
+- Use a Badge for metadata with a glyph and a Pill for a status; the text always names the state.
+- Keep form rows boxed, in a Field, within 42rem (`max-w-2xl`), with compact number and select widths.
+- Use slate neutrals, with `dark:` variants for every colour.
+
+**Don't**
+
+- Don't hand-roll buttons, inputs, headings, chips or spinners with raw Tailwind.
+- Don't use `gray-*`, a second icon style, number steppers, a per-row reset button or a badge for `db`/`default` setting sources.
+- Don't put a glyph in a Pill or a status in a Badge.
+- Don't import from `ui/library/`, and don't build from anything under **Proposed** or **Audit**.
+
+## Add or promote a component
+
+1. **Propose it story-first.** Put the component in `ui/library/proposed/<Name>.tsx` and a story titled `Proposed/<Name>` with `tags: ["proposed"]`. Use slate-first colours, `dark:` variants and the Icon rules.
+2. **Review.** The owner looks at it under **Proposed**. Rejected means no row, and the proposal is removed or reworked.
+3. **Promote on the owner's word**, in one commit: move the file to `ui/primitives` or `ui/forms` and export it from the barrel; retitle its story to `Components/<Name>` with
+   `tags: ["approved", "autodocs"]`, a `component`, controls, and a Use when / Don't description (copy `library/stories/components/Badge.stories.tsx`); add it to the `Components`
+   list in `storySort`; add a row to `APPROVED.md`; record the decision in **Design System / Decisions**.
+4. **Sweep the app** onto it only when the owner asked for a sweep.
+
+## Pending owner decisions
+
+Open questions are listed at the bottom of <a href="?path=/docs/design-system-decisions--docs" target="_self">Decisions</a>. Until they are answered, do not guess.
