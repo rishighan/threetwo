@@ -172,8 +172,7 @@ export const ServiceStatuses = (): ReactElement => {
     <div>
       <div className="mt-4 flex items-start justify-between gap-3">
         <div>
-          <SectionHeading>Core Services</SectionHeading>
-          <p className={`-mt-2 mb-3 ${type.body} ${text.muted}`}>Statuses for core services</p>
+          <SectionHeading>Service statuses</SectionHeading>
         </div>
         <Button variant="ghost" size="sm" onClick={() => refetch()} loading={isFetching && !isLoading}>Refresh</Button>
       </div>
