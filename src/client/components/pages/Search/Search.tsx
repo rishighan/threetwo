@@ -1,6 +1,6 @@
 import React, { ReactElement, useState } from "react";
 import { Badge, Button, Spinner, Icon } from "../../ui/primitives";
-import { Input } from "../../ui/forms";
+import { ChoiceChip, Input } from "../../ui/forms";
 import { isNil, isEmpty, isUndefined } from "lodash";
 import { detectIssueTypes } from "../../../shared/utils/tradepaperback.utils";
 import { Form, Field } from "react-final-form";
@@ -260,48 +260,28 @@ export const Search = ({}: SearchPageProps): ReactElement => {
                 <fieldset className="flex min-w-0 flex-row gap-3 mt-4">
                   <legend className="sr-only">Search for</legend>
                   <Field name="resource" type="radio" value="volume">
-                    {({ input: volumesInput, meta }) => (
-                      <div className="w-fit rounded-xl">
-                        <div>
-                          <input
-                            {...volumesInput}
-                            type="radio"
-                            id="volume"
-                            checked={selectedResource === "volume"}
-                            onChange={() => handleResourceChange("volume")}
-                            className="peer hidden"
-                          />
-                          <label
-                            htmlFor="volume"
-                            className="block cursor-pointer select-none rounded-xl p-2 text-center peer-checked:bg-blue-500 peer-checked:font-semibold peer-checked:text-white"
-                          >
-                            Volumes
-                          </label>
-                        </div>
-                      </div>
+                    {({ input: volumesInput }) => (
+                      <ChoiceChip
+                        {...volumesInput}
+                        type="radio"
+                        id="volume"
+                        label="Volumes"
+                        checked={selectedResource === "volume"}
+                        onChange={() => handleResourceChange("volume")}
+                      />
                     )}
                   </Field>
 
                   <Field name="resource" type="radio" value="issue">
-                    {({ input: issuesInput, meta }) => (
-                      <div className="w-fit rounded-xl">
-                        <div>
-                          <input
-                            {...issuesInput}
-                            type="radio"
-                            id="issue"
-                            checked={selectedResource === "issue"}
-                            onChange={() => handleResourceChange("issue")}
-                            className="peer hidden"
-                          />
-                          <label
-                            htmlFor="issue"
-                            className="block cursor-pointer select-none rounded-xl p-2 text-center peer-checked:bg-blue-500 peer-checked:font-semibold peer-checked:text-white"
-                          >
-                            Issues
-                          </label>
-                        </div>
-                      </div>
+                    {({ input: issuesInput }) => (
+                      <ChoiceChip
+                        {...issuesInput}
+                        type="radio"
+                        id="issue"
+                        label="Issues"
+                        checked={selectedResource === "issue"}
+                        onChange={() => handleResourceChange("issue")}
+                      />
                     )}
                   </Field>
                 </fieldset>

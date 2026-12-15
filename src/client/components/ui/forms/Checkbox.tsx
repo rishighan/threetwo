@@ -13,9 +13,9 @@ export const Checkbox = ({ label, className, disabled, ...rest }: CheckboxProps)
     <input
       type="checkbox"
       disabled={disabled}
-      className="h-4 w-4 accent-slate-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-offset-2 dark:accent-slate-300 dark:focus-visible:ring-offset-slate-900"
+      className="h-4 w-4 shrink-0 accent-slate-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-offset-2 dark:accent-slate-300 dark:focus-visible:ring-offset-slate-900"
       {...rest}
     />
-    <span>{label}</span>
+    <span className="min-w-0 flex-1">{label}</span>
   </label>
 );

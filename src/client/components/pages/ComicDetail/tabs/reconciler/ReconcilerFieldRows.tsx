@@ -1,5 +1,6 @@
 import React, { ReactElement } from "react"
 import { SourceKey } from "./useReconciler"
+import { Checkbox } from "../../../../ui/forms"
 import type { FieldConfig } from "./reconciler.fieldConfig"
 import {
   getFieldCellClasses,
@@ -243,18 +244,21 @@ export function ArrayFieldRow({
           <span className="text-slate-400 dark:text-slate-500 text-sm">No data</span>
         ) : (
           items.map((item) => (
-            <label key={item.itemKey} className={getItemClasses(item.selected)}>
-              <input
-                type="checkbox"
+            <div key={item.itemKey} className={getItemClasses(item.selected)}>
+              <Checkbox
+                className="-mx-2 -my-1 flex-1 gap-1.5 px-2 py-1"
                 checked={item.selected}
                 onChange={(e) => onToggle(fieldKey, item.itemKey, e.target.checked)}
-                className="w-3 h-3 rounded accent-slate-600 flex-none"
+                label={
+                  <span className="flex items-center gap-1.5">
+                    <span className="text-slate-700 dark:text-slate-300">{item.displayValue}</span>
+                    <span className={`text-xs px-1.5 py-0.5 rounded font-medium ${SOURCE_BADGE[item.source]}`}>
+                      {SOURCE_SHORT[item.source]}
+                    </span>
+                  </span>
+                }
               />
-              <span className="text-slate-700 dark:text-slate-300">{item.displayValue}</span>
-              <span className={`text-xs px-1.5 py-0.5 rounded font-medium ${SOURCE_BADGE[item.source]}`}>
-                {SOURCE_SHORT[item.source]}
-              </span>
-            </label>
+            </div>
           ))
         )}
       </div>
@@ -331,24 +335,23 @@ export function CreditsFieldRow({
           <span className="text-slate-400 dark:text-slate-500 text-sm">No data</span>
         ) : (
           items.map((item) => (
-            <label key={item.itemKey} className={getCreditItemClasses(item.selected)}>
-              <input
-                type="checkbox"
+            <div key={item.itemKey} className={getCreditItemClasses(item.selected)}>
+              <Checkbox
+                className="-mx-2 -my-1.5 flex-1 px-2 py-1.5"
                 checked={item.selected}
                 onChange={(e) => onToggle(fieldKey, item.itemKey, e.target.checked)}
-                className="w-3 h-3 rounded accent-slate-600 flex-none"
+                label={
+                  <span className="flex items-center gap-2">
+                    <span className="font-medium text-slate-700 dark:text-slate-300">{item.name}</span>
+                    <span className="text-slate-400 dark:text-slate-500">·</span>
+                    <span className="text-slate-500 dark:text-slate-400 text-xs">{item.role}</span>
+                    <span className={`ml-auto text-xs px-1.5 py-0.5 rounded font-medium flex-none ${SOURCE_BADGE[item.source]}`}>
+                      {SOURCE_SHORT[item.source]}
+                    </span>
+                  </span>
+                }
               />
-              <span className="font-medium text-slate-700 dark:text-slate-300">
-                {item.name}
-              </span>
-              <span className="text-slate-400 dark:text-slate-500">·</span>
-              <span className="text-slate-500 dark:text-slate-400 text-xs">{item.role}</span>
-              <span
-                className={`ml-auto text-xs px-1.5 py-0.5 rounded font-medium flex-none ${SOURCE_BADGE[item.source]}`}
-              >
-                {SOURCE_SHORT[item.source]}
-              </span>
-            </label>
+            </div>
           ))
         )}
       </div>
