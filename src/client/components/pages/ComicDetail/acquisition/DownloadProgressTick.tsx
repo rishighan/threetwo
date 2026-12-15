@@ -79,20 +79,20 @@ export const DownloadProgressTick: React.FC<DownloadProgressTickProps> = ({
     <div className="mt-2 p-2 border rounded-md bg-white shadow-sm">
       {/* Downloaded vs Total */}
       <div className="mt-1 flex items-center space-x-2">
-        <span className="text-sm text-gray-700">{downloaded} of {total}</span>
+        <span className="text-sm text-slate-700">{downloaded} of {total}</span>
       </div>
 
       {/* Progress bar */}
-      <div className="relative mt-2 h-2 bg-gray-200 rounded overflow-hidden">
+      <div className="relative mt-2 h-2 bg-slate-200 rounded overflow-hidden">
         <div
           className="absolute inset-y-0 left-0 bg-green-500"
           style={{ width: `${percent}%` }}
         />
       </div>
-      <div className="mt-1 text-xs text-gray-600">{percent}% complete</div>
+      <div className="mt-1 text-xs text-slate-600">{percent}% complete</div>
 
       {/* Speed and Time Left */}
-      <div className="mt-2 flex space-x-4 text-xs text-gray-600">
+      <div className="mt-2 flex space-x-4 text-xs text-slate-600">
         <span>Speed: {speed}</span>
         <span>Time left: {minutesLeft} min</span>
       </div>

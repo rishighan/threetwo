@@ -11,7 +11,7 @@ type IHeaderProps = {
 export const Header = (props: IHeaderProps): ReactElement => {
   return (
     <div className="mt-7">
-      <div className="">
+      <div>
         {props.link ? (
           <Link to={props.link}>
             <span className="text-xl">
@@ -24,7 +24,7 @@ export const Header = (props: IHeaderProps): ReactElement => {
         ) : (
           <div className="text-xl">{props.headerContent}</div>
         )}
-        <p className="">{props.subHeaderContent}</p>
+        <p>{props.subHeaderContent}</p>
       </div>
     </div>
   );

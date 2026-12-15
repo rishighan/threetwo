@@ -214,11 +214,11 @@ export const Search = ({}: SearchPageProps): ReactElement => {
           <div className="mx-auto max-w-screen-xl px-4 py-2 sm:px-6 sm:py-8 lg:px-8 lg:py-4">
             <div className="sm:flex sm:items-center sm:justify-between">
               <div className="text-center sm:text-left">
-                <h1 className="text-2xl font-bold text-gray-900 dark:text-white sm:text-3xl">
+                <h1 className="text-2xl font-bold text-slate-900 dark:text-white sm:text-3xl">
                   Search
                 </h1>
 
-                <p className="mt-1.5 text-sm text-gray-500 dark:text-white">
+                <p className="mt-1.5 text-sm text-slate-500 dark:text-white">
                   Browse your comic book collection.
                 </p>
               </div>
@@ -235,7 +235,7 @@ export const Search = ({}: SearchPageProps): ReactElement => {
               <form onSubmit={handleSubmit}>
                 <div className="flex flex-row w-full">
                   <div className="flex flex-row bg-slate-300 dark:bg-slate-500 rounded-l-lg p-2 min-w-full">
-                    <div className="w-10 text-gray-400">
+                    <div className="w-10 text-slate-400">
                       <i className="icon-[solar--magnifer-bold-duotone] h-7 w-7" />
                     </div>
 
@@ -244,7 +244,7 @@ export const Search = ({}: SearchPageProps): ReactElement => {
                         return (
                           <input
                             {...input}
-                            className="bg-slate-300 dark:bg-slate-500 outline-none text-lg text-gray-700 w-full"
+                            className="bg-slate-300 dark:bg-slate-500 outline-none text-lg text-slate-700 w-full"
                             placeholder="Type an issue/volume name"
                           />
                         );
@@ -253,7 +253,7 @@ export const Search = ({}: SearchPageProps): ReactElement => {
                   </div>
 
                   <button
-                    className="sm:mt-0 rounded-r-lg border border-green-400 dark:border-green-200 bg-green-200 px-3 py-1 text-gray-500 hover:bg-transparent hover:text-green-600 focus:outline-none focus:ring active:text-indigo-500"
+                    className="sm:mt-0 rounded-r-lg border border-green-400 dark:border-green-200 bg-green-200 px-3 py-1 text-slate-500 hover:bg-transparent hover:text-green-600 focus:outline-none focus:ring active:text-indigo-500"
                     type="submit"
                   >
                     Search
@@ -275,7 +275,7 @@ export const Search = ({}: SearchPageProps): ReactElement => {
                           />
                           <label
                             htmlFor="volume"
-                            className="block cursor-pointer select-none rounded-xl p-2 text-center peer-checked:bg-blue-500 peer-checked:font-bold peer-checked:text-white"
+                            className="block cursor-pointer select-none rounded-xl p-2 text-center peer-checked:bg-blue-500 peer-checked:font-semibold peer-checked:text-white"
                           >
                             Volumes
                           </label>
@@ -298,7 +298,7 @@ export const Search = ({}: SearchPageProps): ReactElement => {
                           />
                           <label
                             htmlFor="issue"
-                            className="block cursor-pointer select-none rounded-xl p-2 text-center peer-checked:bg-blue-500 peer-checked:font-bold peer-checked:text-white"
+                            className="block cursor-pointer select-none rounded-xl p-2 text-center peer-checked:bg-blue-500 peer-checked:font-semibold peer-checked:text-white"
                           >
                             Issues
                           </label>
@@ -338,17 +338,17 @@ export const Search = ({}: SearchPageProps): ReactElement => {
                         {!isEmpty(result.volume?.name) ? (
                           result.volume?.name
                         ) : (
-                          <span className="is-size-3">No Name</span>
+                          <span>No Name</span>
                         )}
                       </div>
                       {result.cover_date && (
                         <p>
-                          <span className="tag is-light">Cover date</span>
+                          <span className="tag">Cover date</span>
                           {dayjs(result.cover_date).format("MMM D, YYYY")}
                         </p>
                       )}
 
-                      <p className="tag is-warning">{result.id}</p>
+                      <p className="tag">{result.id}</p>
 
                       <a href={result.api_detail_url}>
                         {result.api_detail_url}
@@ -413,7 +413,7 @@ export const Search = ({}: SearchPageProps): ReactElement => {
                                   <i className="icon-[solar--documents-minimalistic-bold-duotone] w-5 h-5"></i>
                                 </span>
 
-                                <span className="text-md text-slate-500 dark:text-slate-900">
+                                <span className="text-slate-500 dark:text-slate-900">
                                   {t("issueWithCount", {
                                     count: result.count_of_issues,
                                   })}
@@ -434,7 +434,7 @@ export const Search = ({}: SearchPageProps): ReactElement => {
                                         <i className="icon-[solar--book-2-line-duotone] w-5 h-5"></i>
                                       </span>
 
-                                      <span className="text-md text-slate-500 dark:text-slate-900">
+                                      <span className="text-slate-500 dark:text-slate-900">
                                         {
                                           detectIssueTypes(result.description)
                                             .displayName
@@ -447,7 +447,7 @@ export const Search = ({}: SearchPageProps): ReactElement => {
                             )}
                         </div>
 
-                        <span className="tag is-warning">{result.id}</span>
+                        <span className="tag">{result.id}</span>
                         <p>
                           <a href={result.api_detail_url}>
                             {result.api_detail_url}

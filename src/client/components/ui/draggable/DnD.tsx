@@ -72,16 +72,16 @@ export const DnD = ({ data, onClickHandler }: DnDProps) => {
                   onClick={() => onClickHandler(url)}
                 >
                   <div className="box p-2 control-palette">
-                    <span className="tag is-warning mr-2">{index}</span>
+                    <span className="tag mr-2">{index}</span>
                     {/* TODO: Switch to Solar icons */}
-                    <span className="icon is-small mr-2">
-                      <i className="fa-solid fa-vial"></i>
+                    <span className="icon mr-2">
+                      <i></i>
                     </span>
-                    <span className="icon is-small mr-2">
-                      <i className="fa-solid fa-bullseye"></i>
+                    <span className="icon mr-2">
+                      <i></i>
                     </span>
-                    <span className="icon is-small mr-2">
-                      <i className="fa-regular fa-trash-can"></i>
+                    <span className="icon mr-2">
+                      <i></i>
                     </span>
                   </div>
                 </div>

@@ -93,7 +93,7 @@ export const PullList = (): ReactElement => {
       <Header
           headerContent="Discover"
           subHeaderContent={
-            <span className="text-md">
+            <span>
               Pull List aggregated for the week from{" "}
               <span className="underline">
                 <a href="https://leagueofcomicgeeks.com">
@@ -103,7 +103,7 @@ export const PullList = (): ReactElement => {
               </span>
             </span>
           }
-          iconClassNames="fa-solid fa-binoculars mr-2"
+          iconClassNames="mr-2"
           link="/pull-list/all/"
         />
         <div className="flex flex-row gap-5 mb-3">
@@ -155,7 +155,7 @@ export const PullList = (): ReactElement => {
                         </span>
                         <div className="flex flex-row justify-end">
                           <button
-                            className="flex space-x-1 mb-2 sm:mt-0 sm:flex-row sm:items-center rounded-lg border border-green-400 dark:border-green-200 bg-green-200 px-2 py-1 text-gray-500 hover:bg-transparent hover:text-green-600 focus:outline-none focus:ring active:text-indigo-500"
+                            className="flex space-x-1 mb-2 sm:mt-0 sm:flex-row sm:items-center rounded-lg border border-green-400 dark:border-green-200 bg-green-200 px-2 py-1 text-slate-500 hover:bg-transparent hover:text-green-600 focus:outline-none focus:ring active:text-indigo-500"
                             onClick={() => addToLibrary({ sourceName: "locg", metadata: { locg: issue } })}
                           >
                             <i className="icon-[solar--add-square-bold-duotone] w-5 h-5 mr-2"></i>{" "}

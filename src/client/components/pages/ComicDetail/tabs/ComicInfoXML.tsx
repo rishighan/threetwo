@@ -49,7 +49,7 @@ export const ComicInfoXML = (data: { json: any }): ReactElement => {
         <dd className="my-1">
           {/* Summary */}
           {!isUndefined(json.summary) && (
-            <span className="text-md text-slate-500 dark:text-slate-900">
+            <span className="text-slate-500 dark:text-slate-900">
               {json.summary[0]}
             </span>
           )}

@@ -198,7 +198,7 @@ export const MatchResultCard: React.FC<MatchResultCardProps> = ({
         <div className="flex-1">
           {/* Title and score row */}
           <div className="flex flex-row mb-1 justify-between">
-            <p className="text-md font-medium dark:text-slate-100">
+            <p className="font-medium dark:text-slate-100">
               {match.issue.title || match.series.name}
             </p>
             <ScoreBadge score={match.score} />
@@ -301,11 +301,11 @@ export const MatchResultCard: React.FC<MatchResultCardProps> = ({
       <div className="flex justify-end">
         <button
           type="button"
-          className="flex space-x-1 sm:mt-0 sm:flex-row sm:items-center rounded-lg border border-green-400 dark:border-green-200 bg-green-200 px-3 py-1 text-gray-500 hover:bg-transparent hover:text-green-600 focus:outline-none focus:ring active:text-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed"
+          className="flex space-x-1 sm:mt-0 sm:flex-row sm:items-center rounded-lg border border-green-400 dark:border-green-200 bg-green-200 px-3 py-1 text-slate-500 hover:bg-transparent hover:text-green-600 focus:outline-none focus:ring active:text-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed"
           onClick={handleApply}
           disabled={isPending}
         >
-          <span className="text-md">
+          <span>
             {isPending ? "Applying..." : "Apply Match"}
           </span>
           <span className="w-5 h-5">

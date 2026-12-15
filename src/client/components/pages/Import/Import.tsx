@@ -216,10 +216,10 @@ export const Import = (): ReactElement => {
           <div className="mx-auto max-w-screen-xl px-4 py-2 sm:px-6 sm:py-8 lg:px-8 lg:py-4">
             <div className="sm:flex sm:items-center sm:justify-between">
               <div className="text-center sm:text-left">
-                <h1 className="text-2xl font-bold text-gray-900 dark:text-white sm:text-3xl">
+                <h1 className="text-2xl font-bold text-slate-900 dark:text-white sm:text-3xl">
                   Import
                 </h1>
-                <p className="mt-1.5 text-sm text-gray-500 dark:text-white">
+                <p className="mt-1.5 text-sm text-slate-500 dark:text-white">
                   Import comics into the ThreeTwo library.
                 </p>
               </div>
@@ -307,7 +307,7 @@ export const Import = (): ReactElement => {
           {canStartImport && (
             <div className="my-6 max-w-screen-lg">
               <button
-                className="flex space-x-1 sm:mt-0 sm:flex-row sm:items-center rounded-lg border border-orange-400 dark:border-orange-200 bg-orange-200 px-5 py-3 text-gray-700 hover:bg-transparent hover:text-orange-600 focus:outline-none focus:ring active:text-orange-500 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="flex space-x-1 sm:mt-0 sm:flex-row sm:items-center rounded-lg border border-orange-400 dark:border-orange-200 bg-orange-200 px-5 py-3 text-slate-700 hover:bg-transparent hover:text-orange-600 focus:outline-none focus:ring active:text-orange-500 disabled:opacity-50 disabled:cursor-not-allowed"
                 onClick={handleForceReImport}
                 disabled={isForceReImporting || hasActiveSession || !hasAllDirectories}
                 title={
@@ -316,7 +316,7 @@ export const Import = (): ReactElement => {
                     : "Re-import all files to fix Elasticsearch indexing issues"
                 }
               >
-                <span className="text-md font-medium">
+                <span className="font-medium">
                   {isForceReImporting
                     ? "Starting Re-Import..."
                     : "Force Re-Import All Files"}

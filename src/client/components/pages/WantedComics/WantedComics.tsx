@@ -92,7 +92,7 @@ export const WantedComics = (_props: WantedComicsProps): ReactElement => {
                 }}
               >
                 {downloads.length > 0 ? (
-                  <span className="tag is-warning">{downloads.length}</span>
+                  <span className="tag">{downloads.length}</span>
                 ) : null}
               </div>
             );
@@ -109,7 +109,7 @@ export const WantedComics = (_props: WantedComicsProps): ReactElement => {
               <ol>
                 {downloads.map((download: DownloadItem, idx: number) => {
                   return (
-                    <li className="is-size-7" key={idx}>
+                    <li key={idx}>
                       {download.name}
                     </li>
                   );
@@ -184,17 +184,17 @@ export const WantedComics = (_props: WantedComicsProps): ReactElement => {
   // }, []);
 
   return (
-    <div className="">
-      <section className="">
+    <div>
+      <section>
         <header className="bg-slate-200 dark:bg-slate-500">
           <div className="mx-auto max-w-screen-xl px-4 py-2 sm:px-6 sm:py-8 lg:px-8 lg:py-4">
             <div className="sm:flex sm:items-center sm:justify-between">
               <div className="text-center sm:text-left">
-                <h1 className="text-2xl font-bold text-gray-900 dark:text-white sm:text-3xl">
+                <h1 className="text-2xl font-bold text-slate-900 dark:text-white sm:text-3xl">
                   Wanted Comics
                 </h1>
 
-                <p className="mt-1.5 text-sm text-gray-500 dark:text-white">
+                <p className="mt-1.5 text-sm text-slate-500 dark:text-white">
                   Browse through comics you marked as "wanted."
                 </p>
               </div>

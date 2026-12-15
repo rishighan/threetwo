@@ -103,25 +103,25 @@ export const T2Table = <TData,>({
       <div className="flex flex-row gap-2 justify-between mt-6 mb-4">
         {children}
 
-        <div className="text-sm text-gray-800 dark:text-slate-200">
+        <div className="text-sm text-slate-800 dark:text-slate-200">
           <div className="mb-1">
             Page {pageIndex} of {Math.ceil(totalPages / pageSize)}
           </div>
-          <p className="text-xs text-gray-600 dark:text-slate-400">
+          <p className="text-xs text-slate-600 dark:text-slate-400">
             {totalPages} comics in all
           </p>
           <div className="inline-flex flex-row mt-3">
             <button
               onClick={goToPreviousPage}
               disabled={pageIndex === 1}
-              className="dark:bg-slate-400 bg-gray-300 rounded-l px-2 py-1 border-r border-slate-600"
+              className="dark:bg-slate-400 bg-slate-300 rounded-l px-2 py-1 border-r border-slate-600"
             >
               <i className="icon-[solar--arrow-left-linear] h-5 w-5" />
             </button>
             <button
               onClick={goToNextPage}
               disabled={pageIndex > Math.floor(totalPages / pageSize)}
-              className="dark:bg-slate-400 bg-gray-300 rounded-r px-2 py-1"
+              className="dark:bg-slate-400 bg-slate-300 rounded-r px-2 py-1"
             >
               <i className="icon-[solar--arrow-right-linear] h-5 w-5" />
             </button>
@@ -135,7 +135,7 @@ export const T2Table = <TData,>({
           className="fixed top-0 z-20"
           style={{ left: tableRect.left, width: tableRect.width }}
         >
-          <table className="table-fixed w-full text-sm text-gray-900 dark:text-slate-100">
+          <table className="table-fixed w-full text-sm text-slate-900 dark:text-slate-100">
             <thead>
               {table.getHeaderGroups().map((headerGroup, groupIndex) => (
                 <tr key={`sticky-${headerGroup.id}`}>
@@ -148,11 +148,11 @@ export const T2Table = <TData,>({
                         colSpan={header.colSpan}
                         style={width ? { width } : undefined}
                         className={[
-                          'px-3 py-2 text-[11px] font-semibold tracking-wide uppercase text-left',
-                          'text-gray-500 dark:text-slate-400 bg-white dark:bg-slate-900',
+                          'px-3 py-2 text-xs font-semibold tracking-wide uppercase text-left',
+                          'text-slate-500 dark:text-slate-400 bg-white dark:bg-slate-900',
                           groupIndex === 0
                             ? 'first:rounded-tl-xl last:rounded-tr-xl'
-                            : 'border-b-2 border-gray-200 dark:border-slate-600 first:rounded-bl-xl last:rounded-br-xl',
+                            : 'border-b-2 border-slate-200 dark:border-slate-600 first:rounded-bl-xl last:rounded-br-xl',
                         ].join(' ')}
                       >
                         {header.isPlaceholder
@@ -167,7 +167,7 @@ export const T2Table = <TData,>({
           </table>
         </div>
       )}
-      <table ref={tableRef} className="table-auto w-full text-sm text-gray-900 dark:text-slate-100">
+      <table ref={tableRef} className="table-auto w-full text-sm text-slate-900 dark:text-slate-100">
         <thead>
           {table.getHeaderGroups().map((headerGroup, groupIndex) => (
             <tr key={headerGroup.id} ref={groupIndex === 0 ? firstHeaderRowRef : undefined}>
@@ -177,11 +177,11 @@ export const T2Table = <TData,>({
                   colSpan={header.colSpan}
                   data-column-id={`${groupIndex}-${header.id}`}
                   className={[
-                    'px-3 py-2 text-[11px] font-semibold tracking-wide uppercase text-left',
-                    'text-gray-500 dark:text-slate-400 bg-white dark:bg-slate-900',
+                    'px-3 py-2 text-xs font-semibold tracking-wide uppercase text-left',
+                    'text-slate-500 dark:text-slate-400 bg-white dark:bg-slate-900',
                     groupIndex === 0
                       ? 'first:rounded-tl-xl last:rounded-tr-xl'
-                      : 'border-b-2 border-gray-200 dark:border-slate-600',
+                      : 'border-b-2 border-slate-200 dark:border-slate-600',
                   ].join(' ')}
                 >
                   {header.isPlaceholder
@@ -198,7 +198,7 @@ export const T2Table = <TData,>({
             <tr
               key={row.id}
               onClick={() => rowClickHandler?.(row)}
-              className={`border-b border-gray-200 dark:border-slate-700 transition-colors cursor-pointer ${getRowClassName ? getRowClassName(row) : "hover:bg-slate-100/30 dark:hover:bg-slate-700/20"}`}
+              className={`border-b border-slate-200 dark:border-slate-700 transition-colors cursor-pointer ${getRowClassName ? getRowClassName(row) : "hover:bg-slate-100/30 dark:hover:bg-slate-700/20"}`}
             >
               {row.getVisibleCells().map((cell) => (
                 <td key={cell.id} className="px-3 py-2 align-top">

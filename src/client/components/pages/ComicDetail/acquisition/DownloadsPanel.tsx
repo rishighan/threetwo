@@ -114,7 +114,7 @@ export const DownloadsPanel = (): ReactElement | null => {
             className={`px-4 py-1 rounded-full text-sm font-medium transition-colors ${
               activeTab === "directconnect"
                 ? "bg-green-500 text-white"
-                : "bg-gray-200 text-gray-700 hover:bg-gray-300"
+                : "bg-slate-200 text-slate-700 hover:bg-slate-300"
             }`}
           >
             DC++
@@ -124,7 +124,7 @@ export const DownloadsPanel = (): ReactElement | null => {
             className={`px-4 py-1 rounded-full text-sm font-medium transition-colors ${
               activeTab === "torrents"
                 ? "bg-blue-500 text-white"
-                : "bg-gray-200 text-gray-700 hover:bg-gray-300"
+                : "bg-slate-200 text-slate-700 hover:bg-slate-300"
             }`}
           >
             Torrents

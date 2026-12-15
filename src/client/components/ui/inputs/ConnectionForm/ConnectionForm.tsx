@@ -59,7 +59,7 @@ export const ConnectionForm = ({
                 <Field
                   name="protocol"
                   component="select"
-                  className="appearance-none dark:bg-slate-400 bg-slate-100 h-10 rounded-md border-none text-gray-700 dark:text-slate-200 py-1 pr-7 pl-3 sm:text-md sm:leading-5 focus:outline-none focus:shadow-outline-blue focus:border-blue-300"
+                  className="appearance-none dark:bg-slate-400 bg-slate-100 h-10 rounded-md border-none text-slate-700 dark:text-slate-200 py-1 pr-7 pl-3 sm:leading-5 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-300"
                 >
                   <option>Protocol</option>
                   <option value="http">http://</option>
@@ -78,7 +78,7 @@ export const ConnectionForm = ({
                       {...input}
                       type="text"
                       placeholder="Hostname"
-                      className="ml-2 dark:bg-slate-400 bg-slate-100 py-2 px-2 rounded-md border-gray-300 h-10 dark:text-slate-200 sm:text-md sm:leading-5 focus:outline-none focus:shadow-outline-blue focus:border-blue-300"
+                      className="ml-2 dark:bg-slate-400 bg-slate-100 py-2 px-2 rounded-md border-slate-300 h-10 dark:text-slate-200 sm:leading-5 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-300"
                     />
                     <div>
                       {meta.error && meta.touched && (
@@ -97,7 +97,7 @@ export const ConnectionForm = ({
                 <Field
                   name="port"
                   component="input"
-                  className="ml-2 dark:bg-slate-400 bg-slate-100 px-2 block h-10 rounded-md sm:text-md sm:leading-5 focus:outline-none focus:shadow-outline-blue focus:border-blue-300"
+                  className="ml-2 dark:bg-slate-400 bg-slate-100 px-2 block h-10 rounded-md sm:leading-5 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-300"
                   placeholder="Port"
                 />
               </div>
@@ -110,7 +110,7 @@ export const ConnectionForm = ({
                   <Field
                     name="username"
                     component="input"
-                    className="h-10 dark:bg-slate-500 bg-slate-200 rounded-md text-gray-700 dark:text-slate-200 py-1 px-10 mr-5 sm:text-md sm:leading-5 focus:outline-none focus:shadow-outline-blue focus:border-blue-300"
+                    className="h-10 dark:bg-slate-500 bg-slate-200 rounded-md text-slate-700 dark:text-slate-200 py-1 px-10 mr-5 sm:leading-5 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-300"
                     placeholder="Username"
                   />
                   <span className="absolute h-6 w-6 left-2 top-2 inset-y-0 flex items-center px-0 pointer-events-none">
@@ -126,7 +126,7 @@ export const ConnectionForm = ({
                       name="password"
                       component="input"
                       type="password"
-                      className="h-10 dark:bg-slate-500 bg-slate-200 rounded-md text-gray-700 dark:text-slate-200 py-1 px-10 sm:text-md sm:leading-5 focus:outline-none focus:shadow-outline-blue focus:border-blue-300"
+                      className="h-10 dark:bg-slate-500 bg-slate-200 rounded-md text-slate-700 dark:text-slate-200 py-1 px-10 sm:leading-5 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-300"
                       placeholder="Password"
                     />
                     <span className="absolute left-2 top-2 inset-y-0 flex items-center px-0 pointer-events-none h-6 w-6">
@@ -138,10 +138,10 @@ export const ConnectionForm = ({
             </div>
             <div className="flex flex-row gap-2">
               <button
-                className="flex space-x-1 sm:mt-5 sm:flex-row sm:items-center rounded-lg border border-green-400 dark:border-green-200 bg-green-200 px-4 py-2 text-gray-500 hover:bg-transparent hover:text-green-600 focus:outline-none focus:ring active:text-indigo-500"
+                className="flex space-x-1 sm:mt-5 sm:flex-row sm:items-center rounded-lg border border-green-400 dark:border-green-200 bg-green-200 px-4 py-2 text-slate-500 hover:bg-transparent hover:text-green-600 focus:outline-none focus:ring active:text-indigo-500"
                 type="submit"
               >
-                <span className="text-md">
+                <span>
                   {!isEmpty(initialData) ? "Update" : "Save"}
                 </span>
                 <span className="w-6 h-6">
@@ -151,7 +151,7 @@ export const ConnectionForm = ({
 
               <button
                 type="submit"
-                className="flex space-x-1 sm:mt-5 sm:flex-row sm:items-center rounded-lg border border-red-400 dark:border-red-200 bg-red-200 px-4 py-2 text-gray-500 hover:bg-transparent hover:text-red-600 focus:outline-none focus:ring active:text-indigo-500"
+                className="flex space-x-1 sm:mt-5 sm:flex-row sm:items-center rounded-lg border border-red-400 dark:border-red-200 bg-red-200 px-4 py-2 text-slate-500 hover:bg-transparent hover:text-red-600 focus:outline-none focus:ring active:text-indigo-500"
               >
                 {!isEmpty(initialData) && "Delete"}
               </button>

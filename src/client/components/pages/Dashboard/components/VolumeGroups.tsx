@@ -35,7 +35,7 @@ export const VolumeGroups = (props: VolumeGroupsProps): ReactElement | null => {
       <Header
         headerContent="Volumes"
         subHeaderContent={<>Based on ComicVine Volume information</>}
-        iconClassNames="fa-solid fa-binoculars mr-2"
+        iconClassNames="mr-2"
         link={"/volumes"}
       />
       <div className="-mr-10 sm:-mr-17 lg:-mr-29 xl:-mr-36 2xl:-mr-42 mt-3">
@@ -64,7 +64,7 @@ export const VolumeGroups = (props: VolumeGroupsProps): ReactElement | null => {
                           <i className="icon-[solar--documents-minimalistic-bold-duotone] w-5 h-5"></i>
                         </span>
 
-                        <span className="text-md text-slate-500 dark:text-slate-900">
+                        <span className="text-slate-500 dark:text-slate-900">
                           {data.volumes?.count_of_issues || 0} issues
                         </span>
                       </span>

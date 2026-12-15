@@ -39,7 +39,7 @@ const Badge = ({ icon, text }: { icon: string; text: React.ReactNode }) => (
     <span className="pr-1 pt-1">
       <i className={`${icon} w-4 h-4 sm:w-5 sm:h-5`} />
     </span>
-    <span className="text-xs sm:text-md text-slate-500 dark:text-slate-900">{text}</span>
+    <span className="text-xs text-slate-500 dark:text-slate-900">{text}</span>
   </span>
 );
 
@@ -86,7 +86,7 @@ export const MetadataPanel = (props: IMetadatPanelProps): ReactElement => {
               <span className="pr-1 pt-1">
                 <i className="icon-[solar--hashtag-outline] w-3.5 h-3.5" />
               </span>
-              <span className="text-xs sm:text-md text-slate-900 dark:text-slate-900">
+              <span className="text-xs text-slate-900 dark:text-slate-900">
                 {inferredMetadata.issue.number}
               </span>
             </span>
@@ -116,22 +116,22 @@ export const MetadataPanel = (props: IMetadatPanelProps): ReactElement => {
       !isUndefined(comicvine.volumeInformation) && (
         <dl>
           <dt>
-            <h6 className="name has-text-weight-medium mb-1" style={props.titleStyle}>
+            <h6 className="name mb-1" style={props.titleStyle}>
               {ellipsize(issueName, 18)}
             </h6>
           </dt>
           <dd>
-            <span className="is-size-7">
+            <span>
               Is a part of{" "}
-              <span className="has-text-weight-semibold">{comicvine.volumeInformation.name}</span>
+              <span>{comicvine.volumeInformation.name}</span>
             </span>
           </dd>
-          <dd className="is-size-7">
+          <dd>
             <span>
               {ellipsize(convert(comicvine.description, { baseElements: { selectors: ["p"] } }), 120)}
             </span>
           </dd>
-          <dd className="is-size-7 mt-2">
+          <dd className="mt-2">
             <span className="my-3 mx-2">{comicvine.volumeInformation.start_year}</span>
             {comicvine.volumeInformation.count_of_issues} ComicVine ID {comicvine.id}
           </dd>
@@ -141,23 +141,23 @@ export const MetadataPanel = (props: IMetadatPanelProps): ReactElement => {
     locg: () => (
       <dl>
         <dt>
-          <h6 className="name has-text-weight-medium mb-1">{ellipsize(issueName, 28)}</h6>
+          <h6 className="name mb-1">{ellipsize(issueName, 28)}</h6>
         </dt>
-        <dd className="is-size-7">
+        <dd>
           <span>{ellipsize(locg.description, 120)}</span>
         </dd>
-        <dd className="is-size-7 mt-2">
-          <div className="field is-grouped is-grouped-multiline">
+        <dd className="mt-2">
+          <div className="field">
             <div className="control">
               <span className="tags">
-                <span className="tag is-success is-light has-text-weight-semibold">{locg.price}</span>
-                <span className="tag is-success is-light">{locg.pulls}</span>
+                <span className="tag">{locg.price}</span>
+                <span className="tag">{locg.pulls}</span>
               </span>
             </div>
             <div className="control">
-              <div className="tags has-addons">
-                <span className="tag is-primary is-light">rating</span>
-                <span className="tag is-info is-light">{locg.rating}</span>
+              <div className="tags">
+                <span className="tag">rating</span>
+                <span className="tag">{locg.rating}</span>
               </div>
             </div>
           </div>

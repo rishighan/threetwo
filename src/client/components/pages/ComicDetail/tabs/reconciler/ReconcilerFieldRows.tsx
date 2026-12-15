@@ -144,7 +144,7 @@ export function ScalarFieldRow({
           {fieldConfig.label}
         </span>
         {fieldConfig.comicInfoKey && (
-          <span className="text-xs text-slate-400 font-mono leading-none">
+          <span className="text-xs text-slate-400 font-hasklig leading-none">
             {fieldConfig.comicInfoKey}
           </span>
         )}
@@ -231,7 +231,7 @@ export function ArrayFieldRow({
           {fieldConfig.label}
         </span>
         {fieldConfig.comicInfoKey && (
-          <span className="text-xs text-slate-400 font-mono leading-none">
+          <span className="text-xs text-slate-400 font-hasklig leading-none">
             {fieldConfig.comicInfoKey}
           </span>
         )}
@@ -319,7 +319,7 @@ export function CreditsFieldRow({
           {fieldConfig.label}
         </span>
         {fieldConfig.comicInfoKey && (
-          <span className="text-xs text-slate-400 font-mono leading-none">
+          <span className="text-xs text-slate-400 font-hasklig leading-none">
             {fieldConfig.comicInfoKey}
           </span>
         )}
@@ -379,7 +379,7 @@ export function UnsupportedFieldRow({ fieldConfig }: UnsupportedFieldRowProps): 
           {fieldConfig.label}
         </span>
         {fieldConfig.comicInfoKey && (
-          <span className="text-xs text-slate-400 font-mono leading-none">
+          <span className="text-xs text-slate-400 font-hasklig leading-none">
             {fieldConfig.comicInfoKey}
           </span>
         )}

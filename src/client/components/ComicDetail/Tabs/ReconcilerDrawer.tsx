@@ -368,7 +368,7 @@ const SOURCE_BADGE: Record<SourceKey, string> = {
   comicInfo:
     "bg-slate-100 text-slate-700 dark:bg-slate-700/60 dark:text-slate-300",
   inferredMetadata:
-    "bg-gray-100 text-gray-700 dark:bg-gray-700/60 dark:text-gray-300",
+    "bg-slate-100 text-slate-700 dark:bg-slate-700/60 dark:text-slate-300",
 };
 
 /**
@@ -381,7 +381,7 @@ const SOURCE_SELECTED: Record<SourceKey, string> = {
   gcd: "ring-2 ring-orange-400 bg-orange-50 dark:bg-orange-900/20",
   locg: "ring-2 ring-teal-400 bg-teal-50 dark:bg-teal-900/20",
   comicInfo: "ring-2 ring-slate-400 bg-slate-50 dark:bg-slate-700/40",
-  inferredMetadata: "ring-2 ring-gray-400 bg-gray-50 dark:bg-gray-700/40",
+  inferredMetadata: "ring-2 ring-slate-400 bg-slate-50 dark:bg-slate-700/40",
 };
 
 /** Abbreviated source names for compact badge display. */
@@ -701,7 +701,7 @@ export function ReconcilerDrawer({
                 <div key={group}>
                   {/* Group sticky header */}
                   <div className="sticky top-0 z-10 px-4 py-2 bg-slate-50 dark:bg-slate-800/90 backdrop-blur-sm border-b border-slate-200 dark:border-slate-700">
-                    <span className="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">
+                    <span className="text-xs font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-widest">
                       {group}
                     </span>
                   </div>
@@ -739,7 +739,7 @@ export function ReconcilerDrawer({
                             {fieldCfg.label}
                           </span>
                           {fieldCfg.comicInfoKey && (
-                            <span className="text-xs text-slate-400 font-mono leading-none">
+                            <span className="text-xs text-slate-400 font-hasklig leading-none">
                               {fieldCfg.comicInfoKey}
                             </span>
                           )}

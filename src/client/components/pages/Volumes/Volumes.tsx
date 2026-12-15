@@ -132,7 +132,7 @@ export const Volumes = (_props: VolumesProps): ReactElement => {
                   }}
                 >
                   {row.length > 0 ? (
-                    <span className="tag is-warning">{row.length}</span>
+                    <span className="tag">{row.length}</span>
                   ) : null}
                 </div>
               );
@@ -143,7 +143,7 @@ export const Volumes = (_props: VolumesProps): ReactElement => {
             accessorKey: "_source.sourcedMetadata.comicvine.volumeInformation",
             cell: (props: CellContext<VolumeSourceData, VolumeInformation>) => {
               const row = props.getValue();
-              return <div className="mt-5 text-md">{row?.publisher?.name}</div>;
+              return <div className="mt-5">{row?.publisher?.name}</div>;
             },
           },
           {
@@ -175,16 +175,16 @@ export const Volumes = (_props: VolumesProps): ReactElement => {
   );
   return (
     <div>
-      <section className="">
+      <section>
         <header className="bg-slate-200 dark:bg-slate-500">
           <div className="mx-auto max-w-screen-xl px-4 py-2 sm:px-6 sm:py-8 lg:px-8 lg:py-4">
             <div className="sm:flex sm:items-center sm:justify-between">
               <div className="text-center sm:text-left">
-                <h1 className="text-2xl font-bold text-gray-900 dark:text-white sm:text-3xl">
+                <h1 className="text-2xl font-bold text-slate-900 dark:text-white sm:text-3xl">
                   Volumes
                 </h1>
 
-                <p className="mt-1.5 text-sm text-gray-500 dark:text-white">
+                <p className="mt-1.5 text-sm text-slate-500 dark:text-white">
                   Browse your collection of volumes.
                 </p>
               </div>

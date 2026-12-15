@@ -31,7 +31,7 @@ export const RecentlyImported = (
       <Header
         headerContent="Recently Imported"
         subHeaderContent="Recent Library activity such as imports, tagging, etc."
-        iconClassNames="fa-solid fa-binoculars mr-2"
+        iconClassNames="mr-2"
       />
       <div className="-mr-10 sm:-mr-17 lg:-mr-29 xl:-mr-36 2xl:-mr-42 mt-3">
         <div className="overflow-hidden" ref={emblaRef}>
@@ -88,7 +88,7 @@ export const RecentlyImported = (
                       <span className="pr-1 pt-1">
                         <i className="icon-[solar--hashtag-outline]"></i>
                       </span>
-                      <span className="text-md text-slate-900">
+                      <span className="text-slate-900">
                         {inferredMetadata?.issue?.number}
                       </span>
                     </span>
@@ -98,7 +98,7 @@ export const RecentlyImported = (
                         <i className="icon-[solar--file-bold-duotone] w-4 h-4"></i>
                       </span>
 
-                      <span className="text-md text-slate-500 dark:text-slate-900">
+                      <span className="text-slate-500 dark:text-slate-900">
                         {rawFileDetails?.extension}
                       </span>
                     </span>
@@ -118,7 +118,7 @@ export const RecentlyImported = (
                     {/* ComicInfo.xml presence */}
                     {!isNil(comicInfo) && !isEmpty(comicInfo) && (
                       <div className="mt-1">
-                        <i className="h-7 w-7 icon-[solar--code-file-bold-duotone] text-gray-500 dark:text-white-300"></i>
+                        <i className="h-7 w-7 icon-[solar--code-file-bold-duotone] text-slate-500 dark:text-white-300"></i>
                       </div>
                     )}
                     {/* ComicVine metadata presence */}

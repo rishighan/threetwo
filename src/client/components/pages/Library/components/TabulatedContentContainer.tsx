@@ -36,11 +36,11 @@ const TabulatedContentContainer = (
   return renderTabulatedContent();
   // : (
   //   <div className="container">
-  //     <section className="section is-small">
+  //     <section className="section">
   //       <div className="columns">
-  //         <div className="column is-two-thirds">
-  //           <article className="message is-link">
-  //             <div className="message-body">
+  //         <div className="column">
+  //           <article className="message">
+  //             <div>
   //               No comics were found in the library, and Elasticsearch doesn't have any
   //               indices. Try resetting the library from <code>Settings > Flush DB & Temporary Folders</code> and then import your library again.
   //             </div>

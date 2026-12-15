@@ -39,15 +39,15 @@ export const EditMetadataPanel = ({ data }: EditMetadataPanelProps): ReactElemen
         }) => (
           <form onSubmit={handleSubmit}>
             {/* Issue Name */}
-            <div className="field is-horizontal">
-              <div className="field-label is-normal">
+            <div className="field">
+              <div>
                 <label className="label">Issue Details</label>
               </div>
-              <div className="field-body">
+              <div>
                 <Field
                   name="issue_name"
                   component="input"
-                  className="appearance-none w-full dark:bg-slate-400 bg-slate-100 h-10 rounded-md border-none text-gray-700 dark:text-slate-200 py-1 pr-7 pl-3 sm:text-md sm:leading-5 focus:outline-none focus:shadow-outline-blue focus:border-blue-300"
+                  className="appearance-none w-full dark:bg-slate-400 bg-slate-100 h-10 rounded-md border-none text-slate-700 dark:text-slate-200 py-1 pr-7 pl-3 sm:leading-5 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-300"
                   initialValue={data.name}
                   placeholder={"Issue Name"}
                 />
@@ -60,7 +60,7 @@ export const EditMetadataPanel = ({ data }: EditMetadataPanelProps): ReactElemen
                 <Field
                   name="issue_number"
                   component="input"
-                  className="dark:bg-slate-400 w-20 bg-slate-100 py-2 px-2 rounded-md border-gray-300 h-10 dark:text-slate-200 sm:text-md sm:leading-5 focus:outline-none focus:shadow-outline-blue focus:border-blue-300"
+                  className="dark:bg-slate-400 w-20 bg-slate-100 py-2 px-2 rounded-md border-slate-300 h-10 dark:text-slate-200 sm:leading-5 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-300"
                   placeholder="Issue Number"
                 />
                 <p className="text-xs">Do not enter the first zero</p>
@@ -70,7 +70,7 @@ export const EditMetadataPanel = ({ data }: EditMetadataPanelProps): ReactElemen
                 <Field
                   name="issue_year"
                   component="input"
-                  className="dark:bg-slate-400 w-20 bg-slate-100 py-2 px-2 rounded-md border-gray-300 h-10 dark:text-slate-200 sm:text-md sm:leading-5 focus:outline-none focus:shadow-outline-blue focus:border-blue-300"
+                  className="dark:bg-slate-400 w-20 bg-slate-100 py-2 px-2 rounded-md border-slate-300 h-10 dark:text-slate-200 sm:leading-5 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-300"
                 />
               </div>
 
@@ -79,7 +79,7 @@ export const EditMetadataPanel = ({ data }: EditMetadataPanelProps): ReactElemen
                 <Field
                   name="page_count"
                   component="input"
-                  className="dark:bg-slate-400 w-20 bg-slate-100 py-2 px-2 rounded-md border-gray-300 h-10 dark:text-slate-200 sm:text-md sm:leading-5 focus:outline-none focus:shadow-outline-blue focus:border-blue-300"
+                  className="dark:bg-slate-400 w-20 bg-slate-100 py-2 px-2 rounded-md border-slate-300 h-10 dark:text-slate-200 sm:leading-5 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-300"
                   placeholder="Page Count"
                 />
               </div>
@@ -90,7 +90,7 @@ export const EditMetadataPanel = ({ data }: EditMetadataPanelProps): ReactElemen
               <label className="text-sm">Description</label>
               <Field
                 name={"description"}
-                className="dark:bg-slate-400 w-full min-h-24 bg-slate-100 py-2 px-2 rounded-md border-gray-300 h-10 dark:text-slate-200 sm:text-md sm:leading-5 focus:outline-none focus:shadow-outline-blue focus:border-blue-300"
+                className="dark:bg-slate-400 w-full min-h-24 bg-slate-100 py-2 px-2 rounded-md border-slate-300 h-10 dark:text-slate-200 sm:leading-5 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-300"
                 component={TextareaAutosizeAdapter}
                 placeholder={"Description"}
               />
@@ -98,14 +98,14 @@ export const EditMetadataPanel = ({ data }: EditMetadataPanelProps): ReactElemen
 
             <hr />
 
-            <div className="field is-horizontal">
-              <div className="field-label">
+            <div className="field">
+              <div>
                 <label className="label">Distributor Info</label>
               </div>
-              <div className="field-body">
-                <div className="field is-expanded">
+              <div>
+                <div className="field">
                   <div className="field">
-                    <p className="control has-icons-left">
+                    <p className="control">
                       <Field
                         name="distributor_sku"
                         component="input"
@@ -113,8 +113,8 @@ export const EditMetadataPanel = ({ data }: EditMetadataPanelProps): ReactElemen
                         placeholder="SKU"
                       />
                       {/* TODO: Switch to Solar icon */}
-                      <span className="icon is-small is-left">
-                        <i className="fa-solid fa-barcode"></i>
+                      <span className="icon">
+                        <i></i>
                       </span>
                     </p>
                   </div>
@@ -122,7 +122,7 @@ export const EditMetadataPanel = ({ data }: EditMetadataPanelProps): ReactElemen
 
                 {/* UPC code */}
                 <div className="field">
-                  <p className="control has-icons-left">
+                  <p className="control">
                     <Field
                       name="upc_code"
                       component="input"
@@ -130,8 +130,8 @@ export const EditMetadataPanel = ({ data }: EditMetadataPanelProps): ReactElemen
                       placeholder="UPC Code"
                     />
                     {/* TODO: Switch to Solar icon */}
-                    <span className="icon is-small is-left">
-                      <i className="fa-solid fa-box"></i>
+                    <span className="icon">
+                      <i></i>
                     </span>
                   </p>
                 </div>
@@ -141,20 +141,20 @@ export const EditMetadataPanel = ({ data }: EditMetadataPanelProps): ReactElemen
             <hr />
 
             {/* Publisher */}
-            <div className="field is-horizontal">
-              <div className="field-label is-normal">
+            <div className="field">
+              <div>
                 <label className="label">Publisher</label>
               </div>
-              <div className="field-body">
+              <div>
                 <div className="field">
-                  <p className="control is-expanded has-icons-left">
+                  <p className="control">
                     <Field
                       name={"publisher"}
                       component={AsyncSelectPaginateAdapter}
                       placeholder={
                         /* TODO: Switch to Solar icon */
                         <div>
-                          <i className="fas fa-print mr-2"></i> Publisher
+                          <i className="mr-2"></i> Publisher
                         </div>
                       }
                       metronResource={"publisher"}
@@ -165,20 +165,20 @@ export const EditMetadataPanel = ({ data }: EditMetadataPanelProps): ReactElemen
             </div>
 
             {/* Arc */}
-            <div className="field is-horizontal">
-              <div className="field-label is-normal">
+            <div className="field">
+              <div>
                 <label className="label">Story Arc</label>
               </div>
-              <div className="field-body">
+              <div>
                 <div className="field">
-                  <p className="control is-expanded has-icons-left">
+                  <p className="control">
                     <Field
                       name={"story_arc"}
                       component={AsyncSelectPaginateAdapter}
                       placeholder={
                         /* TODO: Switch to Solar icon */
                         <div>
-                          <i className="fas fa-book-open mr-2"></i> Story Arc
+                          <i className="mr-2"></i> Story Arc
                         </div>
                       }
                       metronResource={"arc"}
@@ -189,20 +189,20 @@ export const EditMetadataPanel = ({ data }: EditMetadataPanelProps): ReactElemen
             </div>
 
             {/* series */}
-            <div className="field is-horizontal">
-              <div className="field-label is-normal">
+            <div className="field">
+              <div>
                 <label className="label">Series</label>
               </div>
-              <div className="field-body">
+              <div>
                 <div className="field">
-                  <p className="control is-expanded has-icons-left">
+                  <p className="control">
                     <Field
                       name={"series"}
                       component={AsyncSelectPaginateAdapter}
                       placeholder={
                         /* TODO: Switch to Solar icon */
                         <div>
-                          <i className="fas fa-layer-group mr-2"></i> Series
+                          <i className="mr-2"></i> Series
                         </div>
                       }
                       metronResource={"series"}
@@ -215,23 +215,23 @@ export const EditMetadataPanel = ({ data }: EditMetadataPanelProps): ReactElemen
             <hr />
 
             {/* team credits */}
-            <div className="field is-horizontal">
-              <div className="field-label is-normal">
+            <div className="field">
+              <div>
                 <label className="label">Team Credits</label>
               </div>
-              <div className="field-body mt-4">
+              <div className="mt-4">
                 <div className="field">
                   <div className="buttons">
                     <button
                       type="button"
-                      className="button is-small"
+                      className="button"
                       onClick={() => push("credits", undefined)}
                     >
                       Add credit
                     </button>
                     <button
                       type="button"
-                      className="button is-small"
+                      className="button"
                       onClick={() => pop("credits")}
                     >
                       Remove credit
@@ -244,11 +244,11 @@ export const EditMetadataPanel = ({ data }: EditMetadataPanelProps): ReactElemen
             <FieldArray name="credits">
               {({ fields }) =>
                 fields.map((name, index) => (
-                  <div className="field is-horizontal" key={name}>
-                    <div className="field-label is-normal">
+                  <div className="field" key={name}>
+                    <div>
                       <label></label>
                     </div>
-                    <div className="field-body">
+                    <div>
                       <div className="field">
                         <p className="control">
                           <Field
@@ -257,7 +257,7 @@ export const EditMetadataPanel = ({ data }: EditMetadataPanelProps): ReactElemen
                             placeholder={
                               /* TODO: Switch to Solar icon */
                               <div>
-                                <i className="fa-solid fa-ghost"></i> Creator
+                                <i></i> Creator
                               </div>
                             }
                             metronResource={"creator"}
@@ -273,7 +273,7 @@ export const EditMetadataPanel = ({ data }: EditMetadataPanelProps): ReactElemen
                             placeholder={
                               /* TODO: Switch to Solar icon */
                               <div>
-                                <i className="fa-solid fa-key"></i> Role
+                                <i></i> Role
                               </div>
                             }
                             component={AsyncSelectPaginateAdapter}
@@ -282,11 +282,11 @@ export const EditMetadataPanel = ({ data }: EditMetadataPanelProps): ReactElemen
                       </div>
                       {/* TODO: Switch to Solar icon */}
                       <span
-                        className="icon is-danger mt-2"
+                        className="icon mt-2"
                         onClick={() => fields.remove(index)}
                         style={{ cursor: "pointer" }}
                       >
-                        <i className="fas fa-times"></i>
+                        <i></i>
                       </span>
                     </div>
                   </div>

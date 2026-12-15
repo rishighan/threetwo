@@ -11,10 +11,10 @@ export const ServiceStatuses = (): ReactElement => {
   });
   const serviceStatus = data?.data;
   return (
-    <div className="is-clearfix">
+    <div>
       <div className="mt-4">
         <h3 className="title">Core Services</h3>
-        <h6 className="subtitle has-text-grey-light">
+        <h6 className="subtitle">
           Statuses for core services
         </h6>
       </div>

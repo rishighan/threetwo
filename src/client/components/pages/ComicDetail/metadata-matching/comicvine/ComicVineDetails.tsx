@@ -34,7 +34,7 @@ export const ComicVineDetails = (props: ComicVineDetailsProps): ReactElement => 
   const { data, updatedAt } = props;
 
   if (!data || !data.volumeInformation) {
-    return <div className="text-slate-500 dark:text-gray-400">No ComicVine data available</div>;
+    return <div className="text-slate-500 dark:text-slate-400">No ComicVine data available</div>;
   }
 
   const detectedIssueType = data.volumeInformation.description
@@ -42,8 +42,8 @@ export const ComicVineDetails = (props: ComicVineDetailsProps): ReactElement => 
     : undefined;
 
   return (
-    <div className="text-slate-500 dark:text-gray-400">
-      <div className="">
+    <div className="text-slate-500 dark:text-slate-400">
+      <div>
         <div>
           <div className="flex flex-row gap-4">
             <div className="min-w-fit">
@@ -61,7 +61,7 @@ export const ComicVineDetails = (props: ComicVineDetailsProps): ReactElement => 
                     <div className="text-lg">{data.name}</div>
                     <div className="text-sm">
                       Is a part of{" "}
-                      <span className="has-text-info">
+                      <span>
                         {data.volumeInformation.name}
                       </span>
                     </div>
@@ -69,7 +69,7 @@ export const ComicVineDetails = (props: ComicVineDetailsProps): ReactElement => 
 
                   {/* Comicvine metadata */}
                   <div className="mt-2">
-                    <div className="text-md">ComicVine Metadata</div>
+                    <div>ComicVine Metadata</div>
                     <div className="text-sm">
                       Last scraped on{" "}
                       {updatedAt ? dayjs(updatedAt).format("MMM D YYYY [at] h:mm a") : "Unknown"}
@@ -88,14 +88,14 @@ export const ComicVineDetails = (props: ComicVineDetailsProps): ReactElement => 
                   <div>
                     Total issues in this volume{" "}
                     <span className="inline-flex items-center bg-slate-50 text-slate-800 text-xs font-medium px-2 rounded-md dark:text-slate-900 dark:bg-slate-400">
-                      <span className="text-md text-slate-900 dark:text-slate-900">
+                      <span className="text-slate-900 dark:text-slate-900">
                         {data.volumeInformation.count_of_issues}
                       </span>
                     </span>
                   </div>
                   <div>
                     {data.issue_number && (
-                      <div className="">
+                      <div>
                         <span>Issue Number</span>
                         <span>{data.issue_number}</span>
                       </div>

@@ -80,9 +80,9 @@ export const createTabConfig = ({
         !isNil(data) && !isEmpty(data) ? (
           <DownloadsPanel />
         ) : (
-          <div className="column is-three-fifths">
-            <article className="message is-info">
-              <div className="message-body is-size-6 is-family-secondary">
+          <div className="column">
+            <article className="message">
+              <div>
                 AirDC++ is not configured. Please configure it in{" "}
                 <code>Settings</code>.
               </div>

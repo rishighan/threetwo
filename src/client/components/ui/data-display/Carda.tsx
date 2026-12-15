@@ -100,7 +100,7 @@ const renderCard = (props: ICardProps): ReactElement => {
       return (
         <div className="card-container">
           <div className="card generic-card">
-            <div className="is-horizontal">
+            <div>
               <div className="card-image">
                 <img
                   style={props.imageStyle}
@@ -148,7 +148,7 @@ const renderCard = (props: ICardProps): ReactElement => {
                   style={{ backgroundColor: props.backgroundColor }}
                 >
                   {!isNil(props.title) ? (
-                    <div className="card-title is-size-8 is-family-secondary">
+                    <div className="card-title">
                       {props.title}
                     </div>
                   ) : null}
@@ -162,7 +162,7 @@ const renderCard = (props: ICardProps): ReactElement => {
 
     case "vertical-2":
       return (
-        <div className={`block rounded-md max-w-64 h-fit shadow-md shadow-white-400 ${getCardStateClass(props.cardState) || "bg-gray-200 dark:bg-slate-500"}`}>
+        <div className={`block rounded-md max-w-64 h-fit shadow-md ${getCardStateClass(props.cardState) || "bg-slate-200 dark:bg-slate-500"}`}>
           <div className="relative">
             {props.imageUrl ? (
               <img
@@ -171,7 +171,7 @@ const renderCard = (props: ICardProps): ReactElement => {
                 className="rounded-t-md object-cover"
               />
             ) : (
-              <div className="rounded-t-md h-48 bg-gray-100 dark:bg-slate-600" />
+              <div className="rounded-t-md h-48 bg-slate-100 dark:bg-slate-600" />
             )}
             {props.cardState === "missing" && (
               <div className="absolute inset-0 flex items-center justify-center rounded-t-md bg-card-missing/70">
@@ -199,7 +199,7 @@ const renderCard = (props: ICardProps): ReactElement => {
     case "horizontal-small":
       return (
         <>
-          <div className={`flex flex-row justify-start align-top gap-3 h-fit rounded-md shadow-md shadow-white-400 ${getCardStateClass(props.cardState) || "bg-slate-200"}`}>
+          <div className={`flex flex-row justify-start align-top gap-3 h-fit rounded-md shadow-md ${getCardStateClass(props.cardState) || "bg-slate-200"}`}>
             {/* thumbnail */}
             <div className="rounded-md overflow-hidden">
               <img src={props.imageUrl} className="object-cover h-20 w-20" />
@@ -215,7 +215,7 @@ const renderCard = (props: ICardProps): ReactElement => {
     case "horizontal-medium":
       return (
         <>
-          <div className={`flex flex-row items-center align-top gap-3 h-fit p-2 rounded-md shadow-md shadow-white-400 ${getCardStateClass(props.cardState) || "bg-slate-200"}`}>
+          <div className={`flex flex-row items-center align-top gap-3 h-fit p-2 rounded-md shadow-md ${getCardStateClass(props.cardState) || "bg-slate-200"}`}>
             {/* thumbnail */}
             <div className="rounded-md overflow-hidden">
               <img src={props.imageUrl} />

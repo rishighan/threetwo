@@ -84,7 +84,7 @@ export const RawFileDetails = (props: RawFileDetailsProps): ReactElement => {
       <div className="max-w-2xl ml-5">
         {/* Header section displaying the comic file name */}
         <div className="px-4 sm:px-6">
-          <p className="text-gray-500 dark:text-gray-400">
+          <p className="text-slate-500 dark:text-slate-400">
             <span className="text-xl">{rawFileDetails?.name}</span>
           </p>
         </div>
@@ -95,10 +95,10 @@ export const RawFileDetails = (props: RawFileDetailsProps): ReactElement => {
 
             {/* Raw file path and filename display */}
             <div className="sm:col-span-1">
-              <dt className="text-sm font-medium text-gray-500 dark:text-gray-400">
+              <dt className="text-sm font-medium text-slate-500 dark:text-slate-400">
                 Raw File Details
               </dt>
-              <dd className="mt-1 text-sm text-gray-900 dark:text-gray-400">
+              <dd className="mt-1 text-sm text-slate-900 dark:text-slate-400">
                 {rawFileDetails?.containedIn}
                 {"/"}
                 {rawFileDetails?.name}
@@ -108,14 +108,14 @@ export const RawFileDetails = (props: RawFileDetailsProps): ReactElement => {
 
             {/* Inferred metadata from filename parsing */}
             <div className="sm:col-span-1">
-              <dt className="text-sm font-medium text-gray-500 dark:text-gray-400">
+              <dt className="text-sm font-medium text-slate-500 dark:text-slate-400">
                 Inferred Issue Metadata
               </dt>
-              <dd className="mt-1 text-sm text-gray-900 dark:text-gray-400">
+              <dd className="mt-1 text-sm text-slate-900 dark:text-slate-400">
                 Series Name: {inferredMetadata?.issue?.name}
                 {/* Conditionally render issue number if available */}
                 {!isEmpty(inferredMetadata?.issue?.number) ? (
-                  <span className="tag is-primary is-light">
+                  <span className="tag">
                     {inferredMetadata?.issue?.number}
                   </span>
                 ) : null}
@@ -124,16 +124,16 @@ export const RawFileDetails = (props: RawFileDetailsProps): ReactElement => {
 
             {/* MIME type display with icon */}
             <div className="sm:col-span-1">
-              <dt className="text-sm font-medium text-gray-500 dark:text-gray-400">
+              <dt className="text-sm font-medium text-slate-500 dark:text-slate-400">
                 MIMEType
               </dt>
-              <dd className="mt-1 text-sm text-gray-500 dark:text-slate-900">
+              <dd className="mt-1 text-sm text-slate-500 dark:text-slate-900">
                 <span className="inline-flex items-center bg-slate-50 text-slate-800 text-xs font-medium px-2 rounded-md dark:text-slate-900 dark:bg-slate-400">
                   {/* File type icon */}
                   <span className="pt-1">
                     <i className="icon-[solar--zip-file-bold-duotone] w-5 h-5"></i>
                   </span>
-                  <span className="text-md text-slate-500 dark:text-slate-900">
+                  <span className="text-slate-500 dark:text-slate-900">
                     {rawFileDetails?.mimeType}
                   </span>
                 </span>
@@ -142,16 +142,16 @@ export const RawFileDetails = (props: RawFileDetailsProps): ReactElement => {
 
             {/* File size display with human-readable formatting */}
             <div className="sm:col-span-1">
-              <dt className="text-sm font-medium text-gray-500 dark:text-gray-400">
+              <dt className="text-sm font-medium text-slate-500 dark:text-slate-400">
                 File Size
               </dt>
-              <dd className="mt-1 text-sm text-gray-500 dark:text-slate-900">
+              <dd className="mt-1 text-sm text-slate-500 dark:text-slate-900">
                 <span className="inline-flex items-center bg-slate-50 text-slate-800 text-xs font-medium px-2 rounded-md dark:text-slate-900 dark:bg-slate-400">
                   {/* File size icon */}
                   <span className="pr-1 pt-1">
                     <i className="icon-[solar--mirror-right-bold-duotone] w-5 h-5"></i>
                   </span>
-                  <span className="text-md text-slate-500 dark:text-slate-900">
+                  <span className="text-slate-500 dark:text-slate-900">
                     {/* Use pretty-bytes library for human-readable file sizes, fallback to N/A */}
                     {rawFileDetails?.fileSize ? prettyBytes(rawFileDetails.fileSize) : "N/A"}
                   </span>
@@ -161,10 +161,10 @@ export const RawFileDetails = (props: RawFileDetailsProps): ReactElement => {
 
             {/* Import timestamp with date formatting */}
             <div className="sm:col-span-2">
-              <dt className="text-sm font-medium text-gray-500 dark:text-gray-400">
+              <dt className="text-sm font-medium text-slate-500 dark:text-slate-400">
                 Import Details
               </dt>
-              <dd className="mt-1 text-sm text-gray-900 dark:text-gray-400">
+              <dd className="mt-1 text-sm text-slate-900 dark:text-slate-400">
                 {/* Validate and format creation date, fallback to N/A if invalid */}
                 {createdAt && isValid(parseISO(createdAt)) ? (
                   <>
@@ -177,10 +177,10 @@ export const RawFileDetails = (props: RawFileDetailsProps): ReactElement => {
 
             {/* Actions section for child components (buttons, dropdowns, etc.) */}
             <div className="sm:col-span-2">
-              <dt className="text-sm font-medium text-gray-500 dark:text-gray-400">
+              <dt className="text-sm font-medium text-slate-500 dark:text-slate-400">
                 Actions
               </dt>
-              <dd className="mt-1 text-sm text-gray-900">{props.children}</dd>
+              <dd className="mt-1 text-sm text-slate-900">{props.children}</dd>
             </div>
           </dl>
         </div>

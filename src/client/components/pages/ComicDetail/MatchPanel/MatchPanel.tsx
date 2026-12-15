@@ -46,7 +46,7 @@ const LoadingState: React.FC<{ source: MetadataSource; scrapingStatus?: string }
  * Scraping status display for showing real-time progress from socket events.
  */
 const ScrapingStatusBanner: React.FC<{ status: string }> = ({ status }) => (
-  <div className="text-md my-5 text-theme-light-heading dark:text-theme-dark-heading bg-theme-light-accent dark:bg-theme-dark-accent rounded-lg p-3">
+  <div className="my-5 text-theme-light-heading dark:text-theme-dark-heading bg-theme-light-accent dark:bg-theme-dark-accent rounded-lg p-3">
     <div className="flex items-center gap-2">
       <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-green-600" />
       <span>{status}</span>
@@ -102,7 +102,7 @@ const EmptyState: React.FC<{ source: MetadataSource }> = ({ source }) => {
  */
 const SectionHeader: React.FC<{ title: string }> = ({ title }) => (
   <span className="flex items-center mt-6">
-    <span className="text-md text-theme-light-heading dark:text-theme-dark-heading pr-5">
+    <span className="text-theme-light-heading dark:text-theme-dark-heading pr-5">
       {title}
     </span>
     <span className="h-px flex-1 bg-theme-light-accent dark:bg-theme-dark-accent" />

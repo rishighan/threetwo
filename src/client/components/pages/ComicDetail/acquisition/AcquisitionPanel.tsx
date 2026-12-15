@@ -189,17 +189,17 @@ export const AcquisitionPanel = (
                     return (
                       <div className="max-w-fit">
                         <div className="flex flex-row bg-slate-300 dark:bg-slate-400 rounded-l-lg">
-                          <div className="w-10 pl-2 pt-1 text-gray-400 dark:text-gray-200">
+                          <div className="w-10 pl-2 pt-1 text-slate-400 dark:text-slate-200">
                             <i className="icon-[solar--magnifer-bold-duotone] h-7 w-7" />
                           </div>
                           <input
                             {...input}
-                            className="dark:bg-slate-400 bg-slate-300 py-2 px-2 rounded-l-md border-gray-300 h-10 min-w-full dark:text-slate-800 sm:text-md sm:leading-5 focus:outline-none focus:shadow-outline-blue focus:border-blue-300"
+                            className="dark:bg-slate-400 bg-slate-300 py-2 px-2 rounded-l-md border-slate-300 h-10 min-w-full dark:text-slate-800 sm:leading-5 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-300"
                             placeholder="Type an issue/volume name"
                           />
 
                           <button
-                            className="sm:mt-0 min-w-fit rounded-r-lg border border-green-400 dark:border-green-200 bg-green-200 px-3 py-1 text-gray-500 hover:bg-transparent hover:text-green-600 focus:outline-none focus:ring active:text-indigo-500"
+                            className="sm:mt-0 min-w-fit rounded-r-lg border border-green-400 dark:border-green-200 bg-green-200 px-3 py-1 text-slate-500 hover:bg-transparent hover:text-green-600 focus:outline-none focus:ring active:text-indigo-500"
                             type="submit"
                           >
                             <div className="flex flex-row">
@@ -245,12 +245,12 @@ export const AcquisitionPanel = (
         !isEmpty(airDCPPSearchInfo) &&
         !isNil(hubs) && (
           <div className="flex flex-row gap-3 my-5 font-hasklig">
-            <div className="block max-w-sm h-fit p-6 text-sm bg-white border border-gray-200 rounded-lg shadow dark:bg-slate-400 dark:border-gray-700">
+            <div className="block max-w-sm h-fit p-6 text-sm bg-white border border-slate-200 rounded-lg shadow dark:bg-slate-400 dark:border-slate-700">
               <dl>
                 <dt>
                   <div className="mb-1">
                     {hubs?.data.map((value: HubData, idx: number) => (
-                      <span className="tag is-warning" key={idx}>
+                      <span className="tag" key={idx}>
                         {value.identity.name}
                       </span>
                     ))}
@@ -259,25 +259,25 @@ export const AcquisitionPanel = (
 
                 <dt>
                   Query:
-                  <span className="has-text-weight-semibold">
+                  <span>
                     {airDCPPSearchInfo.query?.pattern}
                   </span>
                 </dt>
                 <dd>
                   Extensions:
-                  <span className="has-text-weight-semibold">
+                  <span>
                     {airDCPPSearchInfo.query?.extensions.join(", ")}
                   </span>
                 </dd>
                 <dd>
                   File type:
-                  <span className="has-text-weight-semibold">
+                  <span>
                     {airDCPPSearchInfo.query?.file_type}
                   </span>
                 </dd>
               </dl>
             </div>
-            <div className="block max-w-sm p-6 h-fit text-sm bg-white border border-gray-200 rounded-lg shadow dark:bg-slate-400 dark:border-gray-700">
+            <div className="block max-w-sm p-6 h-fit text-sm bg-white border border-slate-200 rounded-lg shadow dark:bg-slate-400 dark:border-slate-700">
               <dl>
                 <dt>Search Instance: {airDCPPSearchInstance.id}</dt>
                 <dt>Owned by {airDCPPSearchInstance.owner}</dt>
@@ -288,22 +288,22 @@ export const AcquisitionPanel = (
         )}
 
       {/* AirDC++ results */}
-      <div className="">
+      <div>
         {!isNil(airDCPPSearchResults) && !isEmpty(airDCPPSearchResults) ? (
           <div className="overflow-x-auto max-w-full mt-6">
-            <table className="w-full table-auto text-sm text-gray-900 dark:text-slate-100">
+            <table className="w-full table-auto text-sm text-slate-900 dark:text-slate-100">
               <thead>
-                <tr className="border-b border-gray-300 dark:border-slate-700">
-                  <th className="whitespace-nowrap px-3 py-2 text-left text-[11px] font-semibold tracking-wide text-gray-500 dark:text-slate-400 uppercase">
+                <tr className="border-b border-slate-300 dark:border-slate-700">
+                  <th className="whitespace-nowrap px-3 py-2 text-left text-xs font-semibold tracking-wide text-slate-500 dark:text-slate-400 uppercase">
                     Name
                   </th>
-                  <th className="whitespace-nowrap px-3 py-2 text-left text-[11px] font-semibold tracking-wide text-gray-500 dark:text-slate-400 uppercase">
+                  <th className="whitespace-nowrap px-3 py-2 text-left text-xs font-semibold tracking-wide text-slate-500 dark:text-slate-400 uppercase">
                     Type
                   </th>
-                  <th className="whitespace-nowrap px-3 py-2 text-left text-[11px] font-semibold tracking-wide text-gray-500 dark:text-slate-400 uppercase">
+                  <th className="whitespace-nowrap px-3 py-2 text-left text-xs font-semibold tracking-wide text-slate-500 dark:text-slate-400 uppercase">
                     Slots
                   </th>
-                  <th className="whitespace-nowrap px-3 py-2 text-left text-[11px] font-semibold tracking-wide text-gray-500 dark:text-slate-400 uppercase">
+                  <th className="whitespace-nowrap px-3 py-2 text-left text-xs font-semibold tracking-wide text-slate-500 dark:text-slate-400 uppercase">
                     Actions
                   </th>
                 </tr>
@@ -316,16 +316,16 @@ export const AcquisitionPanel = (
                       key={idx}
                       className={
                         !isNil(dupe)
-                          ? "border-b border-gray-200 dark:border-slate-700 bg-gray-100 dark:bg-gray-700"
-                          : "border-b border-gray-200 dark:border-slate-700 text-sm"
+                          ? "border-b border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-700"
+                          : "border-b border-slate-200 dark:border-slate-700 text-sm"
                       }
                     >
                       {/* NAME */}
-                      <td className="whitespace-nowrap px-3 py-3 text-gray-700 dark:text-slate-300 max-w-xs">
+                      <td className="whitespace-nowrap px-3 py-3 text-slate-700 dark:text-slate-300 max-w-xs">
                         <p className="mb-2">
                           {/* TODO: Switch to Solar icon */}
                           {type.id === "directory" && (
-                            <i className="fas fa-folder mr-1"></i>
+                            <i className="mr-1"></i>
                           )}
                           {ellipsize(name, 45)}
                         </p>
@@ -398,7 +398,7 @@ export const AcquisitionPanel = (
             </table>
           </div>
         ) : (
-          <div className="">
+          <div>
             <article
               role="alert"
               className="mt-4 rounded-lg text-sm max-w-screen-md border-s-4 border-blue-500 bg-blue-50 p-4 dark:border-s-4 dark:border-blue-600 dark:bg-blue-300 dark:text-slate-600"

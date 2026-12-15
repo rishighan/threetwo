@@ -36,15 +36,15 @@ export function ProgressBar({
     <div className={`space-y-1.5 ${className}`}>
       <div className="flex items-center justify-between text-sm">
         {label && (
-          <span className="font-medium text-gray-700 dark:text-gray-300">
+          <span className="font-medium text-slate-700 dark:text-slate-300">
             {label}
           </span>
         )}
-        <span className="font-semibold text-gray-900 dark:text-white">
+        <span className="font-semibold text-slate-900 dark:text-white">
           {percentage}% complete
         </span>
       </div>
-      <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-3 overflow-hidden">
+      <div className="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-3 overflow-hidden">
         <div
           className="bg-blue-600 dark:bg-blue-500 h-3 rounded-full transition-all duration-300 relative"
           style={{ width: `${percentage}%` }}

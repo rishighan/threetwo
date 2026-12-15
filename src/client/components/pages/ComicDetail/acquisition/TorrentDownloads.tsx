@@ -68,14 +68,14 @@ export const TorrentDownloads = (props: TorrentDownloadsProps) => {
                     <span className="pr-1">
                       <i className="icon-[solar--arrow-to-down-left-outline] h-4 w-4"></i>
                     </span>
-                    <span className="text-md">
+                    <span>
                       {prettyBytes(torrent.downloaded)}
                     </span>
                     {/* uploaded */}
                     <span className="pr-1 text-orange-800 dark:text-orange-900 ml-2">
                       <i className="icon-[solar--arrow-to-top-left-outline] h-4 w-4"></i>
                     </span>
-                    <span className="text-md text-orange-800 dark:text-orange-900">
+                    <span className="text-orange-800 dark:text-orange-900">
                       {prettyBytes(torrent.uploaded)}
                     </span>
                   </p>
@@ -88,7 +88,7 @@ export const TorrentDownloads = (props: TorrentDownloadsProps) => {
                 <span className="pr-1">
                   <i className="icon-[solar--station-minimalistic-line-duotone] h-5 w-5"></i>
                 </span>
-                <span className="text-md text-slate-900">
+                <span className="text-slate-900">
                   {torrent.trackers_count}
                 </span>
               </span>
@@ -98,7 +98,7 @@ export const TorrentDownloads = (props: TorrentDownloadsProps) => {
                 <span className="pr-1 pt-1">
                   <i className="icon-[solar--mirror-right-bold-duotone] h-4 w-4"></i>
                 </span>
-                <span className="text-md text-slate-900">
+                <span className="text-slate-900">
                   {prettyBytes(torrent.total_size)}
                 </span>
               </span>

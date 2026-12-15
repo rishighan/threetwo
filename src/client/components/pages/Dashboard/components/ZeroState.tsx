@@ -3,8 +3,8 @@ import type { ZeroStateProps } from "../../../../types";
 
 const ZeroState: React.FunctionComponent<ZeroStateProps> = (props) => {
   return (
-    <article className="">
-      <div className="">
+    <article>
+      <div>
         <p>{props.header}</p>
         {props.message}
       </div>

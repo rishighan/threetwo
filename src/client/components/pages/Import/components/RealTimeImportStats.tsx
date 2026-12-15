@@ -110,7 +110,7 @@ export const RealTimeImportStats = (): ReactElement => {
   };
 
   if (isLoading) {
-    return <div className="text-gray-500 dark:text-gray-400">Loading...</div>;
+    return <div className="text-slate-500 dark:text-slate-400">Loading...</div>;
   }
 
   if (isStatsError || !stats) {
@@ -149,7 +149,7 @@ export const RealTimeImportStats = (): ReactElement => {
       {detectedFile && (
         <div className="rounded-lg border-l-4 border-blue-500 bg-blue-50 dark:bg-blue-900/20 p-3 flex items-center gap-3">
           <i className="h-5 w-5 text-blue-600 dark:text-blue-400 icon-[solar--document-add-bold-duotone] shrink-0"></i>
-          <p className="text-sm text-blue-800 dark:text-blue-300 font-mono truncate">
+          <p className="text-sm text-blue-800 dark:text-blue-300 font-hasklig truncate">
             New file detected: {detectedFile}
           </p>
         </div>
@@ -159,7 +159,7 @@ export const RealTimeImportStats = (): ReactElement => {
         <button
           onClick={handleStartImport}
           disabled={isStartingImport}
-          className="flex items-center gap-2 rounded-lg bg-green-500 hover:bg-green-600 disabled:bg-gray-400 px-6 py-3 text-white font-medium transition-colors disabled:cursor-not-allowed"
+          className="flex items-center gap-2 rounded-lg bg-green-500 hover:bg-green-600 disabled:bg-slate-400 px-6 py-3 text-white font-medium transition-colors disabled:cursor-not-allowed"
         >
           <i className="h-6 w-6 icon-[solar--file-left-bold-duotone]"></i>
           <span>{isStartingImport ? "Starting Import..." : buttonText}</span>
@@ -186,8 +186,8 @@ export const RealTimeImportStats = (): ReactElement => {
           value={stats.alreadyImported}
           label={importSession.isActive ? "imported so far" : "imported in database"}
           backgroundColor="#d8dab2"
-          valueColor="text-gray-800"
-          labelColor="text-gray-700"
+          valueColor="text-slate-800"
+          labelColor="text-slate-700"
         />
         {showFailedCard && (
           <StatsCard

@@ -20,13 +20,13 @@ export const SearchBar = (props: SearchBarProps): ReactElement => {
               return (
                 <div className="flex flex-row w-[28rem]">
                   <div className="flex flex-row bg-slate-300 dark:bg-slate-500 rounded-l-lg p-2 flex-1">
-                    <div className="w-10 text-gray-400">
+                    <div className="w-10 text-slate-400">
                       <i className="icon-[solar--magnifer-bold-duotone] h-7 w-7" />
                     </div>
 
                     <input
                       {...input}
-                      className="bg-slate-300 dark:bg-slate-500 outline-none text-lg text-gray-700 flex-1"
+                      className="bg-slate-300 dark:bg-slate-500 outline-none text-lg text-slate-700 flex-1"
                       type="text"
                       id="search"
                       placeholder="Type an issue/volume name"
@@ -34,7 +34,7 @@ export const SearchBar = (props: SearchBarProps): ReactElement => {
                   </div>
 
                   <button
-                    className="sm:mt-0 rounded-r-lg border border-green-400 dark:border-green-200 bg-green-200 px-3 py-1 text-gray-500 hover:bg-transparent hover:text-green-600 focus:outline-none focus:ring active:text-indigo-500"
+                    className="sm:mt-0 rounded-r-lg border border-green-400 dark:border-green-200 bg-green-200 px-3 py-1 text-slate-500 hover:bg-transparent hover:text-green-600 focus:outline-none focus:ring active:text-indigo-500"
                     type="submit"
                   >
                     Search

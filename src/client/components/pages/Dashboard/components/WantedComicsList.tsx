@@ -34,7 +34,7 @@ export const WantedComicsList = ({
       <Header
         headerContent="Wanted Comics"
         subHeaderContent={<>Comics marked as wanted from various sources</>}
-        iconClassNames="fa-solid fa-binoculars mr-2"
+        iconClassNames="mr-2"
         link={"/wanted"}
       />
       <div className="-mr-10 sm:-mr-17 lg:-mr-29 xl:-mr-36 2xl:-mr-42 mt-3">
@@ -100,7 +100,7 @@ export const WantedComicsList = ({
                                       <i className="icon-[solar--book-2-line-duotone] w-5 h-5"></i>
                                     </span>
     
-                                    <span className="text-md text-slate-500 dark:text-slate-900">
+                                    <span className="text-slate-500 dark:text-slate-900">
                                       {
                                         detectIssueTypes(comicvine?.description)
                                           ?.displayName

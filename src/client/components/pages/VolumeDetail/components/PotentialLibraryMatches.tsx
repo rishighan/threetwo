@@ -47,7 +47,7 @@ const PotentialLibraryMatches = (props: PotentialLibraryMatchesProps): ReactElem
           return (
             <div className="potential-issue-match mb-3">
               <div className="columns">
-                <div className="column is-one-fifth">
+                <div className="column">
                   <Card
                     imageUrl={filePath}
                     orientation={"vertical"}
@@ -56,23 +56,23 @@ const PotentialLibraryMatches = (props: PotentialLibraryMatchesProps): ReactElem
                 </div>
 
                 <div className="search-result-details column">
-                  <div className="is-size-5">{match.rawFileDetails.name}</div>
-                  <pre className="code is-size-7">
+                  <div>{match.rawFileDetails.name}</div>
+                  <pre className="code">
                     {match.rawFileDetails.containedIn}
                   </pre>
-                  <div className="field is-grouped is-grouped-multiline mt-4">
+                  <div className="field mt-4">
                     <div className="control">
-                      <div className="tags has-addons">
+                      <div className="tags">
                         <span className="tag">File Type</span>
-                        <span className="tag is-primary">
+                        <span className="tag">
                           {match.rawFileDetails.extension}
                         </span>
                       </div>
                     </div>
                     <div className="control">
-                      <div className="tags has-addons">
+                      <div className="tags">
                         <span className="tag">File Size</span>
-                        <span className="tag is-warning">
+                        <span className="tag">
                           {prettyBytes(match.rawFileDetails.fileSize)}
                         </span>
                       </div>

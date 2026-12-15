@@ -171,7 +171,7 @@ export const ArchiveOperations = (props: { data: any }): ReactElement => {
     <div key={2}>
       <article
         role="alert"
-        className="mt-4 text-md rounded-lg max-w-screen-md border-s-4 border-blue-500 bg-blue-50 p-4 dark:border-s-4 dark:border-blue-600 dark:bg-blue-300 dark:text-slate-600"
+        className="mt-4 rounded-lg max-w-screen-md border-s-4 border-blue-500 bg-blue-50 p-4 dark:border-s-4 dark:border-blue-600 dark:bg-blue-300 dark:text-slate-600"
       >
         <div>
           <p>You can perform several operations on your comic book archive.</p>
@@ -187,14 +187,14 @@ export const ArchiveOperations = (props: { data: any }): ReactElement => {
         !isEmpty(uncompressedArchive) ? (
           <article
             role="alert"
-            className="mt-4 text-md rounded-lg max-w-screen-md border-s-4 border-yellow-500 bg-yellow-50 p-4 dark:border-s-4 dark:border-yellow-600 dark:bg-yellow-300 dark:text-slate-600"
+            className="mt-4 rounded-lg max-w-screen-md border-s-4 border-yellow-500 bg-yellow-50 p-4 dark:border-s-4 dark:border-yellow-600 dark:bg-yellow-300 dark:text-slate-600"
           >
             This issue is already uncompressed at:
             <p>
               <code className="font-hasklig text-sm">
                 {data.rawFileDetails.archive.expandedPath}
               </code>
-              <div className="">It has {uncompressedArchive?.length} pages</div>
+              <div>It has {uncompressedArchive?.length} pages</div>
             </p>
           </article>
         ) : null}
@@ -202,10 +202,10 @@ export const ArchiveOperations = (props: { data: any }): ReactElement => {
         <div className="flex flex-row gap-2 mt-4">
           {isEmpty(uncompressedArchive) ? (
             <button
-              className="flex space-x-1 sm:mt-0 sm:flex-row sm:items-center rounded-lg border border-green-400 dark:border-green-200 bg-green-200 px-3 py-2 text-gray-500 hover:bg-transparent hover:text-green-600 focus:outline-none focus:ring active:text-indigo-500"
+              className="flex space-x-1 sm:mt-0 sm:flex-row sm:items-center rounded-lg border border-green-400 dark:border-green-200 bg-green-200 px-3 py-2 text-slate-500 hover:bg-transparent hover:text-green-600 focus:outline-none focus:ring active:text-indigo-500"
               onClick={() => refetch()}
             >
-              <span className="text-md">Unpack Comic Archive</span>
+              <span>Unpack Comic Archive</span>
               <span className="w-6 h-6">
                 <i className="h-6 w-6 icon-[solar--box-bold-duotone]"></i>
               </span>
@@ -215,10 +215,10 @@ export const ArchiveOperations = (props: { data: any }): ReactElement => {
           {!isEmpty(uncompressedArchive) ? (
             <div>
               <button
-                className="flex space-x-1 sm:mt-0 sm:flex-row sm:items-center rounded-lg border border-green-400 dark:border-green-200 bg-green-200 px-3 py-2 text-gray-500 hover:bg-transparent hover:text-green-600 focus:outline-none focus:ring active:text-indigo-500"
+                className="flex space-x-1 sm:mt-0 sm:flex-row sm:items-center rounded-lg border border-green-400 dark:border-green-200 bg-green-200 px-3 py-2 text-slate-500 hover:bg-transparent hover:text-green-600 focus:outline-none focus:ring active:text-indigo-500"
                 onClick={() => refetch()}
               >
-                <span className="text-md">Convert to .cbz</span>
+                <span>Convert to .cbz</span>
                 <span className="w-6 h-6">
                   <i className="h-6 w-6 icon-[solar--zip-file-bold-duotone]"></i>
                 </span>

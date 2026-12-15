@@ -15,7 +15,7 @@ export const SOURCE_BADGE: Record<SourceKey, string> = {
   gcd: "bg-orange-100 text-orange-800 dark:bg-orange-900/40 dark:text-orange-300",
   locg: "bg-teal-100 text-teal-800 dark:bg-teal-900/40 dark:text-teal-300",
   comicInfo: "bg-slate-100 text-slate-700 dark:bg-slate-700/60 dark:text-slate-300",
-  inferredMetadata: "bg-gray-100 text-gray-700 dark:bg-gray-700/60 dark:text-gray-300",
+  inferredMetadata: "bg-slate-100 text-slate-700 dark:bg-slate-700/60 dark:text-slate-300",
 }
 
 /**
@@ -28,7 +28,7 @@ export const SOURCE_SELECTED: Record<SourceKey, string> = {
   gcd: "ring-2 ring-orange-400 bg-orange-50 dark:bg-orange-900/20",
   locg: "ring-2 ring-teal-400 bg-teal-50 dark:bg-teal-900/20",
   comicInfo: "ring-2 ring-slate-400 bg-slate-50 dark:bg-slate-700/40",
-  inferredMetadata: "ring-2 ring-gray-400 bg-gray-50 dark:bg-gray-700/40",
+  inferredMetadata: "ring-2 ring-slate-400 bg-slate-50 dark:bg-slate-700/40",
 }
 
 /**
@@ -183,7 +183,7 @@ export function SourceBadge({ source, short = false }: SourceBadgeProps): ReactE
           <img src={iconValue} alt={label} className="w-5 h-5 object-contain" />
         )}
       </span>
-      <span className="text-md text-slate-500 dark:text-slate-100">{label}</span>
+      <span className="text-slate-500 dark:text-slate-100">{label}</span>
     </span>
   )
 }

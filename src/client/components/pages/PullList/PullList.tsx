@@ -62,12 +62,12 @@ export const PullList = (): ReactElement => {
               const item = row.getValue();
               return (
                 <div className="columns">
-                  <div className="column is-three-quarters">
+                  <div className="column">
                     <div className="comic-detail issue-metadata">
                       <dl>
                         <dd>
                           <div className="columns mt-2">
-                            <div className="column is-3">
+                            <div className="column">
                               <Card
                                 imageUrl={item.cover}
                                 orientation={"vertical"}
@@ -78,31 +78,31 @@ export const PullList = (): ReactElement => {
                             <div className="column">
                               <dl>
                                 <dt>
-                                  <h6 className="name has-text-weight-medium mb-1">
+                                  <h6 className="name mb-1">
                                     {item.name}
                                   </h6>
                                 </dt>
-                                <dd className="is-size-7">
+                                <dd>
                                   published by{" "}
-                                  <span className="has-text-weight-semibold">
+                                  <span>
                                     {item.publisher}
                                   </span>
                                 </dd>
 
-                                <dd className="is-size-7">
+                                <dd>
                                   <span>
                                     {ellipsize(item.description, 190)}
                                   </span>
                                 </dd>
 
-                                <dd className="is-size-7 mt-2">
-                                  <div className="field is-grouped is-grouped-multiline">
+                                <dd className="mt-2">
+                                  <div className="field">
                                     <div className="control">
                                       <span className="tags">
-                                        <span className="tag is-success is-light has-text-weight-semibold">
+                                        <span className="tag">
                                           {item.price}
                                         </span>
-                                        <span className="tag is-success is-light">
+                                        <span className="tag">
                                           {item.pulls}
                                         </span>
                                       </span>

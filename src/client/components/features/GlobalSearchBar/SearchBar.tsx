@@ -28,7 +28,7 @@ export const SearchBar = (data: GlobalSearchBarProps): ReactElement => {
   );
   return (
     <>
-      <div className="control has-icons-right">
+      <div className="control">
         <input
           className="input mt-2"
           placeholder="Search Library"
@@ -36,13 +36,13 @@ export const SearchBar = (data: GlobalSearchBarProps): ReactElement => {
         />
 
         {/* TODO: Switch to Solar icon */}
-        <span className="icon is-right mt-2">
-          <i className="fa-solid fa-magnifying-glass"></i>
+        <span className="icon mt-2">
+          <i></i>
         </span>
       </div>
       {!isEmpty(searchResults) ? (
         <div
-          className="columns box is-multiline"
+          className="columns box"
           style={{
             padding: 4,
             position: "absolute",

@@ -11,7 +11,7 @@ export const Navbar2 = (): ReactElement => {
   };
 
   return (
-    <header className="bg-white dark:bg-gray-900 border-b-2 border-gray-300 dark:border-slate-200">
+    <header className="bg-white dark:bg-slate-900 border-b-2 border-slate-300 dark:border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
         <div className="flex items-center gap-8">
           {/* Logo */}
@@ -23,11 +23,11 @@ export const Navbar2 = (): ReactElement => {
             aria-label="ThreeTwo Main Navigation"
             className="hidden md:block"
           >
-            <ul className="flex items-center gap-6 text-md">
+            <ul className="flex items-center gap-6">
               <li>
                 <Link
                   to="/dashboard"
-                  className="text-gray-500 transition hover:text-gray-500/75 dark:text-white dark:hover:text-white/75"
+                  className="text-slate-500 transition hover:text-slate-500/75 dark:text-white dark:hover:text-white/75"
                 >
                   Dashboard
                 </Link>
@@ -36,7 +36,7 @@ export const Navbar2 = (): ReactElement => {
               <li>
                 <Link
                   to="/import"
-                  className="text-gray-500 transition hover:text-gray-500/75 dark:text-white dark:hover:text-white/75"
+                  className="text-slate-500 transition hover:text-slate-500/75 dark:text-white dark:hover:text-white/75"
                 >
                   Import
                 </Link>
@@ -45,7 +45,7 @@ export const Navbar2 = (): ReactElement => {
               <li>
                 <Link
                   to="/library"
-                  className="text-gray-500 transition hover:text-gray-500/75 dark:text-white dark:hover:text-white/75"
+                  className="text-slate-500 transition hover:text-slate-500/75 dark:text-white dark:hover:text-white/75"
                 >
                   Library
                 </Link>
@@ -54,7 +54,7 @@ export const Navbar2 = (): ReactElement => {
               <li>
                 <Link
                   to="/volumes"
-                  className="text-gray-500 transition hover:text-gray-500/75 dark:text-white dark:hover:text-white/75"
+                  className="text-slate-500 transition hover:text-slate-500/75 dark:text-white dark:hover:text-white/75"
                 >
                   Volumes
                 </Link>
@@ -62,7 +62,7 @@ export const Navbar2 = (): ReactElement => {
 
               <li>
                 <a
-                  className="text-gray-500 transition hover:text-gray-500/75 dark:text-white dark:hover:text-white/75"
+                  className="text-slate-500 transition hover:text-slate-500/75 dark:text-white dark:hover:text-white/75"
                   href="/"
                 >
                   Downloads
@@ -70,7 +70,7 @@ export const Navbar2 = (): ReactElement => {
               </li>
               <li>
                 <Link
-                  className="text-gray-500 transition hover:text-gray-500/75 dark:text-white dark:hover:text-white/75"
+                  className="text-slate-500 transition hover:text-slate-500/75 dark:text-white dark:hover:text-white/75"
                   to="/search"
                 >
                   Comicvine Search
@@ -81,12 +81,12 @@ export const Navbar2 = (): ReactElement => {
 
             {/* Right-most Nav */}
             <div className="flex items-center gap-4">
-              <ul className="flex items-center gap-6 text-md">
+              <ul className="flex items-center gap-6">
                 {/* Settings Icon and text */}
                 <li>
                   <Link
                     to="/settings"
-                    className="flex items-center space-x-1 text-gray-500 transition hover:text-gray-500/75 dark:text-white dark:hover:text-white/75"
+                    className="flex items-center space-x-1 text-slate-500 transition hover:text-slate-500/75 dark:text-white dark:hover:text-white/75"
                   >
                     <span className="w-5 h-5">
                       <i className="icon-[solar--settings-outline] h-5 w-5"></i>
@@ -98,7 +98,7 @@ export const Navbar2 = (): ReactElement => {
                 <li>
                   {/* Light/Dark Mode toggle */}
                   <div className="flex items-center space-x-2">
-                    <span className="text-gray-600 dark:text-white">Light</span>
+                    <span className="text-slate-600 dark:text-white">Light</span>
                     <label
                       htmlFor="toggle"
                       className="relative inline-flex items-center"
@@ -110,14 +110,14 @@ export const Navbar2 = (): ReactElement => {
                         checked={darkMode}
                         onChange={toggleDarkMode}
                       />
-                      <span className="bg-gray-300 w-10 h-6 rounded-full"></span>
+                      <span className="bg-slate-300 w-10 h-6 rounded-full"></span>
                       <span
                         className={`bg-white w-4 h-4 rounded-full absolute left-1 top-1 transition-transform duration-300 ease-in-out ${
                           darkMode ? "translate-x-4" : ""
                         }`}
                       ></span>
                     </label>
-                    <span className="text-gray-600 dark:text-white">Dark</span>
+                    <span className="text-slate-600 dark:text-white">Dark</span>
                   </div>
                 </li>
               </ul>

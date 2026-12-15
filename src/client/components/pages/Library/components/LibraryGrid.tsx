@@ -71,7 +71,7 @@ export const LibraryGrid = (libraryGridProps: LibraryGridProps) => {
   if (isLoading) {
     return (
       <div className="p-4">
-        <div className="text-center text-gray-500">Loading comics...</div>
+        <div className="text-center text-slate-500">Loading comics...</div>
       </div>
     );
   }
@@ -91,7 +91,7 @@ export const LibraryGrid = (libraryGridProps: LibraryGridProps) => {
   if (data.length === 0) {
     return (
       <div className="p-4">
-        <div className="text-center text-gray-500">
+        <div className="text-center text-slate-500">
           No comics found in your library. Try importing some comics first.
         </div>
       </div>

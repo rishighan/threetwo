@@ -174,14 +174,14 @@ const VolumeDetails = (_props: VolumeDetailsProps): ReactElement => {
                   orientation={"cover-only"}
                   hasDetails={false}
                 />
-                <span className="tag is-warning mr-1">
+                <span className="tag mr-1">
                   {issue.issue_number}
                 </span>
                 {/* TODO: Switch to Solar icon */}
                 {!isEmpty(issue.matches) ? (
                   <>
-                    <span className="icon has-text-success">
-                      <i className="fa-regular fa-asterisk"></i>
+                    <span className="icon">
+                      <i></i>
                     </span>
                   </>
                 ) : null}
@@ -257,7 +257,7 @@ const VolumeDetails = (_props: VolumeDetailsProps): ReactElement => {
       name: "Story Arcs",
       content: (
         <div key={3}>
-          <button className="" onClick={() => getStoryArcs(comicObject?.data)}>
+          <button onClick={() => getStoryArcs(comicObject?.data)}>
             Get story arcs
           </button>
           {status === "pending" && <>{status}</>}
@@ -284,12 +284,12 @@ const VolumeDetails = (_props: VolumeDetailsProps): ReactElement => {
     return (
       <>
         <div className="hidden sm:block mt-7 mb-3 w-fit">
-          <div className="border-b border-gray-200">
+          <div className="border-b border-slate-200">
             <nav className="flex gap-4" aria-label="Tabs">
               {tabGroup.map(({ id, name, icon }) => (
                 <a
                   key={id}
-                  className={`inline-flex shrink-0 items-center gap-2 px-1 py-1 text-md font-medium text-gray-500 dark:text-gray-400 hover:border-gray-300 hover:border-b hover:dark:text-slate-200 ${
+                  className={`inline-flex shrink-0 items-center gap-2 px-1 py-1 font-medium text-slate-500 dark:text-slate-400 hover:border-slate-300 hover:border-b hover:dark:text-slate-200 ${
                     active === id
                       ? "border-b border-cyan-50 dark:text-slate-200"
                       : "border-b border-transparent"
@@ -318,11 +318,11 @@ const VolumeDetails = (_props: VolumeDetailsProps): ReactElement => {
           <div className="mx-auto max-w-screen-xl px-4 py-2 sm:px-6 sm:py-8 lg:px-8 lg:py-4">
             <div className="sm:flex sm:items-center sm:justify-between">
               <div className="text-center sm:text-left">
-                <h1 className="text-2xl font-bold text-gray-900 dark:text-white sm:text-3xl">
+                <h1 className="text-2xl font-bold text-slate-900 dark:text-white sm:text-3xl">
                   Volumes
                 </h1>
 
-                <p className="mt-1.5 text-sm text-gray-500 dark:text-white">
+                <p className="mt-1.5 text-sm text-slate-500 dark:text-white">
                   Browse your collection of volumes.
                 </p>
               </div>
@@ -342,25 +342,25 @@ const VolumeDetails = (_props: VolumeDetailsProps): ReactElement => {
               />
 
               <div>
-                <div className="field is-grouped">
+                <div className="field">
                   {/* Title */}
                   <span className="text-2xl">
                     {sourcedMetadata.comicvine.volumeInformation.name}
                   </span>
                   {/* Comicvine Id */}
                   <div className="control">
-                    <div className="tags has-addons">
+                    <div className="tags">
                       <span className="tag">ComicVine Id</span>
-                      <span className="tag is-info is-light">
+                      <span className="tag">
                         {sourcedMetadata.comicvine.volumeInformation.id}
                       </span>
                     </div>
                   </div>
                   {/* Publisher */}
                   <div className="control">
-                    <div className="tags has-addons">
-                      <span className="tag is-warning is-light">Publisher</span>
-                      <span className="tag is-volume-related">
+                    <div className="tags">
+                      <span className="tag">Publisher</span>
+                      <span className="tag">
                         {
                           sourcedMetadata.comicvine.volumeInformation.publisher
                             .name

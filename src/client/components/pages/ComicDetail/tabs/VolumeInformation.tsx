@@ -76,7 +76,7 @@ const MetadataSourceChips = ({
   return (
     <div className="flex flex-col gap-2 mb-5 w-fit">
       <div className="flex flex-row items-center justify-between">
-        <span className="text-md text-slate-500 dark:text-slate-400">
+        <span className="text-slate-500 dark:text-slate-400">
           {sources.length} metadata sources detected.
         </span>
       </div>
@@ -88,7 +88,7 @@ const MetadataSourceChips = ({
 
           return (
             <dd
-              className="mt-1 text-sm text-gray-500 dark:text-slate-100"
+              className="mt-1 text-sm text-slate-500 dark:text-slate-100"
               key={source}
             >
               <span
@@ -105,7 +105,7 @@ const MetadataSourceChips = ({
                     />
                   )}
                 </span>
-                <span className="text-md text-slate-500 dark:text-slate-100">
+                <span className="text-slate-500 dark:text-slate-100">
                   {SOURCE_LABELS[source] ?? source}
                 </span>
               </span>
@@ -114,7 +114,7 @@ const MetadataSourceChips = ({
         })}
       </dl>
       <button
-        className="flex space-x-1 w-fit mb-2 sm:mt-0 sm:flex-row sm:items-center rounded-lg border border-green-400 dark:border-green-200 bg-green-200 px-2 py-1 text-gray-500 hover:bg-transparent hover:text-green-600 focus:outline-none focus:ring active:text-indigo-500"
+        className="flex space-x-1 w-fit mb-2 sm:mt-0 sm:flex-row sm:items-center rounded-lg border border-green-400 dark:border-green-200 bg-green-200 px-2 py-1 text-slate-500 hover:bg-transparent hover:text-green-600 focus:outline-none focus:ring active:text-indigo-500"
         onClick={onOpenReconciler}
       >
         <i className="icon-[solar--refresh-outline] w-4 h-4 px-3" />

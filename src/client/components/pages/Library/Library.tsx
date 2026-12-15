@@ -174,12 +174,12 @@ export const Library = (): ReactElement => {
     }
 
     return (
-      <dl className="flex flex-col text-xs sm:text-md p-2 sm:p-3 ml-0 sm:ml-4 my-3 rounded-lg dark:bg-yellow-500 bg-yellow-300 w-full sm:w-max max-w-full">
+      <dl className="flex flex-col text-xs p-2 sm:p-3 ml-0 sm:ml-4 my-3 rounded-lg dark:bg-yellow-500 bg-yellow-300 w-full sm:w-max max-w-full">
         <span className="inline-flex items-center w-fit bg-slate-50 text-slate-800 text-xs font-medium px-1.5 sm:px-2 rounded-md dark:text-slate-900 dark:bg-slate-400 max-w-full overflow-hidden">
           <span className="pr-0.5 sm:pr-1 pt-1">
             <i className="icon-[solar--bookmark-square-minimalistic-bold-duotone] w-4 h-4 sm:w-5 sm:h-5"></i>
           </span>
-          <span className="text-xs sm:text-md text-slate-900 dark:text-slate-900 truncate">
+          <span className="text-xs text-slate-900 dark:text-slate-900 truncate">
             {ellipsize(value.data.series[0], 25)}
           </span>
         </span>
@@ -188,7 +188,7 @@ export const Library = (): ReactElement => {
             <span className="pr-0.5 sm:pr-1 pt-1">
               <i className="icon-[solar--notebook-minimalistic-bold-duotone] w-3.5 h-3.5 sm:w-5 sm:h-5"></i>
             </span>
-            <span className="text-xs sm:text-md text-slate-900 dark:text-slate-900">
+            <span className="text-xs text-slate-900 dark:text-slate-900">
               Pages: {value.data.pagecount[0]}
             </span>
           </span>
@@ -327,7 +327,7 @@ export const Library = (): ReactElement => {
           onChange={(e: React.ChangeEvent<HTMLSelectElement>) =>
             setActiveFilter(e.target.value as FilterOption)
           }
-          className="appearance-none h-12 rounded-lg bg-slate-300 dark:bg-slate-500 pl-3 pr-8 py-2 text-md text-gray-700 dark:text-gray-200 cursor-pointer focus:outline-none border-0 min-w-[160px]"
+          className="appearance-none h-12 rounded-lg bg-slate-300 dark:bg-slate-500 pl-3 pr-8 py-2 text-slate-700 dark:text-slate-200 cursor-pointer focus:outline-none border-0 min-w-[160px]"
         >
           {FILTER_OPTIONS.map((opt) => (
             <option key={opt.value} value={opt.value}>
@@ -335,7 +335,7 @@ export const Library = (): ReactElement => {
             </option>
           ))}
         </select>
-        <i className="icon-[solar--alt-arrow-down-bold] absolute right-2 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 dark:text-gray-400 pointer-events-none"></i>
+        <i className="icon-[solar--alt-arrow-down-bold] absolute right-2 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 dark:text-slate-400 pointer-events-none"></i>
       </div>
     );
   };
@@ -349,10 +349,10 @@ export const Library = (): ReactElement => {
           <div className="mx-auto max-w-screen-xl px-4 py-2 sm:px-6 sm:py-8 lg:px-8 lg:py-4">
             <div className="sm:flex sm:items-center sm:justify-between">
               <div className="text-center sm:text-left">
-                <h1 className="text-2xl font-bold text-gray-900 dark:text-white sm:text-3xl">
+                <h1 className="text-2xl font-bold text-slate-900 dark:text-white sm:text-3xl">
                   Library
                 </h1>
-                <p className="mt-1.5 text-sm text-gray-500 dark:text-white">
+                <p className="mt-1.5 text-sm text-slate-500 dark:text-white">
                   Browse your comic book collection.
                 </p>
               </div>
@@ -364,7 +364,7 @@ export const Library = (): ReactElement => {
           {isMissingFilter ? (
             <>
               {isMissingLoading ? (
-                <div className="text-gray-500 dark:text-gray-400">
+                <div className="text-slate-500 dark:text-slate-400">
                   Loading...
                 </div>
               ) : (

@@ -16,7 +16,7 @@ import type { StatsCardProps } from "../../types";
  *   value={42} 
  *   label="imported in database" 
  *   backgroundColor="#d8dab2"
- *   valueColor="text-gray-800"
+ *   valueColor="text-slate-800"
  * />
  * ```
  */
@@ -25,7 +25,7 @@ export function StatsCard({
   label,
   backgroundColor = "#6b7280",
   valueColor = "text-white",
-  labelColor = "text-gray-200",
+  labelColor = "text-slate-200",
   className = "",
 }: StatsCardProps): ReactElement {
   const isHexColor = backgroundColor.startsWith("#") || backgroundColor.startsWith("rgb");
@@ -35,7 +35,7 @@ export function StatsCard({
       className={`rounded-lg p-6 text-center ${!isHexColor ? backgroundColor : ""} ${className}`}
       style={isHexColor ? { backgroundColor } : undefined}
     >
-      <div className={`text-4xl font-bold ${valueColor} mb-2`}>{value}</div>
+      <div className={`text-4xl font-semibold ${valueColor} mb-2`}>{value}</div>
       <div className={`text-sm ${labelColor} font-medium`}>{label}</div>
     </div>
   );

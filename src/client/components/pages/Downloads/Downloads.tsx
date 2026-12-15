@@ -47,7 +47,7 @@ export const Downloads = (_props: DownloadsProps): ReactElement => {
       <section className="section">
         <h1 className="title">Downloads</h1>
         <div className="columns">
-          <div className="column is-half">
+          <div className="column">
             {bundles.map((bundle, idx) => {
               return (
                 <div key={idx}>
@@ -63,7 +63,7 @@ export const Downloads = (_props: DownloadsProps): ReactElement => {
                     }}
                   />
 
-                  <table className="table is-size-7">
+                  <table className="table">
                     <thead>
                       <tr>
                         <th>Name</th>
@@ -81,7 +81,7 @@ export const Downloads = (_props: DownloadsProps): ReactElement => {
                               <td>{download.size}</td>
                               <td>{download.type.str}</td>
                               <td>
-                                <span className="tag is-warning">
+                                <span className="tag">
                                   {download.bundleId}
                                 </span>
                               </td>
