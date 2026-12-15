@@ -1,4 +1,4 @@
-import React, { ReactElement, useMemo } from "react";
+import React, { ReactElement, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
 import { LIBRARY_SERVICE_BASE_URI } from "../../../constants/endpoints";
@@ -64,32 +64,55 @@ export const groupByNode = (list: ServiceInfo[]) => {
   return { total: services.length, up: services.filter((s) => s.available).length, groups };
 };
 
-const Signal = ({ available }: { available: boolean }) => (
-  <span className="inline-flex items-center gap-1.5">
-    <span aria-hidden="true" className={`h-2.5 w-2.5 rounded-full ${available ? "bg-green-500" : "bg-red-500"}`} />
-    <span className={`${type.label} ${available ? "text-green-800 dark:text-green-300" : "font-semibold text-red-800 dark:text-red-300"}`}>
-      {available ? "Available" : "Unavailable"}
-    </span>
-  </span>
+const Dot = ({ ok }: { ok: boolean }) => (
+  <span aria-hidden="true" className={`inline-block h-2.5 w-2.5 shrink-0 rounded-full ${ok ? "bg-green-500" : "bg-red-500"}`} />
 );
 
-const ServiceCard = ({ s, node }: { s: ServiceEntry; node: string }) => {
-  const others = s.nodes.filter((n) => n !== node);
+const Chip = ({ s }: { s: ServiceEntry }) => (
+  <li
+    className={`inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 ${type.label} ${
+      s.available ? `${border.base} ${text.secondary}` : "border-red-300 font-semibold text-red-800 dark:border-red-700 dark:text-red-300"
+    }`}
+  >
+    <Dot ok={s.available} />
+    <span>{s.label}{s.version !== undefined && ` v${s.version}`}</span>
+    <span className="sr-only">{s.available ? "available" : "unavailable"}</span>
+  </li>
+);
+
+/** One card per node. All up: collapsed, no names. Any down: expanded showing only the unavailable ones. */
+const NodeCard = ({ node, services, down }: { node: string; services: ServiceEntry[]; down: number }) => {
+  const [open, setOpen] = useState<boolean | undefined>(undefined);
+  const [showAll, setShowAll] = useState(false);
+  const total = services.length;
+  const ok = down === 0;
+  const expanded = open ?? !ok;
+  const visible = !ok && !showAll ? services.filter((s) => !s.available) : services;
+  const listId = `svc-${node}`;
   return (
-    <li className={`rounded-lg border p-3 ${border.base} ${surface.base}`} aria-label={`${s.label}, ${s.available ? "available" : "unavailable"}`}>
-      <div className="flex items-start justify-between gap-2">
-        <span className={`break-all font-semibold ${text.primary}`}>
-          {s.label}
-          {s.version !== undefined && <span className={`ml-1 font-normal ${text.muted}`}>v{s.version}</span>}
+    <section aria-label={node} className={`rounded-lg border p-4 ${border.base} ${surface.base}`}>
+      <h3 className={`${type.body} font-semibold ${text.primary}`}>{node}</h3>
+      <p className="mt-2 flex items-center gap-2">
+        <Dot ok={ok} />
+        <span className={`text-lg font-semibold ${ok ? "text-green-800 dark:text-green-300" : "text-red-800 dark:text-red-300"}`}>
+          {ok ? `All ${total} services up` : `${down} of ${total} services down`}
         </span>
-        <Signal available={s.available} />
-      </div>
-      <p className={`mt-1 ${type.label} ${text.muted}`}>
-        {s.local ? "Local" : "Remote"}
-        {s.port !== undefined && ` · port ${s.port}`}
-        {others.length > 0 && ` · also on ${others.join(", ")}`}
       </p>
-    </li>
+      <div className="mt-2">
+        {ok ? (
+          <Button variant="ghost" size="sm" aria-expanded={expanded} aria-controls={listId} onClick={() => setOpen(!expanded)}>
+            {expanded ? "Hide services" : "Show services"}
+          </Button>
+        ) : (
+          <Button variant="ghost" size="sm" aria-expanded={showAll} aria-controls={listId} onClick={() => setShowAll(!showAll)}>
+            {showAll ? "Show only unavailable" : "Show all"}
+          </Button>
+        )}
+      </div>
+      <ul id={listId} hidden={!expanded} className="mt-2 flex flex-wrap gap-2">
+        {expanded && visible.map((s) => <Chip key={s.key} s={s} />)}
+      </ul>
+    </section>
   );
 };
 
@@ -118,37 +141,28 @@ export const ServiceStatuses = (): ReactElement => {
   } else if (summary.total === 0) {
     body = <p className={`${type.body} ${text.muted}`}>No services reported.</p>;
   } else {
-    const allUp = summary.up === summary.total;
+    const nodeCount = summary.groups.length;
+    const nodesUp = summary.groups.filter((g) => g.down === 0).length;
+    const upTotal = summary.groups.reduce((n, g) => n + g.services.length - g.down, 0);
+    const total = summary.groups.reduce((n, g) => n + g.services.length, 0);
     const stale = isError;
     body = (
-      <div className="space-y-6">
+      <div className="space-y-4">
         {stale && (
           <div role="alert" className={`flex flex-wrap items-center gap-3 rounded-lg px-4 py-3 text-sm ${status.danger}`}>
             <span>Couldn't refresh service status — showing the last known data from {new Date(dataUpdatedAt).toLocaleTimeString("en-GB")}</span>
             <Button variant="danger" size="sm" onClick={() => refetch()}>Retry</Button>
           </div>
         )}
-        <div className={`space-y-6 ${stale ? "opacity-60" : ""}`} data-stale={stale || undefined}>
-        <p className={`${type.body} ${text.secondary}`} aria-live="polite">
-          <span className={`mr-2 inline-block h-2.5 w-2.5 rounded-full align-baseline ${allUp ? "bg-green-500" : "bg-red-500"}`} aria-hidden="true" />
-          <strong>{summary.up} of {summary.total} services available</strong>
-          <span className={text.muted}>
-            {" "}
-            · {summary.groups.map((g) => `${g.node}: ${g.services.length - g.down}/${g.services.length}`).join(" · ")}
-          </span>
-        </p>
-        {summary.groups.map((g) => (
-          <section key={g.node} aria-label={g.node}>
-            <div className="mb-2 flex flex-wrap items-center gap-3">
-              <h3 className={`${type.body} font-semibold ${text.primary}`}>{g.node}</h3>
-              <Signal available={g.down === 0} />
-              {g.down > 0 && <span className={`${type.label} ${text.muted}`}>{g.down} of {g.services.length} down</span>}
-            </div>
-            <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
-              {g.services.map((s) => <ServiceCard key={`${g.node}/${s.key}`} s={s} node={g.node} />)}
-            </ul>
-          </section>
-        ))}
+        <div className={`space-y-4 ${stale ? "opacity-60" : ""}`} data-stale={stale || undefined}>
+          <p className={`flex items-center gap-2 ${type.body} ${text.secondary}`} aria-live="polite">
+            <Dot ok={upTotal === total} />
+            <strong>{upTotal} of {total} services up</strong>
+            <span className={text.muted}>· {nodesUp} of {nodeCount} nodes fully up</span>
+          </p>
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+            {summary.groups.map((g) => <NodeCard key={g.node} node={g.node} services={g.services} down={g.down} />)}
+          </div>
         </div>
       </div>
     );
