@@ -42,6 +42,8 @@ export const PullList = (): ReactElement => {
       startDate: inputValue,
       pageSize: 15,
       currentPage: 1,
+      // Paginate by issue: one primary cover per issue, variants folded under it.
+      groupVariants: true,
     },
   });
 

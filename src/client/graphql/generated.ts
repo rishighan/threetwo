@@ -763,7 +763,13 @@ export type MetadataPullListItem = {
   __typename?: 'MetadataPullListItem';
   cover?: Maybe<Scalars['String']['output']>;
   description?: Maybe<Scalars['String']['output']>;
+  /** Incentive ratio such as '1:25', when the title has one */
+  incentiveRatio?: Maybe<Scalars['String']['output']>;
+  /** True for a variant cover (LoCG link has ?variant=<id>, or variant words after #<issue>) */
+  isVariant?: Maybe<Scalars['Boolean']['output']>;
   name?: Maybe<Scalars['String']['output']>;
+  /** Issue grouping key shared by an issue and its variants: locg:<comicId> or title:<series #issue> */
+  parentKey?: Maybe<Scalars['String']['output']>;
   potw?: Maybe<Scalars['Int']['output']>;
   price?: Maybe<Scalars['String']['output']>;
   publicationDate?: Maybe<Scalars['String']['output']>;
@@ -771,6 +777,18 @@ export type MetadataPullListItem = {
   pulls?: Maybe<Scalars['Int']['output']>;
   rating?: Maybe<Scalars['Float']['output']>;
   url?: Maybe<Scalars['String']['output']>;
+  /** high (from the LoCG URL) | medium (title words) | low (no signal) */
+  variantConfidence?: Maybe<Scalars['String']['output']>;
+  /** Number of variants of this issue in the whole week */
+  variantCount?: Maybe<Scalars['Int']['output']>;
+  /** LoCG variant id from ?variant=<id> */
+  variantId?: Maybe<Scalars['String']['output']>;
+  /** cover | incentive | virgin | foil | newsstand | reprint | other */
+  variantKind?: Maybe<Scalars['String']['output']>;
+  /** Title text after #<issue>, e.g. 'Cover D 1:25 Sid Kotian Variant' */
+  variantLabel?: Maybe<Scalars['String']['output']>;
+  /** Only with groupVariants: the variants folded under this primary cover */
+  variants?: Maybe<Array<MetadataPullListItem>>;
 };
 
 export type MetadataPullListResponse = {
@@ -1830,6 +1848,8 @@ export type WantedVolumeInput = {
 
 export type WeeklyPullListInput = {
   currentPage: Scalars['Int']['input'];
+  /** Paginate by issue: one primary cover per issue, its variants in 'variants'. Default false. */
+  groupVariants?: InputMaybe<Scalars['Boolean']['input']>;
   pageSize: Scalars['Int']['input'];
   startDate: Scalars['String']['input'];
 };
@@ -1886,7 +1906,7 @@ export type GetWeeklyPullListQueryVariables = Exact<{
 }>;
 
 
-export type GetWeeklyPullListQuery = { __typename?: 'Query', getWeeklyPullList: { __typename?: 'MetadataPullListResponse', result: Array<{ __typename?: 'MetadataPullListItem', name?: string | null, publisher?: string | null, cover?: string | null }> } };
+export type GetWeeklyPullListQuery = { __typename?: 'Query', getWeeklyPullList: { __typename?: 'MetadataPullListResponse', result: Array<{ __typename?: 'MetadataPullListItem', name?: string | null, publisher?: string | null, cover?: string | null, url?: string | null, publicationDate?: string | null, variantCount?: number | null, variants?: Array<{ __typename?: 'MetadataPullListItem', name?: string | null, cover?: string | null, url?: string | null, variantKind?: string | null, variantLabel?: string | null, variantId?: string | null, incentiveRatio?: string | null, variantConfidence?: string | null }> | null }> } };
 
 export type GetImportStatisticsQueryVariables = Exact<{
   directoryPath?: InputMaybe<Scalars['String']['input']>;
@@ -2665,6 +2685,19 @@ export const GetWeeklyPullListDocument = `
       name
       publisher
       cover
+      url
+      publicationDate
+      variantCount
+      variants {
+        name
+        cover
+        url
+        variantKind
+        variantLabel
+        variantId
+        incentiveRatio
+        variantConfidence
+      }
     }
   }
 }
