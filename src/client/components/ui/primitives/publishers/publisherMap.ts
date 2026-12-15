@@ -2,11 +2,13 @@
  * Publisher normalisation map: canonical id -> name, aliases, monochrome logo, provenance.
  *
  * Logos are standalone SVG files in `src/client/assets/publishers/<id>.svg` (single path, `fill="currentColor"`).
- * Every file was fetched as an SVG on 2026-12-15 (Wikimedia Commons unless the source says otherwise) and converted
+ * Most files were fetched as an SVG on 2026-12-15 (Wikimedia Commons unless the source says otherwise) and converted
  * mechanically: transforms baked in, hidden/background shapes dropped, remaining shapes merged into one path,
  * viewBox cropped to the artwork. Where the original has lettering in a second colour (Marvel, Image, Dark Horse,
  * Archie) the lettering is a hole in the single shape, so it shows the surface behind it (the mark is a transparent
- * silhouette; no background is ever drawn). Nothing is drawn or traced by hand, and nothing is
+ * silhouette; no background is ever drawn). Entries with `derivedFromRaster` come from a PNG/JPG/WebP logo that was
+ * thresholded (luminance, or the alpha channel for transparent logos) and vectorised with potrace into one path.
+ * Nothing is drawn or traced by hand, and nothing is
  * loaded from a remote URL at runtime. Licence strings are recorded exactly as the source states them; the app is
  * self-hosted and never published, so attribution-required and press-kit/site logos are accepted.
  * A publisher with `logo: null` renders as text ("No logo yet").
@@ -28,6 +30,8 @@ export interface PublisherSource {
   fetched: string;
   /** Anything the owner should know about the conversion or the mark. */
   note?: string;
+  /** True when the SVG was vectorised mechanically from a raster logo (threshold, then potrace), not taken from a vector file. */
+  derivedFromRaster?: boolean;
 }
 
 export interface PublisherEntry {
@@ -55,6 +59,14 @@ const commonsBy = (file: string, licence: string, note?: string): PublisherSourc
   licence,
   fetched: FETCHED,
   note,
+});
+/** Raster logo (PNG/JPG/WebP) vectorised mechanically: flattened or alpha-masked, thresholded, traced with potrace into one path. */
+const raster = (url: string, format: string, note: string): PublisherSource => ({
+  url,
+  licence: "unknown/raster-derived",
+  fetched: FETCHED,
+  note: `Source: ${format}. ${note}`,
+  derivedFromRaster: true,
 });
 /** Reason for a publisher with no usable vector logo. `detail` says what was found instead. */
 const NO_SVG = (detail: string) =>
@@ -106,17 +118,17 @@ export const PUBLISHERS: PublisherEntry[] = [
     id: "boom",
     name: "BOOM! Studios",
     aliases: ["BOOM! Studios", "Boom Studios", "Boom", "BOOM! Box"],
-    logo: null,
-    source: null,
-    missingReason: NO_SVG("Wikipedia has only a fair-use JPG; the site serves raster."),
+    logo: { file: "boom.svg", aspect: 2.135 },
+    source: raster("https://commons.wikimedia.org/wiki/File:Updated_BOOM!_logo,_fair_use.jpg", "JPG 6750x3000 (Wikipedia fair-use logo)", "Black frame with BOOM! lettering knocked out, plus the STUDIOS line."),
+    missingReason: null,
   },
   {
     id: "dynamite",
     name: "Dynamite Entertainment",
     aliases: ["Dynamite", "Dynamite Entertainment", "Dynamite Comics"],
-    logo: null,
-    source: null,
-    missingReason: NO_SVG("Commons has only Dynamite.svg (CC BY-SA 3.0, author Pbroks13): a 400 KB gradient illustration with live text, not reducible to a single legible path. The publisher site and Wikipedia serve raster logos."),
+    logo: { file: "dynamite.svg", aspect: 8.273 },
+    source: raster("https://commons.wikimedia.org/wiki/File:Dynamite_Entertainment_logo,_colored_red.png", "PNG 350x49, red on transparent (alpha used as the mask)", "Italic DYNAMITE wordmark with registered mark. Low-resolution source, so edges are slightly soft."),
+    missingReason: null,
   },
   {
     id: "valiant",
@@ -138,9 +150,9 @@ export const PUBLISHERS: PublisherEntry[] = [
     id: "oni",
     name: "Oni Press",
     aliases: ["Oni Press", "Oni"],
-    logo: null,
-    source: null,
-    missingReason: NO_SVG("Wikipedia has a WebP logo only."),
+    logo: { file: "oni.svg", aspect: 2.1 },
+    source: raster("https://en.wikipedia.org/wiki/File:Oni_Press_logo_2025.webp", "WebP 432x231, light on black", "Light-on-dark in the original; the pill outline and ONI letters are the mark."),
+    missingReason: null,
   },
   {
     id: "fantagraphics",
@@ -159,9 +171,9 @@ export const PUBLISHERS: PublisherEntry[] = [
     id: "top-cow",
     name: "Top Cow",
     aliases: ["Top Cow", "Top Cow Productions", "Topcow"],
-    logo: null,
-    source: null,
-    missingReason: NO_SVG("Wikipedia has a JPG logo only."),
+    logo: { file: "top-cow.svg", aspect: 1.864 },
+    source: raster("https://en.wikipedia.org/wiki/File:Top_Cow_Productions_logo.jpg", "JPG 188x171 (colour, low resolution)", "Colour logo flattened to a silhouette; the lettering reads at 96px high but is crowded at 24px."),
+    missingReason: null,
   },
   {
     id: "vertigo",
@@ -191,17 +203,17 @@ export const PUBLISHERS: PublisherEntry[] = [
     id: "seven-seas",
     name: "Seven Seas Entertainment",
     aliases: ["Seven Seas", "Seven Seas Entertainment"],
-    logo: null,
-    source: null,
-    missingReason: NO_SVG("No logo file on Commons or Wikipedia."),
+    logo: { file: "seven-seas.svg", aspect: 1 },
+    source: raster("https://sevenseasentertainment.com/wp-content/uploads/2017/04/cropped-SS-1-192x192.jpg", "JPG 192x192, the publisher's site icon", "Ship in a framed square; the 'Seven Seas' caption in the larger site logo was not used because that file is only 48x74. No wordmark."),
+    missingReason: null,
   },
   {
     id: "titan",
     name: "Titan Comics",
     aliases: ["Titan", "Titan Comics", "Titan Books", "Titan Publishing"],
-    logo: null,
-    source: null,
-    missingReason: NO_SVG("Wikipedia has a PNG (Titan Publishing Group) only."),
+    logo: { file: "titan.svg", aspect: 5.273 },
+    source: raster("https://en.wikipedia.org/wiki/File:Titan_Publishing_Group_logo.png", "PNG 717x139, black on transparent", "Titan Publishing Group (parent of Titan Comics) diamond mark with wordmark and tagline; the tagline is too small to read at 24px."),
+    missingReason: null,
   },
   {
     id: "abrams-comicarts",
@@ -217,31 +229,31 @@ export const PUBLISHERS: PublisherEntry[] = [
     aliases: ["Avatar", "Avatar Press"],
     logo: null,
     source: null,
-    missingReason: NO_SVG("No logo file on Commons or Wikipedia (the Commons Avatar logo is Nickelodeon's)."),
+    missingReason: NO_SVG("No usable raster either: the publisher site (avatarpress.com) is behind a JavaScript bot challenge and its archived page carries no logo image; Commons and Wikipedia have no Avatar Press logo file (the Commons Avatar logo is Nickelodeon's)."),
   },
   {
     id: "aftershock",
     name: "AfterShock Comics",
     aliases: ["AfterShock", "AfterShock Comics", "After Shock"],
-    logo: null,
-    source: null,
-    missingReason: NO_SVG("Wikipedia has a JPG logo only."),
+    logo: { file: "aftershock.svg", aspect: 1.011 },
+    source: raster("https://en.wikipedia.org/wiki/File:Aftershock_Comics_Logo.jpg", "JPG 225x225, red on white", "Shattered AFTERSHOCK lettering; the cracks are holes in the letters."),
+    missingReason: null,
   },
   {
     id: "mad-cave",
     name: "Mad Cave Studios",
     aliases: ["Mad Cave", "Mad Cave Studios"],
-    logo: null,
-    source: null,
-    missingReason: NO_SVG("Wikipedia has a PNG logo only."),
+    logo: { file: "mad-cave.svg", aspect: 0.551 },
+    source: raster("https://en.wikipedia.org/wiki/File:Mad_Cave_Studios_Corporate_Logo.png", "PNG 252x395, white on black", "Light-on-dark in the original; the cat mark and MAD CAVE lettering are the shape."),
+    missingReason: null,
   },
   {
     id: "scout",
     name: "Scout Comics",
     aliases: ["Scout", "Scout Comics"],
-    logo: null,
-    source: null,
-    missingReason: NO_SVG("No logo file found."),
+    logo: { file: "scout.svg", aspect: 2.548 },
+    source: raster("https://cdn.shopify.com/s/files/1/0265/2585/9919/files/Scout_Logo_-_Black_Shadow.png", "JPG 4260x1980 (publisher site og:image, served as a .png URL), orange outline, white fill, black shadow", "Outline and shadow form the mark; the white letter faces are holes."),
+    missingReason: null,
   },
   {
     id: "vault",
@@ -255,49 +267,49 @@ export const PUBLISHERS: PublisherEntry[] = [
     id: "zenescope",
     name: "Zenescope Entertainment",
     aliases: ["Zenescope", "Zenescope Entertainment"],
-    logo: null,
-    source: null,
-    missingReason: NO_SVG("Wikipedia has a JPG logo only."),
+    logo: { file: "zenescope.svg", aspect: 2.821 },
+    source: raster("https://en.wikipedia.org/wiki/File:Zenescope_logo_black.jpg", "JPG 512x194, black on white (with a soft drop shadow that is dropped)", "Dragon and zenescope wordmark with TM."),
+    missingReason: null,
   },
   {
     id: "humanoids",
     name: "Humanoids",
     aliases: ["Humanoids", "Humanoids Inc", "Les Humanoides Associes", "Humanoids Publishing"],
-    logo: null,
-    source: null,
-    missingReason: NO_SVG("Commons and Wikipedia have a PNG only."),
+    logo: { file: "humanoids.svg", aspect: 9.881 },
+    source: raster("https://commons.wikimedia.org/wiki/File:Humanoids_logo.png", "PNG 1285x256, white on transparent (alpha used as the mask)", "HUMANOiDS wordmark; the yellow dot of the i is part of the silhouette."),
+    missingReason: null,
   },
   {
     id: "panini",
     name: "Panini Comics",
     aliases: ["Panini", "Panini Comics", "Panini Publishing", "Panini UK", "Panini Group"],
-    logo: null,
-    source: null,
-    missingReason: NO_SVG("Commons has Panini Comics - logo (Italy, 2001).svg (public domain) but it only wraps an embedded PNG; the English Wikipedia logos are PNG."),
+    logo: { file: "panini.svg", aspect: 4.107 },
+    source: raster("https://commons.wikimedia.org/wiki/File:Panini_Comics_-_logo_(Italy,_2001).svg", "PNG 2415x604 extracted from the file's embedded base64 image", "The Commons SVG only wraps a raster. Yellow plate becomes the surface; the outline and PANINI COMICS lettering are the mark (the red/black colour split is lost)."),
+    missingReason: null,
   },
   {
     id: "ablaze",
     name: "Ablaze",
     aliases: ["Ablaze", "Ablaze Publishing"],
-    logo: null,
-    source: null,
-    missingReason: NO_SVG("No logo file found."),
+    logo: { file: "ablaze.svg", aspect: 5.842 },
+    source: raster("https://web.archive.org/web/20250118060859im_/https://ablazecomics.myshopify.com/cdn/shop/files/ABLAZE_Logo.png", "PNG 600x164, red on transparent (alpha used as the mask), from the publisher's site via the Wayback Machine (the live domain did not respond)", "ABLAZE wordmark with TM."),
+    missingReason: null,
   },
   {
     id: "source-point",
     name: "Source Point Press",
     aliases: ["Source Point Press", "Source Point"],
-    logo: null,
-    source: null,
-    missingReason: NO_SVG("No logo file found; the site uses a raster image."),
+    logo: { file: "source-point.svg", aspect: 0.765 },
+    source: raster("https://sourcepointpress.com/wp-content/uploads/2025/08/Source-Point-logo-transp.png", "PNG 600x786, transparent (alpha used as the mask), from the publisher's site header", "Arrow-and-SP mark with the SOURCE POINT PRESS line; the small line is hard to read at 24px."),
+    missingReason: null,
   },
   {
     id: "tokyopop",
     name: "TOKYOPOP",
     aliases: ["TOKYOPOP", "Tokyopop", "Tokyo Pop"],
-    logo: null,
-    source: null,
-    missingReason: NO_SVG("Commons and Wikipedia have PNG only."),
+    logo: { file: "tokyopop.svg", aspect: 5.456 },
+    source: raster("https://en.wikipedia.org/wiki/File:TOKYOPOP-logo.png", "PNG 451x82, black on transparent", "Mascot head and TOKYOPOP wordmark with registered mark."),
+    missingReason: null,
   },
   {
     id: "yen-press",
@@ -311,9 +323,9 @@ export const PUBLISHERS: PublisherEntry[] = [
     id: "drawn-and-quarterly",
     name: "Drawn & Quarterly",
     aliases: ["Drawn & Quarterly", "Drawn and Quarterly", "Drawn Quarterly"],
-    logo: null,
-    source: null,
-    missingReason: NO_SVG("Wikipedia has a JPG logo only."),
+    logo: { file: "drawn-and-quarterly.svg", aspect: 0.926 },
+    source: raster("https://en.wikipedia.org/wiki/File:DQlogo_sm.jpg", "JPG 150x163, black on white", "Globe seal; the black disc with D&Q and the ring lettering knocked out."),
+    missingReason: null,
   },
 ];
 

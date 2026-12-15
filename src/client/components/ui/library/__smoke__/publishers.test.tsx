@@ -82,9 +82,9 @@ describe("PublisherLogo", () => {
   });
 
   it("falls back to the name as text for a known publisher without a logo and for an unknown one", () => {
-    const { rerender } = render(<PublisherLogo name="Oni Press" />);
+    const { rerender } = render(<PublisherLogo name="Avatar Press" />);
     expect(screen.queryByRole("img")).toBeNull();
-    expect(screen.getByText("Oni Press")).toBeInTheDocument();
+    expect(screen.getByText("Avatar Press")).toBeInTheDocument();
     rerender(<PublisherLogo name="Acme Funnies" />);
     expect(screen.getByText("Acme Funnies")).toBeInTheDocument();
   });
@@ -123,7 +123,7 @@ describe("publisher logo assets", () => {
     expect(colours.length).toBeGreaterThan(0);
     for (const c of colours) expect(["currentColor", "none"]).toContain(c);
     expect(svg).not.toMatch(/style=/);
-    expect(svg.length).toBeLessThan(12000);
+    expect(svg.length).toBeLessThan(14000);
     expect((svg.match(/<path\b/g) ?? []).length).toBe(1);
   });
 
@@ -140,9 +140,9 @@ describe("publisher logo assets", () => {
     }
   });
 
-  it("records source URL, licence and fetch date for every logo, and counts 14 logos", () => {
+  it("records source URL, licence and fetch date for every logo, and counts 30 logos", () => {
     const withLogo = PUBLISHERS.filter((p) => p.logo);
-    expect(withLogo).toHaveLength(14);
+    expect(withLogo).toHaveLength(30);
     for (const p of withLogo) expect(p.source?.fetched).toMatch(/^\d{4}-\d{2}-\d{2}$/);
   });
 
