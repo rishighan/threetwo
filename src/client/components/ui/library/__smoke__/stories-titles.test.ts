@@ -42,6 +42,12 @@ describe("storybook title and tag convention", () => {
     }
   });
 
+  it("Components/* stories import nothing from library/proposed", () => {
+    for (const s of stories.filter((x) => x.title?.startsWith("Components/"))) {
+      expect({ file: s.file, imports: /library\/proposed|\.\.\/proposed\//.test(s.src) }).toEqual({ file: s.file, imports: false });
+    }
+  });
+
   it("every Proposed/* story is tagged proposed", () => {
     const proposed = stories.filter((s) => s.title?.startsWith("Proposed/"));
     expect(proposed.length).toBeGreaterThan(0);

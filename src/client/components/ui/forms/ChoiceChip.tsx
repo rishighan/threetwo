@@ -1,9 +1,9 @@
 /**
- * PROPOSED (not approved). Selectable chip backed by a real radio or checkbox input (visually hidden), for
+ * Selectable chip backed by a real radio or checkbox input (visually hidden), for
  * short choice sets such as "Volumes / Issues". Selected, disabled and keyboard-focus states.
  */
 import React, { InputHTMLAttributes, ReactNode } from "react";
-import { cx } from "../../primitives/cx";
+import { cx } from "../primitives/cx";
 
 export interface ChoiceChipProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "children"> {
   type?: "radio" | "checkbox";

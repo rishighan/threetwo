@@ -1,12 +1,12 @@
 /**
- * PROPOSED (not approved). react-select theming that matches Input: border, focus ring, menu, option states, dark mode.
+ * react-select theming that matches Input: border, focus ring, menu, option states, dark mode.
  * Use through `classNames` + `unstyled` so no inline colour styles are needed:
  *   <Select unstyled classNames={multiSelectClassNames()} isMulti ... />
  */
 import React from "react";
 import Select, { ClassNamesConfig, GroupBase, Props } from "react-select";
-import { cx } from "../../primitives/cx";
-import { bad, boxIdle } from "../../forms/controlStyles";
+import { cx } from "../primitives/cx";
+import { bad, boxIdle } from "./controlStyles";
 
 export const multiSelectClassNames = <O, M extends boolean = boolean, G extends GroupBase<O> = GroupBase<O>>(invalid?: boolean): ClassNamesConfig<O, M, G> => ({
   control: (s) =>

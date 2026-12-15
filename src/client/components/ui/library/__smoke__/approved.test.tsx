@@ -1,8 +1,9 @@
 /** Smoke tests for the approved library components (ui/primitives, ui/forms, ui/foundations). */
 import React, { useState } from "react";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { Badge, Button, Icon, IconButton, PageHeader, Pill, SectionHeading, Skeleton, Spinner } from "../../primitives";
-import { Field, Input, Select, SourceBadge, TextArea, Toggle, textAreaClassName } from "../../forms";
+import { Checkbox, ChoiceChip, DatePickerField, Field, Input, MultiSelect, Select, SourceBadge, TextArea, Toggle, textAreaClassName } from "../../forms";
 import * as foundations from "../../foundations";
 
 describe("approved primitives", () => {
@@ -200,5 +201,97 @@ describe("approved Icon", () => {
 describe("foundations icon style", () => {
   it("documents the Solar bold-duotone rule", () => {
     expect(foundations.iconStyle).toBe("solar--*-bold-duotone");
+  });
+});
+
+describe("approved Checkbox", () => {
+  it("is named by its label and toggles on click and Space", async () => {
+    const onChange = jest.fn();
+    render(<Checkbox label="Include variants" onChange={onChange} />);
+    const box = screen.getByRole("checkbox", { name: "Include variants" });
+    await userEvent.click(box);
+    expect(box).toBeChecked();
+    await userEvent.keyboard(" ");
+    expect(box).not.toBeChecked();
+    expect(onChange).toHaveBeenCalledTimes(2);
+  });
+  it("disabled does not toggle", async () => {
+    render(<Checkbox label="Archived" disabled />);
+    await userEvent.click(screen.getByRole("checkbox", { name: "Archived" }));
+    expect(screen.getByRole("checkbox", { name: "Archived" })).not.toBeChecked();
+  });
+});
+
+describe("approved ChoiceChip", () => {
+  it("radio chips form a named group and move with the arrow keys", async () => {
+    render(
+      <fieldset>
+        <legend>Resource</legend>
+        <ChoiceChip name="r" label="Volumes" defaultChecked />
+        <ChoiceChip name="r" label="Issues" />
+      </fieldset>,
+    );
+    expect(screen.getByRole("group", { name: "Resource" })).toBeInTheDocument();
+    const vol = screen.getByRole("radio", { name: "Volumes" });
+    vol.focus();
+    await userEvent.keyboard("{ArrowRight}");
+    expect(screen.getByRole("radio", { name: "Issues" })).toBeChecked();
+    expect(vol).not.toBeChecked();
+  });
+  it("checkbox chips toggle with Space", async () => {
+    render(<ChoiceChip type="checkbox" label="Metron" />);
+    const chip = screen.getByRole("checkbox", { name: "Metron" });
+    chip.focus();
+    await userEvent.keyboard(" ");
+    expect(chip).toBeChecked();
+  });
+});
+
+describe("approved MultiSelect", () => {
+  const options = [
+    { value: "a", label: "Alpha" },
+    { value: "b", label: "Beta" },
+  ];
+  it("selects and removes values", async () => {
+    const onChange = jest.fn();
+    render(<MultiSelect aria-label="Letters" options={options} onChange={onChange} />);
+    await userEvent.click(screen.getByRole("combobox", { name: "Letters" }));
+    await userEvent.click(await screen.findByText("Beta"));
+    expect(onChange.mock.calls[0][0]).toEqual([options[1]]);
+  });
+});
+
+describe("approved DatePickerField", () => {
+  it("re-syncs the typed text when value changes from outside", () => {
+    const { rerender } = render(<DatePickerField value={new Date(2024, 0, 5)} onChange={() => {}} />);
+    expect(screen.getByPlaceholderText("yyyy-MM-dd")).toHaveValue("2024-01-05");
+    rerender(<DatePickerField value={new Date(2025, 5, 9)} onChange={() => {}} />);
+    expect(screen.getByPlaceholderText("yyyy-MM-dd")).toHaveValue("2025-06-09");
+    rerender(<DatePickerField value={undefined} onChange={() => {}} />);
+    expect(screen.getByPlaceholderText("yyyy-MM-dd")).toHaveValue("");
+  });
+
+  it("wires aria-expanded/aria-controls, focuses the calendar on open, and closes on Escape returning focus", () => {
+    render(<DatePickerField onChange={() => {}} />);
+    const btn = screen.getByRole("button", { name: "Pick a date" });
+    expect(btn).toHaveAttribute("aria-expanded", "false");
+    fireEvent.click(btn);
+    expect(btn).toHaveAttribute("aria-expanded", "true");
+    const dialog = screen.getByRole("dialog", { name: "Calendar" });
+    expect(btn.getAttribute("aria-controls")).toBe(dialog.id);
+    expect(dialog.contains(document.activeElement)).toBe(true);
+    fireEvent.keyDown(document.activeElement as Element, { key: "Escape" });
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(document.activeElement).toBe(btn);
+  });
+
+  it("closes on an outside click", () => {
+    render(<DatePickerField onChange={() => {}} />);
+    fireEvent.click(screen.getByRole("button", { name: "Pick a date" }));
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    act(() => {
+      fireEvent.mouseDown(document.body);
+    });
+    expect(screen.queryByRole("dialog")).toBeNull();
   });
 });

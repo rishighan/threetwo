@@ -1,8 +1,8 @@
 /**
- * PROPOSED (not approved). Checkbox with a visible label, sized to the form controls.
+ * Checkbox with a visible label, sized to the form controls.
  */
 import React, { InputHTMLAttributes, ReactNode } from "react";
-import { cx } from "../../primitives/cx";
+import { cx } from "../primitives/cx";
 
 export interface CheckboxProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "children"> {
   label: ReactNode;

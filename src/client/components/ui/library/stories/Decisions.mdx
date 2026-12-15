@@ -12,7 +12,7 @@ The approved set itself is in `src/client/components/ui/APPROVED.md`.
 ## Scope
 
 - **Five areas, replaced across the whole app:** form elements, buttons, loaders/spinners, typography, colours/themes. Later: badges, pills, icons. Why: one consistent look instead of per-screen variants.
-- **"Other widgets" stay as they are:** radios, checkbox chips, react-select, the date picker.
+- **Checkbox, ChoiceChip, MultiSelect and DatePickerField are approved (2026-12-15)** and replace the earlier ad-hoc radios, checkbox chips, react-select styling and date picker.
 - **Nothing is pushed without the owner's say-so.** The owner reviews in Storybook or the app.
 
 ## Forms
@@ -25,6 +25,11 @@ The approved set itself is in `src/client/components/ui/APPROVED.md`.
 - **Widths:** field column at most 42rem (`max-w-2xl`); number and select inputs are compact; custom panels may use `max-w-4xl`; Service Status is full width.
 - **No number steppers.** The approved Input hides the spin buttons but stays `type="number"`.
 - **Secrets** show a masked value.
+
+- **Checkbox:** a native checkbox, 16px, slate accent, label to its right; the whole label is the click target. States: unchecked, checked, disabled (dimmed, not-allowed cursor), keyboard focus (slate ring with offset).
+- **ChoiceChip:** a rounded-lg chip over a visually hidden radio or checkbox. States: idle (white, slate border), selected (slate-700 fill, white text; inverted in dark), disabled (dimmed), keyboard focus (ring on the chip). Radio chips are grouped in a `fieldset` with a `legend`; arrow keys move the choice, Space toggles a checkbox chip.
+- **MultiSelect is react-select styled with the same box and focus-ring tokens as Input** (`boxIdle`, `boxFocused`, `bad` for invalid): rounded-lg control, slate chips, themed menu and option states, dark variants. `multiSelectClassNames()` is the single source of react-select styling; every react-select uses `unstyled` plus those classNames, with no `styles` objects.
+- **DatePickerField:** a typed `yyyy-MM-dd` input plus a calendar button. The popover opens focused on the selected (or today's) day; choosing a day fills the input and closes it; Escape or an outside click closes it and Escape returns focus to the button. A valid typed date calls `onChange`; invalid text calls it with `undefined`. Outside changes to `value` re-sync the text.
 
 ## Buttons
 

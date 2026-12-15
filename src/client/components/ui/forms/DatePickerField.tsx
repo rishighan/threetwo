@@ -1,13 +1,13 @@
 /**
- * PROPOSED (not approved). Date field: a text input (typed `yyyy-mm-dd`) with a calendar button that opens a day picker.
+ * Date field: a text input (typed `yyyy-mm-dd`) with a calendar button that opens a day picker.
  * Fits the Field/Input look; the label comes from the surrounding Field.
  */
 import React, { useEffect, useId, useRef, useState } from "react";
 import { DayPicker } from "react-day-picker";
 import "react-day-picker/style.css";
 import { format, isValid, parse } from "date-fns";
-import { Input } from "../../forms/Input";
-import { IconButton } from "../../primitives";
+import { Input } from "./Input";
+import { IconButton } from "../primitives";
 
 export interface DatePickerFieldProps {
   id?: string;
