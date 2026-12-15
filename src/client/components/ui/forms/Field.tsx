@@ -3,12 +3,11 @@
  * Also holds the shared wiring (ids, aria-describedby/aria-invalid) and the setting-source badge.
  */
 import React, { ReactNode, useId } from "react";
+import { Badge } from "../primitives/Badge";
 import { cx } from "../primitives/cx";
 
 /** Where a setting's current value comes from (settings registry: database, environment, or built-in default). */
 export type SettingSource = "db" | "env" | "default";
-
-const envClass = "bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300";
 
 /**
  * Only an environment-sourced value gets a badge (`db` and `default` render nothing: the Reset button marks
@@ -17,12 +16,11 @@ const envClass = "bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amb
 export const SourceBadge = ({ source, envKey }: { source: SettingSource; envKey?: string }) => {
   if (source !== "env") return null;
   return (
-    <span
-      title={envKey ? `Value comes from the environment variable ${envKey}` : "Value set by an environment variable (overrides the database)"}
-      className={cx("inline-flex items-center rounded-md px-1.5 py-0.5 text-xs font-medium", envKey && "font-hasklig", envClass)}
-    >
-      <span className="sr-only">Source: </span>
-      {envKey ?? "From environment"}
+    <span title={envKey ? `Value comes from the environment variable ${envKey}` : "Value set by an environment variable (overrides the database)"}>
+      <Badge tone="warning" icon="icon-[solar--key-bold-duotone]">
+        <span className="sr-only">Source: </span>
+        {envKey ? <span className="font-hasklig">{envKey}</span> : "From environment"}
+      </Badge>
     </span>
   );
 };

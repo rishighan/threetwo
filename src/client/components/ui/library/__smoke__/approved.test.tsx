@@ -55,8 +55,8 @@ describe("approved forms", () => {
     expect(container).toBeEmptyDOMElement();
     rerender(<SourceBadge source="env" envKey="COMICVINE_API_KEY" />);
     expect(container).toHaveTextContent("Source: COMICVINE_API_KEY");
-    expect(container.firstElementChild?.className).toContain("font-hasklig");
-    expect(container.firstElementChild?.className).toContain("text-xs");
+    expect(container.querySelector(".font-hasklig")).toHaveTextContent("COMICVINE_API_KEY");
+    expect(container.querySelector(".rounded-md")?.className).toContain("text-xs");
     expect(container.firstElementChild).toHaveAttribute("title", "Value comes from the environment variable COMICVINE_API_KEY");
     rerender(<SourceBadge source="env" />);
     expect(container).toHaveTextContent("Source: From environment");
