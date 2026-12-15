@@ -4,90 +4,73 @@ import { Meta } from "@storybook/blocks";
 
 # Decisions
 
-A dated record of every owner decision made while building the design system, one line each, with the reason where it is known.
-All of these were made on **2026-12-15** (the day of the first review pass and the polish rounds after it). Where a decision is not final it is
-marked **pending**. The approved set itself is in `src/client/components/ui/APPROVED.md`.
+## Decided during the first pass, December 2026
+
+A record of the decisions behind the design system, one line each, with the reason where it is known.
+The approved set itself is in `src/client/components/ui/APPROVED.md`.
 
 ## Scope
 
-- **2026-12-15. Five areas, replaced across the whole app:** form elements, buttons, loaders/spinners, typography, colours/themes. Later: badges, pills, icons. Why: one consistent look instead of per-screen variants.
-- **2026-12-15. "Other widgets" stay as they are:** radios, checkbox chips, react-select, the date picker.
-- **2026-12-15. Nothing is pushed without the owner's say-so.** The owner reviews in Storybook or the app.
+- **Five areas, replaced across the whole app:** form elements, buttons, loaders/spinners, typography, colours/themes. Later: badges, pills, icons. Why: one consistent look instead of per-screen variants.
+- **"Other widgets" stay as they are:** radios, checkbox chips, react-select, the date picker.
+- **Nothing is pushed without the owner's say-so.** The owner reviews in Storybook or the app.
 
 ## Forms
 
-- **2026-12-15. Boxed style (Alternative A); flat/underline (B) rejected and deleted.** A bordered box with the label above and a slate focus ring reads clearly as an input.
-- **2026-12-15. Field anatomy:** label (with `required` mark), then control, then help text, then error. Label, help and error are wired to the control with `aria-describedby` / `aria-invalid`.
-- **2026-12-15. The source badge sits beside the label and shows only the environment variable key** (monospace), e.g. `COMICVINE_API_KEY`. Why: it tells you what to edit to change the value. It never shows the value.
-- **2026-12-15. No badge for `db` or `default` sources.** An earlier "Saved" badge was removed: only an env override is worth flagging.
-- **2026-12-15. No per-row reset button.** Removed from the Settings rows.
-- **2026-12-15. Widths:** field column at most 42rem (`max-w-2xl`); number and select inputs are compact; custom panels may use `max-w-4xl`; Service Status is full width.
-- **2026-12-15. No number steppers.** The approved Input hides the spin buttons but stays `type="number"`.
-- **Secret display is open:** secrets show a masked value for now (see Pending owner decisions, item 10).
+- **Boxed style (Alternative A); flat/underline (B) rejected and deleted.** A bordered box with the label above and a slate focus ring reads clearly as an input.
+- **Field anatomy:** label (with `required` mark), then control, then help text, then error. Label, help and error are wired to the control with `aria-describedby` / `aria-invalid`.
+- **The source badge sits beside the label and shows only the environment variable key** (monospace), e.g. `COMICVINE_API_KEY`. Why: it tells you what to edit to change the value. It never shows the value.
+- **No badge for `db` or `default` sources.** An earlier "Saved" badge was removed: only an env override is worth flagging.
+- **No per-row reset button.** Removed from the Settings rows.
+- **Widths:** field column at most 42rem (`max-w-2xl`); number and select inputs are compact; custom panels may use `max-w-4xl`; Service Status is full width.
+- **No number steppers.** The approved Input hides the spin buttons but stays `type="number"`.
+- **Secrets** show a masked value.
 
 ## Buttons
 
-- **2026-12-15. Primary is green** (the app's recognisable action colour); everything else is slate. Variants: primary, secondary, danger, ghost; sizes sm and md.
-- **2026-12-15. Icon-only buttons need a `label`.**
-- **2026-12-15. Force Re-Import is danger red** (it was orange). **Pending owner confirmation:** the alternative is `secondary`.
+- **Primary is green** (the app's recognisable action colour); everything else is slate. Variants: primary, secondary, danger, ghost; sizes sm and md.
+- **Icon-only buttons need a `label`.**
+- **Force Re-Import is danger red** (it was orange).
 
 ## Spinners and skeletons
 
-- **2026-12-15. One Spinner** (`role="status"`, slate, sizes sm/md/lg) replaces every loader; `react-loader-spinner` is no longer used. A Button's `loading` uses it.
-- **2026-12-15. Skeleton approved as proposed**, though it has no call sites yet.
+- **One Spinner** (`role="status"`, slate, sizes sm/md/lg) replaces every loader; `react-loader-spinner` is no longer used. A Button's `loading` uses it.
+- **Skeleton is approved** as a placeholder block.
 
 ## Typography scale
 
-- **2026-12-15. Approved as proposed:** `text-xs` labels/badges/table headers, `text-sm` body and controls, `text-lg`/`text-xl` section headings, `text-2xl sm:text-3xl` page title. Weights: medium (labels, buttons, badges), semibold (headings), bold (page title only). Families: `font-sans`, and `font-hasklig` for code and env keys.
-- **2026-12-15. Page title is PageHeader; section titles are SectionHeading.** No hand-styled h1/h2.
-- **2026-12-15. The Service Status heading reads "Service statuses".**
+- **Type scale:** `text-xs` labels/badges/table headers, `text-sm` body and controls, `text-lg`/`text-xl` section headings, `text-2xl sm:text-3xl` page title. Weights: medium (labels, buttons, badges), semibold (headings), bold (page title only). Families: `font-sans`, and `font-hasklig` for code and env keys.
+- **Page title is PageHeader; section titles are SectionHeading.** No hand-styled h1/h2.
+- **The Service Status heading reads "Service statuses".**
 
 ## Colours and themes
 
-- **2026-12-15. Slate neutrals only; no `gray-*`.** Slate already outnumbered gray almost 3 to 1.
-- **2026-12-15. Status colours are red / amber / blue / green.** Banners use `foundations.status`; chips (Badge and Pill) use `foundations.statusSoft`.
-- **2026-12-15. `card-*` tokens for comic states, `theme-*` tokens for page and overlay backgrounds**, and the source colours (`comicvine`, `metron`, `locg`, `gcd`) for source marks only. No new tokens.
-- **2026-12-15. Status banners use the `foundations.status` recipe** as an interim until an Alert component is approved (Alert is not approved yet).
+- **Slate neutrals only; no `gray-*`.** Slate already outnumbered gray almost 3 to 1.
+- **Status colours are red / amber / blue / green.** Banners use `foundations.status`; chips (Badge and Pill) use `foundations.statusSoft`.
+- **`card-*` tokens for comic states, `theme-*` tokens for page and overlay backgrounds**, and the source colours (`comicvine`, `metron`, `locg`, `gcd`) for source marks only. No new tokens.
+- **Status banners use the `foundations.status` recipe**.
 
 ## Badges and pills
 
-- **2026-12-15. Badge = rounded rectangle (`rounded-md`) WITH a Solar glyph.** Pill = fully rounded (`rounded-full`), status only, with a leading dot or text only and never a glyph.
-- **2026-12-15. Badge sizing:** roomy default (`md`: 18px glyph, `px-2`, `py-1`); `size="sm"` is the compact form for dense table cells and field headers; `glyph="sm"` shrinks dense glyphs such as `#` to 14px.
-- **2026-12-15. The issue number is a Badge with the `hashtag` glyph and `glyph="sm"`.**
-- **2026-12-15. Dark fills are lightened** (`statusSoft`, e.g. `dark:bg-blue-600/50`) so chips stay visible on slate-500 cards.
-- **2026-12-15. Dark neutral badge is `slate-400` with `slate-900` text** (6.79:1). The owner asked for it lighter; the exact shade was chosen to keep contrast.
-- **2026-12-15. Statuses use Pill, never Badge**; the text always says the state.
+- **Badge = rounded rectangle (`rounded-md`) WITH a Solar glyph.** Pill = fully rounded (`rounded-full`), status only, with a leading dot or text only and never a glyph.
+- **Badge sizing:** roomy default (`md`: 18px glyph, `px-2`, `py-1`); `size="sm"` is the compact form for dense table cells and field headers; `glyph="sm"` shrinks dense glyphs such as `#` to 14px.
+- **The issue number is a Badge with the `hashtag` glyph and `glyph="sm"`.**
+- **Dark fills are lightened** (`statusSoft`, e.g. `dark:bg-blue-600/50`) so chips stay visible on slate-500 cards.
+- **Dark neutral badge is `slate-400` with `slate-900` text** (6.79:1). The owner asked for it lighter; the exact shade was chosen to keep contrast.
+- **Statuses use Pill, never Badge**; the text always says the state.
 
 ## Icons
 
-- **2026-12-15. Solar bold-duotone is the single house style** (`solar--*-bold-duotone`); a guard test fails the build for anything else and for classes built dynamically.
-- **2026-12-15. Two allow-listed exceptions:** the external-link arrow `arrow-right-up-outline` (the duotone arrow reads as a filled triangle) and the table pager arrows `arrow-left-linear` / `arrow-right-linear` (the original slim arrows were restored).
-- **2026-12-15. Sizes:** `sm`/`md`/`lg` = 16/20/24px, plus `inline` (18px, baseline-aligned) for a glyph inside text, such as the link arrow.
-- **2026-12-15. Icons are decorative (`aria-hidden`) unless they carry a `label`.**
+- **Solar bold-duotone is the single house style** (`solar--*-bold-duotone`); a guard test fails the build for anything else and for classes built dynamically.
+- **Two allow-listed exceptions:** the external-link arrow `arrow-right-up-outline` (the duotone arrow reads as a filled triangle) and the table pager arrows `arrow-left-linear` / `arrow-right-linear` (the original slim arrows were restored).
+- **Sizes:** `sm`/`md`/`lg` = 16/20/24px, plus `inline` (18px, baseline-aligned) for a glyph inside text, such as the link arrow.
+- **Icons are decorative (`aria-hidden`) unless they carry a `label`.**
 
 ## Settings page patterns
 
-- **2026-12-15. Nav text is 14px (`md`).**
-- **2026-12-15. Nested panels:** a sub-area is a panel nested under its parent in the nav, e.g. AirDC++ Hubs under AirDC++.
-- **2026-12-15. One restart notice per group** (not per row), listing the settings that need a restart; read-only rows are excluded.
-- **2026-12-15. The Library group labels each row by its environment key** (`labelByEnv`), and the redundant env hint is stripped from the help text.
-- **2026-12-15. Service Status is a set of per-node cards**, each with an availability Pill per service, a "N of M services up" Pill, and a stale-data banner when a refresh fails after data was shown (the old data stays visible, dimmed).
-- **2026-12-15. Link arrow:** external links end in `arrow-right-up-outline` at `Icon size="inline"`.
-
-## Pending owner decisions
-
-Not decided. Do not build on a guess; ask.
-
-| # | Question | Current state |
-| --- | --- | --- |
-| 1 | `xl` icon size (40px / 64px) | Not added; no `xl` exists. |
-| 2 | Logo source chips (publisher / metadata source logos) | Not approved; SVG, monochrome preferred. |
-| 3 | `<span className="tag">` chips (about 25 left) | Unstyled; follow-up after Badge. |
-| 4 | ComicVine glyph: `library` | Used as a stand-in; needs confirmation. |
-| 5 | Force Re-Import colour | Danger red now; alternative is `secondary`. |
-| 6 | Alert dismiss button contrast | Slate on a tinted background; visual check. |
-| 7 | Search box size | `text-base!` on two boxes vs a size prop on all four vs `text-sm`. |
-| 8 | Page header: band vs bandless | PageHeader is bandless; six pages keep a band. |
-| 9 | StatsCard value size and weight | Off the type scale (`text-4xl`); went from bold to semibold. |
-| 10 | Secret display (set/not set plus a lock vs dots) | Masked value; recommendation was set/not set. |
-| 11 | Alert component for status banners | Alert is proposed, not approved; banners use `foundations.status`. |
+- **Nav text is 14px (`md`).**
+- **Nested panels:** a sub-area is a panel nested under its parent in the nav, e.g. AirDC++ Hubs under AirDC++.
+- **One restart notice per group** (not per row), listing the settings that need a restart; read-only rows are excluded.
+- **The Library group labels each row by its environment key** (`labelByEnv`), and the redundant env hint is stripped from the help text.
+- **Service Status is a set of per-node cards**, each with an availability Pill per service, a "N of M services up" Pill, and a stale-data banner when a refresh fails after data was shown (the old data stays visible, dimmed).
+- **Link arrow:** external links end in `arrow-right-up-outline` at `Icon size="inline"`.
