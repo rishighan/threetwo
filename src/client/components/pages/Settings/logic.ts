@@ -108,3 +108,19 @@ export function buildPatch(
   }
   return patch;
 }
+
+const ENV_HINT = /\s*Set with ([A-Z0-9_ ,/or]+)\.\s*$/;
+
+/**
+ * Drops a trailing "Set with <ENV_KEY>." sentence from help text when it names only `env`. Used where the
+ * env key is already the row label. Returns undefined when nothing is left. Sentences naming other or
+ * additional keys are left untouched.
+ */
+export const stripEnvHint = (help: string | undefined, env: string | undefined): string | undefined => {
+  if (!help) return undefined;
+  const m = env ? ENV_HINT.exec(help) : null;
+  if (!m) return help;
+  const names = m[1].split(/\s*(?:,|\/|\bor\b)\s*/).filter(Boolean);
+  if (names.length !== 1 || names[0] !== env) return help;
+  return help.slice(0, m.index).trim() || undefined;
+};

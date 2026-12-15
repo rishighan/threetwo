@@ -1,5 +1,6 @@
 import type { ISettingDef, ISettingValueView } from "threetwo-ui-typings";
 import {
+  stripEnvHint,
   buildGroupTree,
   buildPatch,
   filterDefs,
@@ -179,5 +180,22 @@ describe("buildPatch", () => {
     const values = { b: val(true), l: val(["a"]), j: val({ a: 1 }) };
     const form = { b: false, l: ["a", "b"], j: { a: 2 } };
     expect(buildPatch(defs, values, form, [], [])).toEqual(form);
+  });
+});
+
+describe("stripEnvHint", () => {
+  it("strips a trailing sentence naming only the env key", () => {
+    expect(stripEnvHint("Folder. Set with A_B.", "A_B")).toBe("Folder.");
+  });
+  it("returns undefined when nothing is left", () => {
+    expect(stripEnvHint("Set with A_B.", "A_B")).toBeUndefined();
+    expect(stripEnvHint(undefined, "A_B")).toBeUndefined();
+  });
+  it("leaves help alone with no match, other keys, or extra keys", () => {
+    expect(stripEnvHint("Plain help.", "A_B")).toBe("Plain help.");
+    expect(stripEnvHint("Folder. Set with OTHER.", "A_B")).toBe("Folder. Set with OTHER.");
+    expect(stripEnvHint("Folder. Set with A_B or C_D.", "A_B")).toBe("Folder. Set with A_B or C_D.");
+    expect(stripEnvHint("Set with A_B. More.", "A_B")).toBe("Set with A_B. More.");
+    expect(stripEnvHint("Set with A_B.", undefined)).toBe("Set with A_B.");
   });
 });

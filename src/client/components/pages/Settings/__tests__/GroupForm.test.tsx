@@ -410,5 +410,23 @@ describe("GroupForm keys owned by a custom panel", () => {
       expect(screen.getByText("COMICS_DIRECTORY")).toHaveClass("font-hasklig");
       expect(screen.getByText("Source:", { exact: false })).toBeInTheDocument();
     });
+
+    it("drops the redundant 'Set with' sentence in label-by-env rows only", () => {
+      const hd: ISettingDef[] = [
+        d({ key: "library.a", type: "string", env: "COMICS_DIRECTORY", help: "Folder. Set with COMICS_DIRECTORY." }),
+        d({ key: "library.b", type: "string", env: "USE_POLLING", help: "Set with USE_POLLING." }),
+      ];
+      const hv: ISettingsValuesResponse = {
+        version: 1,
+        values: { "library.a": { value: "x", source: "db" }, "library.b": { value: "y", source: "db" } },
+      };
+      const { unmount } = render(<GroupForm defs={hd} values={hv} onSave={jest.fn()} labelByEnv />);
+      expect(screen.queryByText(/Set with/)).toBeNull();
+      expect(screen.getByText("Folder.")).toBeInTheDocument();
+      unmount();
+      render(<GroupForm defs={hd} values={hv} onSave={jest.fn()} />);
+      expect(screen.getByText("Folder. Set with COMICS_DIRECTORY.")).toBeInTheDocument();
+      expect(screen.getByText("Set with USE_POLLING.")).toBeInTheDocument();
+    });
   });
 });

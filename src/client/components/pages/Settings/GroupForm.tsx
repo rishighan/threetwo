@@ -7,7 +7,7 @@ import type {
   ISettingsValuesResponse,
 } from "threetwo-ui-typings";
 import { SettingsApiError } from "./api";
-import { buildPatch, isModified } from "./logic";
+import { buildPatch, isModified, stripEnvHint } from "./logic";
 import { TextField } from "./fields/TextField";
 import { SecretField } from "./fields/SecretField";
 import { NumberField } from "./fields/NumberField";
@@ -228,7 +228,7 @@ export const GroupForm = ({ defs, values, onSave, onTest, onReload, badges, labe
                       def.label
                     )
                   }
-                  help={def.help}
+                  help={labelByEnv && def.env ? stripEnvHint(def.help, def.env) : def.help}
                   error={errText ? <span role="alert">{errText}</span> : undefined}
                   disabled={disabled}
                   badge={
