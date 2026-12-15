@@ -4,6 +4,7 @@ import cvLogo from "../../../../../assets/img/cvlogo.svg"
 import locgLogo from "../../../../../assets/img/locglogo.svg"
 import gcdLogo from "../../../../../assets/img/gcd_logo.png"
 import metronLogo from "../../../../../assets/img/metron_logo.png"
+import { Pill } from "../../../../ui/primitives"
 
 /**
  * Tailwind classes for source badge styling.
@@ -229,9 +230,9 @@ interface ConflictBadgeProps {
  */
 export function ConflictBadge({ count }: ConflictBadgeProps): ReactElement {
   return (
-    <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300">
+    <Pill tone="warning" dot={false}>
       {count} unresolved
-    </span>
+    </Pill>
   )
 }
 

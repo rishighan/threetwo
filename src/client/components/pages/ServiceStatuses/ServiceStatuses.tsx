@@ -2,7 +2,7 @@ import React, { ReactElement, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
 import { LIBRARY_SERVICE_BASE_URI } from "../../../constants/endpoints";
-import { Button, SectionHeading, Spinner } from "../../ui/primitives";
+import { Button, Pill, SectionHeading, Spinner } from "../../ui/primitives";
 import { border, status, surface, text, type } from "../../ui/foundations";
 
 /** One entry of the Moleculer service list. `settings` can be huge (e.g. the OpenAPI schema); only `port` is read. */
@@ -64,19 +64,12 @@ export const groupByNode = (list: ServiceInfo[]) => {
   return { total: services.length, up: services.filter((s) => s.available).length, groups };
 };
 
-const Dot = ({ ok }: { ok: boolean }) => (
-  <span aria-hidden="true" className={`inline-block h-2.5 w-2.5 shrink-0 rounded-full ${ok ? "bg-green-500" : "bg-red-500"}`} />
-);
-
 const Chip = ({ s }: { s: ServiceEntry }) => (
-  <li
-    className={`inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 ${type.label} ${
-      s.available ? `${border.base} ${text.secondary}` : "border-red-300 font-semibold text-red-800 dark:border-red-700 dark:text-red-300"
-    }`}
-  >
-    <Dot ok={s.available} />
-    <span>{s.label}{s.version !== undefined && ` v${s.version}`}</span>
-    <span className="sr-only">{s.available ? "available" : "unavailable"}</span>
+  <li>
+    <Pill tone={s.available ? "success" : "danger"}>
+      {s.label}{s.version !== undefined && ` v${s.version}`}
+      <span className="sr-only"> {s.available ? "available" : "unavailable"}</span>
+    </Pill>
   </li>
 );
 
@@ -93,10 +86,9 @@ const NodeCard = ({ node, services, down }: { node: string; services: ServiceEnt
     <section aria-label={node} className={`rounded-lg border p-4 ${border.base} ${surface.base}`}>
       <h3 className={`${type.body} font-semibold ${text.primary}`}>{node}</h3>
       <p className="mt-2 flex items-center gap-2">
-        <Dot ok={ok} />
-        <span className={`text-lg font-semibold ${ok ? "text-green-800 dark:text-green-300" : "text-red-800 dark:text-red-300"}`}>
+        <Pill tone={ok ? "success" : "danger"}>
           {ok ? `All ${total} services up` : `${down} of ${total} services down`}
-        </span>
+        </Pill>
       </p>
       <div className="mt-2">
         {ok ? (
@@ -156,8 +148,7 @@ export const ServiceStatuses = (): ReactElement => {
         )}
         <div className={`space-y-4 ${stale ? "opacity-60" : ""}`} data-stale={stale || undefined}>
           <p className={`flex items-center gap-2 ${type.body} ${text.secondary}`} aria-live="polite">
-            <Dot ok={upTotal === total} />
-            <strong>{upTotal} of {total} services up</strong>
+            <Pill tone={upTotal === total ? "success" : "danger"}>{upTotal} of {total} services up</Pill>
             <span className={text.muted}>· {nodesUp} of {nodeCount} nodes fully up</span>
           </p>
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">

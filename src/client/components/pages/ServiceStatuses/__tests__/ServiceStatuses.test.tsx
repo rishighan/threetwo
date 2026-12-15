@@ -71,7 +71,7 @@ describe("ServiceStatuses", () => {
     expect(items).toHaveLength(1);
     expect(items[0]).toHaveTextContent("comicvine");
     expect(items[0]).toHaveTextContent("unavailable");
-    expect(items[0].className).toContain("text-red-800");
+    expect(items[0].querySelector(".text-red-800")).not.toBeNull();
     expect(within(meta).queryByText("v1.gcd v1")).toBeNull();
     fireEvent.click(within(meta).getByRole("button", { name: "Show all" }));
     expect(within(meta).getAllByRole("listitem")).toHaveLength(2);
