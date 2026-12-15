@@ -15,6 +15,8 @@ export interface AsyncSelectPaginateProps {
   meta?: Record<string, unknown>;
   input?: Record<string, unknown>;
   name?: string;
+  /** Id for the inner input, so a Field label can bind to it. */
+  inputId?: string;
   type?: string;
 }
 
@@ -60,6 +62,7 @@ export const AsyncSelectPaginate = (props: AsyncSelectPaginateProps): ReactEleme
     <CreatableAsyncPaginate
       debounceTimeout={200}
       isDisabled={isAddingInProgress}
+      inputId={props.inputId}
       value={props.value}
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       loadOptions={loadData as any}
