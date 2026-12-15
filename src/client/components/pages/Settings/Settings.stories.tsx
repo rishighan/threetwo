@@ -130,6 +130,24 @@ const group = (dark?: boolean, onSave: (p: Record<string, unknown>) => Promise<v
 export const GroupFormLight: Story = { name: "Group form (light)", render: () => group() };
 export const GroupFormDark: Story = { name: "Group form (dark)", render: () => group(true), globals: { theme: "dark" } };
 
+export const GroupFormLibraryEnvLabels: Story = {
+  name: "Group form: Library (env keys as labels)",
+  render: () => (
+    <Theme>
+      <div className="mx-auto max-w-3xl p-8">
+        <div className={`rounded-xl border p-6 shadow-sm border-slate-200 dark:border-slate-700 ${surface.base}`}>
+          <GroupForm
+            labelByEnv
+            defs={DEFS.filter((d) => d.group === "Library").map((d, i) => (i < 2 ? { ...d, env: i ? "USERDATA_DIRECTORY" : "COMICS_DIRECTORY" } : d))}
+            values={VALUES}
+            onSave={save}
+          />
+        </div>
+      </div>
+    </Theme>
+  ),
+};
+
 export const GroupFormRestartNotice: Story = {
   name: "Group form: restart notice",
   render: () => (

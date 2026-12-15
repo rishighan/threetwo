@@ -31,6 +31,12 @@ export interface GroupFormProps {
   onReload?: () => void;
   /** Extra badge text per setting key (e.g. "missing"). */
   badges?: Record<string, string>;
+  /**
+   * Show each row's environment variable name (`def.env`, monospace) as its label instead of the human
+   * label, which moves to a tooltip. The env source pill is then redundant and is not rendered. Rows without
+   * `def.env` keep their human label.
+   */
+  labelByEnv?: boolean;
 }
 
 // Registry keys contain dots, which final-form reads as nested paths, so
@@ -56,7 +62,7 @@ export const PANEL_OWNED_KEYS: Record<string, string> = {
   "acquisition.airdcpp.hubs": "AirDC++ Hubs",
 };
 
-export const GroupForm = ({ defs, values, onSave, onTest, onReload, badges }: GroupFormProps): React.ReactElement => {
+export const GroupForm = ({ defs, values, onSave, onTest, onReload, badges, labelByEnv }: GroupFormProps): React.ReactElement => {
   const rendered = defs.filter((d) => d.type !== "json" && !(d.key in PANEL_OWNED_KEYS));
   const panelOwned = defs.filter((d) => d.key in PANEL_OWNED_KEYS);
   const nameOf: Record<string, string> = {};
@@ -213,13 +219,21 @@ export const GroupForm = ({ defs, values, onSave, onTest, onReload, badges }: Gr
                 className="scroll-mt-24 py-4 first:pt-0 last:pb-0 focus:outline-none"
               >
                 <UIField
-                  label={def.label}
+                  label={
+                    labelByEnv && def.env ? (
+                      <span className="font-hasklig" title={def.label}>
+                        {def.env}
+                      </span>
+                    ) : (
+                      def.label
+                    )
+                  }
                   help={def.help}
                   error={errText ? <span role="alert">{errText}</span> : undefined}
                   disabled={disabled}
                   badge={
                     <>
-                      <SourceBadge source={view?.source ?? "default"} envKey={def.env} />
+                      {!(labelByEnv && def.env) && <SourceBadge source={view?.source ?? "default"} envKey={def.env} />}
                       {pendingReset && <span className={`${pill} ${status.info}`}>will reset on save</span>}
                       {def.readOnly && <span className={`${pill} ${neutralPill}`}>read-only</span>}
                       {badges?.[def.key] && <span className={`${pill} ${status.danger}`}>{badges[def.key]}</span>}

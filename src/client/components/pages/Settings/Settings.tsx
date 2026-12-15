@@ -27,6 +27,9 @@ const groupOf = (def: ISettingDef): string =>
 const flatten = (nodes: GroupNode[]): GroupNode[] =>
   nodes.flatMap((n) => [n, ...flatten(n.children)]);
 
+/** Top-level groups whose rows are labelled by their environment variable key instead of the human label. */
+const ENV_LABEL_GROUPS: ReadonlySet<string> = new Set(["Library"]);
+
 export const Settings = (_props: SettingsProps): ReactElement => {
   const [params, setParams] = useSearchParams();
   const registry = useSettingsRegistry();
@@ -92,6 +95,7 @@ export const Settings = (_props: SettingsProps): ReactElement => {
           defs={groupDefs}
           values={values}
           badges={badges}
+          labelByEnv={ENV_LABEL_GROUPS.has(node.id.split("/")[0])}
           onReload={() => valuesQ.refetch()}
           onSave={async (changes) => {
             await patch.mutateAsync({ baseVersion: values.version, changes });

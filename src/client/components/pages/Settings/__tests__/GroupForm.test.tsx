@@ -376,4 +376,39 @@ describe("GroupForm keys owned by a custom panel", () => {
       expect(onSave.mock.calls[0][0]).toEqual({ "acquisition.airdcpp.hostname": "dc2" });
     }
   );
+
+  describe("labelByEnv", () => {
+    const libDefs: ISettingDef[] = [
+      d({ key: "library.comicsDirectory", type: "path", label: "Comics directory", env: "COMICS_DIRECTORY", readOnly: true }),
+      d({ key: "library.noEnv", type: "string", label: "No env row" }),
+    ];
+    const libValues: ISettingsValuesResponse = {
+      version: 1,
+      values: {
+        "library.comicsDirectory": { value: "/comics", source: "env" },
+        "library.noEnv": { value: "x", source: "db" },
+      },
+    };
+
+    it("labels env rows by their env key in monospace, with no env pill and the human label as tooltip", () => {
+      render(<GroupForm defs={libDefs} values={libValues} onSave={jest.fn()} labelByEnv />);
+      const label = screen.getByText("COMICS_DIRECTORY");
+      expect(label).toHaveClass("font-hasklig");
+      expect(label).toHaveAttribute("title", "Comics directory");
+      expect(screen.getAllByText("COMICS_DIRECTORY")).toHaveLength(1);
+      expect(screen.queryByText("Comics directory")).toBeNull();
+      expect(screen.queryByText("Source:", { exact: false })).toBeNull();
+      expect(within(row("library.comicsDirectory")).getByText("read-only")).toBeInTheDocument();
+      expect(screen.getByLabelText("COMICS_DIRECTORY")).toBeInTheDocument();
+      // a row without env keeps its human label
+      expect(screen.getByLabelText("No env row")).toBeInTheDocument();
+    });
+
+    it("keeps the human label and env pill when not enabled", () => {
+      render(<GroupForm defs={libDefs} values={libValues} onSave={jest.fn()} />);
+      expect(screen.getByText("Comics directory")).toBeInTheDocument();
+      expect(screen.getByText("COMICS_DIRECTORY")).toHaveClass("font-hasklig");
+      expect(screen.getByText("Source:", { exact: false })).toBeInTheDocument();
+    });
+  });
 });

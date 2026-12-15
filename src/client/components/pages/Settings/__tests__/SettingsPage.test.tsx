@@ -29,7 +29,7 @@ const d = (o: Partial<ISettingDef> & { key: string }): ISettingDef => ({
   ...o,
 });
 const defs: ISettingDef[] = [
-  d({ key: "library.comicsDirectory", group: "Library", label: "Comics dir", type: "path", readOnly: true }),
+  d({ key: "library.comicsDirectory", group: "Library", label: "Comics dir", type: "path", env: "COMICS_DIRECTORY", readOnly: true }),
   d({ key: "library.userdataDirectory", group: "Library", label: "Userdata dir", type: "path", readOnly: true }),
   d({ key: "sources.metron.username", group: "Metadata sources/Metron", label: "Metron user", test: "metron" }),
   d({ key: "sources.metron.apiKey", group: "Metadata sources/Metron", label: "Metron key", type: "secret", test: "metron" }),
@@ -109,6 +109,16 @@ describe("Settings page", () => {
     renderAt();
     fireEvent.click(within(nav()).getByText("Flush DB"));
     expect(screen.getByText("flush panel")).toBeInTheDocument();
+  });
+
+  it("Library rows are labelled by env key; search still matches the human label", () => {
+    renderAt("/settings?group=Library");
+    const r = within(screen.getByTestId("row-library.comicsDirectory"));
+    expect(r.getByText("COMICS_DIRECTORY")).toHaveClass("font-hasklig");
+    expect(r.queryByText("Comics dir")).toBeNull();
+    fireEvent.change(screen.getByPlaceholderText(/search/i), { target: { value: "comics dir" } });
+    expect(screen.getByTestId("row-library.comicsDirectory")).toBeInTheDocument();
+    expect(screen.getByTestId("row-library.comicsDirectory")).toHaveTextContent("COMICS_DIRECTORY");
   });
 
   it("search filters rows across groups", () => {
