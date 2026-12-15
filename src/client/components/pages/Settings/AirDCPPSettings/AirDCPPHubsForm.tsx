@@ -1,13 +1,12 @@
 import React, { ReactElement, useId, useMemo, useState } from "react";
 import { isEmpty, isNil } from "lodash";
-import Select from "react-select";
 import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
 import { AIRDCPP_SERVICE_BASE_URI } from "../../../../constants/endpoints";
 import { SettingsApiError } from "../api";
 import { usePatchSettings, useSettingsValues } from "../hooks";
 import { Button, SectionHeading, Spinner, Icon } from "../../../ui/primitives";
-import { boxFocused, boxIdle } from "../../../ui/forms/controlStyles";
+import { MultiSelect } from "../../../ui/forms";
 import { border, status, surface, text } from "../../../ui/foundations";
 
 const HUBS_KEY = "acquisition.airdcpp.hubs";
@@ -18,31 +17,6 @@ interface HubOption {
 }
 
 const EMPTY_HUBS: HubOption[] = [];
-
-/** react-select (unstyled) themed with the approved boxed-control recipe (ui/forms/controlStyles). */
-const selectClassNames = {
-  control: ({ isFocused }: { isFocused: boolean }) =>
-    `min-h-[38px] rounded-lg border bg-white px-2 py-1 text-sm dark:bg-slate-800 ${
-      isFocused ? boxFocused : boxIdle
-    }`,
-  placeholder: () => "text-slate-400 dark:text-slate-500",
-  input: () => "text-slate-900 dark:text-white",
-  valueContainer: () => "gap-1",
-  multiValue: () => "rounded-md bg-slate-100 dark:bg-slate-700",
-  multiValueLabel: () => "px-1.5 py-0.5 text-xs font-medium text-slate-700 dark:text-slate-200",
-  multiValueRemove: () => "rounded-r-md px-1 text-slate-500 hover:bg-slate-200 hover:text-slate-700 dark:hover:bg-slate-600",
-  indicatorsContainer: () => "gap-1 text-slate-400",
-  clearIndicator: () => "p-1 hover:text-slate-600 dark:hover:text-slate-300",
-  dropdownIndicator: () => "p-1 hover:text-slate-600 dark:hover:text-slate-300",
-  indicatorSeparator: () => "my-1 w-px bg-slate-200 dark:bg-slate-700",
-  menu: () =>
-    "mt-1 overflow-hidden rounded-lg border border-slate-200 bg-white py-1 text-sm shadow-lg dark:border-slate-700 dark:bg-slate-800",
-  option: ({ isFocused, isSelected }: { isFocused: boolean; isSelected: boolean }) =>
-    `px-3 py-2 ${isSelected ? "font-medium text-slate-900 dark:text-white" : "text-slate-700 dark:text-slate-200"} ${
-      isFocused ? "bg-slate-100 dark:bg-slate-700" : ""
-    }`,
-  noOptionsMessage: () => "px-3 py-2 text-slate-500 dark:text-slate-400",
-};
 
 export const AirDCPPHubsForm = (): ReactElement => {
   const { data: settings, isLoading, isError, refetch } = useSettingsValues();
@@ -123,19 +97,14 @@ export const AirDCPPHubsForm = (): ReactElement => {
             <label htmlFor={selectId} className={`block text-sm font-medium ${text.secondary}`}>
               AirDC++ Hubs
             </label>
-            {/* react-select stays: the approved library has no multi-select. Themed to the boxed control colours. */}
-            <Select
+            <MultiSelect
               inputId={selectId}
-              className="basic-multi-select"
               classNamePrefix="hubs"
-              classNames={selectClassNames}
-              unstyled
               placeholder="Select Hubs to Search Against"
               options={hubList}
               value={selection ?? storedHubs}
               onChange={(v: any) => setSelection(v ? [...v] : [])}
               isClearable
-              isMulti
             />
           </div>
           {conflict && (

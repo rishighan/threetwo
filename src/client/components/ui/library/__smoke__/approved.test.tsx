@@ -294,4 +294,12 @@ describe("approved DatePickerField", () => {
     });
     expect(screen.queryByRole("dialog")).toBeNull();
   });
+
+  it("themes the calendar on the element that declares the react-day-picker variables", () => {
+    render(<DatePickerField onChange={() => {}} />);
+    fireEvent.click(screen.getByRole("button", { name: "Pick a date" }));
+    const root = screen.getByRole("dialog").querySelector(".rdp-root") as HTMLElement;
+    expect(root.className).toContain("[--rdp-accent-color:#334155]!");
+    expect(root.className).toContain("dark:[--rdp-accent-color:#e2e8f0]!");
+  });
 });

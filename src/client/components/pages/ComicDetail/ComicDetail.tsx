@@ -5,7 +5,6 @@ import { RawFileDetails } from "./components/RawFileDetails";
 import TabControls from "./components/TabControls";
 import { Menu } from "./action-menu/Menu";
 import { isEmpty, isUndefined, isNil, filter } from "lodash";
-import { components } from "react-select";
 import "react-sliding-pane/dist/react-sliding-pane.css";
 import SlidingPane from "react-sliding-pane";
 import { determineCoverFile } from "../../../shared/utils/metadata.utils";
@@ -17,7 +16,7 @@ import { useComicVineMatching } from "./metadata-matching/comicvine/useComicVine
 import { useMetronMatching } from "./metadata-matching/metron/useMetronMatching";
 import { useGCDMatching } from "./metadata-matching/gcd/useGCDMatching";
 import { createTabConfig } from "./tabConfig";
-import { actionOptions, customStyles, ActionOption } from "./action-menu/actionMenuConfig";
+import { actionOptions, ActionOption } from "./action-menu/actionMenuConfig";
 import { CVMatchesPanel, MetronMatchesPanel, GCDMatchesPanel, EditMetadataPanelWrapper } from "./components/SlidingPanelContent";
 
 /**
@@ -428,7 +427,6 @@ export const ComicDetail = (data: ComicDetailProps): ReactElement => {
                             handlers={{ setSlidingPanelContentId, setVisible }}
                             configuration={{
                               filteredActionOptions,
-                              customStyles,
                               handleActionSelection,
                             }}
                           />

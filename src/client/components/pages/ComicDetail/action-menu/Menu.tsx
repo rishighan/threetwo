@@ -1,11 +1,11 @@
 import React, { ReactElement } from "react";
-import Select, { StylesConfig, SingleValue } from "react-select";
+import Select, { SingleValue } from "react-select";
 import { ActionOption } from "../actionMenuConfig";
+import { multiSelectClassNames } from "../../../ui/forms";
 import { Icon } from "../../../ui/primitives";
 
 interface MenuConfiguration {
   filteredActionOptions: ActionOption[];
-  customStyles: StylesConfig<ActionOption, false>;
   handleActionSelection: (action: SingleValue<ActionOption>) => void;
 }
 
@@ -21,7 +21,6 @@ interface MenuProps {
 export const Menu = (props: MenuProps): ReactElement => {
   const {
     filteredActionOptions,
-    customStyles,
     handleActionSelection,
   } = props.configuration;
 
@@ -33,7 +32,8 @@ export const Menu = (props: MenuProps): ReactElement => {
           <div>Select An Action</div>
         </span>
       }
-      styles={customStyles}
+      unstyled
+      classNames={multiSelectClassNames<ActionOption, false>()}
       name="actions"
       aria-label="Actions"
       isSearchable={false}

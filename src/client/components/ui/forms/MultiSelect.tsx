@@ -17,6 +17,8 @@ export const multiSelectClassNames = <O, M extends boolean = boolean, G extends 
     ),
   valueContainer: () => "gap-1 px-2 py-0.5",
   placeholder: () => "text-slate-400 dark:text-slate-500",
+  input: () => "text-slate-900 dark:text-white",
+  singleValue: () => "text-slate-900 dark:text-white",
   multiValue: () => "rounded-md bg-slate-100 text-slate-800 dark:bg-slate-400 dark:text-slate-900",
   multiValueLabel: () => "px-2 py-0.5 text-xs font-medium",
   multiValueRemove: () => "rounded-r-md px-1 hover:bg-red-100 hover:text-red-800 dark:hover:bg-red-300 dark:hover:text-red-950",
