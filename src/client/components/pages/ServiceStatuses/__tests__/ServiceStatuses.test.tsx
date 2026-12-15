@@ -1,5 +1,5 @@
 import React from "react";
-import { render, screen, within, fireEvent } from "@testing-library/react";
+import { render, screen, within, fireEvent, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import axios from "axios";
 import { ServiceStatuses } from "../ServiceStatuses";
@@ -87,5 +87,24 @@ describe("ServiceStatuses", () => {
     (axios as unknown as jest.Mock).mockResolvedValue({ data: [svc("$node", [CORE])] });
     renderIt();
     expect(await screen.findByText("No services reported.")).toBeInTheDocument();
+  });
+
+  it("flags stale data after a failed refetch and recovers on retry", async () => {
+    const m = axios as unknown as jest.Mock;
+    m.mockResolvedValueOnce({ data: SAMPLE });
+    const { container } = renderIt();
+    await screen.findByText("opds");
+    expect(screen.queryByRole("alert")).toBeNull();
+    expect(container.querySelector("[data-stale]")).toBeNull();
+    m.mockRejectedValueOnce(new Error("down"));
+    fireEvent.click(screen.getByRole("button", { name: "Refresh" }));
+    const alert = await screen.findByRole("alert");
+    expect(alert).toHaveTextContent(/Couldn't refresh service status — showing the last known data from \d{2}:\d{2}:\d{2}/);
+    expect(screen.getByText("opds")).toBeInTheDocument();
+    expect(container.querySelector("[data-stale]")?.className).toContain("opacity-60");
+    m.mockResolvedValueOnce({ data: SAMPLE });
+    fireEvent.click(within(alert).getByRole("button", { name: "Retry" }));
+    await waitFor(() => expect(screen.queryByRole("alert")).toBeNull());
+    expect(container.querySelector("[data-stale]")).toBeNull();
   });
 });

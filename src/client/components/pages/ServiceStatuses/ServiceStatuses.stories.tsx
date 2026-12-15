@@ -33,9 +33,10 @@ const ALL_UP = [
 ];
 const ONE_DOWN = ALL_UP.map((s) => (s.name === "qbittorrent" ? { ...s, available: false } : s));
 
-const withClient = (seed?: unknown[]) => () => {
+const withClient = (seed?: unknown[], stale = false) => () => {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false, staleTime: Infinity } } });
   if (seed) client.setQueryData(["serviceStatus"], { data: seed });
+  if (seed && stale) client.getQueryCache().find({ queryKey: ["serviceStatus"] })?.setState({ status: "error", error: new globalThis.Error("refresh failed"), fetchStatus: "idle" });
   return (
     <QueryClientProvider client={client}>
       <div className={`min-h-[300px] p-6 ${surface.page}`}>
@@ -51,4 +52,5 @@ type Story = StoryObj;
 
 export const AllUp: Story = { render: withClient(ALL_UP) };
 export const OneDown: Story = { render: withClient(ONE_DOWN) };
+export const StaleAfterFailedRefresh: Story = { render: withClient(ONE_DOWN, true) };
 export const Error: Story = { render: withClient() };

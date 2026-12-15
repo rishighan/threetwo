@@ -94,7 +94,7 @@ const ServiceCard = ({ s, node }: { s: ServiceEntry; node: string }) => {
 };
 
 export const ServiceStatuses = (): ReactElement => {
-  const { data, isLoading, isError, refetch, isFetching } = useQuery({
+  const { data, isLoading, isError, refetch, isFetching, dataUpdatedAt } = useQuery({
     queryKey: ["serviceStatus"],
     queryFn: async () =>
       axios({ url: `${LIBRARY_SERVICE_BASE_URI}/getHealthInformation`, method: "GET" }),
@@ -119,8 +119,16 @@ export const ServiceStatuses = (): ReactElement => {
     body = <p className={`${type.body} ${text.muted}`}>No services reported.</p>;
   } else {
     const allUp = summary.up === summary.total;
+    const stale = isError;
     body = (
       <div className="space-y-6">
+        {stale && (
+          <div role="alert" className={`flex flex-wrap items-center gap-3 rounded-lg px-4 py-3 text-sm ${status.danger}`}>
+            <span>Couldn't refresh service status — showing the last known data from {new Date(dataUpdatedAt).toLocaleTimeString("en-GB")}</span>
+            <Button variant="danger" size="sm" onClick={() => refetch()}>Retry</Button>
+          </div>
+        )}
+        <div className={`space-y-6 ${stale ? "opacity-60" : ""}`} data-stale={stale || undefined}>
         <p className={`${type.body} ${text.secondary}`} aria-live="polite">
           <span className={`mr-2 inline-block h-2.5 w-2.5 rounded-full align-baseline ${allUp ? "bg-green-500" : "bg-red-500"}`} aria-hidden="true" />
           <strong>{summary.up} of {summary.total} services available</strong>
@@ -141,6 +149,7 @@ export const ServiceStatuses = (): ReactElement => {
             </ul>
           </section>
         ))}
+        </div>
       </div>
     );
   }
