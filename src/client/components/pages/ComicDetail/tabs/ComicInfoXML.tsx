@@ -14,7 +14,7 @@ export const ComicInfoXML = (data: { json: any }): ReactElement => {
           published by{" "}
           <span className="underline">
             {json.publisher?.[0]}
-            <Icon icon="icon-[solar--arrow-right-bold-duotone]" size="sm" />
+            <Icon icon="icon-[solar--arrow-right-up-outline]" size="sm" />
           </span>
         </dd>
         <span className="inline-flex flex-row gap-2">

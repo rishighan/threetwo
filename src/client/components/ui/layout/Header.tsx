@@ -18,7 +18,7 @@ export const Header = (props: IHeaderProps): ReactElement => {
             <span className="text-xl">
               <span className="underline">
                 {props.headerContent}{" "}
-                <Icon icon="icon-[solar--arrow-right-bold-duotone]" size="sm" />
+                <Icon icon="icon-[solar--arrow-right-up-outline]" size="sm" />
               </span>
             </span>
           </Link>

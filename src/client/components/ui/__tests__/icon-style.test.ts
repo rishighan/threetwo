@@ -13,7 +13,10 @@ const SOLAR: { icons: Record<string, unknown> } = JSON.parse(
 );
 
 /** Documented exceptions to the bold-duotone rule. Add a full class and say why; keep this empty if possible. */
-const ALLOWED_NON_DUOTONE: Record<string, string> = {};
+const ALLOWED_NON_DUOTONE: Record<string, string> = {
+  "icon-[solar--arrow-right-up-outline]":
+    "Owner decision: the external-link arrow stays the slim outline glyph; the duotone arrow reads as a filled triangle.",
+};
 
 /** Documented exceptions to the Solar-only rule. Add a full class and say why; keep this empty if possible. */
 const ALLOWED_NON_SOLAR: Record<string, string> = {};
