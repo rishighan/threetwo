@@ -11,8 +11,17 @@
 import React from "react";
 import { cx } from "./cx";
 
-export type IconSize = "sm" | "md" | "lg";
-const sizes: Record<IconSize, string> = { sm: "h-4 w-4", md: "h-5 w-5", lg: "h-6 w-6" };
+export type IconSize = "sm" | "md" | "lg" | "inline";
+/**
+ * `inline` (18px) is for glyphs that sit in a line of text, such as the external-link arrow: a smidge bigger than `sm`,
+ * and dropped by 0.15em so the glyph's visual bottom lands on the text baseline (the glyph has internal padding).
+ */
+const sizes: Record<IconSize, string> = {
+  sm: "h-4 w-4",
+  md: "h-5 w-5",
+  lg: "h-6 w-6",
+  inline: "h-[18px] w-[18px] align-[-0.15em]",
+};
 
 export interface IconProps {
   /** Full Iconify class, e.g. "icon-[solar--settings-bold-duotone]". */
