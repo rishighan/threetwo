@@ -15,7 +15,7 @@ import { ToggleField } from "./fields/ToggleField";
 import { SelectField } from "./fields/SelectField";
 import { DurationField } from "./fields/DurationField";
 import { ListField } from "./fields/ListField";
-import { Button, Pill, Icon } from "../../ui/primitives";
+import { Badge, Button, Pill, Icon } from "../../ui/primitives";
 import { Field as UIField, SourceBadge } from "../../ui/forms";
 import { border, status, surface, text } from "../../ui/foundations";
 
@@ -233,7 +233,7 @@ export const GroupForm = ({ defs, values, onSave, onTest, onReload, badges, labe
                     <>
                       {!(labelByEnv && def.env) && <SourceBadge source={view?.source ?? "default"} envKey={def.env} />}
                       {pendingReset && <Pill tone="info">will reset on save</Pill>}
-                      {def.readOnly && <Pill tone="neutral">read-only</Pill>}
+                      {def.readOnly && <Badge size="sm" icon="icon-[solar--lock-bold-duotone]">read-only</Badge>}
                       {badges?.[def.key] && <Pill tone="danger">{badges[def.key]}</Pill>}
                     </>
                   }
