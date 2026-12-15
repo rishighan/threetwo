@@ -1,5 +1,7 @@
 import React from "react";
-import { a11y, FieldProps, inputClass } from "./types";
+import { TextArea } from "../../../ui/forms";
+import { border, surface, text } from "../../../ui/foundations";
+import { a11y, FieldProps } from "./types";
 
 const NUMBER_RE = /^-?\d+(\.\d+)?$/;
 
@@ -16,25 +18,25 @@ interface Props extends FieldProps {
 }
 
 /** One item per line. Lists holding objects (legacy hubs) are read-only here. */
-export const ListField = ({ id, def, value, onChange, disabled, errorId, onError }: Props) => {
+export const ListField = ({ id, def, value, onChange, disabled, errorId, describedBy, onError }: Props) => {
   const [draft, setDraft] = React.useState<{ text: string; base: unknown } | null>(null);
   const list = Array.isArray(value) ? value : [];
   if (list.some((v) => v !== null && typeof v === "object")) {
     return (
-      <p id={id} className="text-sm text-gray-600">
+      <p id={id} className={`rounded-lg border px-3 py-2 text-sm ${border.base} ${surface.subtle} ${text.muted}`}>
         {list.length} entries — edited in its dedicated panel
       </p>
     );
   }
   // A draft only applies while the form value is still the one it was typed against.
-  const text = draft && draft.base === value ? draft.text : list.join("\n");
+  const shown = draft && draft.base === value ? draft.text : list.join("\n");
   return (
-    <textarea
+    <TextArea
       id={id}
-      {...a11y(errorId)}
+      {...a11y(errorId, describedBy)}
       rows={3}
-      className={inputClass}
-      value={text}
+      placeholder="One item per line"
+      value={shown}
       disabled={disabled}
       onChange={(e) => {
         const parsed = parseList(e.target.value, def.itemType);

@@ -1,5 +1,8 @@
 import React from "react";
-import { a11y, FieldProps, inputClass } from "./types";
+import { Button } from "../../../ui/primitives";
+import { Input } from "../../../ui/forms";
+import { border, surface, text } from "../../../ui/foundations";
+import { a11y, FieldProps } from "./types";
 
 interface Props extends FieldProps {
   hasValue: boolean;
@@ -7,44 +10,57 @@ interface Props extends FieldProps {
   onClear: (cleared: boolean) => void;
 }
 
-/** Never renders a stored secret; only what the user types into the Change input. */
-export const SecretField = ({ id, def, value, onChange, disabled, errorId, hasValue, cleared, onClear }: Props) => {
+/**
+ * Never renders a stored secret (nor the MASK placeholder); only what the user types into the Change input.
+ * The stored state is shown as a lock icon plus "set" / "not set" / "will be cleared".
+ */
+export const SecretField = ({ id, def, value, onChange, disabled, errorId, describedBy, hasValue, cleared, onClear }: Props) => {
   const [changing, setChanging] = React.useState(false);
   if (changing) {
     return (
-      <div className="flex gap-2">
-        <input
-          id={id}
-          {...a11y(errorId)}
-          type="password"
-          autoComplete="new-password"
-          disabled={disabled}
-          className={inputClass}
-          value={typeof value === "string" ? value : ""}
-          onChange={(e) => onChange(e.target.value)}
-        />
-        <button
-          type="button"
-          className="text-sm underline"
+      <div className="flex items-center gap-2">
+        <div className="flex-1">
+          <Input
+            id={id}
+            {...a11y(errorId, describedBy)}
+            type="password"
+            autoComplete="new-password"
+            placeholder="New value"
+            disabled={disabled}
+            value={typeof value === "string" ? value : ""}
+            onChange={(e) => onChange(e.target.value)}
+          />
+        </div>
+        <Button
+          variant="secondary"
           onClick={() => {
             setChanging(false);
             onChange("");
           }}
         >
           Cancel
-        </button>
+        </Button>
       </div>
     );
   }
+  const stateIcon = cleared
+    ? "icon-[solar--trash-bin-minimalistic-linear]"
+    : hasValue
+      ? "icon-[solar--lock-keyhole-minimalistic-bold-duotone]"
+      : "icon-[solar--lock-keyhole-minimalistic-unlocked-linear]";
   return (
     <div role="group" aria-label={def.label} className="flex items-center gap-2">
-      <span className="text-sm">
-        {cleared ? "will be cleared" : hasValue ? "set" : "not set"}
-      </span>
+      <div
+        className={`flex min-h-[38px] flex-1 items-center gap-2 rounded-lg border px-3 py-2 text-sm ${border.control} ${surface.subtle} ${
+          cleared ? "text-red-700 dark:text-red-300" : hasValue ? text.secondary : text.muted
+        }`}
+      >
+        <i aria-hidden="true" className={`${stateIcon} h-4 w-4 shrink-0`} />
+        <span>{cleared ? "will be cleared" : hasValue ? "set" : "not set"}</span>
+      </div>
       {!disabled && (
-        <button
-          type="button"
-          className="text-sm underline"
+        <Button
+          variant="secondary"
           aria-label={`Change ${def.label}`}
           onClick={() => {
             onClear(false);
@@ -52,17 +68,12 @@ export const SecretField = ({ id, def, value, onChange, disabled, errorId, hasVa
           }}
         >
           Change
-        </button>
+        </Button>
       )}
       {!disabled && hasValue && !cleared && (
-        <button
-          type="button"
-          className="text-sm underline"
-          aria-label={`Clear ${def.label}`}
-          onClick={() => onClear(true)}
-        >
+        <Button variant="ghost" aria-label={`Clear ${def.label}`} onClick={() => onClear(true)}>
           Clear
-        </button>
+        </Button>
       )}
     </div>
   );

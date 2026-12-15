@@ -6,12 +6,17 @@ export interface FieldProps<T = unknown> {
   value: T;
   onChange: (value: T) => void;
   disabled?: boolean;
-  /** Id of the element holding this field's error text, if any. */
+  /** Id of the element holding this field's error text, if any. Marks the control invalid. */
   errorId?: string;
+  /** Space-separated ids that describe the control (error and help). Defaults to `errorId`. */
+  describedBy?: string;
 }
 
-export const a11y = (errorId?: string) =>
-  errorId ? { "aria-invalid": true as const, "aria-describedby": errorId } : {};
-
-export const inputClass =
-  "block w-full rounded-lg border border-gray-300 bg-white p-2 text-sm text-gray-900 disabled:opacity-50 dark:border-gray-600 dark:bg-slate-700 dark:text-white";
+/** aria-invalid only when the row has an error; aria-describedby only when there is something to point at. */
+export const a11y = (errorId?: string, describedBy?: string) => {
+  const ids = describedBy ?? errorId;
+  return {
+    ...(errorId ? { "aria-invalid": true as const } : {}),
+    ...(ids ? { "aria-describedby": ids } : {}),
+  };
+};

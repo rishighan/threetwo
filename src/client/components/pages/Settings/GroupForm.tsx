@@ -15,6 +15,13 @@ import { ToggleField } from "./fields/ToggleField";
 import { SelectField } from "./fields/SelectField";
 import { DurationField } from "./fields/DurationField";
 import { ListField } from "./fields/ListField";
+import { Button } from "../../ui/primitives";
+import { Field as UIField, SourceBadge } from "../../ui/forms";
+import { border, status, surface, text } from "../../ui/foundations";
+
+const pill = "inline-flex items-center rounded-md px-1.5 py-0.5 text-xs font-medium";
+const neutralPill = "bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-200";
+const divider = "divide-slate-200 dark:divide-slate-700";
 
 export interface GroupFormProps {
   defs: ISettingDef[];
@@ -136,28 +143,33 @@ export const GroupForm = ({ defs, values, onSave, onTest, onReload, badges }: Gr
       render={({ handleSubmit, values: form, submitting, form: formApi }) => {
         formRef.current = formApi;
         return (
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit}>
           {conflict && (
-            <div role="alert" className="rounded-lg bg-red-50 p-3 text-red-800">
-              Settings changed elsewhere, reload
+            <div role="alert" className={`mb-4 flex flex-wrap items-center gap-3 rounded-lg px-4 py-3 text-sm ${status.danger}`}>
+              <i aria-hidden="true" className="icon-[solar--danger-triangle-bold] h-5 w-5 shrink-0" />
+              <span className="flex-1">Settings changed elsewhere, reload</span>
               {onReload && (
-                <button
-                  type="button"
-                  className="ml-3 underline"
+                <Button
+                  size="sm"
+                  icon="icon-[solar--refresh-linear]"
                   onClick={() => {
                     discardPending();
                     onReload();
                   }}
                 >
                   Reload
-                </button>
+                </Button>
               )}
             </div>
           )}
-          {message && <div role="alert" className="rounded-lg bg-red-50 p-3 text-red-800">{message}</div>}
+          {message && (
+            <div role="alert" className={`mb-4 rounded-lg px-4 py-3 text-sm ${status.danger}`}>
+              {message}
+            </div>
+          )}
+          <div className={`divide-y ${divider}`}>
           {rendered.map((def) => {
             const view = values.values[def.key];
-            const id = `setting-${def.key}`;
             const parent = def.dependsOn
               ? def.dependsOn.key in values.values && !defs.some((d) => d.key === def.dependsOn!.key)
                 ? values.values[def.dependsOn.key]?.value
@@ -168,113 +180,144 @@ export const GroupForm = ({ defs, values, onSave, onTest, onReload, badges }: Gr
             const disabled = !!def.readOnly || depOff;
             const canReset = !def.readOnly && view?.source === "db";
             const Comp = plainField(def) as React.ComponentType<any>;
-            const errId = `${id}-error`;
             const errText = rowErrors[def.key] ?? listErrors[def.key];
+            const pendingReset = resets.includes(def.key);
             return (
-              <div key={def.key} data-testid={`row-${def.key}`} data-setting-key={def.key} tabIndex={-1} className="space-y-1">
-                <div className="flex flex-wrap items-center gap-2">
-                  <label htmlFor={id} className="text-sm font-medium text-gray-900 dark:text-white">
-                    {def.label}
-                  </label>
-                  <span className="rounded bg-gray-100 px-2 text-xs text-gray-700">{view?.source ?? "default"}</span>
-                  {def.apply === "restart" && (
-                    <span className="rounded bg-amber-100 px-2 text-xs text-amber-800">restart required</span>
-                  )}
-                  {def.readOnly && <span className="rounded bg-gray-200 px-2 text-xs">read-only</span>}
-                  {badges?.[def.key] && (
-                    <span className="rounded bg-red-100 px-2 text-xs text-red-800">{badges[def.key]}</span>
-                  )}
-                  {canReset && (
-                    <button
-                      type="button"
-                      className="text-xs underline"
-                      aria-label={`Reset ${def.label}`}
-                      onClick={() => setResets((r) => (r.includes(def.key) ? r : [...r, def.key]))}
-                    >
-                      Reset
-                    </button>
-                  )}
-                  {resets.includes(def.key) && <span className="text-xs">will reset on save</span>}
-                </div>
-                {def.help && <p className="text-xs text-gray-500">{def.help}</p>}
-                {def.readOnly && def.type !== "secret" ? (
-                  <p className="text-sm">{String(view?.value ?? "")}</p>
-                ) : (
-                  <Field name={enc(def.key)} parse={(v: unknown) => v}>
-                    {({ input }) =>
-                      def.type === "secret" ? (
-                        <SecretField
-                          key={secretEpoch}
-                          errorId={errText ? errId : undefined}
-                          id={id}
-                          def={def}
-                          value={input.value}
-                          onChange={input.onChange}
-                          disabled={disabled}
-                          hasValue={!!view?.hasValue}
-                          cleared={clears.includes(def.key)}
-                          onClear={(c) =>
-                            setClears((l) => (c ? [...l, def.key] : l.filter((k) => k !== def.key)))
-                          }
-                        />
-                      ) : (
-                        <Comp
-                          errorId={errText ? errId : undefined}
-                          {...(def.type === "list"
-                            ? {
-                                onError: (m: string | null) =>
-                                  setListErrors((e) => {
-                                    const { [def.key]: _, ...rest } = e;
-                                    return m ? { ...rest, [def.key]: m } : rest;
-                                  }),
+              <div
+                key={def.key}
+                data-testid={`row-${def.key}`}
+                data-setting-key={def.key}
+                tabIndex={-1}
+                className="scroll-mt-24 py-4 first:pt-0 last:pb-0 focus:outline-none"
+              >
+                <UIField
+                  label={def.label}
+                  help={def.help}
+                  error={errText ? <span role="alert">{errText}</span> : undefined}
+                  disabled={disabled}
+                  badge={
+                    <span className="flex flex-wrap items-center justify-end gap-1.5">
+                      {pendingReset && <span className={`${pill} ${status.info}`}>will reset on save</span>}
+                      {def.apply === "restart" && <span className={`${pill} ${status.warning}`}>restart required</span>}
+                      {def.readOnly && <span className={`${pill} ${neutralPill}`}>read-only</span>}
+                      {badges?.[def.key] && <span className={`${pill} ${status.danger}`}>{badges[def.key]}</span>}
+                      <SourceBadge source={view?.source ?? "default"} />
+                      {canReset && (
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          icon="icon-[solar--undo-left-linear]"
+                          aria-label={`Reset ${def.label}`}
+                          title="Reset to default on save"
+                          onClick={() => setResets((r) => (r.includes(def.key) ? r : [...r, def.key]))}
+                        >
+                          Reset
+                        </Button>
+                      )}
+                    </span>
+                  }
+                >
+                  {(wiring) =>
+                    def.readOnly && def.type !== "secret" ? (
+                      <p
+                        id={wiring.id}
+                        className={`rounded-lg border px-3 py-2 text-sm break-all ${border.base} ${surface.subtle} ${text.secondary} ${
+                          def.type === "path" ? "font-hasklig" : ""
+                        }`}
+                      >
+                        {String(view?.value ?? "")}
+                      </p>
+                    ) : (
+                      <Field name={enc(def.key)} parse={(v: unknown) => v}>
+                        {({ input }) =>
+                          def.type === "secret" ? (
+                            <SecretField
+                              key={secretEpoch}
+                              errorId={errText ? `${wiring.id}-error` : undefined}
+                              describedBy={wiring["aria-describedby"]}
+                              id={wiring.id}
+                              def={def}
+                              value={input.value}
+                              onChange={input.onChange}
+                              disabled={disabled}
+                              hasValue={!!view?.hasValue}
+                              cleared={clears.includes(def.key)}
+                              onClear={(c) =>
+                                setClears((l) => (c ? [...l, def.key] : l.filter((k) => k !== def.key)))
                               }
-                            : {})}
-                          id={id}
-                          def={def}
-                          value={input.value === "" && def.type === "boolean" ? false : input.value}
-                          onChange={input.onChange}
-                          disabled={disabled}
-                        />
-                      )
-                    }
-                  </Field>
-                )}
-                {errText && (
-                  <p id={errId} role="alert" className="text-xs text-red-600">{errText}</p>
-                )}
+                            />
+                          ) : (
+                            <Comp
+                              errorId={errText ? `${wiring.id}-error` : undefined}
+                              describedBy={wiring["aria-describedby"]}
+                              {...(def.type === "list"
+                                ? {
+                                    onError: (m: string | null) =>
+                                      setListErrors((e) => {
+                                        const { [def.key]: _, ...rest } = e;
+                                        return m ? { ...rest, [def.key]: m } : rest;
+                                      }),
+                                  }
+                                : {})}
+                              id={wiring.id}
+                              def={def}
+                              value={input.value === "" && def.type === "boolean" ? false : input.value}
+                              onChange={input.onChange}
+                              disabled={disabled}
+                            />
+                          )
+                        }
+                      </Field>
+                    )
+                  }
+                </UIField>
               </div>
             );
           })}
+          </div>
           {panelOwned.map((def) => (
-            <p key={def.key} data-testid={`panel-pointer-${def.key}`} className="text-sm text-gray-600">
-              {def.label}: edited in the {PANEL_OWNED_KEYS[def.key]} panel.
+            <p
+              key={def.key}
+              data-testid={`panel-pointer-${def.key}`}
+              className={`mt-4 flex items-center gap-2 rounded-lg px-4 py-3 text-sm ${status.info}`}
+            >
+              <i aria-hidden="true" className="icon-[solar--info-circle-bold] h-4 w-4 shrink-0" />
+              <span>
+                {def.label}: edited in the {PANEL_OWNED_KEYS[def.key]} panel.
+              </span>
             </p>
           ))}
-          <div className="flex items-center gap-3">
-            <button type="submit" disabled={conflict || submitting} className="rounded-lg bg-green-500 px-4 py-2 text-white disabled:opacity-50">
+          <div className={`mt-6 flex flex-wrap items-center gap-3 border-t pt-4 ${border.base}`}>
+            <Button
+              type="submit"
+              variant="primary"
+              icon="icon-[solar--diskette-bold-duotone]"
+              disabled={conflict}
+              loading={submitting}
+            >
               {submitting ? "Saving…" : "Save"}
-            </button>
+            </Button>
             {modified.length > 0 && (
-              <button
-                type="button"
-                className="rounded-lg border px-4 py-2"
-                onClick={() => setResets(modified.map((d) => d.key))}
-              >
+              <Button icon="icon-[solar--restart-linear]" onClick={() => setResets(modified.map((d) => d.key))}>
                 Reset group
-              </button>
+              </Button>
             )}
             {onTest && (
-              <button type="button" className="rounded-lg border px-4 py-2" onClick={runTest}>
+              <Button icon="icon-[solar--plug-circle-bold-duotone]" onClick={runTest}>
                 Test
-              </button>
+              </Button>
             )}
           </div>
           {testResult && (
             <p
               role="status"
-              className={testResult.ok ? "rounded-lg bg-green-50 p-2 text-green-800" : "rounded-lg bg-red-50 p-2 text-red-800"}
+              className={`mt-4 flex items-center gap-2 rounded-lg px-4 py-3 text-sm ${testResult.ok ? status.success : status.danger}`}
             >
-              {testResult.message}
+              <i
+                aria-hidden="true"
+                className={`${testResult.ok ? "icon-[solar--check-circle-bold]" : "icon-[solar--close-circle-bold]"} h-4 w-4 shrink-0`}
+              />
+              <span>{testResult.message}</span>
             </p>
           )}
         </form>

@@ -1,7 +1,10 @@
-import React, { ReactElement, useEffect, useMemo, useRef, useState } from "react";
+import React, { ReactElement, useEffect, useId, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import type { ISettingDef } from "threetwo-ui-typings";
 import type { SettingsProps } from "../../../types";
+import { Button, PageHeader, SectionHeading, Spinner } from "../../ui/primitives";
+import { Input, Toggle } from "../../ui/forms";
+import { border, status, surface, text } from "../../ui/foundations";
 import { GroupForm } from "./GroupForm";
 import { CUSTOM_PANELS } from "./customPanels";
 import { buildGroupTree, filterDefs, type GroupNode } from "./logic";
@@ -14,6 +17,11 @@ import {
 } from "./hooks";
 
 const NO_DEFS: ISettingDef[] = [];
+
+/** Content card: base surface, hairline border, soft shadow (matches the app's slate panels). */
+const card = `rounded-xl border p-6 shadow-sm ${border.base} ${surface.base}`;
+/** Small uppercase group label (SectionHeading's eyebrow style, without its heading margin). */
+const eyebrow = "text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400";
 
 const groupOf = (def: ISettingDef): string =>
   def.group.split("/").filter((p) => p.trim() !== "").join("/") || "General";
@@ -31,6 +39,7 @@ export const Settings = (_props: SettingsProps): ReactElement => {
   const [query, setQuery] = useState("");
   const [modifiedOnly, setModifiedOnly] = useState(false);
   const mainRef = useRef<HTMLElement>(null);
+  const modifiedId = useId();
 
   const defs = registry.data?.defs ?? NO_DEFS;
   const values = valuesQ.data;
@@ -67,7 +76,7 @@ export const Settings = (_props: SettingsProps): ReactElement => {
     );
     if (!row) return;
     row.scrollIntoView?.({ block: "center" });
-    (row.querySelector<HTMLElement>("input,select,textarea") ?? row).focus();
+    (row.querySelector<HTMLElement>("input,select,textarea,[role=switch]") ?? row).focus();
   }, [ready, focusKey, activeId]);
 
   const badges: Record<string, string> = {};
@@ -78,8 +87,8 @@ export const Settings = (_props: SettingsProps): ReactElement => {
     if (!values || groupDefs.length === 0) return null;
     const hasTest = groupDefs.some((d) => d.test);
     return (
-      <section key={node.id} className="mb-8">
-        <h2 className="mb-3 text-xl font-semibold text-slate-700 dark:text-slate-200">{node.id}</h2>
+      <section key={node.id} aria-label={node.id} className={card}>
+        <SectionHeading>{node.id.split("/").join(" / ")}</SectionHeading>
         <GroupForm
           defs={groupDefs}
           values={values}
@@ -94,23 +103,27 @@ export const Settings = (_props: SettingsProps): ReactElement => {
     );
   };
 
+  /** Nav entry: the selected one is a raised (secondary) pill, the rest are ghost. */
+  const navItem = (id: string, label: string) => (
+    <Button
+      variant={id === activeId ? "secondary" : "ghost"}
+      size="sm"
+      onClick={() => select(id)}
+      aria-current={id === activeId ? "page" : undefined}
+      className="w-full"
+    >
+      <span className="flex-1 text-left">{label}</span>
+    </Button>
+  );
+
   const renderNav = (list: GroupNode[], depth = 0): ReactElement => (
-    <ul className={depth ? "pl-4" : ""}>
+    <ul className={depth ? `ml-3 space-y-0.5 border-l pl-2 ${border.base}` : "space-y-0.5"}>
       {list.map((n) => (
-        <li key={n.id} className="mb-1">
+        <li key={n.id}>
           {n.defs.length > 0 ? (
-            <button
-              type="button"
-              onClick={() => select(n.id)}
-              aria-current={n.id === activeId ? "page" : undefined}
-              className={`w-full rounded-md px-1 py-1 text-left hover:bg-white/50 dark:hover:bg-slate-700 ${
-                n.id === activeId ? "font-semibold text-blue-600 dark:text-blue-400" : ""
-              }`}
-            >
-              {n.label}
-            </button>
+            navItem(n.id, n.label)
           ) : (
-            <span className="block px-1 py-1 text-xs font-semibold tracking-wide text-slate-500">{n.label}</span>
+            <span className={`${eyebrow} block px-3 pt-3 pb-1`}>{n.label}</span>
           )}
           {n.children.length > 0 && renderNav(n.children, depth + 1)}
         </li>
@@ -119,72 +132,84 @@ export const Settings = (_props: SettingsProps): ReactElement => {
   );
 
   let content: ReactElement | null;
-  if (registry.isLoading || valuesQ.isLoading) content = <div>Loading...</div>;
-  else if (registry.isError || valuesQ.isError || !values) content = <div role="alert">Error loading settings.</div>;
+  if (registry.isLoading || valuesQ.isLoading)
+    content = (
+      <div className={`${card} flex justify-center`}>
+        <Spinner size="lg" label="Loading..." />
+      </div>
+    );
+  else if (registry.isError || valuesQ.isError || !values)
+    content = (
+      <div role="alert" className={`rounded-lg px-4 py-3 text-sm ${status.danger}`}>
+        Error loading settings.
+      </div>
+    );
   else if (filtering) {
     const groups = nodes
       .map((n) => ({ n, f: filterDefs(n.defs, values.values, { query, modifiedOnly }) }))
       .filter(({ f }) => f.length > 0);
-    content = groups.length ? <>{groups.map(({ n, f }) => renderGroup(n, f))}</> : <div>No matching settings.</div>;
+    content = groups.length ? (
+      <div className="space-y-6">{groups.map(({ n, f }) => renderGroup(n, f))}</div>
+    ) : (
+      <div className={`${card} text-center text-sm ${text.muted}`}>No matching settings.</div>
+    );
   } else {
     const panel = CUSTOM_PANELS.find((p) => p.id === activeId);
     const node = nodes.find((n) => n.id === activeId);
-    content = panel ? <panel.Component /> : node ? renderGroup(node, node.defs) : null;
+    content = panel ? (
+      <section aria-label={panel.label} className={card}>
+        <panel.Component />
+      </section>
+    ) : node ? (
+      renderGroup(node, node.defs)
+    ) : null;
   }
 
   return (
-    <div>
-      <section>
-        <header className="bg-slate-200 dark:bg-slate-500">
-          <div className="mx-auto max-w-screen-xl px-4 py-6 sm:px-6 lg:px-8">
-            <h1 className="text-2xl font-bold text-gray-900 sm:text-3xl dark:text-white">Settings</h1>
-            <p className="mt-1 text-sm text-gray-500 dark:text-white">Configure ThreeTwo.</p>
-          </div>
-        </header>
-        <div className="flex gap-8 px-12 py-6">
-          <aside className="sticky top-6 max-h-[90vh] w-72 shrink-0 overflow-y-auto rounded-2xl border border-slate-200 bg-white/70 px-4 py-6 shadow-xl dark:border-slate-700 dark:bg-slate-800/60">
-            <input
+    <div className="mx-auto max-w-screen-xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+      <PageHeader title="Settings" subtitle="Configure ThreeTwo." />
+      <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
+        <aside
+          className={`shrink-0 rounded-xl border p-4 lg:sticky lg:top-6 lg:max-h-[calc(100vh-3rem)] lg:w-72 lg:overflow-y-auto ${border.base} ${surface.subtle}`}
+        >
+          <div className="relative mb-3">
+            <i
+              aria-hidden="true"
+              className="icon-[solar--magnifer-linear] pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400"
+            />
+            <Input
               type="search"
               placeholder="Search settings"
               aria-label="Search settings"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              className="mb-2 block w-full rounded-lg border border-gray-300 p-2 text-sm dark:bg-slate-700 dark:text-white"
+              className="pl-9"
             />
-            <label className="mb-4 flex items-center gap-2 text-sm">
-              <input type="checkbox" checked={modifiedOnly} onChange={(e) => setModifiedOnly(e.target.checked)} />
+          </div>
+          <div className="mb-4 flex items-center justify-between gap-2 px-1">
+            <label htmlFor={modifiedId} className={`text-sm font-medium ${text.secondary}`}>
               Modified only
             </label>
-            <nav aria-label="Settings sections" className="text-slate-700 dark:text-slate-300">
-              {renderNav(tree)}
-              {sections.map(([section, panels]) => (
-                <div key={section} className="mt-4">
-                  <h3 className="mb-1 text-xs font-semibold tracking-wide text-slate-500">{section.toUpperCase()}</h3>
-                  <ul>
-                    {panels.map((p) => (
-                      <li key={p.id} className="mb-1">
-                        <button
-                          type="button"
-                          onClick={() => select(p.id)}
-                          aria-current={p.id === activeId ? "page" : undefined}
-                          className={`w-full rounded-md px-1 py-1 text-left hover:bg-white/50 dark:hover:bg-slate-700 ${
-                            p.id === activeId ? "font-semibold text-blue-600 dark:text-blue-400" : ""
-                          }`}
-                        >
-                          {p.label}
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </nav>
-          </aside>
-          <main ref={mainRef} className="flex-1 px-2 py-2">
-            {content}
-          </main>
-        </div>
-      </section>
+            <Toggle id={modifiedId} checked={modifiedOnly} onChange={setModifiedOnly} />
+          </div>
+          <nav aria-label="Settings sections" className={`border-t pt-2 ${border.base}`}>
+            {renderNav(tree)}
+            {sections.map(([section, panels]) => (
+              <div key={section} className="mt-3">
+                <h3 className={`${eyebrow} px-3 pt-3 pb-1`}>{section}</h3>
+                <ul className="space-y-0.5">
+                  {panels.map((p) => (
+                    <li key={p.id}>{navItem(p.id, p.label)}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </nav>
+        </aside>
+        <main ref={mainRef} className="min-w-0 flex-1">
+          {content}
+        </main>
+      </div>
     </div>
   );
 };

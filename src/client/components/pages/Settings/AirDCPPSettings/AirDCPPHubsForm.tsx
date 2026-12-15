@@ -1,4 +1,4 @@
-import React, { ReactElement, useMemo, useState } from "react";
+import React, { ReactElement, useId, useMemo, useState } from "react";
 import { isEmpty, isNil } from "lodash";
 import Select from "react-select";
 import { useQuery } from "@tanstack/react-query";
@@ -6,6 +6,8 @@ import axios from "axios";
 import { AIRDCPP_SERVICE_BASE_URI } from "../../../../constants/endpoints";
 import { SettingsApiError } from "../api";
 import { usePatchSettings, useSettingsValues } from "../hooks";
+import { Button, SectionHeading, Spinner } from "../../../ui/primitives";
+import { border, status, surface, text } from "../../../ui/foundations";
 
 const HUBS_KEY = "acquisition.airdcpp.hubs";
 
@@ -15,6 +17,33 @@ interface HubOption {
 }
 
 const EMPTY_HUBS: HubOption[] = [];
+
+/** react-select (unstyled) themed with the approved boxed-control recipe (ui/forms/controlStyles). */
+const selectClassNames = {
+  control: ({ isFocused }: { isFocused: boolean }) =>
+    `min-h-[38px] rounded-lg border bg-white px-2 py-1 text-sm dark:bg-slate-800 ${
+      isFocused
+        ? "border-slate-500 ring-2 ring-slate-400/40 dark:border-slate-400"
+        : "border-slate-300 dark:border-slate-600"
+    }`,
+  placeholder: () => "text-slate-400 dark:text-slate-500",
+  input: () => "text-slate-900 dark:text-white",
+  valueContainer: () => "gap-1",
+  multiValue: () => "rounded-md bg-slate-100 dark:bg-slate-700",
+  multiValueLabel: () => "px-1.5 py-0.5 text-xs font-medium text-slate-700 dark:text-slate-200",
+  multiValueRemove: () => "rounded-r-md px-1 text-slate-500 hover:bg-slate-200 hover:text-slate-700 dark:hover:bg-slate-600",
+  indicatorsContainer: () => "gap-1 text-slate-400",
+  clearIndicator: () => "p-1 hover:text-slate-600 dark:hover:text-slate-300",
+  dropdownIndicator: () => "p-1 hover:text-slate-600 dark:hover:text-slate-300",
+  indicatorSeparator: () => "my-1 w-px bg-slate-200 dark:bg-slate-700",
+  menu: () =>
+    "mt-1 overflow-hidden rounded-lg border border-slate-200 bg-white py-1 text-sm shadow-lg dark:border-slate-700 dark:bg-slate-800",
+  option: ({ isFocused, isSelected }: { isFocused: boolean; isSelected: boolean }) =>
+    `px-3 py-2 ${isSelected ? "font-medium text-slate-900 dark:text-white" : "text-slate-700 dark:text-slate-200"} ${
+      isFocused ? "bg-slate-100 dark:bg-slate-700" : ""
+    }`,
+  noOptionsMessage: () => "px-3 py-2 text-slate-500 dark:text-slate-400",
+};
 
 export const AirDCPPHubsForm = (): ReactElement => {
   const { data: settings, isLoading, isError, refetch } = useSettingsValues();
@@ -45,20 +74,24 @@ export const AirDCPPHubsForm = (): ReactElement => {
   const [submitting, setSubmitting] = useState(false);
   const [conflict, setConflict] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
+  const selectId = useId();
 
-  if (isLoading) return <div>Loading...</div>;
-  if (isError || !settings) return <div>Error loading settings.</div>;
+  if (isLoading) return <Spinner size="lg" label="Loading..." />;
+  if (isError || !settings)
+    return <div className={`rounded-lg px-4 py-3 text-sm ${status.danger}`}>Error loading settings.</div>;
 
   return (
-    <>
+    <div className="space-y-6">
+      <SectionHeading>Configure DC++ Hubs</SectionHeading>
       {hubsError && (
-        <article role="alert" className="mt-4 max-w-screen-md rounded-lg bg-red-50 p-4 text-red-800">
-          Could not load hubs from AirDC++. Check the AirDC++ connection settings.
+        <article role="alert" className={`flex items-start gap-2 rounded-lg px-4 py-3 text-sm ${status.danger}`}>
+          <i aria-hidden="true" className="icon-[solar--danger-triangle-bold] mt-0.5 h-4 w-4 shrink-0" />
+          <span>Could not load hubs from AirDC++. Check the AirDC++ connection settings.</span>
         </article>
       )}
       {!isEmpty(hubList) || !isEmpty(storedHubs) ? (
         <form
-          className="mt-10"
+          className="space-y-4"
           onSubmit={async (e) => {
             e.preventDefault();
             if (conflict) return;
@@ -80,20 +113,24 @@ export const AirDCPPHubsForm = (): ReactElement => {
             }
           }}
         >
-          <h2 className="text-xl">Configure DC++ Hubs</h2>
-          <article
-            role="alert"
-            className="mt-4 max-w-screen-md rounded-lg border-s-4 border-blue-500 bg-blue-50 p-4 dark:border-blue-600 dark:bg-blue-300 dark:text-slate-600"
-          >
-            <h6>
+          <article role="alert" className={`flex items-start gap-2 rounded-lg px-4 py-3 text-sm ${status.info}`}>
+            <i aria-hidden="true" className="icon-[solar--info-circle-bold] mt-0.5 h-4 w-4 shrink-0" />
+            <span>
               Select the hubs you want to perform searches against. Your selection in the
               dropdown <strong>will replace</strong> the existing selection.
-            </h6>
+            </span>
           </article>
-          <div className="field">
-            <label className="mt-3 block py-1">AirDC++ Hubs</label>
+          <div className="space-y-1.5">
+            <label htmlFor={selectId} className={`block text-sm font-medium ${text.secondary}`}>
+              AirDC++ Hubs
+            </label>
+            {/* react-select stays: the approved library has no multi-select. Themed to the boxed control colours. */}
             <Select
+              inputId={selectId}
               className="basic-multi-select"
+              classNamePrefix="hubs"
+              classNames={selectClassNames}
+              unstyled
               placeholder="Select Hubs to Search Against"
               options={hubList}
               value={selection ?? storedHubs}
@@ -102,19 +139,12 @@ export const AirDCPPHubsForm = (): ReactElement => {
               isMulti
             />
           </div>
-          <button
-            type="submit"
-            disabled={conflict || submitting}
-            className="flex space-x-1 rounded-lg border border-green-400 bg-green-200 px-4 py-2 text-gray-500 hover:bg-transparent hover:text-green-600 focus:outline-none focus:ring disabled:opacity-50 sm:mt-5 sm:flex-row sm:items-center dark:border-green-200"
-          >
-            Submit
-          </button>
           {conflict && (
-            <div role="alert" className="mt-3 rounded-lg bg-red-50 p-3 text-red-800">
-              Settings changed elsewhere, reload
-              <button
-                type="button"
-                className="ml-3 underline"
+            <div role="alert" className={`flex flex-wrap items-center gap-3 rounded-lg px-4 py-3 text-sm ${status.danger}`}>
+              <span className="flex-1">Settings changed elsewhere, reload</span>
+              <Button
+                size="sm"
+                icon="icon-[solar--refresh-linear]"
                 onClick={() => {
                   setConflict(false);
                   setMessage(null);
@@ -124,37 +154,51 @@ export const AirDCPPHubsForm = (): ReactElement => {
                 }}
               >
                 Reload
-              </button>
+              </Button>
             </div>
           )}
-          {message && <p role="alert" className="mt-2 text-red-600">{message}</p>}
+          {message && (
+            <p role="alert" className={`rounded-lg px-4 py-3 text-sm ${status.danger}`}>
+              {message}
+            </p>
+          )}
+          <div className={`flex items-center gap-3 border-t pt-4 ${border.base}`}>
+            <Button
+              type="submit"
+              variant="primary"
+              icon="icon-[solar--diskette-bold-duotone]"
+              disabled={conflict}
+              loading={submitting}
+            >
+              Submit
+            </Button>
+          </div>
         </form>
       ) : hubsError ? null : (
-        <article
-          role="alert"
-          className="mt-4 max-w-screen-md rounded-lg border-s-4 border-yellow-500 bg-yellow-50 p-4 dark:border-yellow-600 dark:bg-yellow-300 dark:text-slate-600"
-        >
-          No configured hubs detected in AirDC++. <br />
-          Configure a hub in AirDC++ and then select a default hub here.
+        <article role="alert" className={`flex items-start gap-2 rounded-lg px-4 py-3 text-sm ${status.warning}`}>
+          <i aria-hidden="true" className="icon-[solar--danger-triangle-bold] mt-0.5 h-4 w-4 shrink-0" />
+          <span>
+            No configured hubs detected in AirDC++. <br />
+            Configure a hub in AirDC++ and then select a default hub here.
+          </span>
         </article>
       )}
       {!isEmpty(storedHubs) && (
         <div>
-          <span className="mb-4 mt-10 flex items-center">
-            <span className="pr-5 text-xl text-slate-500 dark:text-slate-200">Default Hub for Searches</span>
-            <span className="h-px flex-1 bg-slate-200 dark:bg-slate-400"></span>
-          </span>
-          <div className="block max-w-sm rounded-lg border border-gray-200 bg-white p-6 shadow dark:border-gray-700 dark:bg-slate-400">
+          <SectionHeading level={3} rule>
+            Default Hub for Searches
+          </SectionHeading>
+          <ul className={`max-w-sm divide-y rounded-lg border ${border.base} ${surface.subtle} divide-slate-200 dark:divide-slate-700`}>
             {storedHubs.map(({ value, label }) => (
-              <div key={value}>
-                <div>{label}</div>
-                <span className="text-xs">{value}</span>
-              </div>
+              <li key={value} className="px-4 py-3">
+                <div className={`text-sm font-medium ${text.primary}`}>{label}</div>
+                <span className={`font-hasklig text-xs ${text.muted}`}>{value}</span>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       )}
-    </>
+    </div>
   );
 };
 

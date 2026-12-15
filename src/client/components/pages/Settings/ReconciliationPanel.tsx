@@ -6,6 +6,11 @@ import {
   useUpdateUserPreferencesMutation,
 } from "../../../graphql/generated";
 import type { GetUserPreferencesQuery, UserPreferencesInput } from "../../../graphql/generated";
+import { Button, SectionHeading, Spinner } from "../../ui/primitives";
+import { Field, Input, Select, Toggle } from "../../ui/forms";
+import { border, status, text } from "../../ui/foundations";
+
+const eyebrow = "text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400";
 
 const USER_ID = "default";
 type Prefs = NonNullable<GetUserPreferencesQuery["userPreferences"]>;
@@ -99,11 +104,20 @@ export const ReconciliationPanel = () => {
     if (prefs) setDraft(toDraft(prefs));
   }, [prefs]);
 
-  if (query.isLoading) return <p>Loading reconciliation preferences...</p>;
+  if (query.isLoading) return <Spinner size="lg" label="Loading reconciliation preferences..." />;
   if (query.isError) {
-    return <p role="alert" className="text-red-600">Failed to load preferences: {(query.error as Error)?.message}</p>;
+    return (
+      <p role="alert" className={`rounded-lg px-4 py-3 text-sm ${status.danger}`}>
+        Failed to load preferences: {(query.error as Error)?.message}
+      </p>
+    );
   }
-  if (!prefs || !draft) return <p role="alert">No reconciliation preferences are available.</p>;
+  if (!prefs || !draft)
+    return (
+      <p role="alert" className={`rounded-lg px-4 py-3 text-sm ${status.warning}`}>
+        No reconciliation preferences are available.
+      </p>
+    );
 
   const changes = diff(prefs, draft);
   const dirty = Object.keys(changes).length > 0;
@@ -124,94 +138,117 @@ export const ReconciliationPanel = () => {
 
   return (
     <form
-      className="space-y-4"
+      className="space-y-6"
       onSubmit={(e) => {
         e.preventDefault();
         save();
       }}
     >
-      <h2 className="text-lg font-semibold">Reconciliation</h2>
-      <div>
-        <label htmlFor="rec-strategy" className="block text-sm font-medium">Conflict resolution</label>
-        <select
-          id="rec-strategy"
-          value={draft.conflictResolution}
-          onChange={(e) => set({ conflictResolution: e.target.value as ConflictResolutionStrategy })}
-        >
-          {Object.values(ConflictResolutionStrategy).map((v) => (
-            <option key={v} value={v}>{v}</option>
-          ))}
-        </select>
-      </div>
-      <div>
-        <label htmlFor="rec-threshold" className="block text-sm font-medium">Minimum confidence threshold</label>
-        <input
-          id="rec-threshold"
-          type="number"
-          step="0.05"
-          value={draft.threshold}
-          onChange={(e) => set({ threshold: e.target.value })}
-        />
-      </div>
-      <div>
-        <label>
-          <input type="checkbox" checked={draft.preferRecent} onChange={(e) => set({ preferRecent: e.target.checked })} />{" "}
-          Prefer recent
-        </label>
-      </div>
-      <fieldset>
-        <legend className="text-sm font-medium">Auto-merge</legend>
-        {(
-          [
-            ["enabled", "Auto-merge enabled"],
-            ["onImport", "Auto-merge on import"],
-            ["onMetadataUpdate", "Auto-merge on metadata update"],
-          ] as const
-        ).map(([key, label]) => (
-          <div key={key}>
-            <label>
-              <input
-                type="checkbox"
-                checked={draft.autoMerge[key]}
-                onChange={(e) => set({ autoMerge: { ...draft.autoMerge, [key]: e.target.checked } })}
-              />{" "}
-              {label}
-            </label>
-          </div>
-        ))}
-      </fieldset>
-      <fieldset>
-        <legend className="text-sm font-medium">Source priorities (lower number wins)</legend>
-        {draft.priorities.map((row, i) => (
-          <div key={row.source} className="flex items-center gap-3">
-            <span className="w-48">{row.source}</span>
-            <input
+      <SectionHeading>Reconciliation</SectionHeading>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <Field label="Conflict resolution">
+          {(c) => (
+            <Select
+              {...c}
+              value={draft.conflictResolution}
+              onChange={(e) => set({ conflictResolution: e.target.value as ConflictResolutionStrategy })}
+            >
+              {Object.values(ConflictResolutionStrategy).map((v) => (
+                <option key={v} value={v}>{v}</option>
+              ))}
+            </Select>
+          )}
+        </Field>
+        <Field label="Minimum confidence threshold" help="Between 0 and 1.">
+          {(c) => (
+            <Input
+              {...c}
               type="number"
-              aria-label={`${row.source} priority`}
-              value={row.priority}
-              onChange={(e) =>
-                set({ priorities: draft.priorities.map((r, j) => (j === i ? { ...r, priority: e.target.value } : r)) })
-              }
+              step="0.05"
+              value={draft.threshold}
+              onChange={(e) => set({ threshold: e.target.value })}
             />
-            <input
-              type="checkbox"
-              aria-label={`${row.source} enabled`}
-              checked={row.enabled}
-              onChange={(e) =>
-                set({ priorities: draft.priorities.map((r, j) => (j === i ? { ...r, enabled: e.target.checked } : r)) })
-              }
-            />
-          </div>
-        ))}
+          )}
+        </Field>
+        <Field label="Prefer recent">
+          {(c) => <Toggle {...c} checked={draft.preferRecent} onChange={(v) => set({ preferRecent: v })} />}
+        </Field>
+      </div>
+      <fieldset className={`rounded-lg border p-4 ${border.base}`}>
+        <legend className={`px-1 ${eyebrow}`}>Auto-merge</legend>
+        <div className="grid gap-4 sm:grid-cols-3">
+          {(
+            [
+              ["enabled", "Auto-merge enabled"],
+              ["onImport", "Auto-merge on import"],
+              ["onMetadataUpdate", "Auto-merge on metadata update"],
+            ] as const
+          ).map(([key, label]) => (
+            <Field key={key} label={label}>
+              {(c) => (
+                <Toggle
+                  {...c}
+                  checked={draft.autoMerge[key]}
+                  onChange={(v) => set({ autoMerge: { ...draft.autoMerge, [key]: v } })}
+                />
+              )}
+            </Field>
+          ))}
+        </div>
       </fieldset>
-      {error && <p role="alert" className="text-red-600">{error}</p>}
-      {mutation.isError && (
-        <p role="alert" className="text-red-600">Save failed: {(mutation.error as Error)?.message}</p>
+      <fieldset className={`rounded-lg border p-4 ${border.base}`}>
+        <legend className={`px-1 ${eyebrow}`}>Source priorities (lower number wins)</legend>
+        <div className={`divide-y divide-slate-200 dark:divide-slate-700`}>
+          {draft.priorities.map((row, i) => (
+            <div key={row.source} className="flex items-center gap-4 py-2 first:pt-0 last:pb-0">
+              <span className={`flex-1 text-sm font-medium ${text.secondary}`}>{row.source}</span>
+              <div className="w-24">
+                <Input
+                  type="number"
+                  aria-label={`${row.source} priority`}
+                  value={row.priority}
+                  onChange={(e) =>
+                    set({ priorities: draft.priorities.map((r, j) => (j === i ? { ...r, priority: e.target.value } : r)) })
+                  }
+                />
+              </div>
+              <Toggle
+                aria-label={`${row.source} enabled`}
+                checked={row.enabled}
+                onChange={(v) =>
+                  set({ priorities: draft.priorities.map((r, j) => (j === i ? { ...r, enabled: v } : r)) })
+                }
+              />
+            </div>
+          ))}
+        </div>
+      </fieldset>
+      {error && (
+        <p role="alert" className={`rounded-lg px-4 py-3 text-sm ${status.danger}`}>
+          {error}
+        </p>
       )}
-      {mutation.isSuccess && !dirty && <p role="status">Saved.</p>}
-      <button type="submit" disabled={!dirty || mutation.isPending}>
-        {mutation.isPending ? "Saving..." : "Save"}
-      </button>
+      {mutation.isError && (
+        <p role="alert" className={`rounded-lg px-4 py-3 text-sm ${status.danger}`}>
+          Save failed: {(mutation.error as Error)?.message}
+        </p>
+      )}
+      {mutation.isSuccess && !dirty && (
+        <p role="status" className={`rounded-lg px-4 py-3 text-sm ${status.success}`}>
+          Saved.
+        </p>
+      )}
+      <div className={`flex items-center gap-3 border-t pt-4 ${border.base}`}>
+        <Button
+          type="submit"
+          variant="primary"
+          icon="icon-[solar--diskette-bold-duotone]"
+          disabled={!dirty}
+          loading={mutation.isPending}
+        >
+          {mutation.isPending ? "Saving..." : "Save"}
+        </Button>
+      </div>
     </form>
   );
 };

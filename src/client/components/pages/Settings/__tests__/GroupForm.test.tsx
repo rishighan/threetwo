@@ -122,9 +122,11 @@ describe("GroupForm", () => {
   it("shows restart badge, source, and read-only treatment", () => {
     setup();
     expect(within(row("s.dur")).getByText("restart required")).toBeInTheDocument();
-    expect(within(row("s.text")).getByText("db")).toBeInTheDocument();
-    expect(within(row("s.path")).getByText("env")).toBeInTheDocument();
-    expect(within(row("s.url")).getByText("default")).toBeInTheDocument();
+    // Source is the approved Field SourceBadge: visible "DB"/"ENV"/"Default" with an sr-only "Source: " prefix.
+    expect(within(row("s.text")).getByTitle("Value saved in the database")).toHaveTextContent("Source: DB");
+    expect(within(row("s.text")).getByText("DB")).toBeInTheDocument();
+    expect(within(row("s.path")).getByText("ENV")).toBeInTheDocument();
+    expect(within(row("s.url")).getByText("Default")).toBeInTheDocument();
     expect(within(row("s.ro")).getByText("read-only")).toBeInTheDocument();
     expect(within(row("s.ro")).queryByRole("textbox")).toBeNull();
   });

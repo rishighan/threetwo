@@ -1,11 +1,11 @@
 import React from "react";
-import { a11y, FieldProps, inputClass } from "./types";
+import { Select } from "../../../ui/forms";
+import { a11y, FieldProps } from "./types";
 
-export const SelectField = ({ id, def, value, onChange, disabled, errorId }: FieldProps) => (
-  <select
+export const SelectField = ({ id, def, value, onChange, disabled, errorId, describedBy }: FieldProps) => (
+  <Select
     id={id}
-    {...a11y(errorId)}
-    className={inputClass}
+    {...a11y(errorId, describedBy)}
     value={typeof value === "string" ? value : ""}
     disabled={disabled}
     onChange={(e) => onChange(e.target.value)}
@@ -16,5 +16,5 @@ export const SelectField = ({ id, def, value, onChange, disabled, errorId }: Fie
         {o.label}
       </option>
     ))}
-  </select>
+  </Select>
 );
