@@ -4,6 +4,9 @@
  * The logo is a standalone SVG (`assets/publishers/<id>.svg`, fill `currentColor`) drawn through a CSS mask, so it
  * takes the surrounding text colour in light and dark. No Iconify class is involved. When no logo is known the
  * publisher name is rendered as text; an unknown publisher renders the raw name.
+ *
+ * `plate` puts the mark on a rounded filled tile (tile = current text colour, mark = the inverse). Marks with lettering
+ * cut out of a solid block (`knockout` in the map) then show the tile colour through the cut-outs instead of the page.
  */
 import React from "react";
 import { resolvePublisher } from "./publishers/publisherMap";
@@ -18,10 +21,12 @@ export interface PublisherLogoProps {
   size?: PublisherLogoSize;
   /** Hide from assistive tech when the publisher name is already written next to the logo. */
   decorative?: boolean;
+  /** Draw the mark inverted on a rounded tile, for marks with knocked-out lettering. Ignored when there is no logo. */
+  plate?: boolean;
   className?: string;
 }
 
-export const PublisherLogo = ({ name, size = "md", decorative = false, className = "" }: PublisherLogoProps) => {
+export const PublisherLogo = ({ name, size = "md", decorative = false, plate = false, className = "" }: PublisherLogoProps) => {
   const entry = resolvePublisher(name);
   const height = HEIGHT[size];
   const label = entry?.name ?? name;
@@ -38,6 +43,25 @@ export const PublisherLogo = ({ name, size = "md", decorative = false, className
       </span>
     );
   }
+  const maskStyle = {
+    WebkitMask: `url("${url}") center / contain no-repeat`,
+    mask: `url("${url}") center / contain no-repeat`,
+  };
+  const width = Math.round(height * (entry.logo?.aspect ?? 1));
+  if (plate) {
+    return (
+      <span
+        role={decorative ? undefined : "img"}
+        aria-label={decorative ? undefined : label}
+        aria-hidden={decorative ? true : undefined}
+        data-publisher={entry.id}
+        data-plate="true"
+        className={`inline-flex items-center justify-center rounded-md bg-current p-1.5 align-middle ${className}`}
+      >
+        <span aria-hidden="true" className="block bg-white dark:bg-slate-900" style={{ height, width, ...maskStyle }} />
+      </span>
+    );
+  }
   return (
     <span
       role={decorative ? undefined : "img"}
@@ -45,12 +69,7 @@ export const PublisherLogo = ({ name, size = "md", decorative = false, className
       aria-hidden={decorative ? true : undefined}
       data-publisher={entry.id}
       className={`inline-block bg-current align-middle ${className}`}
-      style={{
-        height,
-        width: Math.round(height * (entry.logo?.aspect ?? 1)),
-        WebkitMask: `url("${url}") center / contain no-repeat`,
-        mask: `url("${url}") center / contain no-repeat`,
-      }}
+      style={{ height, width, ...maskStyle }}
     />
   );
 };

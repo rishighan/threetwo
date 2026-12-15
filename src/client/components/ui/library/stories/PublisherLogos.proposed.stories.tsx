@@ -26,17 +26,19 @@ export const Gallery: Story = {
   render: () => (
     <div className="font-sans text-slate-900 dark:text-slate-100">
       <p className="mb-4 max-w-3xl text-sm text-slate-600 dark:text-slate-300">
-        Publisher names mapped to monochrome SVG logos (<code>currentColor</code>, so they follow the theme).
+        Publisher names mapped to monochrome SVG logos (<code>currentColor</code>, so they follow the theme).{" "}
+        {withLogo.length} of {PUBLISHERS.length} publishers have a logo; {withoutLogo.length} have none yet. Marks with lettering cut out of a solid
+        block are shown on a plate.
       </p>
       <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {withLogo.map((p) => (
           <li key={p.id} className="rounded-lg border border-slate-200 p-3 dark:border-slate-700">
             <div className="mb-3 grid grid-cols-2 gap-2">
               <Tile tone="light">
-                <PublisherLogo name={p.name} size="lg" decorative />
+                <PublisherLogo name={p.name} size="lg" decorative plate={p.logo!.knockout} />
               </Tile>
               <Tile tone="dark">
-                <PublisherLogo name={p.name} size="lg" decorative />
+                <PublisherLogo name={p.name} size="lg" decorative plate={p.logo!.knockout} />
               </Tile>
             </div>
             <h3 className="text-base font-semibold">{p.name}</h3>
@@ -45,17 +47,23 @@ export const Gallery: Story = {
               Source:{" "}
               <a className="underline" href={p.source!.url} target="_blank" rel="noreferrer">
                 {p.source!.url.replace("https://", "")}
-              </a>{" "}
-              ({p.source!.licence})
+              </a>
             </p>
+            <p className="mt-1 text-xs">
+              Licence: {p.source!.licence}. Fetched {p.source!.fetched}.
+            </p>
+            {p.source!.note && <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">{p.source!.note}</p>}
           </li>
         ))}
       </ul>
 
-      <h2 className="mb-2 mt-8 text-xl font-semibold">No logo yet</h2>
+      <h2 className="mb-2 mt-8 text-xl font-semibold">No logo yet ({withoutLogo.length})</h2>
       <ul className="list-disc pl-5 text-sm">
         {withoutLogo.map((p) => (
-          <li key={p.id}>{p.name}</li>
+          <li key={p.id}>
+            <span className="font-semibold">{p.name}</span>
+            <span className="text-slate-600 dark:text-slate-300">: {p.missingReason}</span>
+          </li>
         ))}
       </ul>
     </div>

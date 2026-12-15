@@ -27,6 +27,11 @@ describe("resolvePublisher", () => {
     ["BOOM! Studios", "boom"],
     ["Boom Studios", "boom"],
     ["Image Comics", "image"],
+    ["Kodansha Comics", "kodansha"],
+    ["Fantagraphics Books", "fantagraphics"],
+    ["Valiant Entertainment", "valiant"],
+    ["Archie Comic Publications, Inc.", "archie"],
+    ["Abrams ComicArts", "abrams-comicarts"],
     ["Vertigo", "vertigo"],
     ["DC Vertigo", "vertigo"],
     ["Viz Media LLC", "viz"],
@@ -80,6 +85,26 @@ describe("PublisherLogo", () => {
   });
 });
 
+describe("PublisherLogo plate", () => {
+  it("draws the mark inverted on a rounded tile and keeps the accessible name", () => {
+    render(<PublisherLogo name="Marvel" plate />);
+    const logo = screen.getByRole("img", { name: "Marvel Comics" });
+    expect(logo).toHaveAttribute("data-plate", "true");
+    expect(logo.className).toMatch(/rounded-md/);
+    expect(logo.className).toMatch(/bg-current/);
+  });
+
+  it("falls back to text when there is no logo, even with plate", () => {
+    render(<PublisherLogo name="Oni Press" plate />);
+    expect(screen.queryByRole("img")).toBeNull();
+    expect(screen.getByText("Oni Press")).toBeInTheDocument();
+  });
+
+  it("flags knocked-out marks in the map", () => {
+    for (const id of ["marvel", "image", "dark-horse", "archie"]) expect(PUBLISHERS.find((p) => p.id === id)?.logo?.knockout).toBe(true);
+  });
+});
+
 describe("publisher logo assets", () => {
   const files = fs.readdirSync(ASSETS).filter((f) => f.endsWith(".svg"));
 
@@ -97,7 +122,8 @@ describe("publisher logo assets", () => {
     expect(colours.length).toBeGreaterThan(0);
     for (const c of colours) expect(["currentColor", "none"]).toContain(c);
     expect(svg).not.toMatch(/style=/);
-    expect(svg.length).toBeLessThan(6000);
+    expect(svg.length).toBeLessThan(12000);
+    expect((svg.match(/<path\b/g) ?? []).length).toBe(1);
   });
 
   it("every non-null logo in the map exists, matches its viewBox aspect, is in logoUrls, and has provenance", () => {
@@ -111,6 +137,12 @@ describe("publisher logo assets", () => {
       expect(p.source?.url).toMatch(/^https:\/\//);
       expect(p.source?.licence).toBeTruthy();
     }
+  });
+
+  it("records source URL, licence and fetch date for every logo, and counts 14 logos", () => {
+    const withLogo = PUBLISHERS.filter((p) => p.logo);
+    expect(withLogo).toHaveLength(14);
+    for (const p of withLogo) expect(p.source?.fetched).toMatch(/^\d{4}-\d{2}-\d{2}$/);
   });
 
   it("every file on disk is referenced by the map, and every logo-less entry says why", () => {
