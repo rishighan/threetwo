@@ -185,18 +185,18 @@ export const AcquisitionPanel = (
               issueName,
             }}
             render={({ handleSubmit, form, submitting, pristine, values }) => (
-              <form onSubmit={handleSubmit}>
+              <form onSubmit={handleSubmit} role="search">
                 <Field name="issueName">
                   {({ input, meta }) => {
                     return (
-                      <div className="max-w-fit">
+                      <div className="w-full max-w-2xl">
                         <div className="flex flex-row">
                           <div className="relative flex flex-1">
                             <Icon icon="icon-[solar--magnifer-bold-duotone]" className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-slate-400" />
                             <Input
                               {...input}
                               aria-label="Search DC++"
-                              className="min-w-80 rounded-r-none pl-10"
+                              className="rounded-r-none pl-10 text-base!"
                               placeholder="Type an issue/volume name"
                             />
                           </div>
@@ -205,6 +205,7 @@ export const AcquisitionPanel = (
                             Search DC++
                             <img
                               src="/src/client/assets/img/airdcpp_logo.svg"
+                              alt=""
                               className="h-5 w-5"
                             />
                           </Button>

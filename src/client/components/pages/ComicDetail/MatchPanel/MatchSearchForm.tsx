@@ -95,7 +95,7 @@ export const MatchSearchForm: React.FC<MatchSearchFormProps> = ({
       validate={validate}
       initialValues={initialValues}
       render={({ handleSubmit }) => (
-        <form onSubmit={handleSubmit}>
+        <form onSubmit={handleSubmit} className="max-w-2xl space-y-4">
           {/* Series/Issue name field */}
           <Field name="issueName">
             {(props) => (
@@ -106,13 +106,13 @@ export const MatchSearchForm: React.FC<MatchSearchFormProps> = ({
           </Field>
 
           {/* Number and year row */}
-          <div className="flex flex-row gap-4 mt-2">
+          <div className="flex flex-wrap items-end gap-4">
             {/* Issue number field */}
             <div className="w-28">
               <Field name="issueNumber">
                 {(props) => (
                   <FormField label="Issue Number">
-                    {(wiring) => <Input {...props.input} {...wiring} placeholder="#" />}
+                    {(wiring) => <Input {...props.input} {...wiring} placeholder="#" inputMode="numeric" />}
                   </FormField>
                 )}
               </Field>
@@ -123,14 +123,14 @@ export const MatchSearchForm: React.FC<MatchSearchFormProps> = ({
               <Field name="issueYear">
                 {(props) => (
                   <FormField label="Year">
-                    {(wiring) => <Input {...props.input} {...wiring} placeholder="1984" />}
+                    {(wiring) => <Input {...props.input} {...wiring} placeholder="1984" inputMode="numeric" />}
                   </FormField>
                 )}
               </Field>
             </div>
 
             {/* Search button */}
-            <div className="flex items-end">
+            <div>
               <Button variant="primary" type="submit" icon={labels.buttonIcon || undefined}>
                 {labels.buttonText}
               </Button>

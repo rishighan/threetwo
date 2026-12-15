@@ -85,10 +85,10 @@ export const TorrentSearchPanel = (props: TorrentSearchPanelProps) => {
           onSubmit={searchIndexer}
           initialValues={searchTerm}
           render={({ handleSubmit }) => (
-            <form onSubmit={handleSubmit}>
+            <form onSubmit={handleSubmit} role="search">
               <Field name="issueName">
                 {({ input, meta }) => (
-                  <div className="max-w-fit">
+                  <div className="w-full max-w-2xl">
                     <div className="flex flex-row">
                       <div className="relative flex flex-1">
                         <Icon icon="icon-[solar--magnifer-bold-duotone]" className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-slate-400" />
@@ -96,7 +96,7 @@ export const TorrentSearchPanel = (props: TorrentSearchPanelProps) => {
                           {...input}
                           aria-label="Search indexer"
                           type="text"
-                          className="min-w-80 rounded-r-none pl-10"
+                          className="rounded-r-none pl-10 text-base!"
                           placeholder="Enter a search term"
                         />
                       </div>
