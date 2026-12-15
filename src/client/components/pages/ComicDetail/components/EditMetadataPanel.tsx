@@ -147,7 +147,7 @@ export const EditMetadataPanel = ({ data }: EditMetadataPanelProps): ReactElemen
                           <Field name={`${name}.role`} component={AsyncSelectPaginateAdapter} inputId={wiring.id} placeholder="Search roles" metronResource="role" />
                         )}
                       </FormField>
-                      <Button size="sm" variant="ghost" onClick={() => fields.remove(index)}>
+                      <Button size="sm" variant="ghost" aria-label={`Remove credit ${index + 1}`} onClick={() => fields.remove(index)}>
                         Remove
                       </Button>
                     </div>

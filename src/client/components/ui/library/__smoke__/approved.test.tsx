@@ -21,6 +21,20 @@ describe("approved primitives", () => {
     expect(screen.getByRole("button", { name: "Close" })).toBeInTheDocument();
   });
 
+  it("keeps sm buttons a constant height with a glyph, without one and while loading; md is unchanged", () => {
+    const { rerender } = render(<Button size="sm">Go</Button>);
+    expect(screen.getByRole("button").className).toContain("leading-[18px]");
+    rerender(<Button size="sm" icon="icon-[solar--add-square-bold-duotone]">Go</Button>);
+    expect(screen.getByRole("button").className).toContain("leading-[18px]");
+    rerender(<Button size="sm" loading>Go</Button>);
+    const loading = screen.getByRole("button");
+    expect(loading.className).toContain("leading-[18px]");
+    expect(loading.querySelector('[aria-hidden="true"]')!.className).toContain("h-[18px]");
+    rerender(<Button size="md">Go</Button>);
+    expect(screen.getByRole("button").className).not.toContain("leading-[18px]");
+    expect(screen.getByRole("button").className).toContain("px-3.5 py-2 text-sm");
+  });
+
   it("renders Spinner status, Skeleton, PageHeader and SectionHeading", () => {
     render(
       <>

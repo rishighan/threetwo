@@ -85,7 +85,7 @@ export const TorrentSearchPanel = (props: TorrentSearchPanelProps) => {
           onSubmit={searchIndexer}
           initialValues={searchTerm}
           render={({ handleSubmit }) => (
-            <form onSubmit={handleSubmit} role="search">
+            <form onSubmit={handleSubmit} role="search" aria-label="Torrent search">
               <Field name="issueName">
                 {({ input, meta }) => (
                   <div className="w-full max-w-2xl">

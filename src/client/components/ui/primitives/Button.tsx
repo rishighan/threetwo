@@ -39,7 +39,8 @@ const variants: Record<ButtonVariant, string> = {
 };
 
 const sizes: Record<ButtonSize, string> = {
-  sm: "px-2.5 py-1.5 text-xs",
+  // leading-[18px] = the sm glyph height (h-4.5), so a glyph, plain text and the spinner all give the same button height.
+  sm: "px-2.5 py-1.5 text-xs leading-[18px]",
   md: "px-3.5 py-2 text-sm",
 };
 
@@ -63,7 +64,7 @@ export const Button = ({
   >
     {loading ? (
       // aria-hidden: the button's own text stays its accessible name; aria-busy announces the pending state.
-      <span aria-hidden="true" className="inline-flex">
+      <span aria-hidden="true" className={cx("inline-flex items-center", size === "sm" && "h-[18px]")}>
         <Spinner size="sm" />
       </span>
     ) : (

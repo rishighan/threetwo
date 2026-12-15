@@ -257,7 +257,8 @@ export const Search = ({}: SearchPageProps): ReactElement => {
                   </Button>
                 </div>
                 {/* resource type selection: volume, issue etc. */}
-                <div role="radiogroup" aria-label="Search for" className="flex flex-row gap-3 mt-4">
+                <fieldset className="flex min-w-0 flex-row gap-3 mt-4">
+                  <legend className="sr-only">Search for</legend>
                   <Field name="resource" type="radio" value="volume">
                     {({ input: volumesInput, meta }) => (
                       <div className="w-fit rounded-xl">
@@ -303,7 +304,7 @@ export const Search = ({}: SearchPageProps): ReactElement => {
                       </div>
                     )}
                   </Field>
-                </div>
+                </fieldset>
               </form>
             )}
           />

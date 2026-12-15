@@ -36,6 +36,6 @@ describe("EditMetadataPanel", () => {
     fireEvent.click(screen.getByRole("button", { name: "Add credit" }));
     expect(screen.getByLabelText("Creator")).toBeInTheDocument();
     expect(screen.getByLabelText("Role")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Remove" })).toHaveAttribute("type", "button");
+    expect(screen.getByRole("button", { name: "Remove credit 1" })).toHaveAttribute("type", "button");
   });
 });

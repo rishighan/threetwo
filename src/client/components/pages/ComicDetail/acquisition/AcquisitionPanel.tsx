@@ -185,7 +185,7 @@ export const AcquisitionPanel = (
               issueName,
             }}
             render={({ handleSubmit, form, submitting, pristine, values }) => (
-              <form onSubmit={handleSubmit} role="search">
+              <form onSubmit={handleSubmit} role="search" aria-label="DC++ search">
                 <Field name="issueName">
                   {({ input, meta }) => {
                     return (
