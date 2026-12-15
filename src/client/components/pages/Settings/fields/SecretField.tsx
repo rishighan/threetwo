@@ -45,10 +45,10 @@ export const SecretField = ({ id, def, value, onChange, disabled, errorId, descr
     );
   }
   const stateIcon = cleared
-    ? "icon-[solar--trash-bin-minimalistic-linear]"
+    ? "icon-[solar--trash-bin-minimalistic-bold-duotone]"
     : hasValue
       ? "icon-[solar--lock-keyhole-minimalistic-bold-duotone]"
-      : "icon-[solar--lock-keyhole-minimalistic-unlocked-linear]";
+      : "icon-[solar--lock-keyhole-minimalistic-unlocked-bold-duotone]";
   return (
     <div role="group" aria-label={def.label} className="flex items-center gap-2">
       <div

@@ -62,9 +62,9 @@ export function ReconcilerHeader({
 }: ReconcilerHeaderProps): ReactElement {
   const filterModes: FilterMode[] = ["all", "conflicts", "unresolved"]
   const filterModeIcons: Record<FilterMode, string> = {
-    all: "icon-[solar--list-outline]",
-    conflicts: "icon-[solar--danger-triangle-outline]",
-    unresolved: "icon-[solar--danger-circle-outline]",
+    all: "icon-[solar--list-bold-duotone]",
+    conflicts: "icon-[solar--danger-triangle-bold-duotone]",
+    unresolved: "icon-[solar--danger-circle-bold-duotone]",
   }
 
   return (
@@ -107,7 +107,7 @@ export function ReconcilerHeader({
             Reset
           </Button>
 
-          <IconButton icon="icon-[solar--close-square-outline]" label="Close" onClick={onClose} />
+          <IconButton icon="icon-[solar--close-square-bold-duotone]" label="Close" onClick={onClose} />
         </div>
       </div>
 

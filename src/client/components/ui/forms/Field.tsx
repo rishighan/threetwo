@@ -89,7 +89,7 @@ export const Field = ({ label, help, error, required, disabled, source, envKey, 
       {children(wiring)}
       {error && (
         <p id={errorId} className="flex items-center gap-1 text-xs text-red-600 dark:text-red-400">
-          <i aria-hidden="true" className="icon-[solar--danger-circle-bold] h-4 w-4" />
+          <i aria-hidden="true" className="icon-[solar--danger-circle-bold-duotone] h-4 w-4" />
           {error}
         </p>
       )}

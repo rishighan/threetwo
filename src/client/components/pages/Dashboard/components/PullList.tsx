@@ -100,7 +100,7 @@ export const PullList = (): ReactElement => {
                 <a href="https://leagueofcomicgeeks.com">
                   League Of Comic Geeks
                 </a>
-                <i className="icon-[solar--arrow-right-up-outline] w-4 h-4" />
+                <i className="icon-[solar--arrow-right-up-bold-duotone] w-4 h-4" />
               </span>
             </span>
           }

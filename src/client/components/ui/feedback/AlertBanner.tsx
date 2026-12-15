@@ -46,7 +46,7 @@ const severityConfig: Record<
     titleColor: "text-red-800 dark:text-red-300",
     textColor: "text-red-700 dark:text-red-400",
     iconColor: "text-red-600 dark:text-red-400",
-    defaultIcon: "icon-[solar--danger-circle-bold]",
+    defaultIcon: "icon-[solar--danger-circle-bold-duotone]",
   },
   warning: {
     border: "border-amber-500",
@@ -54,7 +54,7 @@ const severityConfig: Record<
     titleColor: "text-amber-800 dark:text-amber-300",
     textColor: "text-amber-700 dark:text-amber-400",
     iconColor: "text-amber-600 dark:text-amber-400",
-    defaultIcon: "icon-[solar--folder-error-bold]",
+    defaultIcon: "icon-[solar--folder-error-bold-duotone]",
   },
   info: {
     border: "border-blue-500",
@@ -62,7 +62,7 @@ const severityConfig: Record<
     titleColor: "text-blue-800 dark:text-blue-300",
     textColor: "text-blue-700 dark:text-blue-400",
     iconColor: "text-blue-600 dark:text-blue-400",
-    defaultIcon: "icon-[solar--info-circle-bold]",
+    defaultIcon: "icon-[solar--info-circle-bold-duotone]",
   },
   success: {
     border: "border-emerald-500",
@@ -70,7 +70,7 @@ const severityConfig: Record<
     titleColor: "text-emerald-800 dark:text-emerald-300",
     textColor: "text-emerald-700 dark:text-emerald-400",
     iconColor: "text-emerald-600 dark:text-emerald-400",
-    defaultIcon: "icon-[solar--check-circle-bold]",
+    defaultIcon: "icon-[solar--check-circle-bold-duotone]",
   },
 };
 
@@ -113,7 +113,7 @@ export const AlertBanner = ({
         </div>
         {onClose && (
           <IconButton
-            icon="icon-[solar--close-circle-bold]"
+            icon="icon-[solar--close-circle-bold-duotone]"
             label="Close alert"
             onClick={onClose}
             className="shrink-0"

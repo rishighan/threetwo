@@ -230,9 +230,9 @@ export const RealTimeImportStats = (): ReactElement => {
             to="/library?filter=missingFiles"
             className="inline-flex items-center gap-1.5 mt-3 text-xs font-medium underline underline-offset-2 hover:opacity-70"
           >
-            <i className="icon-[solar--file-corrupted-outline] w-4 h-4" />
+            <i className="icon-[solar--file-corrupted-bold-duotone] w-4 h-4" />
             View Missing Files In Library
-            <i className="icon-[solar--arrow-right-up-outline] w-3 h-3" />
+            <i className="icon-[solar--arrow-right-up-bold-duotone] w-3 h-3" />
           </Link>
         </AlertCard>
       )}

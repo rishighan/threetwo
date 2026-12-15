@@ -163,12 +163,12 @@ export const GroupForm = ({ defs, values, onSave, onTest, onReload, badges, labe
         <form onSubmit={handleSubmit}>
           {conflict && (
             <div role="alert" className={`mb-4 flex flex-wrap items-center gap-3 rounded-lg px-4 py-3 text-sm ${status.danger}`}>
-              <i aria-hidden="true" className="icon-[solar--danger-triangle-bold] h-5 w-5 shrink-0" />
+              <i aria-hidden="true" className="icon-[solar--danger-triangle-bold-duotone] h-5 w-5 shrink-0" />
               <span className="flex-1">Settings changed elsewhere, reload</span>
               {onReload && (
                 <Button
                   size="sm"
-                  icon="icon-[solar--refresh-linear]"
+                  icon="icon-[solar--refresh-bold-duotone]"
                   onClick={() => {
                     discardPending();
                     onReload();
@@ -190,7 +190,7 @@ export const GroupForm = ({ defs, values, onSave, onTest, onReload, badges, labe
               data-testid="restart-notice"
               className={`mb-4 flex items-center gap-2 rounded-lg px-4 py-3 text-sm ${status.info}`}
             >
-              <i aria-hidden="true" className="icon-[solar--info-circle-bold] h-4 w-4 shrink-0" />
+              <i aria-hidden="true" className="icon-[solar--info-circle-bold-duotone] h-4 w-4 shrink-0" />
               <span>{restartNotice}</span>
             </p>
           )}
@@ -303,7 +303,7 @@ export const GroupForm = ({ defs, values, onSave, onTest, onReload, badges, labe
               data-testid={`panel-pointer-${def.key}`}
               className={`mt-4 flex items-center gap-2 rounded-lg px-4 py-3 text-sm ${status.info}`}
             >
-              <i aria-hidden="true" className="icon-[solar--info-circle-bold] h-4 w-4 shrink-0" />
+              <i aria-hidden="true" className="icon-[solar--info-circle-bold-duotone] h-4 w-4 shrink-0" />
               <span>
                 {def.label}: edited in the {PANEL_OWNED_KEYS[def.key]} panel.
               </span>
@@ -337,7 +337,7 @@ export const GroupForm = ({ defs, values, onSave, onTest, onReload, badges, labe
             >
               <i
                 aria-hidden="true"
-                className={`${testResult.ok ? "icon-[solar--check-circle-bold]" : "icon-[solar--close-circle-bold]"} h-4 w-4 shrink-0`}
+                className={`${testResult.ok ? "icon-[solar--check-circle-bold-duotone]" : "icon-[solar--close-circle-bold-duotone]"} h-4 w-4 shrink-0`}
               />
               <span>{testResult.message}</span>
             </p>

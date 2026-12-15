@@ -24,7 +24,7 @@ export const createTabConfig = ({
       id: 1,
       name: "Metadata",
       icon: (
-        <i className="h-5 w-5 icon-[solar--book-2-bold] text-slate-500 dark:text-slate-300"></i>
+        <i className="h-5 w-5 icon-[solar--book-2-bold-duotone] text-slate-500 dark:text-slate-300"></i>
       ),
       content: hasAnyMetadata ? (
         <VolumeInformation data={data} onReconcile={onReconcileMetadata} />

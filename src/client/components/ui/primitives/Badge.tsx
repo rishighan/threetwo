@@ -69,13 +69,13 @@ export const Badge = ({ tone = "neutral", emphasis = "soft", size = "md", icon, 
       className={cx(
         "inline-flex max-w-full items-center rounded-md text-xs font-medium",
         size === "sm" ? "gap-1 py-0.5" : "gap-1.5 py-1",
-        size === "sm" ? (iconOnly ? "px-1" : "px-2") : iconOnly ? "p-1" : "px-2.5",
+        size === "sm" ? (iconOnly ? "px-1" : "px-2") : iconOnly ? "p-1" : "px-2",
         (emphasis === "solid" ? solid : soft)[tone],
         className,
       )}
       {...(iconOnly && label ? { role: "img", "aria-label": label } : {})}
     >
-      {icon && <i aria-hidden="true" className={cx(icon, size === "sm" ? "h-4 w-4" : "h-5 w-5", "shrink-0")} />}
+      {icon && <i aria-hidden="true" className={cx(icon, size === "sm" ? "h-4 w-4" : "h-4.5 w-4.5", "shrink-0")} />}
       {!iconOnly && <span className="min-w-0">{children}</span>}
       {count !== undefined && count !== null && <span className="shrink-0 tabular-nums opacity-80">{count}</span>}
     </span>

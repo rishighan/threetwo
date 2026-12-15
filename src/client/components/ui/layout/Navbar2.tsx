@@ -90,7 +90,7 @@ export const Navbar2 = (): ReactElement => {
                     className="flex items-center space-x-1 text-slate-500 transition hover:text-slate-500/75 dark:text-white dark:hover:text-white/75"
                   >
                     <span className="w-5 h-5">
-                      <i className="icon-[solar--settings-outline] h-5 w-5"></i>
+                      <i className="icon-[solar--settings-bold-duotone] h-5 w-5"></i>
                     </span>
                     <span>Settings</span>
                   </Link>

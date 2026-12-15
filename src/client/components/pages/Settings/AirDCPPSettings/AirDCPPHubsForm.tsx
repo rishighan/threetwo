@@ -84,7 +84,7 @@ export const AirDCPPHubsForm = (): ReactElement => {
       <SectionHeading>Configure DC++ Hubs</SectionHeading>
       {hubsError && (
         <article role="alert" className={`flex items-start gap-2 rounded-lg px-4 py-3 text-sm ${status.danger}`}>
-          <i aria-hidden="true" className="icon-[solar--danger-triangle-bold] mt-0.5 h-4 w-4 shrink-0" />
+          <i aria-hidden="true" className="icon-[solar--danger-triangle-bold-duotone] mt-0.5 h-4 w-4 shrink-0" />
           <span>Could not load hubs from AirDC++. Check the AirDC++ connection settings.</span>
         </article>
       )}
@@ -113,7 +113,7 @@ export const AirDCPPHubsForm = (): ReactElement => {
           }}
         >
           <article role="note" className={`flex items-start gap-2 rounded-lg px-4 py-3 text-sm ${status.info}`}>
-            <i aria-hidden="true" className="icon-[solar--info-circle-bold] mt-0.5 h-4 w-4 shrink-0" />
+            <i aria-hidden="true" className="icon-[solar--info-circle-bold-duotone] mt-0.5 h-4 w-4 shrink-0" />
             <span>
               Select the hubs you want to perform searches against. Your selection in the
               dropdown <strong>will replace</strong> the existing selection.
@@ -143,7 +143,7 @@ export const AirDCPPHubsForm = (): ReactElement => {
               <span className="flex-1">Settings changed elsewhere, reload</span>
               <Button
                 size="sm"
-                icon="icon-[solar--refresh-linear]"
+                icon="icon-[solar--refresh-bold-duotone]"
                 onClick={() => {
                   setConflict(false);
                   setMessage(null);
@@ -175,7 +175,7 @@ export const AirDCPPHubsForm = (): ReactElement => {
         </form>
       ) : hubsError ? null : (
         <article role="alert" className={`flex items-start gap-2 rounded-lg px-4 py-3 text-sm ${status.warning}`}>
-          <i aria-hidden="true" className="icon-[solar--danger-triangle-bold] mt-0.5 h-4 w-4 shrink-0" />
+          <i aria-hidden="true" className="icon-[solar--danger-triangle-bold-duotone] mt-0.5 h-4 w-4 shrink-0" />
           <span>
             No configured hubs detected in AirDC++. <br />
             Configure a hub in AirDC++ and then select a default hub here.

@@ -114,7 +114,7 @@ export function ReconcilerBody({
     return (
       <div className="flex-1 overflow-y-auto">
         <div className="flex flex-col items-center justify-center py-24 gap-3 text-slate-400 dark:text-slate-500">
-          <i className="icon-[solar--check-circle-bold] w-10 h-10 text-green-400" />
+          <i className="icon-[solar--check-circle-bold-duotone] w-10 h-10 text-green-400" />
           <span className="text-sm">
             {filter === "unresolved"
               ? "No unresolved conflicts"

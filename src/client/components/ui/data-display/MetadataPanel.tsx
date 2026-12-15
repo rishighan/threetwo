@@ -63,7 +63,7 @@ export const MetadataPanel = (props: IMetadatPanelProps): ReactElement => {
           is a part of{" "}
           <span className="underline">
             {inferredMetadata.issue.name}
-            <i className="icon-[solar--arrow-right-up-outline] w-4 h-4" />
+            <i className="icon-[solar--arrow-right-up-bold-duotone] w-4 h-4" />
           </span>
         </dd>
         {inferredMetadata.issue.number && (
@@ -76,7 +76,7 @@ export const MetadataPanel = (props: IMetadatPanelProps): ReactElement => {
           {rawFileDetails.fileSize != null && <Badge icon="icon-[solar--database-bold-duotone]">{prettyBytes(rawFileDetails.fileSize)}</Badge>}
           {isMissing && (
             <span className="pr-2 pt-1" title="File backing this comic is missing">
-              <i className="icon-[solar--file-corrupted-outline] w-5 h-5 text-red-600 shrink-0" />
+              <i className="icon-[solar--file-corrupted-bold-duotone] w-5 h-5 text-red-600 shrink-0" />
             </span>
           )}
           {rawFileDetails.archive?.uncompressed && (

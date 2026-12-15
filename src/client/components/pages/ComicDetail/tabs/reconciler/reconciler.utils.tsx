@@ -52,10 +52,10 @@ export const SOURCE_SHORT: Record<SourceKey, string> = {
 export const SOURCE_ICONS: Record<SourceKey, string> = {
   comicvine: cvLogo,
   locg: locgLogo,
-  comicInfo: "icon-[solar--file-text-outline]",
+  comicInfo: "icon-[solar--file-text-bold-duotone]",
   metron: metronLogo,
   gcd: gcdLogo,
-  inferredMetadata: "icon-[solar--file-text-outline]",
+  inferredMetadata: "icon-[solar--file-text-bold-duotone]",
 }
 
 /**
@@ -212,7 +212,7 @@ interface CheckIconProps {
 export function CheckIcon({ className = "" }: CheckIconProps): ReactElement {
   return (
     <i
-      className={`icon-[solar--check-circle-bold] w-3.5 h-3.5 text-green-500 mt-0.5 block ${className}`}
+      className={`icon-[solar--check-circle-bold-duotone] w-3.5 h-3.5 text-green-500 mt-0.5 block ${className}`}
     />
   )
 }
@@ -242,7 +242,7 @@ export function ConflictBadge({ count }: ConflictBadgeProps): ReactElement {
 export function ConflictWarning(): ReactElement {
   return (
     <span className="inline-flex items-center gap-0.5 text-xs text-amber-600 dark:text-amber-400 mt-0.5">
-      <i className="icon-[solar--danger-triangle-outline] w-3 h-3" />
+      <i className="icon-[solar--danger-triangle-bold-duotone] w-3 h-3" />
       conflict
     </span>
   )

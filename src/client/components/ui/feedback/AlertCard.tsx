@@ -21,7 +21,7 @@ const variantStyles: Record<AlertVariant, {
     container: "bg-red-50 dark:bg-red-900/20",
     border: "border-red-500",
     icon: "text-red-600 dark:text-red-400",
-    iconClass: "icon-[solar--danger-circle-bold]",
+    iconClass: "icon-[solar--danger-circle-bold-duotone]",
     title: "text-red-800 dark:text-red-300",
     text: "text-red-700 dark:text-red-400",
   },
@@ -29,7 +29,7 @@ const variantStyles: Record<AlertVariant, {
     container: "bg-amber-50 dark:bg-amber-900/20",
     border: "border-amber-300",
     icon: "text-amber-600 dark:text-amber-400",
-    iconClass: "icon-[solar--danger-triangle-bold]",
+    iconClass: "icon-[solar--danger-triangle-bold-duotone]",
     title: "text-amber-800 dark:text-amber-300",
     text: "text-amber-700 dark:text-amber-400",
   },
@@ -37,7 +37,7 @@ const variantStyles: Record<AlertVariant, {
     container: "bg-blue-50 dark:bg-blue-900/20",
     border: "border-blue-500",
     icon: "text-blue-600 dark:text-blue-400",
-    iconClass: "icon-[solar--info-circle-bold]",
+    iconClass: "icon-[solar--info-circle-bold-duotone]",
     title: "text-blue-800 dark:text-blue-300",
     text: "text-blue-700 dark:text-blue-400",
   },
@@ -45,7 +45,7 @@ const variantStyles: Record<AlertVariant, {
     container: "bg-green-50 dark:bg-green-900/20",
     border: "border-green-500",
     icon: "text-green-600 dark:text-green-400",
-    iconClass: "icon-[solar--check-circle-bold]",
+    iconClass: "icon-[solar--check-circle-bold-duotone]",
     title: "text-green-800 dark:text-green-300",
     text: "text-green-700 dark:text-green-400",
   },
@@ -88,7 +88,7 @@ export function AlertCard({
         </div>
         {onDismiss && (
           <IconButton
-            icon="icon-[solar--close-circle-bold]"
+            icon="icon-[solar--close-circle-bold-duotone]"
             label="Dismiss"
             onClick={onDismiss}
             className="shrink-0"

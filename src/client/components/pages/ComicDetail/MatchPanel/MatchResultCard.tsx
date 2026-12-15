@@ -46,7 +46,7 @@ const CoverImage: React.FC<{
     // Placeholder for sources without cover images (GCD)
     return (
       <div className="w-24 h-36 bg-slate-200 dark:bg-slate-600 rounded-md flex items-center justify-center">
-        <i className="icon-[solar--gallery-wide-line-duotone] w-8 h-8 text-slate-400" />
+        <i className="icon-[solar--gallery-wide-bold-duotone] w-8 h-8 text-slate-400" />
       </div>
     );
   }

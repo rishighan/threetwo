@@ -289,7 +289,7 @@ export const Import = (): ReactElement => {
                 <AlertBanner
                   severity="warning"
                   title="Directory Configuration Issues"
-                  iconClass="icon-[solar--folder-error-bold]"
+                  iconClass="icon-[solar--folder-error-bold-duotone]"
                 >
                   <p>
                     The following issues were detected with your directory

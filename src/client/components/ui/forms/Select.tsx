@@ -12,7 +12,7 @@ export const Select = ({ className, children, ...rest }: SelectHTMLAttributes<HT
     </select>
     <i
       aria-hidden="true"
-      className="icon-[solar--alt-arrow-down-bold] pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-slate-500"
+      className="icon-[solar--alt-arrow-down-bold-duotone] pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-slate-500"
     />
   </div>
 );

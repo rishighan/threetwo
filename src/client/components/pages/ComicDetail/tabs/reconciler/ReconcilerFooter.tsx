@@ -51,12 +51,12 @@ export function ReconcilerFooter({
       <div className="text-sm">
         {allResolved ? (
           <span className="flex items-center gap-1.5 text-green-600 dark:text-green-400">
-            <i className="icon-[solar--check-circle-bold] w-4 h-4" />
+            <i className="icon-[solar--check-circle-bold-duotone] w-4 h-4" />
             All conflicts resolved
           </span>
         ) : (
           <span className="flex items-center gap-1.5 text-amber-600 dark:text-amber-400">
-            <i className="icon-[solar--danger-triangle-outline] w-4 h-4" />
+            <i className="icon-[solar--danger-triangle-bold-duotone] w-4 h-4" />
             {unresolvedCount} field{unresolvedCount !== 1 ? "s" : ""} still need a value
           </span>
         )}

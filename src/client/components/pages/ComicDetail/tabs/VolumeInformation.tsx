@@ -117,7 +117,7 @@ const MetadataSourceChips = ({
       <Button
         variant="primary"
         size="sm"
-        icon="icon-[solar--refresh-outline]"
+        icon="icon-[solar--refresh-bold-duotone]"
         className="w-fit mb-2"
         onClick={onOpenReconciler}
       >
