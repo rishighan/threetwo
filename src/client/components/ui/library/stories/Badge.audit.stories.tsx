@@ -17,7 +17,7 @@ export const ProposedCanonical: Story = {
       <Proposal approved
         notes={
           <>
-            A rounded <strong>rectangle</strong> (<code>rounded-md px-2.5 py-1 text-xs font-medium</code> with a 20px glyph; <code>size="sm"</code> is the compact form for dense table cells and field headers) designed to be used
+            A rounded <strong>rectangle</strong> (<code>rounded-md px-2 py-1 text-xs font-medium</code> with an 18px glyph; <code>size="sm"</code> is the compact form for dense table cells and field headers) designed to be used
             WITH a Solar bold-duotone glyph: leading icon, icon-only (requires <code>label</code>) and optional trailing count.
             Five tones from the foundations status colours; two emphases, <code>soft</code> (default) and <code>solid</code>.
             Statuses use Pill instead.

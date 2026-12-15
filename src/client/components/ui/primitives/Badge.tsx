@@ -13,7 +13,7 @@ import { cx } from "./cx";
 
 export type BadgeTone = "neutral" | "info" | "success" | "warning" | "danger";
 export type BadgeEmphasis = "soft" | "solid";
-/** md (default): roomy, 20px glyph. sm: compact for dense table cells and field headers. */
+/** md (default): roomy, 18px glyph. sm: compact for dense table cells and field headers. */
 export type BadgeSize = "md" | "sm";
 
 const soft: Record<BadgeTone, string> = {
