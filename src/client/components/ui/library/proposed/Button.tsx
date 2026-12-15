@@ -1,0 +1,93 @@
+/**
+ * PROPOSED (not approved). Canonical Button for the "button" role.
+ *
+ * Evidence (audit): the app's most repeated action button is the bordered green pill
+ * (`rounded-lg border border-green-400 bg-green-200 px-* py-* ... focus:ring`) and the
+ * ReconcilerDrawer's slate buttons (`px-4 py-2 text-sm rounded-lg font-medium transition-colors`,
+ * secondary `border border-slate-200 ... hover:bg-slate-50`, ghost `text-slate-600 hover:bg-slate-100`,
+ * icon `p-1.5 rounded-md text-slate-400 hover:text-slate-600 hover:bg-slate-100`).
+ * Proposal keeps the green as "primary" (it is the app's recognisable action colour) and makes everything else slate.
+ */
+import React, { ButtonHTMLAttributes, ReactNode } from "react";
+import { cx } from "./cx";
+
+export type ButtonVariant = "primary" | "secondary" | "danger" | "ghost";
+export type ButtonSize = "sm" | "md";
+
+export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+  /** Full Iconify class, e.g. "icon-[solar--diskette-bold-duotone]" (must be a literal so Tailwind sees it). */
+  icon?: string;
+  /** Shows a spinner, sets aria-busy and disables the button. */
+  loading?: boolean;
+  children: ReactNode;
+}
+
+const base =
+  "inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-offset-2 dark:focus-visible:ring-slate-300 dark:focus-visible:ring-offset-slate-900 disabled:cursor-not-allowed disabled:opacity-50";
+
+const variants: Record<ButtonVariant, string> = {
+  primary:
+    "border border-green-400 bg-green-200 text-slate-800 hover:bg-green-300 dark:border-green-300 dark:bg-green-300 dark:text-slate-900 dark:hover:bg-green-200",
+  secondary:
+    "border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700",
+  danger:
+    "border border-red-400 bg-red-200 text-red-900 hover:bg-red-300 dark:border-red-300 dark:bg-red-300 dark:text-red-950 dark:hover:bg-red-200",
+  ghost: "text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800",
+};
+
+const sizes: Record<ButtonSize, string> = {
+  sm: "px-3 py-1.5 text-xs",
+  md: "px-4 py-2 text-sm",
+};
+
+export const Button = ({
+  variant = "secondary",
+  size = "md",
+  icon,
+  loading = false,
+  disabled,
+  type = "button",
+  className,
+  children,
+  ...rest
+}: ButtonProps) => (
+  <button
+    type={type}
+    disabled={disabled || loading}
+    aria-busy={loading || undefined}
+    className={cx(base, variants[variant], sizes[size], className)}
+    {...rest}
+  >
+    {loading ? (
+      <span aria-hidden="true" className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
+    ) : (
+      icon && <i aria-hidden="true" className={cx(icon, "h-4 w-4")} />
+    )}
+    {children}
+  </button>
+);
+
+export interface IconButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+  /** Full Iconify class. */
+  icon: string;
+  /** Required: icon-only buttons need an accessible name. */
+  label: string;
+}
+
+/** Icon-only button (audit: `p-1.5 rounded-md text-slate-400 hover:text-slate-600 hover:bg-slate-100`). */
+export const IconButton = ({ icon, label, type = "button", className, ...rest }: IconButtonProps) => (
+  <button
+    type={type}
+    aria-label={label}
+    title={label}
+    className={cx(
+      "inline-flex items-center justify-center rounded-md p-1.5 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 disabled:opacity-50 dark:hover:bg-slate-800 dark:hover:text-slate-300",
+      className,
+    )}
+    {...rest}
+  >
+    <i aria-hidden="true" className={cx(icon, "h-5 w-5")} />
+  </button>
+);

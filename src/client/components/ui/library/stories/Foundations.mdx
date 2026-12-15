@@ -1,0 +1,96 @@
+import { Meta } from "@storybook/blocks";
+import { CountTable, Rare, Snapshot } from "./DocsKit";
+
+<Meta title="Library/Foundations" />
+
+# Foundations (from the audit)
+
+Counts are **sites**: each token counts once per class string it appears in. `dark:` colour tokens are counted separately
+from their light counterparts. Everything marked **Proposal** is Claude's recommendation for you to accept or overrule;
+nothing here is approved.
+
+<Snapshot />
+
+## Colour
+
+### Families
+
+<CountTable data="colorFamilies" limit={30} />
+
+**Proposal.** Neutrals are slate only (slate already outnumbers gray almost 3 to 1). Accents are the existing ones: green for the primary action
+(today's `bg-green-200 border-green-400` buttons), red / amber / blue / green for status (Alert, Badge), the `card-*` tokens
+for comic states, `theme-*` for page and overlay backgrounds, and the source colours (`comicvine`, `metron`, `locg`, `gcd`)
+for source marks only. No new tokens.
+
+| Use | Light | Dark |
+| --- | --- | --- |
+| Primary text | `text-slate-900` | `dark:text-white` |
+| Secondary text | `text-slate-700` / `text-slate-500` | `dark:text-slate-200` / `dark:text-slate-400` |
+| Surface | `bg-white` | `dark:bg-slate-800` |
+| Subtle surface | `bg-slate-50` / `bg-slate-100` | `dark:bg-slate-900/40` / `dark:bg-slate-700` |
+| Border | `border-slate-200` (`-300` on controls) | `dark:border-slate-700` (`-600` on controls) |
+| Page background | `bg-theme-light-bg` | `dark:bg-theme-dark-bg` |
+
+### Most used colour tokens
+
+<CountTable data="colorTokens" limit={40} swatch />
+
+**Outliers for you to rule on:** every `gray-*` token (replace with the slate equivalent), arbitrary hex backgrounds
+(listed under Arbitrary values), and `dark:bg-slate-400` / `dark:text-slate-900` "light-on-dark" chips (very common in
+badges, but they invert the dark theme; the proposed Badge keeps them for the neutral tone only).
+
+## Spacing
+
+### Scale values (all padding, margin, gap and space utilities)
+
+<CountTable data="spacingScale" limit={25} />
+
+**Proposal.** Use the steps `0.5, 1, 1.5, 2, 3, 4, 6, 8` (the eight most used). Controls `px-3 py-2`, small controls
+`px-3 py-1.5`, badges `px-2 py-0.5`, panels `p-4` with `px-4 py-3` header/footer, page sections `gap-6` / `mb-6`.
+
+**Rare values (≤ 2 sites):** <Rare data="spacingScale" />
+
+### Spacing utilities
+
+<CountTable data="spacing" limit={30} />
+
+## Radius
+
+<CountTable data="radius" limit={25} />
+
+**Proposal.** `rounded-md` for small things inside a surface (badges, icon buttons, nav items, popovers), `rounded-lg`
+for surfaces, buttons, inputs and alerts, `rounded-full` only for pills, toggles, spinners and progress bars.
+**Rare (≤ 2 sites):** <Rare data="radius" />
+
+## Type
+
+### Sizes
+
+<CountTable data="textSize" limit={20} />
+
+**Proposal.** `text-xs` (labels, badges, table headers), `text-sm` (body in panels, controls), `text-lg` / `text-xl`
+(section headings), `text-2xl sm:text-3xl` (page title). Drop `text-md` (it generates no CSS in Tailwind 4: those sites
+render at the inherited size) and the arbitrary `text-[11px]` / `text-[10px]` (use `text-xs`).
+
+### Weights
+
+<CountTable data="fontWeight" />
+
+**Proposal.** `font-medium` (labels, buttons, badges), `font-semibold` (headings, table headers), `font-bold` only for the
+page title. Family: the default `font-sans` (PP Object Sans); `font-hasklig` for code. `font-mono` is used on 6 sites but
+generates no CSS because the config replaces the font families.
+
+## Shadow
+
+<CountTable data="shadow" />
+
+**Proposal.** Surfaces are flat (border, no shadow); `shadow-lg` / `shadow-xl` for popovers and modals only.
+`shadow-outline-blue` and `shadow-white-400` generate no CSS.
+
+## Arbitrary values
+
+<CountTable data="arbitrary" limit={40} />
+
+## Tokens that generate no CSS
+
+<CountTable data="deadTokens" limit={60} />

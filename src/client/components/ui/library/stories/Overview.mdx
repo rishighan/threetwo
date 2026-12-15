@@ -1,0 +1,70 @@
+import { Meta } from "@storybook/blocks";
+import { Findings, OverviewTable, Snapshot } from "./DocsKit";
+
+<Meta title="Library/Overview" />
+
+# ThreeTwo! UI library: overview
+
+Every component below is **proposed**. None is approved yet, and no app code imports anything from
+`src/client/components/ui/library/`. This page, the Foundations page and every `Library/Proposed/*` story are generated
+from one catalogue: `audit/patterns.generated.json`, written by `audit/collect-patterns.mjs`.
+
+<Snapshot />
+
+Design: `plans/2026-12-15-ui-component-library-design.md` (approach A, audit first). This is Step 2 of
+`plans/2026-12-15-ui-component-library-plan.md`.
+
+## Roles
+
+<OverviewTable />
+
+"Call sites" counts every class string the collector put in that role: `className` attributes plus class strings in
+constants, severity/colour maps and class props (each story separates the two). Counts are exact for the snapshot commit;
+the file:line lists under each specimen can drift as code changes.
+
+## What the audit found
+
+<Findings />
+
+## How to read a role story
+
+Each `Library/Proposed/<Role>` entry has:
+
+- **Proposed (canonical)**: the one version Claude proposes for the role, built in `library/proposed/<Role>.tsx`
+  (slate-first, `dark:` slate variants, existing `theme-*` / `card-*` tokens, no `gray-*`).
+- **As found**: every distinct class string in that role, rendered with its real classes on a stubbed element, with the
+  call-site count, the rule that classified it, any tokens that generate no CSS, and its `file:line` call sites. Dynamic
+  strings (`${…}`) are rendered with their static parts plus the first branch of each condition.
+- **Live: …** (where one exists): the existing self-contained component imported where it stands, unchanged.
+
+Form controls (Field, Input, TextArea, Select, Toggle) have two from-scratch alternatives each under
+`Library/Proposed/Forms` (design call 14). Pick A or B.
+
+## How classification works
+
+The collector parses each file with the TypeScript compiler, takes every `className` value and every class-like string
+literal, and applies ordered rules (first match wins): no CSS generated → Unstyled; `animate-spin/pulse` → Spinner;
+`role=dialog/tooltip`, overlays, `fixed inset-0` → ModalPopover; table elements → Table; form elements → Field;
+`role=tab`, `<nav>` and items inside it, full-width left-aligned buttons → TabsNav; element text starting "No…" → EmptyState;
+`<button>` → Button; `role=alert`, `border-s-4` accents, tinted `-50` surfaces → Alert; small rounded padded text → Badge;
+thin `rounded-full` bars → Progress; `<h1>`/`text-2xl+` → PageHeader; `h2–h6`, eyebrows → SectionHeading; `card-*` or
+bordered/rounded padded surfaces → Panel; then Link, Icon, Divider, and layout/text/other. The rule that matched is shown on
+every specimen, so a misfiled string is easy to spot.
+
+Regenerate after app changes (from the repo root):
+
+```sh
+node src/client/components/ui/library/audit/collect-patterns.mjs
+```
+
+## How approval works
+
+1. You review a role and say approve, reject, or tweak (review pass 1 is per role, plus A or B for forms).
+2. On your word, the decision is recorded as a row in `src/client/components/ui/APPROVED.md`
+   (component, role, date approved, notes). **That file is the source of truth.**
+3. An approved component moves together: its file goes from `library/proposed/` to its final folder
+   (`ui/primitives`, `ui/forms`, …), its story `title` changes from `Library/Proposed/…` to `Library/Approved/…`, and its
+   `tags` change from `proposed` to `approved`. If a title or tag disagrees with `APPROVED.md`, `APPROVED.md` wins.
+4. Components built in Step 4 stay `proposed` until review pass 2 approves the built version.
+5. Claude builds new screens only from components listed in `APPROVED.md`. A missing role is proposed story-first, never
+   invented inline.
