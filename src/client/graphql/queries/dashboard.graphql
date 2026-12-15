@@ -222,19 +222,6 @@ query GetWeeklyPullList($input: WeeklyPullListInput!) {
       name
       publisher
       cover
-      url
-      publicationDate
-      variantCount
-      variants {
-        name
-        cover
-        url
-        variantKind
-        variantLabel
-        variantId
-        incentiveRatio
-        variantConfidence
-      }
     }
   }
 }
