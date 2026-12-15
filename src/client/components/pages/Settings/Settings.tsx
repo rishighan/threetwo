@@ -86,7 +86,7 @@ export const Settings = (_props: SettingsProps): ReactElement => {
     if (!values || groupDefs.length === 0) return null;
     const hasTest = groupDefs.some((d) => d.test);
     return (
-      <section key={node.id} aria-labelledby={`${headingBase}-${node.id.replace(/\W+/g, "-")}`} className={card}>
+      <section key={node.id} aria-labelledby={`${headingBase}-${node.id.replace(/\W+/g, "-")}`} className={`${card} w-full max-w-2xl`}>
         <SectionHeading id={`${headingBase}-${node.id.replace(/\W+/g, "-")}`}>{node.id.split("/").join(" / ")}</SectionHeading>
         <GroupForm
           defs={groupDefs}
@@ -156,7 +156,10 @@ export const Settings = (_props: SettingsProps): ReactElement => {
     const panel = CUSTOM_PANELS.find((p) => p.id === activeId);
     const node = nodes.find((n) => n.id === activeId);
     content = panel ? (
-      <section aria-label={panel.label} className={card}>
+      <section
+        aria-label={panel.label}
+        className={`${card} w-full ${panel.id === "System/Service Status" ? "" : "max-w-4xl"}`}
+      >
         <panel.Component />
       </section>
     ) : node ? (

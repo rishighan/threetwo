@@ -184,13 +184,13 @@ export const GroupForm = ({ defs, values, onSave, onTest, onReload, badges }: Gr
             <p
               role="note"
               data-testid="restart-notice"
-              className={`mb-4 flex max-w-2xl items-center gap-2 rounded-lg px-4 py-3 text-sm ${status.info}`}
+              className={`mb-4 flex items-center gap-2 rounded-lg px-4 py-3 text-sm ${status.info}`}
             >
               <i aria-hidden="true" className="icon-[solar--info-circle-bold] h-4 w-4 shrink-0" />
               <span>{restartNotice}</span>
             </p>
           )}
-          <div className={`max-w-2xl divide-y ${divider}`}>
+          <div className={`divide-y ${divider}`}>
           {rendered.map((def) => {
             const view = values.values[def.key];
             const parent = def.dependsOn
