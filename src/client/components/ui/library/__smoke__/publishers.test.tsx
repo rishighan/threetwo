@@ -169,10 +169,18 @@ describe("PublisherLogo minSize (a logo too small to read renders as its name)",
     expect(screen.getByText("Mad Cave Studios")).toBeInTheDocument();
     rerender(<PublisherLogo name="Mad Cave Studios" size="lg" />);
     expect(screen.getByRole("img", { name: "Mad Cave Studios" })).toBeInTheDocument();
-    rerender(<PublisherLogo name="Image Comics" size="sm" />);
+    rerender(<PublisherLogo name="Top Cow" size="sm" />);
     expect(screen.queryByRole("img")).toBeNull();
-    rerender(<PublisherLogo name="Image Comics" size="md" />);
-    expect(screen.getByRole("img", { name: "Image Comics" })).toBeInTheDocument();
+    rerender(<PublisherLogo name="Top Cow" size="md" />);
+    expect(screen.getByRole("img", { name: "Top Cow" })).toBeInTheDocument();
+  });
+
+  it("draws a narrow mark at its minimum height at every size instead of falling back to its name", () => {
+    const { rerender } = render(<PublisherLogo name="Image Comics" size="sm" />);
+    expect(screen.getByRole("img", { name: "Image Comics" })).toHaveStyle({ height: "32px", width: "15px" });
+    rerender(<PublisherLogo name="Image Comics" size="lg" />);
+    expect(screen.getByRole("img", { name: "Image Comics" })).toHaveStyle({ height: "32px" });
+    expect(resolvePublisher("Image")?.logo?.minHeight).toBe(32);
   });
 
   it("renders nothing for a decorative logo below its minimum size", () => {

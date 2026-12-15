@@ -27,6 +27,8 @@ export interface PublisherLogoFile {
    * renders the plain name instead of an illegible blob. Omitted when the mark reads fine at 16px (`sm`).
    */
   minSize?: "md" | "lg";
+  /** Render at least this many px high: for a narrow mark whose lettering is unreadable at the normal sizes. */
+  minHeight?: number;
 }
 
 export interface PublisherSource {
@@ -107,7 +109,7 @@ export const PUBLISHERS: PublisherEntry[] = [
     id: "image",
     name: "Image Comics",
     aliases: ["Image", "Image Comics", "Image Comics Inc"],
-    logo: { file: "image.svg", aspect: 0.459, minSize: "md" },
+    logo: { file: "image.svg", aspect: 0.459, minHeight: 32 },
     source: commons("Image_Comics_logo.svg", "Black shape with off-white 'image' lettering: lettering is a hole in one shape."),
     missingReason: null,
   },

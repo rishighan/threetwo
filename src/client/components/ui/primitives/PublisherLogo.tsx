@@ -9,6 +9,9 @@
  * blow out a card (the mask uses `contain`, so a capped mark shrinks instead of being cropped). The name stays available as
  * the accessible name and the `title` tooltip. `className` is layout only (margin, alignment). Don't render it for a search or filter input value or inside a form field.
  *
+ * Narrow marks: a mark whose map entry has `minHeight` (Image: tall, narrow, small lettering) is drawn at least that many px high
+ * at every size, so it stays readable instead of falling back to its name.
+ *
  * Too small to read: a mark whose map entry has `minSize` (checked on the real-size contact sheet) renders as its plain name
  * below that size, never as an illegible blob. The text fallback inherits the surrounding font size and weight, wraps
  * instead of truncating, and has no width cap.
@@ -43,7 +46,7 @@ export interface PublisherLogoProps {
 
 export const PublisherLogo = ({ name, size = "md", decorative = false, className, colorClassName = DEFAULT_COLOUR }: PublisherLogoProps) => {
   const entry = resolvePublisher(name);
-  const height = HEIGHT[size];
+  const height = Math.max(HEIGHT[size], entry?.logo?.minHeight ?? 0);
   const label = entry?.name ?? name;
   const url = entry?.logo ? publisherLogoUrls[entry.id] : undefined;
   // A logo too small to read renders as its name.
