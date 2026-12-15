@@ -295,11 +295,35 @@ describe("approved DatePickerField", () => {
     expect(screen.queryByRole("dialog")).toBeNull();
   });
 
-  it("themes the calendar on the element that declares the react-day-picker variables", () => {
-    render(<DatePickerField onChange={() => {}} />);
+  it("styles the calendar from house tokens: popover surface, text-sm caption, text-xs weekdays, 32px days, slate today and selected", () => {
+    jest.useFakeTimers({ now: new Date(2026, 11, 15) });
+    render(<DatePickerField value={new Date(2026, 11, 20)} onChange={() => {}} />);
     fireEvent.click(screen.getByRole("button", { name: "Pick a date" }));
-    const root = screen.getByRole("dialog").querySelector(".rdp-root") as HTMLElement;
-    expect(root.className).toContain("[--rdp-accent-color:#334155]!");
-    expect(root.className).toContain("dark:[--rdp-accent-color:#e2e8f0]!");
+    const dialog = screen.getByRole("dialog");
+    for (const c of ["rounded-lg", "border", "bg-white", "dark:bg-slate-800", "shadow-lg", "p-3", "font-sans"]) expect(dialog.className).toContain(c);
+    expect(dialog.querySelector('[role="status"]')!.className).toMatch(/text-sm.*font-semibold/);
+    expect(dialog.querySelector("th")!.className).toMatch(/text-xs.*text-slate-500/);
+    const day = dialog.querySelector("td > button") as HTMLElement;
+    expect(day.className).toMatch(/h-8 w-8.*rounded-md/);
+    expect(day.className).toContain("focus-visible:ring-2");
+    expect(dialog.querySelector("td[data-selected]")!.className).toContain("[&>button]:bg-slate-700");
+    expect(dialog.querySelector("td[data-today]")!.className).toContain("ring-slate-400");
+    expect(dialog.querySelector("td[data-outside]")!.className).toContain("text-slate-400");
+    // no blue, and no react-day-picker stylesheet variables
+    expect(dialog.innerHTML).not.toMatch(/blue|--rdp-/);
+    jest.useRealTimers();
+  });
+
+  it("pages months with approved IconButtons using the allow-listed linear arrows", () => {
+    render(<DatePickerField value={new Date(2027, 1, 10)} onChange={() => {}} />);
+    fireEvent.click(screen.getByRole("button", { name: "Pick a date" }));
+    const dialog = screen.getByRole("dialog");
+    const next = screen.getByRole("button", { name: "Go to the Next Month" });
+    expect(next.querySelector("i")!.className).toContain("icon-[solar--arrow-right-linear]");
+    expect(next.className).toContain("focus-visible:ring-2");
+    expect(screen.getByRole("button", { name: "Go to the Previous Month" }).querySelector("i")!.className).toContain("arrow-left-linear");
+    expect(dialog.textContent).toContain("February 2027");
+    fireEvent.click(next);
+    expect(dialog.textContent).toContain("March 2027");
   });
 });

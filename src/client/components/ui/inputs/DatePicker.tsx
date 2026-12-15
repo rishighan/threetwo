@@ -1,10 +1,9 @@
 import React, { useRef, useState, Dispatch, SetStateAction } from "react";
 import { format } from "date-fns";
 import FocusTrap from "focus-trap-react";
-import { DayPicker } from "react-day-picker";
 import { useFloating, offset, flip, autoUpdate } from "@floating-ui/react-dom";
-import styles from "react-day-picker/dist/style.module.css";
 import { Button } from "../primitives";
+import { DayCalendar, calendarPopoverClassName } from "../forms/DayCalendar";
 
 interface DatePickerDialogProps {
   setter: Dispatch<SetStateAction<string>>;
@@ -17,8 +16,6 @@ export const DatePickerDialog = (props: DatePickerDialogProps) => {
   const [selected, setSelected] = useState<Date>();
   const [isPopperOpen, setIsPopperOpen] = useState(false);
 
-  // Use styles without casting - let TypeScript infer
-  const classNames = styles as unknown as Record<string, string>;
   const buttonRef = useRef<HTMLButtonElement>(null);
   const { refs, floatingStyles, strategy, update } = useFloating({
     placement: "bottom-end",
@@ -77,23 +74,17 @@ export const DatePickerDialog = (props: DatePickerDialogProps) => {
         >
           <div
             ref={refs.setFloating}
-            style={{
-              ...floatingStyles,
-              zIndex: 999,
-              borderRadius: "10px",
-              boxShadow: "0 4px 6px rgba(0,0,0,0.1)", // Example of adding a shadow
-            }}
-            className="bg-slate-400 dark:bg-slate-500"
+            style={{ ...floatingStyles, zIndex: 999 }}
+            className={calendarPopoverClassName}
             role="dialog"
             aria-label="DayPicker calendar"
           >
-            <DayPicker
-              initialFocus={isPopperOpen}
+            <DayCalendar
+              autoFocus
               mode="single"
               defaultMonth={selected}
               selected={selected}
               onSelect={handleDaySelect}
-              classNames={classNames}
             />
           </div>
         </FocusTrap>

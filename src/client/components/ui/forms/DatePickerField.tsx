@@ -3,11 +3,10 @@
  * Fits the Field/Input look; the label comes from the surrounding Field.
  */
 import React, { useEffect, useId, useRef, useState } from "react";
-import { DayPicker } from "react-day-picker";
-import "react-day-picker/style.css";
 import { format, isValid, parse } from "date-fns";
 import { Input } from "./Input";
 import { IconButton } from "../primitives";
+import { DayCalendar, calendarPopoverClassName } from "./DayCalendar";
 
 export interface DatePickerFieldProps {
   id?: string;
@@ -97,11 +96,9 @@ export const DatePickerField = ({ value, onChange, disabled, ...rest }: DatePick
           id={popoverId}
           role="dialog"
           aria-label="Calendar"
-          className="absolute z-10 mt-1 rounded-lg border border-slate-300 bg-white p-2 text-slate-900 shadow-lg dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
+          className={`absolute z-10 mt-1 ${calendarPopoverClassName}`}
         >
-          <DayPicker
-            // `.rdp-root` declares these variables on itself, so they must be set on the same element (important) to beat its defaults.
-            className="[--rdp-accent-background-color:#e2e8f0]! [--rdp-accent-color:#334155]! dark:[--rdp-accent-background-color:#475569]! dark:[--rdp-accent-color:#e2e8f0]!"
+          <DayCalendar
             mode="single"
             selected={value}
             defaultMonth={value}
