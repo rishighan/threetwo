@@ -7,7 +7,7 @@ import { Input, Toggle } from "../../ui/forms";
 import { border, status, surface, text } from "../../ui/foundations";
 import { GroupForm } from "./GroupForm";
 import { CUSTOM_PANELS } from "./customPanels";
-import { buildGroupTree, filterDefs, type GroupNode } from "./logic";
+import { buildGroupTree, filterDefs, splitPanels, type GroupNode } from "./logic";
 import {
   useDirectoryStatus,
   usePatchSettings,
@@ -48,11 +48,12 @@ export const Settings = (_props: SettingsProps): ReactElement => {
   const tree = useMemo(() => buildGroupTree(defs), [defs]);
   const nodes = useMemo(() => flatten(tree), [tree]);
 
+  const { nested, rest } = useMemo(() => splitPanels(tree, CUSTOM_PANELS), [tree]);
   const sections = useMemo(() => {
     const m = new Map<string, typeof CUSTOM_PANELS>();
-    for (const p of CUSTOM_PANELS) m.set(p.section, [...(m.get(p.section) ?? []), p]);
+    for (const p of rest) m.set(p.section, [...(m.get(p.section) ?? []), p]);
     return [...m.entries()];
-  }, []);
+  }, [rest]);
 
   const selectedId = params.get("group");
   const focusKey = params.get("key");
@@ -119,7 +120,7 @@ export const Settings = (_props: SettingsProps): ReactElement => {
     </Button>
   );
 
-  const renderNav = (list: GroupNode[], depth = 0): ReactElement => (
+  const renderNav = (list: GroupNode[], depth = 0, extra: typeof CUSTOM_PANELS = []): ReactElement => (
     <ul className={depth ? `ml-3 space-y-0.5 border-l pl-2 ${border.base}` : "space-y-0.5"}>
       {list.map((n) => (
         <li key={n.id}>
@@ -128,8 +129,11 @@ export const Settings = (_props: SettingsProps): ReactElement => {
           ) : (
             <span className={`${eyebrow} block px-3 pt-4 pb-1.5`}>{n.label}</span>
           )}
-          {n.children.length > 0 && renderNav(n.children, depth + 1)}
+          {(n.children.length > 0 || nested[n.id]) && renderNav(n.children, depth + 1, nested[n.id])}
         </li>
+      ))}
+      {extra.map((p) => (
+        <li key={p.id}>{navItem(p.id, p.label)}</li>
       ))}
     </ul>
   );

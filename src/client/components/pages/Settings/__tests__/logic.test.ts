@@ -2,6 +2,7 @@ import type { ISettingDef, ISettingValueView } from "threetwo-ui-typings";
 import {
   stripEnvHint,
   buildGroupTree,
+  splitPanels,
   buildPatch,
   filterDefs,
   isModified,
@@ -197,5 +198,21 @@ describe("stripEnvHint", () => {
     expect(stripEnvHint("Folder. Set with A_B or C_D.", "A_B")).toBe("Folder. Set with A_B or C_D.");
     expect(stripEnvHint("Set with A_B. More.", "A_B")).toBe("Set with A_B. More.");
     expect(stripEnvHint("Set with A_B.", undefined)).toBe("Set with A_B.");
+  });
+});
+
+describe("splitPanels", () => {
+  it("nests panels under an existing ancestor node and leaves the rest", () => {
+    const tree = buildGroupTree([def({ key: "a", group: "Acquisition/AirDC++" }), def({ key: "b", group: "Library" })]);
+    const hubs = { id: "Acquisition/AirDC++/Hubs" };
+    const rec = { id: "Reconciliation" };
+    const flush = { id: "System/Flush DB" };
+    const { nested, rest } = splitPanels(tree, [hubs, rec, flush]);
+    expect(nested).toEqual({ "Acquisition/AirDC++": [hubs] });
+    expect(rest).toEqual([rec, flush]);
+  });
+  it("does not nest a panel whose id equals a node id", () => {
+    const tree = buildGroupTree([def({ key: "a", group: "Library" })]);
+    expect(splitPanels(tree, [{ id: "Library" }]).rest).toHaveLength(1);
   });
 });

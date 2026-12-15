@@ -33,6 +33,32 @@ export function buildGroupTree(defs: ISettingDef[]): GroupNode[] {
   return roots;
 }
 
+/**
+ * Splits custom panels into those whose id path descends from an existing group-tree node (nested under the
+ * nearest such node, keyed by node id) and the rest (shown in their own section lists).
+ */
+export function splitPanels<P extends { id: string }>(
+  tree: GroupNode[],
+  panels: P[],
+): { nested: Record<string, P[]>; rest: P[] } {
+  const ids = new Set<string>();
+  const walk = (list: GroupNode[]) => list.forEach((n) => (ids.add(n.id), walk(n.children)));
+  walk(tree);
+  const nested: Record<string, P[]> = {};
+  const rest: P[] = [];
+  for (const p of panels) {
+    const parts = p.id.split("/");
+    let parent: string | undefined;
+    for (let i = parts.length - 1; i > 0 && !parent; i--) {
+      const cand = parts.slice(0, i).join("/");
+      if (ids.has(cand)) parent = cand;
+    }
+    if (parent) (nested[parent] ??= []).push(p);
+    else rest.push(p);
+  }
+  return { nested, rest };
+}
+
 export function isModified(_def: ISettingDef, v?: ISettingValueView): boolean {
   return v?.source === "db";
 }

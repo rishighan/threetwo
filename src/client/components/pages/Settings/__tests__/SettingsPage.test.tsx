@@ -33,6 +33,7 @@ const defs: ISettingDef[] = [
   d({ key: "library.userdataDirectory", group: "Library", label: "Userdata dir", type: "path", readOnly: true }),
   d({ key: "sources.metron.username", group: "Metadata sources/Metron", label: "Metron user", test: "metron" }),
   d({ key: "sources.metron.apiKey", group: "Metadata sources/Metron", label: "Metron key", type: "secret", test: "metron" }),
+  d({ key: "acquisition.airdcpp.url", group: "Acquisition/AirDC++", label: "AirDC++ URL" }),
   d({ key: "sources.comicvine.key", group: "Metadata sources/ComicVine", label: "CV key" }),
 ];
 const values: ISettingsValuesResponse = {
@@ -42,6 +43,7 @@ const values: ISettingsValuesResponse = {
     "library.userdataDirectory": { value: "/userdata", source: "env" },
     "sources.metron.username": { value: "bob", source: "db" },
     "sources.metron.apiKey": { hasValue: true, source: "db" },
+    "acquisition.airdcpp.url": { value: "http://x", source: "default" },
     "sources.comicvine.key": { value: "cv", source: "default" },
   },
 };
@@ -93,6 +95,20 @@ describe("Settings page", () => {
       expect(n.getByText(label)).toBeInTheDocument();
     }
     for (const p of CUSTOM_PANELS) expect(n.getByText(p.label)).toBeInTheDocument();
+  });
+
+  it("nests AirDC++ Hubs under AirDC++ with no duplicate Acquisition eyebrow", () => {
+    renderAt();
+    const n = within(nav());
+    expect(n.getAllByText("Acquisition")).toHaveLength(1);
+    expect(n.getAllByText("AirDC++ Hubs")).toHaveLength(1);
+    const hubs = n.getByText("AirDC++ Hubs").closest("li") as HTMLElement;
+    const parent = n.getByText("AirDC++").closest("li") as HTMLElement;
+    expect(parent.contains(hubs)).toBe(true);
+    expect(hubs.closest("ul")).toHaveClass("border-l");
+    fireEvent.click(n.getByText("AirDC++ Hubs"));
+    expect(screen.getByText("hubs panel")).toBeInTheDocument();
+    expect(n.getByText("AirDC++ Hubs").closest("button")).toHaveAttribute("aria-current", "page");
   });
 
   it("selecting a nav item clears active filters", () => {
