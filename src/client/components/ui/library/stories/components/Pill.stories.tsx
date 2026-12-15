@@ -6,6 +6,7 @@ import { approvedMeta, usage } from "../DocsText";
 const meta = {
   title: "Components/Pill",
   component: Pill,
+  tags: ["approved", "autodocs"],
   ...approvedMeta(
     usage({
       intro: "A fully rounded (`rounded-full`) status marker: a leading dot with the state's name, or the text alone. Tones neutral/info/success/warning/danger; `pulse` marks a live state (motion-safe).",

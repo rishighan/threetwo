@@ -8,6 +8,7 @@ import { approvedMeta, usage } from "../DocsText";
 const meta: Meta<typeof Input> = {
   title: "Components/Input",
   component: Input,
+  tags: ["approved", "autodocs"],
   ...approvedMeta(
     usage({
       intro: 'Boxed single-line text input (slate focus ring). `type="number"` hides the browser stepper.',

@@ -6,6 +6,7 @@ import { approvedMeta, usage } from "../DocsText";
 const meta = {
   title: "Components/Button",
   component: Button,
+  tags: ["approved", "autodocs"],
   ...approvedMeta(
     usage({
       intro: "The one button. Variants `primary` (green), `secondary`, `danger` (red) and `ghost`; sizes `sm` and `md`; optional leading `icon`; `loading` state. `IconButton` is the icon-only form and requires a `label`.",

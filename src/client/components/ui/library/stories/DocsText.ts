@@ -18,8 +18,10 @@ export const usage = (opts: { intro: string; useWhen: string[]; dont: string[]; 
     .filter(Boolean)
     .join("\n\n");
 
-/** Meta fragment shared by the approved component pages. */
+/**
+ * Meta fragment shared by the approved component pages. `tags` must be written literally in each story file
+ * (Storybook indexes tags statically and ignores a spread), so only parameters live here.
+ */
 export const approvedMeta = (description: string) => ({
-  tags: ["approved", "autodocs"],
   parameters: { layout: "padded", docs: { description: { component: description } } },
 });

@@ -5,7 +5,7 @@ import { Proposal, auditParameters } from "./AuditKit";
 
 const meta: Meta = {
   title: "Components/Badge vs Pill",
-  tags: ["approved"],
+  tags: ["approved", "autodocs"],
   parameters: auditParameters,
 };
 export default meta;

@@ -6,6 +6,7 @@ import { approvedMeta, usage } from "../DocsText";
 const meta = {
   title: "Components/Icon",
   component: Icon,
+  tags: ["approved", "autodocs"],
   ...approvedMeta(
     usage({
       intro: "Solar **bold-duotone** is the one house icon style: every class is `icon-[solar--<name>-bold-duotone]`. Sizes `sm`/`md`/`lg` = 16/20/24px, plus `inline` (18px, baseline-aligned) for a glyph inside a line of text. Decorative (`aria-hidden`) unless given a `label`.",

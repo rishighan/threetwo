@@ -8,6 +8,7 @@ import { approvedMeta, usage } from "../DocsText";
 const meta: Meta<typeof Select> = {
   title: "Components/Select",
   component: Select,
+  tags: ["approved", "autodocs"],
   ...approvedMeta(
     usage({
       intro: 'Boxed native `<select>` with the approved chevron.',

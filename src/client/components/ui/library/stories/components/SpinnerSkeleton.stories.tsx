@@ -6,6 +6,7 @@ import { approvedMeta, usage } from "../DocsText";
 const meta = {
   title: "Components/Spinner and Skeleton",
   component: Spinner,
+  tags: ["approved", "autodocs"],
   ...approvedMeta(
     usage({
       intro: "`Spinner` is the loading indicator (`role=\"status\"`, label announced to screen readers, sizes sm/md/lg). `Skeleton` is a decorative placeholder block for content that is about to appear.",

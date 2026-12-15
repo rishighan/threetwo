@@ -6,6 +6,7 @@ import { approvedMeta, usage } from "../DocsText";
 const meta = {
   title: "Components/SectionHeading",
   component: SectionHeading,
+  tags: ["approved", "autodocs"],
   ...approvedMeta(
     usage({
       intro: "Section titles (`h2` `text-xl`, `h3` `text-lg`, semibold slate) or the small uppercase `eyebrow` label, with an optional hairline `rule` and `actions`.",

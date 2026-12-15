@@ -6,6 +6,7 @@ import { approvedMeta, usage } from "../DocsText";
 const meta = {
   title: "Components/Badge",
   component: Badge,
+  tags: ["approved", "autodocs"],
   ...approvedMeta(
     usage({
       intro: "A rounded-rectangle (`rounded-md`) chip that carries a Solar bold-duotone glyph: metadata, categories, counts. Tones neutral/info/success/warning/danger; `soft` (default) or `solid`; optional trailing `count`. Icon-only badges require `label`.",

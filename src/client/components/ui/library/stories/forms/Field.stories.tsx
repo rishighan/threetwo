@@ -9,6 +9,7 @@ import { approvedMeta, usage } from "../DocsText";
 const meta: Meta<typeof Field> = {
   title: "Components/Field",
   component: Field,
+  tags: ["approved", "autodocs"],
   ...approvedMeta(
     usage({
       intro: 'Wraps one control with its label, help text, error and an optional source badge; wires `id`, `aria-describedby`, `aria-invalid` and `required` to the control through a render prop. Boxed style (the flat/underline alternative was rejected).',

@@ -33,10 +33,11 @@ describe("storybook title and tag convention", () => {
     const comps = stories.filter((s) => s.title?.startsWith("Components/"));
     expect(comps.length).toBeGreaterThan(0);
     for (const s of comps) {
-      expect({ file: s.file, approved: s.tags.includes("approved"), proposed: s.tags.includes("proposed") }).toEqual({
+      expect({ file: s.file, approved: s.tags.includes("approved"), proposed: s.tags.includes("proposed"), autodocs: s.tags.includes("autodocs") }).toEqual({
         file: s.file,
         approved: true,
         proposed: false,
+        autodocs: true,
       });
     }
   });
@@ -57,8 +58,11 @@ describe("storybook title and tag convention", () => {
     expect(stories.filter((s) => s.title?.startsWith("Library/")).map((s) => s.file)).toEqual([]);
   });
 
-  it("Patterns/* stories use only approved components", () => {
-    for (const s of stories.filter((x) => x.title?.startsWith("Patterns/"))) {
+  it("Patterns/* stories are tagged patterns and use only approved components", () => {
+    const patterns = stories.filter((x) => x.title?.startsWith("Patterns/"));
+    expect(patterns.length).toBeGreaterThan(0);
+    for (const s of patterns) {
+      expect({ file: s.file, tagged: s.tags.includes("patterns") }).toEqual({ file: s.file, tagged: true });
       expect({ file: s.file, imports: /library\/proposed/.test(s.src) }).toEqual({ file: s.file, imports: false });
     }
   });

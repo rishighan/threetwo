@@ -8,6 +8,7 @@ import { approvedMeta, usage } from "../DocsText";
 const meta: Meta<typeof Toggle> = {
   title: "Components/Toggle",
   component: Toggle,
+  tags: ["approved", "autodocs"],
   ...approvedMeta(
     usage({
       intro: 'A `role="switch"` button (slate) for an on/off setting. Space and Enter toggle it. `onChange` receives the new boolean.',

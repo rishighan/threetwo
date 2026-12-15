@@ -6,6 +6,7 @@ import { approvedMeta, usage } from "../DocsText";
 const meta: Meta<typeof TextArea> = {
   title: "Components/TextArea",
   component: TextArea,
+  tags: ["approved", "autodocs"],
   ...approvedMeta(
     usage({
       intro: 'Boxed multi-line input (4 rows by default).',

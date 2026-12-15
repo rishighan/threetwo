@@ -6,6 +6,7 @@ import { approvedMeta, usage } from "../DocsText";
 const meta = {
   title: "Components/PageHeader",
   component: PageHeader,
+  tags: ["approved", "autodocs"],
   ...approvedMeta(
     usage({
       intro: "The page's `h1`: `text-2xl sm:text-3xl`, bold, slate-900 (white in dark mode), with an optional subtitle and right-aligned actions.",
