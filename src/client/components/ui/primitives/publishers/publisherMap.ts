@@ -1,5 +1,5 @@
 /**
- * PROPOSED (not approved). Publisher normalisation map: canonical id -> name, aliases, monochrome logo, provenance.
+ * Publisher normalisation map: canonical id -> name, aliases, monochrome logo, provenance.
  *
  * Logos are standalone SVG files in `src/client/assets/publishers/<id>.svg` (single path, `fill="currentColor"`).
  * Every file was fetched as an SVG on 2026-12-15 (Wikimedia Commons unless the source says otherwise) and converted

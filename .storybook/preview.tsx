@@ -89,6 +89,7 @@ const preview: Preview = {
             "Pill",
             "Badge vs Pill",
             "Icon",
+            "Publisher logo",
           ],
           "Patterns",
           "Pages",

@@ -13,3 +13,6 @@ export { Pill } from "./Pill";
 export type { PillProps, PillTone } from "./Pill";
 export { Icon } from "./Icon";
 export type { IconProps, IconSize } from "./Icon";
+export { PublisherLogo } from "./PublisherLogo";
+export type { PublisherLogoProps, PublisherLogoSize } from "./PublisherLogo";
+export { resolvePublisher } from "./publishers/publisherMap";

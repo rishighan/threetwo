@@ -1,11 +1,11 @@
-/** Smoke tests for the PROPOSED publisher logo mapping, component and assets. */
+/** Smoke tests for the approved publisher logo mapping, component and assets. */
 import fs from "fs";
 import path from "path";
 import React from "react";
 import { render, screen } from "@testing-library/react";
-import { PublisherLogo } from "../proposed/PublisherLogo";
-import { LIBRARY_SNAPSHOT, PUBLISHERS, normalisePublisherName, resolvePublisher } from "../proposed/publishers/publisherMap";
-import { publisherLogoUrls } from "../proposed/publishers/logoUrls";
+import { PublisherLogo } from "../../primitives/PublisherLogo";
+import { LIBRARY_SNAPSHOT, PUBLISHERS, normalisePublisherName, resolvePublisher } from "../../primitives/publishers/publisherMap";
+import { publisherLogoUrls } from "../../primitives/publishers/logoUrls";
 
 const ASSETS = path.resolve(__dirname, "../../../../assets/publishers");
 
