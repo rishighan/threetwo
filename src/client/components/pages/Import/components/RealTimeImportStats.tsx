@@ -232,7 +232,7 @@ export const RealTimeImportStats = (): ReactElement => {
           >
             <Icon icon="icon-[solar--file-corrupted-bold-duotone]" size="sm" />
             View Missing Files In Library
-            <Icon icon="icon-[solar--arrow-right-up-bold-duotone]" size="sm" />
+            <Icon icon="icon-[solar--arrow-right-bold-duotone]" size="sm" />
           </Link>
         </AlertCard>
       )}

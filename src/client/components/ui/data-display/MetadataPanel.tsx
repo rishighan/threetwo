@@ -63,7 +63,7 @@ export const MetadataPanel = (props: IMetadatPanelProps): ReactElement => {
           is a part of{" "}
           <span className="underline">
             {inferredMetadata.issue.name}
-            <Icon icon="icon-[solar--arrow-right-up-bold-duotone]" size="sm" />
+            <Icon icon="icon-[solar--arrow-right-bold-duotone]" size="sm" />
           </span>
         </dd>
         {inferredMetadata.issue.number && (

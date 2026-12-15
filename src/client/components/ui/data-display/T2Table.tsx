@@ -118,7 +118,7 @@ export const T2Table = <TData,>({
               disabled={pageIndex === 1}
               className="dark:bg-slate-400 bg-slate-300 rounded-l px-2 py-1 border-r border-slate-600"
             >
-              <Icon icon="icon-[solar--arrow-left-bold-duotone]" />
+              <Icon icon="icon-[solar--alt-arrow-left-bold-duotone]" />
             </button>
             <button
               onClick={goToNextPage}
@@ -126,7 +126,7 @@ export const T2Table = <TData,>({
               disabled={pageIndex > Math.floor(totalPages / pageSize)}
               className="dark:bg-slate-400 bg-slate-300 rounded-r px-2 py-1"
             >
-              <Icon icon="icon-[solar--arrow-right-bold-duotone]" />
+              <Icon icon="icon-[solar--alt-arrow-right-bold-duotone]" />
             </button>
           </div>
         </div>
