@@ -13,6 +13,7 @@ import {
 import { useStore } from "../../../../store";
 import { useShallow } from "zustand/react/shallow";
 import { escapePoundSymbol } from "../../../../shared/utils/formatting.utils";
+import { Button } from "../../../ui/primitives";
 
 export const ArchiveOperations = (props: { data: any }): ReactElement => {
   const { data } = props;
@@ -201,28 +202,16 @@ export const ArchiveOperations = (props: { data: any }): ReactElement => {
 
         <div className="flex flex-row gap-2 mt-4">
           {isEmpty(uncompressedArchive) ? (
-            <button
-              className="flex space-x-1 sm:mt-0 sm:flex-row sm:items-center rounded-lg border border-green-400 dark:border-green-200 bg-green-200 px-3 py-2 text-slate-500 hover:bg-transparent hover:text-green-600 focus:outline-none focus:ring active:text-indigo-500"
-              onClick={() => refetch()}
-            >
-              <span>Unpack Comic Archive</span>
-              <span className="w-6 h-6">
-                <i className="h-6 w-6 icon-[solar--box-bold-duotone]"></i>
-              </span>
-            </button>
+            <Button variant="primary" icon="icon-[solar--box-bold-duotone]" onClick={() => refetch()}>
+              Unpack Comic Archive
+            </Button>
           ) : null}
 
           {!isEmpty(uncompressedArchive) ? (
             <div>
-              <button
-                className="flex space-x-1 sm:mt-0 sm:flex-row sm:items-center rounded-lg border border-green-400 dark:border-green-200 bg-green-200 px-3 py-2 text-slate-500 hover:bg-transparent hover:text-green-600 focus:outline-none focus:ring active:text-indigo-500"
-                onClick={() => refetch()}
-              >
-                <span>Convert to .cbz</span>
-                <span className="w-6 h-6">
-                  <i className="h-6 w-6 icon-[solar--zip-file-bold-duotone]"></i>
-                </span>
-              </button>
+              <Button variant="primary" icon="icon-[solar--zip-file-bold-duotone]" onClick={() => refetch()}>
+                Convert to .cbz
+              </Button>
             </div>
           ) : null}
         </div>

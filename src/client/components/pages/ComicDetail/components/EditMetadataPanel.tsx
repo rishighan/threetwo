@@ -4,6 +4,7 @@ import arrayMutators from "final-form-arrays";
 import { FieldArray } from "react-final-form-arrays";
 import AsyncSelectPaginate from "../async-select/AsyncSelectPaginate";
 import TextareaAutosize from "react-textarea-autosize";
+import { Button } from "../../../ui/primitives";
 
 interface EditMetadataPanelProps {
   data: {
@@ -222,20 +223,12 @@ export const EditMetadataPanel = ({ data }: EditMetadataPanelProps): ReactElemen
               <div className="mt-4">
                 <div className="field">
                   <div className="buttons">
-                    <button
-                      type="button"
-                      className="button"
-                      onClick={() => push("credits", undefined)}
-                    >
+                    <Button size="sm" onClick={() => push("credits", undefined)}>
                       Add credit
-                    </button>
-                    <button
-                      type="button"
-                      className="button"
-                      onClick={() => pop("credits")}
-                    >
+                    </Button>
+                    <Button size="sm" onClick={() => pop("credits")}>
                       Remove credit
-                    </button>
+                    </Button>
                   </div>
                 </div>
               </div>

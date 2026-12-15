@@ -12,6 +12,7 @@ import { Form, Field } from "react-final-form";
 import type { ValidationErrors } from "final-form";
 import type { MatchSearchFormProps, SearchFormValues, MetadataSource } from "./types";
 import { useMatchSource } from "./hooks";
+import { Button } from "../../../ui/primitives";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Configuration
@@ -144,17 +145,9 @@ export const MatchSearchForm: React.FC<MatchSearchFormProps> = ({
             
             {/* Search button */}
             <div className="flex items-end">
-              <button
-                type="submit"
-                className="flex h-10 items-center rounded-lg border border-green-500 dark:border-green-400 bg-green-500 dark:bg-green-600 px-4 py-2 text-white font-medium hover:bg-green-600 dark:hover:bg-green-500 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 active:bg-green-700"
-              >
-                {labels.buttonIcon && (
-                  <span className="pr-1">
-                    <i className={`${labels.buttonIcon} w-4 h-4`} />
-                  </span>
-                )}
+              <Button variant="primary" type="submit" icon={labels.buttonIcon || undefined}>
                 {labels.buttonText}
-              </button>
+              </Button>
             </div>
           </div>
         </form>

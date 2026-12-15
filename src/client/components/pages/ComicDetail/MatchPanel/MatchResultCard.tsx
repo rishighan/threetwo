@@ -8,7 +8,7 @@
  * @module components/ComicDetail/MatchPanel/MatchResultCard
  */
 
-import { Spinner } from "../../../ui/primitives";
+import { Button } from "../../../ui/primitives";
 import React from "react";
 import { convert } from "html-to-text";
 import ellipsize from "ellipsize";
@@ -300,19 +300,15 @@ export const MatchResultCard: React.FC<MatchResultCardProps> = ({
       
       {/* Apply Match button */}
       <div className="flex justify-end">
-        <button
+        <Button
           type="button"
-          className="flex space-x-1 sm:mt-0 sm:flex-row sm:items-center rounded-lg border border-green-400 dark:border-green-200 bg-green-200 px-3 py-1 text-slate-500 hover:bg-transparent hover:text-green-600 focus:outline-none focus:ring active:text-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed"
+          variant="primary"
+          icon="icon-[solar--magic-stick-3-bold-duotone]"
           onClick={handleApply}
-          disabled={isPending}
+          loading={isPending}
         >
-          <span>
-            {isPending ? "Applying..." : "Apply Match"}
-          </span>
-          <span className="w-5 h-5">
-            {isPending ? <Spinner size="sm" label="Applying" /> : <i className="h-5 w-5 icon-[solar--magic-stick-3-bold-duotone]" />}
-          </span>
-        </button>
+          {isPending ? "Applying..." : "Apply Match"}
+        </Button>
       </div>
     </div>
   );

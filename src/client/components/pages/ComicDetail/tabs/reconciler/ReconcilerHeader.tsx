@@ -1,5 +1,6 @@
 import React, { ReactElement } from "react"
 import { SourceKey } from "./useReconciler"
+import { Button, IconButton } from "../../../../ui/primitives"
 import {
   FilterMode,
   SourceBadge,
@@ -102,21 +103,11 @@ export function ReconcilerHeader({
             ))}
           </div>
 
-          <button
-            onClick={onReset}
-            title="Reset all selections"
-            className="px-3 py-1.5 text-xs rounded-md border border-slate-200 dark:border-slate-600 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
-          >
+          <Button size="sm" onClick={onReset} title="Reset all selections">
             Reset
-          </button>
+          </Button>
 
-          <button
-            onClick={onClose}
-            title="Close"
-            className="p-1.5 rounded-md text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-          >
-            <i className="icon-[solar--close-square-outline] w-5 h-5 block" />
-          </button>
+          <IconButton icon="icon-[solar--close-square-outline]" label="Close" onClick={onClose} />
         </div>
       </div>
 
@@ -131,12 +122,9 @@ export function ReconcilerHeader({
         {activeSources.map((src) => (
           <div key={src} className="flex flex-col gap-1.5">
             <SourceBadge source={src} />
-            <button
-              onClick={() => onSetBaseSource(src)}
-              className="text-xs text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 text-left transition-colors"
-            >
+            <Button variant="ghost" size="sm" className="self-start" onClick={() => onSetBaseSource(src)}>
               Use all ↓
-            </button>
+            </Button>
           </div>
         ))}
       </div>

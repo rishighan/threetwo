@@ -8,6 +8,7 @@ import { useGetComicByIdQuery } from "../../../../graphql/generated";
 import type { CanonicalRecord, SourceKey } from "./reconciler/useReconciler";
 import type { RawFileDetails as RawFileDetailsType } from "../../../../graphql/generated";
 import { SOURCE_ICONS, SOURCE_BG_COLORS } from "./reconciler/reconciler.utils";
+import { Button } from "../../../ui/primitives";
 
 interface ComicVineMetadata {
   volumeInformation?: Record<string, unknown>;
@@ -113,13 +114,15 @@ const MetadataSourceChips = ({
           );
         })}
       </dl>
-      <button
-        className="flex space-x-1 w-fit mb-2 sm:mt-0 sm:flex-row sm:items-center rounded-lg border border-green-400 dark:border-green-200 bg-green-200 px-2 py-1 text-slate-500 hover:bg-transparent hover:text-green-600 focus:outline-none focus:ring active:text-indigo-500"
+      <Button
+        variant="primary"
+        size="sm"
+        icon="icon-[solar--refresh-outline]"
+        className="w-fit mb-2"
         onClick={onOpenReconciler}
       >
-        <i className="icon-[solar--refresh-outline] w-4 h-4 px-3" />
         Reconcile sources
-      </button>
+      </Button>
     </div>
   );
 };

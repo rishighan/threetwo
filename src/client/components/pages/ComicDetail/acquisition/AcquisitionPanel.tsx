@@ -15,6 +15,7 @@ import { AIRDCPP_SERVICE_BASE_URI } from "../../../../constants/endpoints";
 import { useSettingsValues } from "../../Settings/hooks";
 import type { Socket } from "socket.io-client";
 import type { AcquisitionPanelProps } from "../../../../types";
+import { Button } from "../../../ui/primitives";
 
 interface HubData {
   hub_url: string;
@@ -198,20 +199,13 @@ export const AcquisitionPanel = (
                             placeholder="Type an issue/volume name"
                           />
 
-                          <button
-                            className="sm:mt-0 min-w-fit rounded-r-lg border border-green-400 dark:border-green-200 bg-green-200 px-3 py-1 text-slate-500 hover:bg-transparent hover:text-green-600 focus:outline-none focus:ring active:text-indigo-500"
-                            type="submit"
-                          >
-                            <div className="flex flex-row">
-                              Search DC++
-                              <div className="h-5 w-5 ml-2">
-                                <img
-                                  src="/src/client/assets/img/airdcpp_logo.svg"
-                                  className="h-5 w-5"
-                                />
-                              </div>
-                            </div>
-                          </button>
+                          <Button variant="primary" type="submit" className="min-w-fit rounded-l-none">
+                            Search DC++
+                            <img
+                              src="/src/client/assets/img/airdcpp_logo.svg"
+                              className="h-5 w-5"
+                            />
+                          </Button>
                         </div>
                       </div>
                     );
@@ -374,8 +368,10 @@ export const AcquisitionPanel = (
 
                       {/* ACTIONS */}
                       <td className="px-2 py-3">
-                        <button
-                          className="inline-flex items-center gap-1 rounded border border-green-500 bg-green-500 px-2 py-1 text-xs font-medium text-white hover:bg-transparent hover:text-green-400 dark:border-green-300 dark:bg-green-300 dark:text-slate-900 dark:hover:bg-transparent"
+                        <Button
+                          variant="primary"
+                          size="sm"
+                          icon="icon-[solar--download-bold-duotone]"
                           onClick={() =>
                             download(
                               airDCPPSearchInstance.id ?? "",
@@ -388,8 +384,7 @@ export const AcquisitionPanel = (
                           }
                         >
                           Download
-                          <i className="icon-[solar--download-bold-duotone] w-4 h-4"></i>
-                        </button>
+                        </Button>
                       </td>
                     </tr>
                   ),

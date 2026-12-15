@@ -10,6 +10,7 @@
 
 import { ReactElement, useMemo, useState } from "react";
 import { Drawer } from "vaul";
+import { Button, IconButton } from "../../ui/primitives";
 
 // ── Type definitions ───────────────────────────────────────────────────────────
 
@@ -640,21 +641,15 @@ export function ReconcilerDrawer({
                   )}
                 </div>
 
-                <button
-                  onClick={reset}
-                  title="Reset all selections"
-                  className="px-3 py-1.5 text-xs rounded-md border border-slate-200 dark:border-slate-600 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
-                >
+                <Button size="sm" onClick={reset} title="Reset all selections">
                   Reset
-                </button>
+                </Button>
 
-                <button
+                <IconButton
+                  icon="icon-[solar--close-square-outline]"
+                  label="Close"
                   onClick={() => onOpenChange(false)}
-                  title="Close"
-                  className="p-1.5 rounded-md text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-                >
-                  <i className="icon-[solar--close-square-outline] w-5 h-5 block" />
-                </button>
+                />
               </div>
             </div>
 
@@ -677,12 +672,9 @@ export function ReconcilerDrawer({
                   >
                     {SOURCE_LABELS[src]}
                   </span>
-                  <button
-                    onClick={() => setBaseSource(src)}
-                    className="text-xs text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 text-left transition-colors"
-                  >
+                  <Button variant="ghost" size="sm" className="self-start" onClick={() => setBaseSource(src)}>
                     Use all ↓
-                  </button>
+                  </Button>
                 </div>
               ))}
             </div>
@@ -961,26 +953,19 @@ export function ReconcilerDrawer({
             </div>
 
             <div className="flex items-center gap-2">
-              <button
-                onClick={() => onOpenChange(false)}
-                className="px-4 py-2 text-sm text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors"
-              >
+              <Button variant="ghost" onClick={() => onOpenChange(false)}>
                 Cancel
-              </button>
-              <button
+              </Button>
+              <Button
+                variant="primary"
                 onClick={() => {
                   onSave(canonicalRecord);
                   onOpenChange(false);
                 }}
                 disabled={!allResolved}
-                className={`px-4 py-2 text-sm rounded-lg font-medium transition-colors ${
-                  allResolved
-                    ? "bg-green-600 text-white hover:bg-green-700 dark:bg-green-700 dark:hover:bg-green-600"
-                    : "bg-slate-100 text-slate-400 dark:bg-slate-800 dark:text-slate-600 cursor-not-allowed"
-                }`}
               >
                 Save Canonical Record
-              </button>
+              </Button>
             </div>
           </div>
         </Drawer.Content>

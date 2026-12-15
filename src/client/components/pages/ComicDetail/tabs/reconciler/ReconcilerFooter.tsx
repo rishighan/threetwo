@@ -1,5 +1,6 @@
 import React, { ReactElement } from "react"
 import { CanonicalRecord } from "./useReconciler"
+import { Button } from "../../../../ui/primitives"
 
 /**
  * Props for the ReconcilerFooter component.
@@ -63,23 +64,12 @@ export function ReconcilerFooter({
 
       {/* Action buttons */}
       <div className="flex items-center gap-2">
-        <button
-          onClick={onCancel}
-          className="px-4 py-2 text-sm text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors"
-        >
+        <Button variant="ghost" onClick={onCancel}>
           Cancel
-        </button>
-        <button
-          onClick={() => onSave(canonicalRecord)}
-          disabled={!allResolved}
-          className={`px-4 py-2 text-sm rounded-lg font-medium transition-colors ${
-            allResolved
-              ? "bg-green-600 text-white hover:bg-green-700 dark:bg-green-700 dark:hover:bg-green-600"
-              : "bg-slate-100 text-slate-400 dark:bg-slate-800 dark:text-slate-600 cursor-not-allowed"
-          }`}
-        >
+        </Button>
+        <Button variant="primary" onClick={() => onSave(canonicalRecord)} disabled={!allResolved}>
           Save Canonical Record
-        </button>
+        </Button>
       </div>
     </div>
   )
