@@ -31,6 +31,8 @@ interface BadgeCommon {
   size?: BadgeSize;
   /** Full Iconify class (Solar bold-duotone), shown before the text. */
   icon?: string;
+  /** `sm` shrinks the glyph to 14px for dense glyphs such as `#` that fill their box. Default follows `size`. */
+  glyph?: "sm";
   className?: string;
 }
 
@@ -52,7 +54,7 @@ export interface IconOnlyBadgeProps extends BadgeCommon {
 
 export type BadgeProps = TextBadgeProps | IconOnlyBadgeProps;
 
-export const Badge = ({ tone = "neutral", emphasis = "soft", size = "md", icon, className, children, count, label }: BadgeProps) => {
+export const Badge = ({ tone = "neutral", emphasis = "soft", size = "md", icon, glyph, className, children, count, label }: BadgeProps) => {
   const iconOnly = children === undefined || children === null || children === false;
   if (iconOnly && !label && process.env.NODE_ENV !== "production") {
     console.warn("Badge: an icon-only badge needs a `label` for assistive technology.");
@@ -68,7 +70,7 @@ export const Badge = ({ tone = "neutral", emphasis = "soft", size = "md", icon, 
       )}
       {...(iconOnly && label ? { role: "img", "aria-label": label } : {})}
     >
-      {icon && <i aria-hidden="true" className={cx(icon, size === "sm" ? "h-4 w-4" : "h-4.5 w-4.5", "shrink-0")} />}
+      {icon && <i aria-hidden="true" className={cx(icon, glyph === "sm" ? "h-3.5 w-3.5" : size === "sm" ? "h-4 w-4" : "h-4.5 w-4.5", "shrink-0")} />}
       {!iconOnly && <span className="min-w-0">{children}</span>}
       {count !== undefined && count !== null && <span className="shrink-0 tabular-nums opacity-80">{count}</span>}
     </span>

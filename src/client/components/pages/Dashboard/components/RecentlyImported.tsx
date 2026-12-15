@@ -86,7 +86,7 @@ export const RecentlyImported = (
                   <dd className="text-sm my-1 flex flex-row gap-1">
                     {/* Issue number */}
                     {inferredMetadata?.issue?.number != null && String(inferredMetadata.issue.number) !== "" && (
-                      <Badge icon="icon-[solar--ticket-bold-duotone]">{inferredMetadata.issue.number}</Badge>
+                      <Badge icon="icon-[solar--hashtag-bold-duotone]" glyph="sm">{inferredMetadata.issue.number}</Badge>
                     )}
                     {/* File extension */}
                     {rawFileDetails?.extension != null && rawFileDetails.extension !== "" && (

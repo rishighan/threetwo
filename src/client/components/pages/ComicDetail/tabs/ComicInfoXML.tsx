@@ -21,7 +21,7 @@ export const ComicInfoXML = (data: { json: any }): ReactElement => {
           {/* Issue number */}
           {!isUndefined(json.number) && (
             <dd className="my-2">
-              <Badge icon="icon-[solar--ticket-bold-duotone]">{parseInt(json.number[0], 10)}</Badge>
+              <Badge icon="icon-[solar--hashtag-bold-duotone]" glyph="sm">{parseInt(json.number[0], 10)}</Badge>
             </dd>
           )}
           {/* Genre */}

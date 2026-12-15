@@ -68,7 +68,7 @@ export const MetadataPanel = (props: IMetadatPanelProps): ReactElement => {
         </dd>
         {inferredMetadata.issue.number && (
           <dd className="my-2">
-            <Badge icon="icon-[solar--ticket-bold-duotone]">{inferredMetadata.issue.number}</Badge>
+            <Badge icon="icon-[solar--hashtag-bold-duotone]" glyph="sm">{inferredMetadata.issue.number}</Badge>
           </dd>
         )}
         <dd className="flex flex-row flex-wrap gap-1 sm:gap-2 w-full sm:w-max">
