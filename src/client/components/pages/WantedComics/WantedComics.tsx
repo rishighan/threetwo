@@ -1,4 +1,5 @@
 import React, { ReactElement } from "react";
+import { Spinner } from "../../ui/primitives";
 import T2Table from "../../ui/data-display/T2Table";
 import MetadataPanel from "../../ui/data-display/MetadataPanel";
 import { useQuery } from "@tanstack/react-query";
@@ -218,7 +219,7 @@ export const WantedComics = (_props: WantedComicsProps): ReactElement => {
             </div>
           </div>
         ) : null}
-        {isLoading ? <div>Loading...</div> : null}
+        {isLoading ? <div><Spinner label="Loading..." /></div> : null}
         {isError ? (
           <div>An error occurred while retrieving the pull list.</div>
         ) : null}

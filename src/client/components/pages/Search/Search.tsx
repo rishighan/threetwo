@@ -1,4 +1,5 @@
 import React, { ReactElement, useState } from "react";
+import { Spinner } from "../../ui/primitives";
 import { isNil, isEmpty, isUndefined } from "lodash";
 import { detectIssueTypes } from "../../../shared/utils/tradepaperback.utils";
 import { Form, Field } from "react-final-form";
@@ -313,7 +314,7 @@ export const Search = ({}: SearchPageProps): ReactElement => {
         </div>
         {isPending && (
           <div className="max-w-screen-xl px-4 py-4 sm:px-6 sm:py-8 lg:px-8">
-            Loading results...
+            <Spinner label="Loading results..." />
           </div>
         )}
         {!isEmpty(comicVineSearchResults?.data?.results) ? (

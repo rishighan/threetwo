@@ -4,6 +4,7 @@
  * @module components/pages/Library/Library
  */
 
+import { Spinner } from "../../ui/primitives";
 import React, { useMemo, ReactElement, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { isEmpty, isNil, isUndefined } from "lodash";
@@ -365,7 +366,7 @@ export const Library = (): ReactElement => {
             <>
               {isMissingLoading ? (
                 <div className="text-slate-500 dark:text-slate-400">
-                  Loading...
+                  <Spinner label="Loading..." />
                 </div>
               ) : (
                 <T2Table

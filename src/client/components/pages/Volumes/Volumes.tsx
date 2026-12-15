@@ -1,4 +1,5 @@
 import React, { ReactElement, useMemo } from "react";
+import { Spinner } from "../../ui/primitives";
 import Card from "../../ui/data-display/Carda";
 import T2Table from "../../ui/data-display/T2Table";
 import ellipsize from "ellipsize";
@@ -210,7 +211,7 @@ export const Volumes = (_props: VolumesProps): ReactElement => {
         {isError ? (
           <div>An error was encountered while retrieving volumes</div>
         ) : null}
-        {isLoading ? <>Loading...</> : null}
+        {isLoading ? <Spinner label="Loading..." /> : null}
       </section>
     </div>
   );

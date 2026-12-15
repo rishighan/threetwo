@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo, ReactElement } from "react";
+import { Spinner } from "../../../ui/primitives";
 import PropTypes from "prop-types";
 import { useNavigate } from "react-router";
 import {
@@ -71,7 +72,7 @@ export const LibraryGrid = (libraryGridProps: LibraryGridProps) => {
   if (isLoading) {
     return (
       <div className="p-4">
-        <div className="text-center text-slate-500">Loading comics...</div>
+        <div className="flex justify-center text-slate-500"><Spinner label="Loading comics..." /></div>
       </div>
     );
   }

@@ -1,4 +1,5 @@
 import React, { ReactElement } from "react";
+import { Spinner } from "../../ui/primitives";
 import { useParams } from "react-router-dom";
 import { ComicDetail } from "../ComicDetail/ComicDetail";
 import { useQueryClient } from "@tanstack/react-query";
@@ -23,7 +24,7 @@ export const ComicDetailContainer = (): ReactElement | null => {
   }
 
   if (isLoading) {
-    return <div>Loading...</div>;
+    return <div className="flex justify-center p-4"><Spinner label="Loading..." /></div>;
   }
 
   const adaptedData = comicBookDetailData?.comic 

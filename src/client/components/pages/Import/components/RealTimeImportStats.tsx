@@ -5,6 +5,7 @@
  * @module components/Import/RealTimeImportStats
  */
 
+import { Spinner } from "../../../ui/primitives";
 import { ReactElement, useState } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -110,7 +111,7 @@ export const RealTimeImportStats = (): ReactElement => {
   };
 
   if (isLoading) {
-    return <div className="text-slate-500 dark:text-slate-400">Loading...</div>;
+    return <div className="text-slate-500 dark:text-slate-400"><Spinner label="Loading..." /></div>;
   }
 
   if (isStatsError || !stats) {

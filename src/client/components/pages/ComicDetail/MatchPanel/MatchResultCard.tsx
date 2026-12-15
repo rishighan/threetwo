@@ -8,6 +8,7 @@
  * @module components/ComicDetail/MatchPanel/MatchResultCard
  */
 
+import { Spinner } from "../../../ui/primitives";
 import React from "react";
 import { convert } from "html-to-text";
 import ellipsize from "ellipsize";
@@ -309,7 +310,7 @@ export const MatchResultCard: React.FC<MatchResultCardProps> = ({
             {isPending ? "Applying..." : "Apply Match"}
           </span>
           <span className="w-5 h-5">
-            <i className={`h-5 w-5 ${isPending ? "icon-[solar--loading-bold-duotone] animate-spin" : "icon-[solar--magic-stick-3-bold-duotone]"}`} />
+            {isPending ? <Spinner size="sm" label="Applying" /> : <i className="h-5 w-5 icon-[solar--magic-stick-3-bold-duotone]" />}
           </span>
         </button>
       </div>

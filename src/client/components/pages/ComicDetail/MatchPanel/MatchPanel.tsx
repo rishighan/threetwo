@@ -8,6 +8,7 @@
  * @module components/ComicDetail/MatchPanel/MatchPanel
  */
 
+import { Spinner } from "../../../ui/primitives";
 import React, { useEffect } from "react";
 import { isEmpty } from "lodash";
 import { useShallow } from "zustand/react/shallow";
@@ -33,8 +34,8 @@ const LoadingState: React.FC<{ source: MetadataSource; scrapingStatus?: string }
   return (
     <div className="flex items-center justify-center py-8">
       <div className="flex flex-col items-center gap-3">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-green-600" />
-        <span className="text-sm text-theme-light-heading dark:text-theme-dark-heading">
+        <Spinner size="lg" label={scrapingStatus || `Searching ${config.displayName}...`} />
+        <span aria-hidden="true" className="text-sm text-theme-light-heading dark:text-theme-dark-heading">
           {scrapingStatus || `Searching ${config.displayName}...`}
         </span>
       </div>
@@ -48,8 +49,8 @@ const LoadingState: React.FC<{ source: MetadataSource; scrapingStatus?: string }
 const ScrapingStatusBanner: React.FC<{ status: string }> = ({ status }) => (
   <div className="my-5 text-theme-light-heading dark:text-theme-dark-heading bg-theme-light-accent dark:bg-theme-dark-accent rounded-lg p-3">
     <div className="flex items-center gap-2">
-      <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-green-600" />
-      <span>{status}</span>
+      <Spinner size="sm" label={status} />
+      <span aria-hidden="true">{status}</span>
     </div>
   </div>
 );

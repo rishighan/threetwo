@@ -1,4 +1,5 @@
 import React, { ReactElement, useState } from "react";
+import { Spinner } from "../../../ui/primitives";
 import { map } from "lodash";
 import Card from "../../../ui/data-display/Carda";
 import Header from "../../../ui/layout/Header";
@@ -170,7 +171,7 @@ export const PullList = (): ReactElement => {
             </div>
           </div>
         )}
-        {isLoading && <div>Loading...</div>}
+        {isLoading && <div><Spinner label="Loading..." /></div>}
         {isError && <div>An error occurred while retrieving the pull list.</div>}
       </div>
     </>
