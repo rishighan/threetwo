@@ -167,12 +167,17 @@ describe("GroupForm", () => {
     expect(within(row("s.text")).queryByText(/Source:|Saved/)).toBeNull();
     expect(within(row("s.path")).getByTitle(/environment variable S_PATH/)).toHaveTextContent("Source: S_PATH");
     expect(within(row("s.url")).queryByText(/Source:|Saved|From environment|Default/)).toBeNull();
-    expect(within(row("s.ro")).getByText("read-only")).toBeInTheDocument();
-    expect(within(row("s.ro")).queryByRole("textbox")).toBeNull();
+    // Read-only is a disabled control with a tooltip and a screen-reader description, not a repeated badge.
     const ro = row("s.ro");
+    expect(within(ro).queryByText("read-only")).toBeNull();
+    const control = within(ro).getByRole("textbox") as HTMLInputElement;
+    expect(control).toBeDisabled();
+    expect(control).toHaveValue("fixed");
+    expect(ro.querySelector("[title^='Read-only']")).not.toBeNull();
+    expect(control.getAttribute("aria-describedby")).toContain(`${control.id}-ro`);
+    expect(within(ro).getByText(/Read-only: this setting can't be changed here/)).toHaveClass("sr-only");
     const label = ro.querySelector("label") as HTMLElement;
-    expect(label.id).toBeTruthy();
-    expect(ro.querySelector("p[aria-labelledby]")?.getAttribute("aria-labelledby")).toBe(label.id);
+    expect(label.getAttribute("for")).toBe(control.id);
   });
 
   it("disables dependsOn rows when the parent is off, enables when toggled", () => {
@@ -398,7 +403,8 @@ describe("GroupForm keys owned by a custom panel", () => {
       expect(screen.getAllByText("COMICS_DIRECTORY")).toHaveLength(1);
       expect(screen.queryByText("Comics directory")).toBeNull();
       expect(screen.queryByText("Source:", { exact: false })).toBeNull();
-      expect(within(row("library.comicsDirectory")).getByText("read-only")).toBeInTheDocument();
+      expect(within(row("library.comicsDirectory")).queryByText("read-only")).toBeNull();
+      expect(screen.getByLabelText("COMICS_DIRECTORY")).toBeDisabled();
       expect(screen.getByLabelText("COMICS_DIRECTORY")).toBeInTheDocument();
       // a row without env keeps its human label
       expect(screen.getByLabelText("No env row")).toBeInTheDocument();

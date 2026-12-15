@@ -15,9 +15,12 @@ import { ToggleField } from "./fields/ToggleField";
 import { SelectField } from "./fields/SelectField";
 import { DurationField } from "./fields/DurationField";
 import { ListField } from "./fields/ListField";
-import { Badge, Button, Pill, Icon } from "../../ui/primitives";
-import { Field as UIField, SourceBadge } from "../../ui/forms";
+import { Button, Pill, Icon } from "../../ui/primitives";
+import { Field as UIField, Input, SourceBadge, Toggle } from "../../ui/forms";
 import { border, status, surface, text } from "../../ui/foundations";
+
+/** Read-only rows are shown as a disabled control; this is the tooltip and the screen-reader description. */
+const READ_ONLY_HINT = "Read-only: this setting can't be changed here.";
 
 const divider = "divide-slate-200 dark:divide-slate-700";
 
@@ -233,22 +236,35 @@ export const GroupForm = ({ defs, values, onSave, onTest, onReload, badges, labe
                     <>
                       {!(labelByEnv && def.env) && <SourceBadge source={view?.source ?? "default"} envKey={def.env} />}
                       {pendingReset && <Pill tone="info">will reset on save</Pill>}
-                      {def.readOnly && <Badge size="sm" icon="icon-[solar--lock-bold-duotone]">read-only</Badge>}
                       {badges?.[def.key] && <Pill tone="danger">{badges[def.key]}</Pill>}
                     </>
                   }
                 >
                   {(wiring) =>
                     def.readOnly && def.type !== "secret" ? (
-                      <p
-                        id={wiring.id}
-                        aria-labelledby={`${wiring.id}-label`}
-                        className={`rounded-lg border px-3 py-2 text-sm break-all ${border.base} ${surface.subtle} ${text.secondary} ${
-                          def.type === "path" ? "font-hasklig" : ""
-                        }`}
-                      >
-                        {String(view?.value ?? "")}
-                      </p>
+                      <div title={READ_ONLY_HINT}>
+                        {def.type === "boolean" ? (
+                          <Toggle
+                            id={wiring.id}
+                            checked={!!view?.value}
+                            onChange={() => undefined}
+                            disabled
+                            aria-describedby={`${wiring.id}-ro`}
+                          />
+                        ) : (
+                          <Input
+                            id={wiring.id}
+                            value={String(view?.value ?? "")}
+                            readOnly
+                            disabled
+                            aria-describedby={[wiring["aria-describedby"], `${wiring.id}-ro`].filter(Boolean).join(" ")}
+                            className={def.type === "path" ? "font-hasklig" : undefined}
+                          />
+                        )}
+                        <span id={`${wiring.id}-ro`} className="sr-only">
+                          {READ_ONLY_HINT}
+                        </span>
+                      </div>
                     ) : (
                       <Field name={enc(def.key)} parse={(v: unknown) => v}>
                         {({ input }) =>
