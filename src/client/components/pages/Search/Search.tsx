@@ -246,7 +246,8 @@ export const Search = ({}: SearchPageProps): ReactElement => {
                         return (
                           <Input
                             {...input}
-                            className="rounded-r-none pl-10"
+                            aria-label="Search"
+                            className="rounded-r-none pl-10 text-base!"
                             placeholder="Type an issue/volume name"
                           />
                         );

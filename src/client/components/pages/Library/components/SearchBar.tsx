@@ -28,7 +28,8 @@ export const SearchBar = (props: SearchBarProps): ReactElement => {
                     />
                     <Input
                       {...input}
-                      className="rounded-r-none pl-10"
+                      aria-label="Search library"
+                      className="rounded-r-none pl-10 text-base!"
                       type="text"
                       id="search"
                       placeholder="Type an issue/volume name"

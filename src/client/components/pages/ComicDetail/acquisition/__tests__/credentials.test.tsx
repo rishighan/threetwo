@@ -53,11 +53,13 @@ describe("browser sends no credentials", () => {
     const q = bodies("/search")[0].prowlarrQuery;
     for (const k of ["host", "port", "apiKey", "indexerIds"]) expect(q).not.toHaveProperty(k);
     expect(q).toMatchObject({ query: "Batman 1", categories: [7030], type: "search", limit: 100, offset: 0 });
+    expect(screen.getByRole("textbox", { name: "Search indexer" })).toHaveValue("Batman 1");
   });
 
   it("getHubs has an empty body and no settings fetch happens", async () => {
     render(wrap(<AcquisitionPanel comicObjectId="c1" query={{ issue: { name: "Batman 1" } } as any} />));
     await waitFor(() => expect(bodies("getHubs")).toHaveLength(1));
+    expect(await screen.findByRole("textbox", { name: "Search DC++" })).toBeInTheDocument();
     const body = bodies("getHubs")[0];
     expect(body === undefined || Object.keys(body).length === 0).toBe(true);
     expect(axiosMock.mock.calls.some(([c]) => String(c.url).includes("getAllSettings"))).toBe(false);

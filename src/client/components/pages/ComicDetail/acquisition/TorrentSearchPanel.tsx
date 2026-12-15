@@ -97,6 +97,7 @@ export const TorrentSearchPanel = (props: TorrentSearchPanelProps) => {
                         />
                         <Input
                           {...input}
+                          aria-label="Search indexer"
                           type="text"
                           className="min-w-80 rounded-r-none pl-10"
                           placeholder="Enter a search term"
