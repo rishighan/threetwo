@@ -2,7 +2,7 @@
 import React, { useState } from "react";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { Button, IconButton, PageHeader, SectionHeading, Skeleton, Spinner } from "../../primitives";
-import { Field, Input, Select, TextArea, Toggle, textAreaClassName } from "../../forms";
+import { Field, Input, Select, SourceBadge, TextArea, Toggle, textAreaClassName } from "../../forms";
 import * as foundations from "../../foundations";
 
 describe("approved primitives", () => {
@@ -46,6 +46,26 @@ describe("approved forms", () => {
     const input = screen.getByLabelText(/Port/);
     expect(input).toHaveAttribute("aria-invalid", "true");
     expect((input.getAttribute("aria-describedby") ?? "").split(" ")).toHaveLength(2);
+  });
+
+  it("source badge: nothing for default, Saved / From environment otherwise", () => {
+    const { container, rerender } = render(<SourceBadge source="default" />);
+    expect(container).toBeEmptyDOMElement();
+    rerender(<SourceBadge source="db" />);
+    expect(container).toHaveTextContent("Source: Saved");
+    rerender(<SourceBadge source="env" />);
+    expect(container).toHaveTextContent("Source: From environment");
+    expect(container.firstElementChild?.className).toContain("text-xs");
+  });
+
+  it("number Input hides spinners but stays type=number", () => {
+    render(<Input aria-label="Port" type="number" min={1} />);
+    const n = screen.getByLabelText("Port");
+    expect(n).toHaveAttribute("type", "number");
+    expect(n.className).toContain("[appearance:textfield]");
+    expect(n.className).toContain("[&::-webkit-outer-spin-button]:appearance-none");
+    render(<Input aria-label="Name" />);
+    expect(screen.getByLabelText("Name").className).not.toContain("spin-button");
   });
 
   it("renders TextArea and Select", () => {

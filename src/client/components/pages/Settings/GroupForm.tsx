@@ -167,7 +167,7 @@ export const GroupForm = ({ defs, values, onSave, onTest, onReload, badges }: Gr
               {message}
             </div>
           )}
-          <div className={`divide-y ${divider}`}>
+          <div className={`max-w-2xl divide-y ${divider}`}>
           {rendered.map((def) => {
             const view = values.values[def.key];
             const parent = def.dependsOn
@@ -196,25 +196,26 @@ export const GroupForm = ({ defs, values, onSave, onTest, onReload, badges }: Gr
                   error={errText ? <span role="alert">{errText}</span> : undefined}
                   disabled={disabled}
                   badge={
-                    <span className="flex flex-wrap items-center justify-end gap-1.5">
+                    <>
+                      <SourceBadge source={view?.source ?? "default"} />
                       {pendingReset && <span className={`${pill} ${status.info}`}>will reset on save</span>}
                       {def.apply === "restart" && <span className={`${pill} ${status.warning}`}>restart required</span>}
                       {def.readOnly && <span className={`${pill} ${neutralPill}`}>read-only</span>}
                       {badges?.[def.key] && <span className={`${pill} ${status.danger}`}>{badges[def.key]}</span>}
-                      <SourceBadge source={view?.source ?? "default"} />
-                      {canReset && (
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          icon="icon-[solar--undo-left-linear]"
-                          aria-label={`Reset ${def.label}`}
-                          title="Reset to default on save"
-                          onClick={() => setResets((r) => (r.includes(def.key) ? r : [...r, def.key]))}
-                        >
-                          Reset
-                        </Button>
-                      )}
-                    </span>
+                    </>
+                  }
+                  action={
+                    canReset ? (
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        aria-label={`Reset ${def.label}`}
+                        title="Reset to default on save"
+                        onClick={() => setResets((r) => (r.includes(def.key) ? r : [...r, def.key]))}
+                      >
+                        Reset to default
+                      </Button>
+                    ) : undefined
                   }
                 >
                   {(wiring) =>
@@ -299,7 +300,7 @@ export const GroupForm = ({ defs, values, onSave, onTest, onReload, badges }: Gr
               {submitting ? "Saving…" : "Save"}
             </Button>
             {modified.length > 0 && (
-              <Button icon="icon-[solar--restart-linear]" onClick={() => setResets(modified.map((d) => d.key))}>
+              <Button icon="icon-[solar--restart-bold-duotone]" onClick={() => setResets(modified.map((d) => d.key))}>
                 Reset group
               </Button>
             )}

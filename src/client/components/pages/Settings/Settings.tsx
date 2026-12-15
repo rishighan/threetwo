@@ -106,7 +106,7 @@ export const Settings = (_props: SettingsProps): ReactElement => {
   const navItem = (id: string, label: string) => (
     <Button
       variant={id === activeId ? "secondary" : "ghost"}
-      size="sm"
+      size="md"
       onClick={() => select(id)}
       aria-current={id === activeId ? "page" : undefined}
       className="w-full"
@@ -122,7 +122,7 @@ export const Settings = (_props: SettingsProps): ReactElement => {
           {n.defs.length > 0 ? (
             navItem(n.id, n.label)
           ) : (
-            <span className={`${eyebrow} block px-3 pt-3 pb-1`}>{n.label}</span>
+            <span className={`${eyebrow} block px-3 pt-4 pb-1.5`}>{n.label}</span>
           )}
           {n.children.length > 0 && renderNav(n.children, depth + 1)}
         </li>
@@ -195,7 +195,7 @@ export const Settings = (_props: SettingsProps): ReactElement => {
             {renderNav(tree)}
             {sections.map(([section, panels]) => (
               <div key={section} className="mt-3">
-                <p className={`${eyebrow} px-3 pt-3 pb-1`}>{section}</p>
+                <p className={`${eyebrow} px-3 pt-4 pb-1.5`}>{section}</p>
                 <ul className="space-y-0.5">
                   {panels.map((p) => (
                     <li key={p.id}>{navItem(p.id, p.label)}</li>

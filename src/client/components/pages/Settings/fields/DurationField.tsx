@@ -6,9 +6,7 @@ import { NumberField } from "./NumberField";
 /** Durations are stored in milliseconds (see the registry help text). */
 export const DurationField = (props: FieldProps) => (
   <div className="flex items-center gap-2">
-    <div className="flex-1">
-      <NumberField {...props} />
-    </div>
+    <NumberField {...props} />
     <span className={`text-sm ${text.muted}`}>ms</span>
   </div>
 );

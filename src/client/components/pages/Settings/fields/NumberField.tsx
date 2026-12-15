@@ -7,6 +7,7 @@ export const NumberField = ({ id, def, value, onChange, disabled, errorId, descr
   <Input
     id={id}
     {...a11y(errorId, describedBy)}
+    className="w-40"
     type="number"
     min={def.min}
     max={def.max}

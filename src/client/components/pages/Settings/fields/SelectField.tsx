@@ -3,6 +3,7 @@ import { Select } from "../../../ui/forms";
 import { a11y, FieldProps } from "./types";
 
 export const SelectField = ({ id, def, value, onChange, disabled, errorId, describedBy }: FieldProps) => (
+  <div className="max-w-xs">
   <Select
     id={id}
     {...a11y(errorId, describedBy)}
@@ -17,4 +18,5 @@ export const SelectField = ({ id, def, value, onChange, disabled, errorId, descr
       </option>
     ))}
   </Select>
+  </div>
 );

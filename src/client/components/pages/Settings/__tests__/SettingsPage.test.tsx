@@ -123,6 +123,13 @@ describe("Settings page", () => {
     expect(screen.queryByTestId("row-sources.metron.username")).toBeNull();
   });
 
+  it("nav items use 14px text", () => {
+    renderAt("/settings");
+    const item = within(nav()).getByText("Metron").closest("button") as HTMLElement;
+    expect(item.className).toContain("text-sm");
+    expect(item.className).not.toContain("text-xs");
+  });
+
   it("modified-only hides default/env rows", () => {
     renderAt();
     fireEvent.click(screen.getByLabelText(/modified only/i));

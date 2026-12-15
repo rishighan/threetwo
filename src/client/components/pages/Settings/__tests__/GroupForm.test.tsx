@@ -110,6 +110,27 @@ describe("GroupForm", () => {
     await waitFor(() => expect(onSave).toHaveBeenCalledWith({ "s.text": null }));
   });
 
+  it("row Reset is a text button beside the label row, outside the badge group, only for db", () => {
+    setup();
+    const btn = within(row("s.text")).getByRole("button", { name: "Reset s.text" });
+    expect(btn).toHaveTextContent("Reset to default");
+    expect(btn.querySelector("i")).toBeNull();
+    const badge = within(row("s.text")).getByTitle("Value saved in the database");
+    expect(badge.parentElement?.contains(btn)).toBe(false);
+    // Badge group sits right after the label, in the same wrapper.
+    expect(row("s.text").querySelector("label")?.parentElement).toBe(badge.parentElement);
+    expect(within(row("s.url")).queryByRole("button", { name: /Reset/ })).toBeNull();
+  });
+
+  it("number input has no spinner and stays type=number", () => {
+    setup();
+    const n = within(row("s.num")).getByRole("spinbutton");
+    expect(n).toHaveAttribute("type", "number");
+    expect(n.className).toContain("[appearance:textfield]");
+    expect(n.className).toContain("[&::-webkit-inner-spin-button]:appearance-none");
+    expect(n.className).toContain("w-40");
+  });
+
   it("Reset group nulls every modified key", async () => {
     const { onSave } = setup();
     fireEvent.click(screen.getByRole("button", { name: "Reset group" }));
@@ -122,11 +143,10 @@ describe("GroupForm", () => {
   it("shows restart badge, source, and read-only treatment", () => {
     setup();
     expect(within(row("s.dur")).getByText("restart required")).toBeInTheDocument();
-    // Source is the approved Field SourceBadge: visible "DB"/"ENV"/"Default" with an sr-only "Source: " prefix.
-    expect(within(row("s.text")).getByTitle("Value saved in the database")).toHaveTextContent("Source: DB");
-    expect(within(row("s.text")).getByText("DB")).toBeInTheDocument();
-    expect(within(row("s.path")).getByText("ENV")).toBeInTheDocument();
-    expect(within(row("s.url")).getByText("Default")).toBeInTheDocument();
+    // Source badge: nothing for default, "Saved" for db, "From environment" for env; sr-only "Source: " prefix.
+    expect(within(row("s.text")).getByTitle("Value saved in the database")).toHaveTextContent("Source: Saved");
+    expect(within(row("s.path")).getByTitle(/environment variable/)).toHaveTextContent("Source: From environment");
+    expect(within(row("s.url")).queryByText(/Source:|Saved|From environment|Default/)).toBeNull();
     expect(within(row("s.ro")).getByText("read-only")).toBeInTheDocument();
     expect(within(row("s.ro")).queryByRole("textbox")).toBeNull();
     const ro = row("s.ro");
