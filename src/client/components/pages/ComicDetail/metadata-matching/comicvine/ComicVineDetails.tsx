@@ -5,7 +5,7 @@ import { isEmpty, isUndefined } from "lodash";
 import Card from "../../../../ui/data-display/Carda";
 import { convert } from "html-to-text";
 import type { ComicVineDetailsProps } from "../../../../../types";
-import { Badge } from "../../../../ui/primitives";
+import { Badge, PublisherLogo } from "../../../../ui/primitives";
 
 /**
  * ComicVine Details Component
@@ -85,7 +85,11 @@ export const ComicVineDetails = (props: ComicVineDetailsProps): ReactElement => 
                 {/* Publisher details */}
                 <div className="ml-8">
                   Published by{" "}
-                  <span>{data.volumeInformation.publisher?.name}</span>
+                  <span>
+                    {data.volumeInformation.publisher?.name && (
+                      <PublisherLogo name={data.volumeInformation.publisher.name} size="sm" />
+                    )}
+                  </span>
                   <div>
                     Total issues in this volume{" "}
                     <Badge icon="icon-[solar--documents-minimalistic-bold-duotone]">{data.volumeInformation.count_of_issues}</Badge>

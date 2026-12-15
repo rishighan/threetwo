@@ -1,6 +1,6 @@
 import { isUndefined } from "lodash";
 import React, { ReactElement } from "react";
-import { Badge, Icon } from "../../../ui/primitives";
+import { Badge, Icon, PublisherLogo } from "../../../ui/primitives";
 
 export const ComicInfoXML = (data: { json: any }): ReactElement => {
   const { json } = data;
@@ -13,7 +13,7 @@ export const ComicInfoXML = (data: { json: any }): ReactElement => {
         <dd className="text-sm">
           published by{" "}
           <span className="underline">
-            {json.publisher?.[0]}
+            {json.publisher?.[0] && <PublisherLogo name={json.publisher[0]} size="sm" className="text-slate-900" />}
             <Icon icon="icon-[solar--arrow-right-up-outline]" size="inline" />
           </span>
         </dd>

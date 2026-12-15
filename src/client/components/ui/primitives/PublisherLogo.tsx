@@ -7,42 +7,44 @@
  *
  * Layout: fixed height (16/20/24px), width from the mark's aspect ratio, capped at `max-w-24` so a wide wordmark cannot
  * blow out a card (the mask uses `contain`, so a capped mark shrinks instead of being cropped). The name stays available as
- * the accessible name and the `title` tooltip. Don't render it for a search or filter input value or inside a form field.
+ * the accessible name and the `title` tooltip. The `className` replaces the default colour. Don't render it for a search or filter input value or inside a form field.
  *
- * `plate` puts the mark on a rounded filled tile (tile = current text colour, mark = the inverse). Marks with lettering
- * cut out of a solid block (`knockout` in the map) then show the tile colour through the cut-outs instead of the page.
+ * Colour: defaults to `text-slate-900 dark:text-slate-100`; a site overrides it via `className` only when its surface demands it (for
+ * example `dark:text-white` on the slate-500 comic cards). There is never a background behind the mark: lettering cut out of a solid
+ * block shows the surface behind it.
  */
 import React from "react";
 import { resolvePublisher } from "./publishers/publisherMap";
 import { publisherLogoUrls } from "./publishers/logoUrls";
 
 export type PublisherLogoSize = "sm" | "md" | "lg";
+/** Default colour; pass `className` with a `text-*` pair to override it for a surface that needs it. */
+const DEFAULT_COLOUR = "text-slate-900 dark:text-slate-100";
 const HEIGHT: Record<PublisherLogoSize, number> = { sm: 16, md: 20, lg: 24 };
 
 export interface PublisherLogoProps {
   /** Any publisher name as found in metadata ("DC Comics", "IDW Publishing", "BOOM! Studios"). */
   name: string;
   size?: PublisherLogoSize;
-  /** Hide from assistive tech when the publisher name is already written next to the logo. */
+  /** Only when the name is written elsewhere next to it (not the house pattern: the logo stands alone): hide from assistive tech, and render nothing when there is no logo. */
   decorative?: boolean;
-  /** Draw the mark inverted on a rounded tile, for marks with knocked-out lettering. Ignored when there is no logo. */
-  plate?: boolean;
   className?: string;
 }
 
-export const PublisherLogo = ({ name, size = "md", decorative = false, plate = false, className = "" }: PublisherLogoProps) => {
+export const PublisherLogo = ({ name, size = "md", decorative = false, className = DEFAULT_COLOUR }: PublisherLogoProps) => {
   const entry = resolvePublisher(name);
   const height = HEIGHT[size];
   const label = entry?.name ?? name;
   const url = entry?.logo ? publisherLogoUrls[entry.id] : undefined;
 
   if (!entry || !url) {
+    // Decorative means the name is already written next to it, so there is nothing to add without a logo.
+    if (decorative) return null;
     return (
       <span
-        title={decorative ? undefined : label}
+        title={label}
         className={`inline-block max-w-24 truncate align-middle text-sm font-semibold leading-none ${className}`}
         data-publisher={entry?.id}
-        aria-hidden={decorative ? true : undefined}
       >
         {label}
       </span>
@@ -53,21 +55,6 @@ export const PublisherLogo = ({ name, size = "md", decorative = false, plate = f
     mask: `url("${url}") center / contain no-repeat`,
   };
   const width = Math.round(height * (entry.logo?.aspect ?? 1));
-  if (plate) {
-    return (
-      <span
-        role={decorative ? undefined : "img"}
-        aria-label={decorative ? undefined : label}
-        aria-hidden={decorative ? true : undefined}
-        title={decorative ? undefined : label}
-        data-publisher={entry.id}
-        data-plate="true"
-        className={`inline-flex max-w-24 items-center justify-center rounded-md bg-current p-1.5 align-middle ${className}`}
-      >
-        <span aria-hidden="true" className="block bg-white dark:bg-slate-900" style={{ height, width, ...maskStyle }} />
-      </span>
-    );
-  }
   return (
     <span
       role={decorative ? undefined : "img"}

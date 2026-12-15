@@ -70,6 +70,11 @@ describe("PublisherLogo", () => {
     expect(logo).toHaveStyle({ height: "24px" });
   });
 
+  it("renders nothing for an unknown publisher when decorative (the name is written next to it)", () => {
+    const { container } = render(<PublisherLogo name="Acme Funnies" decorative />);
+    expect(container.firstChild).toBeNull();
+  });
+
   it("is hidden from assistive tech when decorative", () => {
     const { container } = render(<PublisherLogo name="Marvel" decorative />);
     expect(screen.queryByRole("img")).toBeNull();
@@ -85,23 +90,19 @@ describe("PublisherLogo", () => {
   });
 });
 
-describe("PublisherLogo plate", () => {
-  it("draws the mark inverted on a rounded tile and keeps the accessible name", () => {
-    render(<PublisherLogo name="Marvel" plate />);
+describe("PublisherLogo is a transparent silhouette", () => {
+  it("has no background plate, uses the surrounding text colour, and keeps the accessible name", () => {
+    render(<PublisherLogo name="Marvel" />);
     const logo = screen.getByRole("img", { name: "Marvel Comics" });
-    expect(logo).toHaveAttribute("data-plate", "true");
-    expect(logo.className).toMatch(/rounded-md/);
+    expect(logo).not.toHaveAttribute("data-plate");
     expect(logo.className).toMatch(/bg-current/);
+    expect(logo.className).not.toMatch(/rounded|bg-white|bg-slate/);
+    expect(logo.className).toMatch(/text-slate-900 dark:text-slate-100/);
   });
 
-  it("falls back to text when there is no logo, even with plate", () => {
-    render(<PublisherLogo name="Oni Press" plate />);
-    expect(screen.queryByRole("img")).toBeNull();
-    expect(screen.getByText("Oni Press")).toBeInTheDocument();
-  });
-
-  it("flags knocked-out marks in the map", () => {
-    for (const id of ["marvel", "image", "dark-horse", "archie"]) expect(PUBLISHERS.find((p) => p.id === id)?.logo?.knockout).toBe(true);
+  it("lets a site override the colour", () => {
+    render(<PublisherLogo name="Marvel" className="text-slate-900 dark:text-white" />);
+    expect(screen.getByRole("img", { name: "Marvel Comics" }).className).toMatch(/dark:text-white/);
   });
 });
 

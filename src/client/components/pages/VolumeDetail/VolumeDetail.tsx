@@ -12,7 +12,7 @@ import {
   LIBRARY_SERVICE_BASE_URI,
 } from "../../../constants/endpoints";
 import axios from "axios";
-import { Button, Icon } from "../../ui/primitives";
+import { Button, Icon, PublisherLogo } from "../../ui/primitives";
 
 interface VolumeDetailsProps {
   [key: string]: unknown;
@@ -361,11 +361,14 @@ const VolumeDetails = (_props: VolumeDetailsProps): ReactElement => {
                   <div className="control">
                     <div className="tags">
                       <span className="tag">Publisher</span>
-                      <span className="tag">
-                        {
-                          sourcedMetadata.comicvine.volumeInformation.publisher
-                            .name
-                        }
+                      <span className="tag gap-2">
+                        <PublisherLogo
+                          name={
+                            sourcedMetadata.comicvine.volumeInformation.publisher
+                              .name
+                          }
+                          size="md"
+                        />
                       </span>
                     </div>
                   </div>

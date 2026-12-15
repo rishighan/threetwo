@@ -5,8 +5,8 @@
  * Every file was fetched as an SVG on 2026-12-15 (Wikimedia Commons unless the source says otherwise) and converted
  * mechanically: transforms baked in, hidden/background shapes dropped, remaining shapes merged into one path,
  * viewBox cropped to the artwork. Where the original has lettering in a second colour (Marvel, Image, Dark Horse,
- * Archie) the lettering is a hole in the single shape, so it shows the surface behind it; `knockout: true` marks the
- * ones that read best on a plate (see `PublisherLogo plate`). Nothing is drawn or traced by hand, and nothing is
+ * Archie) the lettering is a hole in the single shape, so it shows the surface behind it (the mark is a transparent
+ * silhouette; no background is ever drawn). Nothing is drawn or traced by hand, and nothing is
  * loaded from a remote URL at runtime. Licence strings are recorded exactly as the source states them; the app is
  * self-hosted and never published, so attribution-required and press-kit/site logos are accepted.
  * A publisher with `logo: null` renders as text ("No logo yet").
@@ -20,8 +20,6 @@ export interface PublisherLogoFile {
   file: string;
   /** viewBox width / height, so the logo can reserve its width before the SVG loads. */
   aspect: number;
-  /** The mark has lettering cut out of a solid block; it reads best on a plate (`PublisherLogo plate`). */
-  knockout?: boolean;
 }
 
 export interface PublisherSource {
@@ -76,7 +74,7 @@ export const PUBLISHERS: PublisherEntry[] = [
     id: "marvel",
     name: "Marvel Comics",
     aliases: ["Marvel", "Marvel Comics", "Marvel Entertainment", "Marvel Worldwide", "Marvel Comics Group"],
-    logo: { file: "marvel.svg", aspect: 2.209, knockout: true },
+    logo: { file: "marvel.svg", aspect: 2.209 },
     source: commons("Marvel-Comics-Logo.svg", "File redirects to Marvel_logo_(2000-2012).svg. Red box with white lettering: lettering is a hole in one shape."),
     missingReason: null,
   },
@@ -92,7 +90,7 @@ export const PUBLISHERS: PublisherEntry[] = [
     id: "image",
     name: "Image Comics",
     aliases: ["Image", "Image Comics", "Image Comics Inc"],
-    logo: { file: "image.svg", aspect: 0.459, knockout: true },
+    logo: { file: "image.svg", aspect: 0.459 },
     source: commons("Image_Comics_logo.svg", "Black shape with off-white 'image' lettering: lettering is a hole in one shape."),
     missingReason: null,
   },
@@ -100,7 +98,7 @@ export const PUBLISHERS: PublisherEntry[] = [
     id: "dark-horse",
     name: "Dark Horse Comics",
     aliases: ["Dark Horse", "Dark Horse Comics", "Dark Horse Books", "Dark Horse Manga"],
-    logo: { file: "dark-horse.svg", aspect: 1.808, knockout: true },
+    logo: { file: "dark-horse.svg", aspect: 1.808 },
     source: commons("Dark_Horse_Comics_wordmark.svg", "Black block with lettering knocked out."),
     missingReason: null,
   },
@@ -132,7 +130,7 @@ export const PUBLISHERS: PublisherEntry[] = [
     id: "archie",
     name: "Archie Comics",
     aliases: ["Archie", "Archie Comics", "Archie Comic Publications", "Archie Comic Publications Inc"],
-    logo: { file: "archie.svg", aspect: 1.727, knockout: true },
+    logo: { file: "archie.svg", aspect: 1.727 },
     source: commons("Archie_Comics_logo_1987.svg", "1987 logo: yellow gradient lettering with black outline over a black COMICS line. Flat silhouette: the outline is one shape and the gradient letter faces are holes in it; the result reads as Archie COMICS."),
     missingReason: null,
   },

@@ -1,5 +1,6 @@
 import React, { ReactElement } from "react";
 import Header from "../../../ui/layout/Header";
+import { PublisherLogo } from "../../../ui/primitives";
 import { GetLibraryStatisticsQuery, DirectorySize } from "../../../../graphql/generated";
 import type { LibraryStatisticsProps } from "../../../../types";
 
@@ -87,7 +88,9 @@ export const LibraryStatistics = ({ stats }: LibraryStatisticsProps): ReactEleme
         {/* Publisher with most issues */}
         {topPublisher && (
           <div className="flex flex-col h-fit text-lg rounded-lg bg-card-info px-4 py-3 text-slate-700">
-            <span>{topPublisher.id}</span>
+            <span>
+              <PublisherLogo name={topPublisher.id} size="md" className="text-slate-900" />
+            </span>
             {" has the most issues "}
             <span>{topPublisher.count}</span>
           </div>

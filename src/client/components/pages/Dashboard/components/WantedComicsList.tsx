@@ -8,7 +8,7 @@ import { determineCoverFile } from "../../../../shared/utils/metadata.utils";
 import Header from "../../../ui/layout/Header";
 import useEmblaCarousel from "embla-carousel-react";
 import { GetWantedComicsQuery } from "../../../../graphql/generated";
-import { Badge } from "../../../ui/primitives";
+import { Badge, PublisherLogo } from "../../../ui/primitives";
 
 type WantedComicsListProps = {
   comics?: GetWantedComicsQuery['getComicBooks']['docs'];
@@ -75,7 +75,11 @@ export const WantedComicsList = ({
                     const titleElement = (
                       <Link to={"/comic/details/" + id}>
                         {ellipsize(issueName, 20)}
-                        <p>{publisher}</p>
+                        {publisher && (
+                          <p>
+                            <PublisherLogo name={publisher} size="sm" className="text-slate-900 dark:text-white" />
+                          </p>
+                        )}
                       </Link>
                     );
                     return (

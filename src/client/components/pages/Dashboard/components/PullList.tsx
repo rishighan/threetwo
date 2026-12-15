@@ -1,5 +1,5 @@
 import React, { ReactElement, useState } from "react";
-import { Badge, Button, Spinner, Icon } from "../../../ui/primitives";
+import { Badge, Button, Spinner, Icon, PublisherLogo } from "../../../ui/primitives";
 import { map } from "lodash";
 import Card from "../../../ui/data-display/Carda";
 import Header from "../../../ui/layout/Header";
@@ -149,7 +149,13 @@ export const PullList = (): ReactElement => {
                       title={ellipsize(issue.name || 'Unknown', 25)}
                     >
                       <div className="px-1">
-                        <Badge icon="icon-[solar--calendar-bold-duotone]" className="mb-2">{issue.publisher || 'Unknown Publisher'}</Badge>
+                        <div className="mb-2">
+                          <PublisherLogo
+                            name={issue.publisher || 'Unknown Publisher'}
+                            size="sm"
+                            className="text-slate-900 dark:text-white"
+                          />
+                        </div>
                         <div className="flex flex-row justify-end">
                           <Button
                             variant="primary"

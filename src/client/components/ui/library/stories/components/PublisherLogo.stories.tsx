@@ -1,20 +1,19 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import React from "react";
-import { PublisherLogo, resolvePublisher } from "../../primitives";
-import { PUBLISHERS, normalisePublisherName } from "../../primitives/publishers/publisherMap";
+import { PublisherLogo, resolvePublisher } from "../../../primitives";
+import { PUBLISHERS, normalisePublisherName } from "../../../primitives/publishers/publisherMap";
 import { approvedMeta, usage } from "../DocsText";
 
 const sorted = [...PUBLISHERS];
 const withLogo = sorted.filter((p) => p.logo);
 const withoutLogo = sorted.filter((p) => !p.logo);
 
-const Tile = ({ tone, children }: { tone: "light" | "dark"; children: React.ReactNode }) => (
+/** Demo surface that matches a real one: light = slate-200 comic card, dark = slate-500 comic card. The logo sits on it with no background of its own. */
+const Tile = ({ tone, children }: { tone: "light" | "dark"; children: React.ReactElement<{ className?: string }> }) => (
   <div
-    className={`flex h-16 items-center justify-center rounded-md border px-3 ${
-      tone === "light" ? "border-slate-200 bg-white text-slate-900" : "border-slate-700 bg-slate-800 text-slate-100"
-    }`}
+    className={`flex h-16 items-center justify-center rounded-md px-3 ${tone === "light" ? "bg-slate-200" : "bg-slate-500"}`}
   >
-    {children}
+    {React.cloneElement(children, { className: tone === "light" ? "text-slate-900" : "text-white" })}
   </div>
 );
 
@@ -27,14 +26,14 @@ const meta: Meta<{ name: string }> = {
         "A monochrome publisher mark resolved from any free-form publisher name (`PublisherLogo name=\"DC Comics\"`). The SVG is drawn through a CSS mask in `currentColor`, so it follows the text colour in light and dark. Sizes sm/md/lg = 16/20/24px high, width from the mark's aspect, capped at `max-w-24`.",
       useWhen: [
         "Wherever the app shows a publisher name: badges, card footers, table cells, detail headers. Keep the name reachable: the logo carries it as accessible name and `title` tooltip.",
-        "Logo only in a tight slot (a badge or a card corner); logo plus the written name (`decorative`) where there is room, such as a 'published by' line or a header.",
-        "`plate` for marks flagged `knockout` (lettering cut out of a solid block): the mark is drawn inverted on a rounded tile.",
+        "Logo alone at every site, including a 'published by' line or a header (keep the lead-in words, replace only the name). The name is the accessible name and `title` tooltip; the plain-name text shows only when the publisher has no logo.",
+        "The logo is a transparent silhouette: no plate, tile or background. Default colour `text-slate-900 dark:text-slate-100`; override with `className` only when the surface needs it (`dark:text-white` on the slate-500 comic cards).",
         "`sm` in dense rows and badges, `md` in headers.",
       ],
       dont: [
         "Don't show a logo for a publisher typed into a search or filter input, or inside an editable form field.",
         "Don't hot-link a logo or paste an SVG inline; add the file to `src/client/assets/publishers` and an entry (with source and licence) to `publisherMap.ts`.",
-        "Don't hide the name: an unknown publisher already falls back to the plain name text, so nothing disappears.",
+        "Don't write the name next to the logo; don't hide it either: an unknown publisher falls back to the plain name text, so nothing disappears.",
         "Don't recolour a logo with a brand colour; it inherits the text colour.",
       ],
       notes: "Matching ignores case, punctuation and a trailing Comics/Inc./LLC; `resolvePublisher(name)` returns the map entry or null.",
@@ -49,18 +48,17 @@ export const Gallery: Story = {
     <div className="font-sans text-slate-900 dark:text-slate-100">
       <p className="mb-4 max-w-3xl text-sm text-slate-600 dark:text-slate-300">
         Publisher names mapped to monochrome SVG logos (<code>currentColor</code>, so they follow the theme).{" "}
-        {withLogo.length} of {PUBLISHERS.length} publishers have a logo; {withoutLogo.length} have none yet. Marks with lettering cut out of a solid
-        block are shown on a plate.
+        {withLogo.length} of {PUBLISHERS.length} publishers have a logo; {withoutLogo.length} have none yet.
       </p>
       <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {withLogo.map((p) => (
           <li key={p.id} className="rounded-lg border border-slate-200 p-3 dark:border-slate-700">
             <div className="mb-3 grid grid-cols-2 gap-2">
               <Tile tone="light">
-                <PublisherLogo name={p.name} size="lg" decorative plate={p.logo!.knockout} />
+                <PublisherLogo name={p.name} size="lg" />
               </Tile>
               <Tile tone="dark">
-                <PublisherLogo name={p.name} size="lg" decorative plate={p.logo!.knockout} />
+                <PublisherLogo name={p.name} size="lg" />
               </Tile>
             </div>
             <h3 className="text-base font-semibold">{p.name}</h3>

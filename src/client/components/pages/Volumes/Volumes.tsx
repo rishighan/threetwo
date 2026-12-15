@@ -1,5 +1,5 @@
 import React, { ReactElement, useMemo } from "react";
-import { Badge, Spinner } from "../../ui/primitives";
+import { Badge, PublisherLogo, Spinner } from "../../ui/primitives";
 import Card from "../../ui/data-display/Carda";
 import T2Table from "../../ui/data-display/T2Table";
 import ellipsize from "ellipsize";
@@ -144,7 +144,12 @@ export const Volumes = (_props: VolumesProps): ReactElement => {
             accessorKey: "_source.sourcedMetadata.comicvine.volumeInformation",
             cell: (props: CellContext<VolumeSourceData, VolumeInformation>) => {
               const row = props.getValue();
-              return <div className="mt-5">{row?.publisher?.name}</div>;
+              const publisher = row?.publisher?.name;
+              return (
+                <div className="mt-5">
+                  {publisher && <PublisherLogo name={publisher} size="sm" />}
+                </div>
+              );
             },
           },
           {

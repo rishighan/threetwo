@@ -8,7 +8,7 @@
  * @module components/ComicDetail/MatchPanel/MatchResultCard
  */
 
-import { Badge, Button, Icon } from "../../../ui/primitives";
+import { Badge, Button, Icon, PublisherLogo } from "../../../ui/primitives";
 import React from "react";
 import { convert } from "html-to-text";
 import ellipsize from "ellipsize";
@@ -272,7 +272,9 @@ export const MatchResultCard: React.FC<MatchResultCardProps> = ({
               <p>Total Issues: {match.series.issueCount}</p>
             )}
             {match.series.publisher && (
-              <p>Published by {match.series.publisher.name}</p>
+              <p>
+                Published by <PublisherLogo name={match.series.publisher.name} size="sm" />
+              </p>
             )}
           </div>
         </div>

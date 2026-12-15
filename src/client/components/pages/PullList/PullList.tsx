@@ -7,7 +7,7 @@
 import React, { ReactElement, useEffect, useMemo, useState } from "react";
 import T2Table from "../../ui/data-display/T2Table";
 import Card from "../../ui/data-display/Carda";
-import { PageHeader } from "../../ui/primitives";
+import { PageHeader, PublisherLogo } from "../../ui/primitives";
 import ellipsize from "ellipsize";
 import { isNil } from "lodash";
 import type { CellContext } from "@tanstack/react-table";
@@ -86,7 +86,9 @@ export const PullList = (): ReactElement => {
                                 <dd>
                                   published by{" "}
                                   <span>
-                                    {item.publisher}
+                                    {item.publisher && (
+                                      <PublisherLogo name={item.publisher} size="sm" />
+                                    )}
                                   </span>
                                 </dd>
 

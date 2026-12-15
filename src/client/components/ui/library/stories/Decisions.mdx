@@ -69,10 +69,11 @@ The approved set itself is in `src/client/components/ui/APPROVED.md`.
 ## Publisher logos
 
 - **Logos are monochrome SVG drawn through a CSS mask in `currentColor`**, so they follow the text colour in light and dark. The files are in `src/client/assets/publishers`.
-- **An unknown publisher, or one with no logo yet, renders as plain name text**, so nothing disappears. The name is always the accessible name and the `title` tooltip.
-- **`plate` is for knocked-out marks** (lettering cut out of a solid block): the mark is drawn inverted on a rounded tile.
+- **Logos are transparent silhouettes: no plate, no tile, no background of any kind.** Lettering cut out of a solid mark shows the surface behind it.
 - **Never hot-linked, never traced by hand.** Source URL, licence and fetch date are recorded per publisher in `publisherMap.ts`.
-- **Where shown:** logo only in tight slots, logo plus the written name where there is room. Never for a search or filter input value or inside an editable field.
+- **Logo alone, everywhere.** The logo is never shown side by side with the name. The name is the accessible name and the `title` tooltip; the plain-name text appears only when the publisher has no logo. Lead-in words such as "published by" stay and only the name is replaced.
+- **Colour:** `text-slate-900 dark:text-slate-100` by default; a site overrides with `className` only when its surface needs it (`dark:text-white` on the dark slate-500 comic cards, 4.75:1; slate-100 would be 4.34:1).
+- **Never for a search or filter input value or inside an editable field.**
 
 ## Settings page patterns
 
