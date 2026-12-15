@@ -17,11 +17,11 @@ export type BadgeEmphasis = "soft" | "solid";
 export type BadgeSize = "md" | "sm";
 
 const soft: Record<BadgeTone, string> = {
-  neutral: "bg-slate-100 text-slate-800 dark:bg-slate-600 dark:text-slate-100",
-  info: "bg-blue-100 text-blue-800 dark:bg-blue-800/50 dark:text-blue-200",
-  success: "bg-green-100 text-green-800 dark:bg-green-800/50 dark:text-green-200",
-  warning: "bg-amber-100 text-amber-800 dark:bg-amber-700/40 dark:text-amber-200",
-  danger: "bg-red-100 text-red-800 dark:bg-red-800/50 dark:text-red-200",
+  neutral: "bg-slate-100 text-slate-800 dark:bg-slate-500 dark:text-white",
+  info: "bg-blue-100 text-blue-800 dark:bg-blue-600/50 dark:text-blue-50",
+  success: "bg-green-100 text-green-800 dark:bg-green-600/50 dark:text-green-50",
+  warning: "bg-amber-100 text-amber-800 dark:bg-amber-600/50 dark:text-amber-50",
+  danger: "bg-red-100 text-red-800 dark:bg-red-600/50 dark:text-red-50",
 };
 
 const solid: Record<BadgeTone, string> = {
