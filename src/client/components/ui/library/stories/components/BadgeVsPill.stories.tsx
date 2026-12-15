@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import React from "react";
-import { Badge, Pill } from "../../primitives";
+import { Badge, Pill } from "../../../primitives";
 
 const meta: Meta = {
   title: "Components/Badge vs Pill",
