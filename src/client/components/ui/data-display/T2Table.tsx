@@ -1,4 +1,4 @@
-import { ReactElement, useMemo, useState, useRef, useEffect } from "react";
+import React, { ReactElement, useMemo, useState, useRef, useEffect } from "react";
 import {
   flexRender,
   getCoreRowModel,
@@ -113,6 +113,7 @@ export const T2Table = <TData,>({
           <div className="inline-flex flex-row mt-3">
             <button
               onClick={goToPreviousPage}
+              aria-label="Previous page"
               disabled={pageIndex === 1}
               className="dark:bg-slate-400 bg-slate-300 rounded-l px-2 py-1 border-r border-slate-600"
             >
@@ -120,6 +121,7 @@ export const T2Table = <TData,>({
             </button>
             <button
               onClick={goToNextPage}
+              aria-label="Next page"
               disabled={pageIndex > Math.floor(totalPages / pageSize)}
               className="dark:bg-slate-400 bg-slate-300 rounded-r px-2 py-1"
             >

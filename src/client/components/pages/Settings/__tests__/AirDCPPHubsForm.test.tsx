@@ -55,6 +55,13 @@ beforeEach(() => {
 const client = () => new QueryClient({ defaultOptions: { queries: { retry: false } } });
 
 describe("AirDCPPHubsForm", () => {
+  it("renders the static instructions as a note, not an alert", async () => {
+    render(wrap(client()));
+    expect(await screen.findByRole("note")).toHaveTextContent(/will replace/);
+    expect(screen.queryByRole("alert", { name: /will replace/ })).toBeNull();
+    expect(screen.queryByText(/will replace/, { selector: "[role=alert] *" })).toBeNull();
+  });
+
   it("calls getHubs with an empty body and saves hub objects with values.version", async () => {
     patchAsync.mockResolvedValue({});
     render(wrap(client()));

@@ -24,6 +24,7 @@ export const SecretField = ({ id, def, value, onChange, disabled, errorId, descr
             id={id}
             {...a11y(errorId, describedBy)}
             type="password"
+            autoFocus
             autoComplete="new-password"
             placeholder="New value"
             disabled={disabled}

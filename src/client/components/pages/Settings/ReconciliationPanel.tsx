@@ -6,11 +6,10 @@ import {
   useUpdateUserPreferencesMutation,
 } from "../../../graphql/generated";
 import type { GetUserPreferencesQuery, UserPreferencesInput } from "../../../graphql/generated";
-import { Button, SectionHeading, Spinner } from "../../ui/primitives";
+import { Button, SectionHeading, Spinner, eyebrowClass as eyebrow } from "../../ui/primitives";
 import { Field, Input, Select, Toggle } from "../../ui/forms";
 import { border, status, text } from "../../ui/foundations";
 
-const eyebrow = "text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400";
 
 const USER_ID = "default";
 type Prefs = NonNullable<GetUserPreferencesQuery["userPreferences"]>;

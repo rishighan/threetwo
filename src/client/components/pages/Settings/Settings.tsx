@@ -2,7 +2,7 @@ import React, { ReactElement, useEffect, useId, useMemo, useRef, useState } from
 import { useSearchParams } from "react-router-dom";
 import type { ISettingDef } from "threetwo-ui-typings";
 import type { SettingsProps } from "../../../types";
-import { Button, PageHeader, SectionHeading, Spinner } from "../../ui/primitives";
+import { Button, PageHeader, SectionHeading, Spinner, eyebrowClass as eyebrow } from "../../ui/primitives";
 import { Input, Toggle } from "../../ui/forms";
 import { border, status, surface, text } from "../../ui/foundations";
 import { GroupForm } from "./GroupForm";
@@ -20,8 +20,6 @@ const NO_DEFS: ISettingDef[] = [];
 
 /** Content card: base surface, hairline border, soft shadow (matches the app's slate panels). */
 const card = `rounded-xl border p-6 shadow-sm ${border.base} ${surface.base}`;
-/** Small uppercase group label (SectionHeading's eyebrow style, without its heading margin). */
-const eyebrow = "text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400";
 
 const groupOf = (def: ISettingDef): string =>
   def.group.split("/").filter((p) => p.trim() !== "").join("/") || "General";
@@ -40,6 +38,7 @@ export const Settings = (_props: SettingsProps): ReactElement => {
   const [modifiedOnly, setModifiedOnly] = useState(false);
   const mainRef = useRef<HTMLElement>(null);
   const modifiedId = useId();
+  const headingBase = useId();
 
   const defs = registry.data?.defs ?? NO_DEFS;
   const values = valuesQ.data;
@@ -87,8 +86,8 @@ export const Settings = (_props: SettingsProps): ReactElement => {
     if (!values || groupDefs.length === 0) return null;
     const hasTest = groupDefs.some((d) => d.test);
     return (
-      <section key={node.id} aria-label={node.id} className={card}>
-        <SectionHeading>{node.id.split("/").join(" / ")}</SectionHeading>
+      <section key={node.id} aria-labelledby={`${headingBase}-${node.id.replace(/\W+/g, "-")}`} className={card}>
+        <SectionHeading id={`${headingBase}-${node.id.replace(/\W+/g, "-")}`}>{node.id.split("/").join(" / ")}</SectionHeading>
         <GroupForm
           defs={groupDefs}
           values={values}
@@ -196,7 +195,7 @@ export const Settings = (_props: SettingsProps): ReactElement => {
             {renderNav(tree)}
             {sections.map(([section, panels]) => (
               <div key={section} className="mt-3">
-                <h3 className={`${eyebrow} px-3 pt-3 pb-1`}>{section}</h3>
+                <p className={`${eyebrow} px-3 pt-3 pb-1`}>{section}</p>
                 <ul className="space-y-0.5">
                   {panels.map((p) => (
                     <li key={p.id}>{navItem(p.id, p.label)}</li>

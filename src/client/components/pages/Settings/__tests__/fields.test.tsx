@@ -67,6 +67,7 @@ describe("field adapters", () => {
     expect(screen.queryByRole("button", { name: /Clear Key/ })).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "Change Key" }));
     expect(container.querySelector("input[type=password]")).not.toBeNull();
+    expect(container.querySelector("input[type=password]")).toHaveFocus();
     fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
     expect(onChange).toHaveBeenLastCalledWith("");
     expect(container.querySelector("input[type=password]")).toBeNull();

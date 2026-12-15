@@ -7,6 +7,7 @@
 import React, { ReactElement, useEffect, useMemo, useState } from "react";
 import T2Table from "../../ui/data-display/T2Table";
 import Card from "../../ui/data-display/Carda";
+import { PageHeader } from "../../ui/primitives";
 import ellipsize from "ellipsize";
 import { isNil } from "lodash";
 import type { CellContext } from "@tanstack/react-table";
@@ -129,7 +130,7 @@ export const PullList = (): ReactElement => {
     <section className="container mx-auto px-4 sm:px-6 lg:px-8">
       <div className="section">
         <div className="header-area">
-          <h1 className="title">Weekly Pull List</h1>
+          <PageHeader title="Weekly Pull List" />
         </div>
         {!isNil(pullListComics) && (
           <div>

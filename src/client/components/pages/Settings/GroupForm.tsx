@@ -221,6 +221,7 @@ export const GroupForm = ({ defs, values, onSave, onTest, onReload, badges }: Gr
                     def.readOnly && def.type !== "secret" ? (
                       <p
                         id={wiring.id}
+                        aria-labelledby={`${wiring.id}-label`}
                         className={`rounded-lg border px-3 py-2 text-sm break-all ${border.base} ${surface.subtle} ${text.secondary} ${
                           def.type === "path" ? "font-hasklig" : ""
                         }`}

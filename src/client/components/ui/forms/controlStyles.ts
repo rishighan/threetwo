@@ -4,4 +4,8 @@ export const control =
 export const ok = "border-slate-300 focus:border-slate-500 focus:ring-slate-400/40 dark:border-slate-600 dark:focus:border-slate-400";
 export const bad = "border-red-500 focus:border-red-500 focus:ring-red-400/40 dark:border-red-400";
 
+/** Border/ring fragments for non-input boxed controls (e.g. a themed react-select). */
+export const boxIdle = "border-slate-300 dark:border-slate-600";
+export const boxFocused = "border-slate-500 ring-2 ring-slate-400/40 dark:border-slate-400";
+
 export type Invalid = { "aria-invalid"?: boolean | "true" | "false" };

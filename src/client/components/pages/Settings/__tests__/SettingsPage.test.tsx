@@ -69,6 +69,22 @@ const renderAt = (url = "/settings") =>
   );
 const nav = () => screen.getByRole("navigation");
 
+describe("Settings page a11y", () => {
+  it("group sections are labelled by their visible heading", () => {
+    renderAt("/settings?group=Library");
+    const region = screen.getByRole("region", { name: /Library/ });
+    const heading = within(region).getByRole("heading", { level: 2 });
+    expect(region).toHaveAttribute("aria-labelledby", heading.id);
+    expect(region).not.toHaveAttribute("aria-label");
+  });
+
+  it("nav group labels are not headings", () => {
+    renderAt();
+    expect(within(nav()).queryAllByRole("heading")).toHaveLength(0);
+    expect(within(nav()).getByText("System")).toBeInTheDocument();
+  });
+});
+
 describe("Settings page", () => {
   it("nav lists every registry group and every custom panel", () => {
     renderAt();

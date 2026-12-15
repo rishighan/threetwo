@@ -129,6 +129,10 @@ describe("GroupForm", () => {
     expect(within(row("s.url")).getByText("Default")).toBeInTheDocument();
     expect(within(row("s.ro")).getByText("read-only")).toBeInTheDocument();
     expect(within(row("s.ro")).queryByRole("textbox")).toBeNull();
+    const ro = row("s.ro");
+    const label = ro.querySelector("label") as HTMLElement;
+    expect(label.id).toBeTruthy();
+    expect(ro.querySelector("p[aria-labelledby]")?.getAttribute("aria-labelledby")).toBe(label.id);
   });
 
   it("disables dependsOn rows when the parent is off, enables when toggled", () => {

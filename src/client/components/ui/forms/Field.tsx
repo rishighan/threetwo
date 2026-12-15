@@ -80,7 +80,7 @@ export const Field = ({ label, help, error, required, disabled, source, badge, c
   return (
     <div className="space-y-1.5">
       <div className="flex items-center justify-between gap-2">
-        <label htmlFor={id} className="text-sm font-medium text-slate-700 dark:text-slate-200">
+        <label id={`${id}-label`} htmlFor={id} className="text-sm font-medium text-slate-700 dark:text-slate-200">
           {label}
           {required && (
             <span aria-hidden="true" className="ml-0.5 text-red-600 dark:text-red-400">

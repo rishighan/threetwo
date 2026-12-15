@@ -1,6 +1,7 @@
 import React, { ReactElement, useEffect, useState } from "react";
 import { isNil } from "lodash";
 import MetadataPanel from "../../ui/data-display/MetadataPanel";
+import { PageHeader } from "../../ui/primitives";
 import type { DownloadsProps } from "../../../types";
 import { useStore } from "../../../store";
 
@@ -45,7 +46,7 @@ export const Downloads = (_props: DownloadsProps): ReactElement => {
   return !isNil(bundles) && bundles.length > 0 ? (
     <div className="container mx-auto px-4 sm:px-6 lg:px-8">
       <section className="section">
-        <h1 className="title">Downloads</h1>
+        <PageHeader title="Downloads" />
         <div className="columns">
           <div className="column">
             {bundles.map((bundle, idx) => {

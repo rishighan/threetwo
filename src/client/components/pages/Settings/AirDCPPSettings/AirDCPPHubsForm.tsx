@@ -7,6 +7,7 @@ import { AIRDCPP_SERVICE_BASE_URI } from "../../../../constants/endpoints";
 import { SettingsApiError } from "../api";
 import { usePatchSettings, useSettingsValues } from "../hooks";
 import { Button, SectionHeading, Spinner } from "../../../ui/primitives";
+import { boxFocused, boxIdle } from "../../../ui/forms/controlStyles";
 import { border, status, surface, text } from "../../../ui/foundations";
 
 const HUBS_KEY = "acquisition.airdcpp.hubs";
@@ -22,9 +23,7 @@ const EMPTY_HUBS: HubOption[] = [];
 const selectClassNames = {
   control: ({ isFocused }: { isFocused: boolean }) =>
     `min-h-[38px] rounded-lg border bg-white px-2 py-1 text-sm dark:bg-slate-800 ${
-      isFocused
-        ? "border-slate-500 ring-2 ring-slate-400/40 dark:border-slate-400"
-        : "border-slate-300 dark:border-slate-600"
+      isFocused ? boxFocused : boxIdle
     }`,
   placeholder: () => "text-slate-400 dark:text-slate-500",
   input: () => "text-slate-900 dark:text-white",
@@ -113,7 +112,7 @@ export const AirDCPPHubsForm = (): ReactElement => {
             }
           }}
         >
-          <article role="alert" className={`flex items-start gap-2 rounded-lg px-4 py-3 text-sm ${status.info}`}>
+          <article role="note" className={`flex items-start gap-2 rounded-lg px-4 py-3 text-sm ${status.info}`}>
             <i aria-hidden="true" className="icon-[solar--info-circle-bold] mt-0.5 h-4 w-4 shrink-0" />
             <span>
               Select the hubs you want to perform searches against. Your selection in the
