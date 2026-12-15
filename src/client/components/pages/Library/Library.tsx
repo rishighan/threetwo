@@ -5,6 +5,7 @@
  */
 
 import { Spinner } from "../../ui/primitives";
+import { Select } from "../../ui/forms";
 import React, { useMemo, ReactElement, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { isEmpty, isNil, isUndefined } from "lodash";
@@ -322,21 +323,21 @@ export const Library = (): ReactElement => {
    */
   const FilterDropdown = () => {
     return (
-      <div className="relative">
-        <select
+      <div className="min-w-[160px]">
+        <Select
+          aria-label="Filter"
           value={activeFilter}
           onChange={(e: React.ChangeEvent<HTMLSelectElement>) =>
             setActiveFilter(e.target.value as FilterOption)
           }
-          className="appearance-none h-12 rounded-lg bg-slate-300 dark:bg-slate-500 pl-3 pr-8 py-2 text-slate-700 dark:text-slate-200 cursor-pointer focus:outline-none border-0 min-w-[160px]"
+          className="cursor-pointer"
         >
           {FILTER_OPTIONS.map((opt) => (
             <option key={opt.value} value={opt.value}>
               {opt.label}
             </option>
           ))}
-        </select>
-        <i className="icon-[solar--alt-arrow-down-bold] absolute right-2 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 dark:text-slate-400 pointer-events-none"></i>
+        </Select>
       </div>
     );
   };

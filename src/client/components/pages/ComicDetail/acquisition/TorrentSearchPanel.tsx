@@ -10,6 +10,7 @@ import { isEmpty, isNil } from "lodash";
 import ellipsize from "ellipsize";
 import prettyBytes from "pretty-bytes";
 import { Button } from "../../../ui/primitives";
+import { Input } from "../../../ui/forms";
 
 interface TorrentSearchPanelProps {
   issueName: string;
@@ -88,17 +89,20 @@ export const TorrentSearchPanel = (props: TorrentSearchPanelProps) => {
               <Field name="issueName">
                 {({ input, meta }) => (
                   <div className="max-w-fit">
-                    <div className="flex flex-row bg-slate-300 dark:bg-slate-400 rounded-l-lg">
-                      <div className="w-10 pl-2 pt-1 text-slate-400 dark:text-slate-200">
-                        {/* Icon placeholder */}
-                        <i className="icon-[solar--magnifer-bold-duotone] h-7 w-7" />
+                    <div className="flex flex-row">
+                      <div className="relative flex flex-1">
+                        <i
+                          aria-hidden="true"
+                          className="icon-[solar--magnifer-bold-duotone] pointer-events-none absolute top-1/2 left-3 h-5 w-5 -translate-y-1/2 text-slate-400"
+                        />
+                        <Input
+                          {...input}
+                          type="text"
+                          className="min-w-80 rounded-r-none pl-10"
+                          placeholder="Enter a search term"
+                        />
                       </div>
-                      <input
-                        {...input}
-                        type="text"
-                        className="dark:bg-slate-400 bg-slate-300 py-2 px-2 rounded-l-md border-slate-300 h-10 min-w-full dark:text-slate-800 sm:leading-5 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-300"
-                        placeholder="Enter a search term"
-                      />
+
                       <Button
                         variant="primary"
                         type="submit"
