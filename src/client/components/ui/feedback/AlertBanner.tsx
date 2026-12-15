@@ -4,7 +4,7 @@
  */
 
 import { ReactElement, ReactNode } from "react";
-import { IconButton } from "../primitives";
+import { Icon, IconButton } from "../primitives";
 
 /**
  * Alert severity levels that determine styling.
@@ -105,7 +105,7 @@ export const AlertBanner = ({
     >
       <div className="flex items-start gap-3">
         <span className={`w-6 h-6 ${config.iconColor} mt-0.5`}>
-          <i className={`h-6 w-6 ${icon}`}></i>
+          <Icon icon={icon} size="lg" />
         </span>
         <div className="flex-1">
           <p className={`font-semibold ${config.titleColor}`}>{title}</p>

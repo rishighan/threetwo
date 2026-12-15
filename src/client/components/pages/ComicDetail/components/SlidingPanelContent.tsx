@@ -25,6 +25,7 @@ import {
 import type { RawComicVineMatch } from "../MatchPanel/adapters/comicvineAdapter";
 import type { ScoredGCDMatch } from "../../../../graphql/gcd.types";
 import type { MetronMatch } from "../../../../types";
+import { Icon } from "../../../ui/primitives";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Shared Components
@@ -42,7 +43,7 @@ const SearchingForHeader: React.FC<{
     {sourceLabel && (
       <div className="flex items-center gap-2 mb-1">
         {sourceIcon && (
-          <i className={`${sourceIcon} w-5 h-5 text-slate-500 dark:text-slate-400`} />
+          <Icon icon={sourceIcon} className="text-slate-500 dark:text-slate-400" />
         )}
         <p className="text-slate-600 dark:text-slate-300 font-medium">{sourceLabel}</p>
       </div>

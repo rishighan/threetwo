@@ -8,7 +8,7 @@
  * @module components/ComicDetail/MatchPanel/MatchPanel
  */
 
-import { Spinner } from "../../../ui/primitives";
+import { Spinner, Icon } from "../../../ui/primitives";
 import React, { useEffect } from "react";
 import { isEmpty } from "lodash";
 import { useShallow } from "zustand/react/shallow";
@@ -64,7 +64,7 @@ const ErrorState: React.FC<{ error: string }> = ({ error }) => (
     className="mt-4 rounded-lg max-w-screen-md border-s-4 border-red-500 bg-red-50 p-4 dark:border-s-4 dark:border-red-600 dark:bg-red-900 dark:text-slate-200 text-sm"
   >
     <div className="flex items-center gap-2">
-      <i className="icon-[solar--danger-triangle-bold-duotone] w-5 h-5 text-red-500" />
+      <Icon icon="icon-[solar--danger-triangle-bold-duotone]" className="text-red-500" />
       <span className="font-medium">Error</span>
     </div>
     <p className="mt-2">{error}</p>
@@ -84,7 +84,7 @@ const EmptyState: React.FC<{ source: MetadataSource }> = ({ source }) => {
       className="mt-4 rounded-lg max-w-screen-md border-s-4 border-yellow-500 bg-yellow-50 p-4 dark:border-s-4 dark:border-yellow-600 dark:bg-yellow-300 dark:text-slate-600 text-sm"
     >
       <div className="flex items-center gap-2 mb-2">
-        <i className={`${config.iconClass} w-5 h-5 text-yellow-600`} />
+        <Icon icon={config.iconClass} className="text-yellow-600" />
         <span className="font-medium">{config.displayName}</span>
       </div>
       <div>

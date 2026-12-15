@@ -1,5 +1,6 @@
 import React, { ReactElement } from "react";
 import { Link } from "react-router-dom";
+import { Icon } from "../primitives";
 
 type IHeaderProps = {
   headerContent: string;
@@ -17,7 +18,7 @@ export const Header = (props: IHeaderProps): ReactElement => {
             <span className="text-xl">
               <span className="underline">
                 {props.headerContent}{" "}
-                <i className="icon-[solar--arrow-right-up-bold-duotone] w-4 h-4" />
+                <Icon icon="icon-[solar--arrow-right-up-bold-duotone]" size="sm" />
               </span>
             </span>
           </Link>

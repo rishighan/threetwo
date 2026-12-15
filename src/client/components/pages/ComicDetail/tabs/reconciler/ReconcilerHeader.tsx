@@ -6,6 +6,7 @@ import {
   SourceBadge,
   ConflictBadge,
 } from "./reconciler.utils"
+import { Icon } from "../../../../ui/primitives";
 
 /**
  * Props for the ReconcilerHeader component.
@@ -92,7 +93,7 @@ export function ReconcilerHeader({
                     : "bg-transparent text-slate-500 hover:text-slate-700 dark:hover:text-slate-300"
                 }`}
               >
-                <i className={`${filterModeIcons[mode]} w-3.5 h-3.5 block`} />
+                <Icon icon={filterModeIcons[mode]} size="sm" className="block" />
                 {mode}
                 {mode === "unresolved" && unresolvedCount > 0 && (
                   <span className="inline-flex items-center justify-center min-w-[1.1rem] p-0.5 rounded-sm text-xs font-semibold bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300">

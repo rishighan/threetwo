@@ -8,7 +8,7 @@
  * @module components/ComicDetail/MatchPanel/MatchResultCard
  */
 
-import { Badge, Button } from "../../../ui/primitives";
+import { Badge, Button, Icon } from "../../../ui/primitives";
 import React from "react";
 import { convert } from "html-to-text";
 import ellipsize from "ellipsize";
@@ -46,7 +46,7 @@ const CoverImage: React.FC<{
     // Placeholder for sources without cover images (GCD)
     return (
       <div className="w-24 h-36 bg-slate-200 dark:bg-slate-600 rounded-md flex items-center justify-center">
-        <i className="icon-[solar--gallery-wide-bold-duotone] w-8 h-8 text-slate-400" />
+        <Icon icon="icon-[solar--gallery-wide-bold-duotone]" size="lg" className="text-slate-400" />
       </div>
     );
   }
@@ -71,7 +71,7 @@ const SeriesImage: React.FC<{
   if (!url) {
     return (
       <div className="w-12 h-16 bg-slate-200 dark:bg-slate-600 rounded-md flex items-center justify-center">
-        <i className="icon-[solar--book-2-bold-duotone] w-6 h-6 text-slate-400" />
+        <Icon icon="icon-[solar--book-2-bold-duotone]" size="lg" className="text-slate-400" />
       </div>
     );
   }

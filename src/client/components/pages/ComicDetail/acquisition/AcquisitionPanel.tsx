@@ -15,7 +15,7 @@ import { AIRDCPP_SERVICE_BASE_URI } from "../../../../constants/endpoints";
 import { useSettingsValues } from "../../Settings/hooks";
 import type { Socket } from "socket.io-client";
 import type { AcquisitionPanelProps } from "../../../../types";
-import { Badge, Button } from "../../../ui/primitives";
+import { Badge, Button, Icon } from "../../../ui/primitives";
 import { Input } from "../../../ui/forms";
 
 interface HubData {
@@ -192,10 +192,7 @@ export const AcquisitionPanel = (
                       <div className="max-w-fit">
                         <div className="flex flex-row">
                           <div className="relative flex flex-1">
-                            <i
-                              aria-hidden="true"
-                              className="icon-[solar--magnifer-bold-duotone] pointer-events-none absolute top-1/2 left-3 h-5 w-5 -translate-y-1/2 text-slate-400"
-                            />
+                            <Icon icon="icon-[solar--magnifer-bold-duotone]" className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-slate-400" />
                             <Input
                               {...input}
                               aria-label="Search DC++"

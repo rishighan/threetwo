@@ -1,6 +1,7 @@
 import React, { ReactElement } from "react"
 import { CanonicalRecord } from "./useReconciler"
 import { Button } from "../../../../ui/primitives"
+import { Icon } from "../../../../ui/primitives";
 
 /**
  * Props for the ReconcilerFooter component.
@@ -51,12 +52,12 @@ export function ReconcilerFooter({
       <div className="text-sm">
         {allResolved ? (
           <span className="flex items-center gap-1.5 text-green-600 dark:text-green-400">
-            <i className="icon-[solar--check-circle-bold-duotone] w-4 h-4" />
+            <Icon icon="icon-[solar--check-circle-bold-duotone]" size="sm" />
             All conflicts resolved
           </span>
         ) : (
           <span className="flex items-center gap-1.5 text-amber-600 dark:text-amber-400">
-            <i className="icon-[solar--danger-triangle-bold-duotone] w-4 h-4" />
+            <Icon icon="icon-[solar--danger-triangle-bold-duotone]" size="sm" />
             {unresolvedCount} field{unresolvedCount !== 1 ? "s" : ""} still need a value
           </span>
         )}

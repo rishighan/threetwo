@@ -2,6 +2,7 @@ import React, { ReactElement, useState } from "react";
 import { Link } from "react-router-dom";
 import { useDarkMode } from "../../../hooks/useDarkMode";
 import { Toggle } from "../forms";
+import { Icon } from "../primitives";
 
 export const Navbar2 = (): ReactElement => {
   const [theme, setTheme] = useDarkMode();
@@ -89,9 +90,7 @@ export const Navbar2 = (): ReactElement => {
                     to="/settings"
                     className="flex items-center space-x-1 text-slate-500 transition hover:text-slate-500/75 dark:text-white dark:hover:text-white/75"
                   >
-                    <span className="w-5 h-5">
-                      <i className="icon-[solar--settings-bold-duotone] h-5 w-5"></i>
-                    </span>
+                    <Icon icon="icon-[solar--settings-bold-duotone]" />
                     <span>Settings</span>
                   </Link>
                 </li>

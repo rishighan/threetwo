@@ -8,7 +8,7 @@ import { useGetComicByIdQuery } from "../../../../graphql/generated";
 import type { CanonicalRecord, SourceKey } from "./reconciler/useReconciler";
 import type { RawFileDetails as RawFileDetailsType } from "../../../../graphql/generated";
 import { SOURCE_ICONS, SOURCE_BG_COLORS } from "./reconciler/reconciler.utils";
-import { Button } from "../../../ui/primitives";
+import { Button, Icon } from "../../../ui/primitives";
 
 interface ComicVineMetadata {
   volumeInformation?: Record<string, unknown>;
@@ -97,7 +97,7 @@ const MetadataSourceChips = ({
               >
                 <span className="pr-1 pt-1">
                   {isIconClass ? (
-                    <i className={`${iconValue} w-4 h-4`} />
+                    <Icon icon={iconValue} size="sm" />
                   ) : (
                     <img
                       src={iconValue}

@@ -5,7 +5,7 @@ import { Card } from "./Carda";
 import { convert } from "html-to-text";
 import { determineCoverFile } from "../../../shared/utils/metadata.utils";
 import { isUndefined } from "lodash";
-import { Badge } from "../primitives";
+import { Badge, Icon } from "../primitives";
 
 /**
  * Props for the {@link MetadataPanel} component.
@@ -63,7 +63,7 @@ export const MetadataPanel = (props: IMetadatPanelProps): ReactElement => {
           is a part of{" "}
           <span className="underline">
             {inferredMetadata.issue.name}
-            <i className="icon-[solar--arrow-right-up-bold-duotone] w-4 h-4" />
+            <Icon icon="icon-[solar--arrow-right-up-bold-duotone]" size="sm" />
           </span>
         </dd>
         {inferredMetadata.issue.number && (
@@ -76,7 +76,7 @@ export const MetadataPanel = (props: IMetadatPanelProps): ReactElement => {
           {rawFileDetails.fileSize != null && <Badge icon="icon-[solar--database-bold-duotone]">{prettyBytes(rawFileDetails.fileSize)}</Badge>}
           {isMissing && (
             <span className="pr-2 pt-1" title="File backing this comic is missing">
-              <i className="icon-[solar--file-corrupted-bold-duotone] w-5 h-5 text-red-600 shrink-0" />
+              <Icon icon="icon-[solar--file-corrupted-bold-duotone]" label="File missing" className="text-red-600" />
             </span>
           )}
           {rawFileDetails.archive?.uncompressed && (

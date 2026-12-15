@@ -11,6 +11,7 @@
 import React, { useState } from "react";
 import type { CollapsibleSearchFormProps } from "./types";
 import { MatchSearchForm } from "./MatchSearchForm";
+import { Icon } from "../../../ui/primitives";
 
 /**
  * Collapsible container for the search form.
@@ -48,19 +49,11 @@ export const CollapsibleSearchForm: React.FC<CollapsibleSearchFormProps> = ({
         aria-expanded={isExpanded}
       >
         <span className="flex items-center gap-2 text-slate-700 dark:text-slate-200 font-medium">
-          <svg
-            className={`w-4 h-4 transition-transform ${isExpanded ? "rotate-90" : ""}`}
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M9 5l7 7-7 7"
-            />
-          </svg>
+          <Icon
+            icon="icon-[solar--alt-arrow-right-bold-duotone]"
+            size="sm"
+            className={`transition-transform ${isExpanded ? "rotate-90" : ""}`}
+          />
           Manual Search
         </span>
         <span className="text-sm text-slate-500 dark:text-slate-400">

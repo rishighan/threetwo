@@ -1,5 +1,6 @@
 import React from "react";
 import { StylesConfig } from "react-select";
+import { Icon } from "../../../ui/primitives";
 
 export interface ActionOption {
   value: string;
@@ -8,45 +9,35 @@ export interface ActionOption {
 
 export const CVMatchLabel = (
   <span className="inline-flex flex-row items-center gap-2">
-    <div className="w-6 h-6">
-      <i className="icon-[solar--magic-stick-3-bold-duotone] w-6 h-6"></i>
-    </div>
+    <Icon icon="icon-[solar--magic-stick-3-bold-duotone]" size="lg" />
     <div>Match on ComicVine</div>
   </span>
 );
 
 export const MetronMatchLabel = (
   <span className="inline-flex flex-row items-center gap-2">
-    <div className="w-6 h-6">
-      <i className="icon-[solar--magic-stick-3-bold-duotone] w-6 h-6"></i>
-    </div>
+    <Icon icon="icon-[solar--magic-stick-3-bold-duotone]" size="lg" />
     <div>Match on Metron</div>
   </span>
 );
 
 export const GCDMatchLabel = (
   <span className="inline-flex flex-row items-center gap-2">
-    <div className="w-6 h-6">
-      <i className="icon-[solar--magic-stick-3-bold-duotone] w-6 h-6"></i>
-    </div>
+    <Icon icon="icon-[solar--magic-stick-3-bold-duotone]" size="lg" />
     <div>Match on GCD</div>
   </span>
 );
 
 export const editLabel = (
   <span className="inline-flex flex-row items-center gap-2">
-    <div className="w-6 h-6">
-      <i className="icon-[solar--pen-2-bold-duotone] w-6 h-6"></i>
-    </div>
+    <Icon icon="icon-[solar--pen-2-bold-duotone]" size="lg" />
     <div>Edit Metadata</div>
   </span>
 );
 
 export const deleteLabel = (
   <span className="inline-flex flex-row items-center gap-2">
-    <div className="w-6 h-6">
-      <i className="icon-[solar--trash-bin-trash-bold-duotone] w-6 h-6"></i>
-    </div>
+    <Icon icon="icon-[solar--trash-bin-trash-bold-duotone]" size="lg" />
     <div>Delete Comic</div>
   </span>
 );

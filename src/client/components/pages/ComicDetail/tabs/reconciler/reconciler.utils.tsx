@@ -5,6 +5,7 @@ import locgLogo from "../../../../../assets/img/locglogo.svg"
 import gcdLogo from "../../../../../assets/img/gcd_logo.png"
 import metronLogo from "../../../../../assets/img/metron_logo.png"
 import { Pill } from "../../../../ui/primitives"
+import { Icon } from "../../../../ui/primitives";
 
 /**
  * Tailwind classes for source badge styling.
@@ -179,7 +180,7 @@ export function SourceBadge({ source, short = false }: SourceBadgeProps): ReactE
     >
       <span className="pr-1 pt-1">
         {isIconClass ? (
-          <i className={`${iconValue} w-4 h-4`} />
+          <Icon icon={iconValue} size="sm" />
         ) : (
           <img src={iconValue} alt={label} className="w-5 h-5 object-contain" />
         )}
@@ -211,9 +212,7 @@ interface CheckIconProps {
  */
 export function CheckIcon({ className = "" }: CheckIconProps): ReactElement {
   return (
-    <i
-      className={`icon-[solar--check-circle-bold-duotone] w-3.5 h-3.5 text-green-500 mt-0.5 block ${className}`}
-    />
+    <Icon icon="icon-[solar--check-circle-bold-duotone]" size="sm" className="text-green-500 mt-0.5 block ${className}" />
   )
 }
 
@@ -242,7 +241,7 @@ export function ConflictBadge({ count }: ConflictBadgeProps): ReactElement {
 export function ConflictWarning(): ReactElement {
   return (
     <span className="inline-flex items-center gap-0.5 text-xs text-amber-600 dark:text-amber-400 mt-0.5">
-      <i className="icon-[solar--danger-triangle-bold-duotone] w-3 h-3" />
+      <Icon icon="icon-[solar--danger-triangle-bold-duotone]" size="sm" />
       conflict
     </span>
   )

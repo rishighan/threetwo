@@ -1,5 +1,5 @@
 import React from "react";
-import { Button } from "../../../ui/primitives";
+import { Button, Icon } from "../../../ui/primitives";
 import { Input } from "../../../ui/forms";
 import { border, surface, text } from "../../../ui/foundations";
 import { a11y, FieldProps } from "./types";
@@ -56,7 +56,7 @@ export const SecretField = ({ id, def, value, onChange, disabled, errorId, descr
           cleared ? "text-red-700 dark:text-red-300" : hasValue ? text.secondary : text.muted
         }`}
       >
-        <i aria-hidden="true" className={`${stateIcon} h-4 w-4 shrink-0`} />
+        <Icon icon={stateIcon} size="sm" className="shrink-0" />
         <span>{cleared ? "will be cleared" : hasValue ? "set" : "not set"}</span>
       </div>
       {!disabled && (

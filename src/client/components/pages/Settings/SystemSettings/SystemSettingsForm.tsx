@@ -2,7 +2,7 @@ import React, { ReactElement } from "react";
 import { useMutation } from "@tanstack/react-query";
 import axios from "axios";
 import { LIBRARY_SERVICE_BASE_URI } from "../../../../constants/endpoints";
-import { Button, SectionHeading } from "../../../ui/primitives";
+import { Button, SectionHeading, Icon } from "../../../ui/primitives";
 import { status, text } from "../../../ui/foundations";
 
 const code = "font-hasklig text-xs";
@@ -27,7 +27,7 @@ export const SystemSettingsForm = (): ReactElement => {
       </div>
       <article className={`rounded-lg px-4 py-3 text-sm ${status.danger}`}>
         <p className="flex items-center gap-2 font-medium">
-          <i aria-hidden="true" className="icon-[solar--danger-triangle-bold-duotone] h-4 w-4 shrink-0" />
+          <Icon icon="icon-[solar--danger-triangle-bold-duotone]" size="sm" className="shrink-0" />
           Flushing and resetting will clear out:
         </p>
         <p className="mt-1 text-xs">(This action is irreversible)</p>
@@ -44,7 +44,7 @@ export const SystemSettingsForm = (): ReactElement => {
       </article>
 
       <article className={`flex items-center gap-2 rounded-lg px-4 py-3 text-sm ${status.info}`}>
-        <i aria-hidden="true" className="icon-[solar--info-circle-bold-duotone] h-4 w-4 shrink-0" />
+        <Icon icon="icon-[solar--info-circle-bold-duotone]" size="sm" className="shrink-0" />
         Your comic book files are not touched, and your settings will remain intact.
       </article>
 

@@ -9,7 +9,7 @@ import { LIBRARY_SERVICE_HOST } from "../../../../constants/endpoints";
 import Header from "../../../ui/layout/Header";
 import useEmblaCarousel from "embla-carousel-react";
 import { GetRecentComicsQuery } from "../../../../graphql/generated";
-import { Badge } from "../../../ui/primitives";
+import { Badge, Icon } from "../../../ui/primitives";
 
 type RecentlyImportedProps = {
   comics: GetRecentComicsQuery['comics']['comics'];
@@ -100,7 +100,7 @@ export const RecentlyImported = (
                     {/* ComicInfo.xml presence */}
                     {!isNil(comicInfo) && !isEmpty(comicInfo) && (
                       <div className="mt-1">
-                        <i className="h-7 w-7 icon-[solar--code-file-bold-duotone] text-slate-500 dark:text-white-300"></i>
+                        <Icon icon="icon-[solar--code-file-bold-duotone]" size="lg" className="text-slate-500 dark:text-white-300" />
                       </div>
                     )}
                     {/* ComicVine metadata presence */}

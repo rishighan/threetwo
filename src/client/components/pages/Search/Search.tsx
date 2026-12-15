@@ -1,5 +1,5 @@
 import React, { ReactElement, useState } from "react";
-import { Badge, Button, Spinner } from "../../ui/primitives";
+import { Badge, Button, Spinner, Icon } from "../../ui/primitives";
 import { Input } from "../../ui/forms";
 import { isNil, isEmpty, isUndefined } from "lodash";
 import { detectIssueTypes } from "../../../shared/utils/tradepaperback.utils";
@@ -237,10 +237,7 @@ export const Search = ({}: SearchPageProps): ReactElement => {
               <form onSubmit={handleSubmit}>
                 <div className="flex flex-row w-full">
                   <div className="relative flex flex-1">
-                    <i
-                      aria-hidden="true"
-                      className="icon-[solar--magnifer-bold-duotone] pointer-events-none absolute top-1/2 left-3 h-5 w-5 -translate-y-1/2 text-slate-400"
-                    />
+                    <Icon icon="icon-[solar--magnifer-bold-duotone]" className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-slate-400" />
                     <Field name="search">
                       {({ input, meta }) => {
                         return (

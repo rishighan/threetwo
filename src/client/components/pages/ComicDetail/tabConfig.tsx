@@ -1,6 +1,7 @@
 import React, { lazy } from "react";
 import { isNil, isEmpty } from "lodash";
 import type { TabConfig, TabConfigParams } from "../../../types";
+import { Icon } from "../../ui/primitives";
 
 const VolumeInformation = lazy(() => import("./tabs/VolumeInformation").then(m => ({ default: m.VolumeInformation })));
 const ArchiveOperations = lazy(() => import("./tabs/ArchiveOperations").then(m => ({ default: m.ArchiveOperations })));
@@ -24,7 +25,7 @@ export const createTabConfig = ({
       id: 1,
       name: "Metadata",
       icon: (
-        <i className="h-5 w-5 icon-[solar--book-2-bold-duotone] text-slate-500 dark:text-slate-300"></i>
+        <Icon icon="icon-[solar--book-2-bold-duotone]" className="text-slate-500 dark:text-slate-300" />
       ),
       content: hasAnyMetadata ? (
         <VolumeInformation data={data} onReconcile={onReconcileMetadata} />
@@ -34,7 +35,7 @@ export const createTabConfig = ({
     {
       id: 3,
       icon: (
-        <i className="h-5 w-5 icon-[solar--winrar-bold-duotone] text-slate-500 dark:text-slate-300" />
+        <Icon icon="icon-[solar--winrar-bold-duotone]" className="text-slate-500 dark:text-slate-300" />
       ),
       name: "Archive Operations",
       content: <ArchiveOperations data={data} />,
@@ -43,7 +44,7 @@ export const createTabConfig = ({
     {
       id: 4,
       icon: (
-        <i className="h-5 w-5 icon-[solar--folder-path-connect-bold-duotone] text-slate-500 dark:text-slate-300" />
+        <Icon icon="icon-[solar--folder-path-connect-bold-duotone]" className="text-slate-500 dark:text-slate-300" />
       ),
       name: "DC++ Search",
       content: (
@@ -60,7 +61,7 @@ export const createTabConfig = ({
       id: 5,
       icon: (
         <span className="inline-flex flex-row">
-          <i className="h-5 w-5 icon-[solar--magnet-bold-duotone] text-slate-500 dark:text-slate-300" />
+          <Icon icon="icon-[solar--magnet-bold-duotone]" className="text-slate-500 dark:text-slate-300" />
         </span>
       ),
       name: "Torrent Search",

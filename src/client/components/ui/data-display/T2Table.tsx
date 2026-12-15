@@ -6,6 +6,7 @@ import {
   PaginationState,
 } from "@tanstack/react-table";
 import type { T2TableProps } from "../../../types";
+import { Icon } from "../primitives";
 
 /**
  * A paginated data table with a two-row sticky header.
@@ -117,7 +118,7 @@ export const T2Table = <TData,>({
               disabled={pageIndex === 1}
               className="dark:bg-slate-400 bg-slate-300 rounded-l px-2 py-1 border-r border-slate-600"
             >
-              <i className="icon-[solar--arrow-left-bold-duotone] h-5 w-5" />
+              <Icon icon="icon-[solar--arrow-left-bold-duotone]" />
             </button>
             <button
               onClick={goToNextPage}
@@ -125,7 +126,7 @@ export const T2Table = <TData,>({
               disabled={pageIndex > Math.floor(totalPages / pageSize)}
               className="dark:bg-slate-400 bg-slate-300 rounded-r px-2 py-1"
             >
-              <i className="icon-[solar--arrow-right-bold-duotone] h-5 w-5" />
+              <Icon icon="icon-[solar--arrow-right-bold-duotone]" />
             </button>
           </div>
         </div>

@@ -1,5 +1,5 @@
 import React, { ReactElement, useState } from "react";
-import { Badge, Button, Spinner } from "../../../ui/primitives";
+import { Badge, Button, Spinner, Icon } from "../../../ui/primitives";
 import { map } from "lodash";
 import Card from "../../../ui/data-display/Carda";
 import Header from "../../../ui/layout/Header";
@@ -100,7 +100,7 @@ export const PullList = (): ReactElement => {
                 <a href="https://leagueofcomicgeeks.com">
                   League Of Comic Geeks
                 </a>
-                <i className="icon-[solar--arrow-right-up-bold-duotone] w-4 h-4" />
+                <Icon icon="icon-[solar--arrow-right-up-bold-duotone]" size="sm" />
               </span>
             </span>
           }

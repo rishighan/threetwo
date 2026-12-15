@@ -5,7 +5,7 @@
  * @module components/Import/RealTimeImportStats
  */
 
-import { Button, Spinner } from "../../../ui/primitives";
+import { Button, Spinner, Icon } from "../../../ui/primitives";
 import { ReactElement, useState } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -149,7 +149,7 @@ export const RealTimeImportStats = (): ReactElement => {
 
       {detectedFile && (
         <div className="rounded-lg border-l-4 border-blue-500 bg-blue-50 dark:bg-blue-900/20 p-3 flex items-center gap-3">
-          <i className="h-5 w-5 text-blue-600 dark:text-blue-400 icon-[solar--document-add-bold-duotone] shrink-0"></i>
+          <Icon icon="icon-[solar--document-add-bold-duotone]" className="text-blue-600 dark:text-blue-400 shrink-0" />
           <p className="text-sm text-blue-800 dark:text-blue-300 font-hasklig truncate">
             New file detected: {detectedFile}
           </p>
@@ -230,9 +230,9 @@ export const RealTimeImportStats = (): ReactElement => {
             to="/library?filter=missingFiles"
             className="inline-flex items-center gap-1.5 mt-3 text-xs font-medium underline underline-offset-2 hover:opacity-70"
           >
-            <i className="icon-[solar--file-corrupted-bold-duotone] w-4 h-4" />
+            <Icon icon="icon-[solar--file-corrupted-bold-duotone]" size="sm" />
             View Missing Files In Library
-            <i className="icon-[solar--arrow-right-up-bold-duotone] w-3 h-3" />
+            <Icon icon="icon-[solar--arrow-right-up-bold-duotone]" size="sm" />
           </Link>
         </AlertCard>
       )}

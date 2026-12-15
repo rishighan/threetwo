@@ -2,7 +2,7 @@ import React, { ReactElement } from "react";
 import { Form, Field } from "react-final-form";
 import { hostNameValidator } from "../../../../shared/utils/validator.utils";
 import { isEmpty } from "lodash";
-import { Button } from "../../primitives";
+import { Button, Icon } from "../../primitives";
 import { Field as FormField, Input, Select } from "../../forms";
 
 interface ConnectionFormProps {
@@ -99,10 +99,7 @@ export const ConnectionForm = ({
                     {(wiring) => (
                       <div className="relative">
                         <Input {...input} {...wiring} placeholder="Username" className="pl-10" />
-                        <i
-                          aria-hidden="true"
-                          className="icon-[solar--user-bold-duotone] pointer-events-none absolute top-1/2 left-3 h-5 w-5 -translate-y-1/2 text-slate-400"
-                        />
+                        <Icon icon="icon-[solar--user-bold-duotone]" className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-slate-400" />
                       </div>
                     )}
                   </FormField>
@@ -114,10 +111,7 @@ export const ConnectionForm = ({
                     {(wiring) => (
                       <div className="relative">
                         <Input {...input} {...wiring} type="password" placeholder="Password" className="pl-10" />
-                        <i
-                          aria-hidden="true"
-                          className="icon-[solar--lock-password-bold-duotone] pointer-events-none absolute top-1/2 left-3 h-5 w-5 -translate-y-1/2 text-slate-400"
-                        />
+                        <Icon icon="icon-[solar--lock-password-bold-duotone]" className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-slate-400" />
                       </div>
                     )}
                   </FormField>

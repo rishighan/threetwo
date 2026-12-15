@@ -7,7 +7,7 @@
 
 import { ReactElement, ReactNode } from "react";
 import type { AlertVariant, AlertCardProps } from "../../types";
-import { IconButton } from "../primitives";
+import { Icon, IconButton } from "../primitives";
 
 const variantStyles: Record<AlertVariant, {
   container: string;
@@ -76,7 +76,7 @@ export function AlertCard({
     >
       <div className="flex items-start gap-3">
         <span className={`w-6 h-6 ${styles.icon} mt-0.5 shrink-0`}>
-          <i className={`h-6 w-6 ${styles.iconClass}`}></i>
+          <Icon icon={styles.iconClass} size="lg" />
         </span>
         <div className="flex-1 min-w-0">
           {title && (

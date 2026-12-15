@@ -4,7 +4,7 @@
  * @module components/pages/Library/Library
  */
 
-import { Badge, Pill, Spinner } from "../../ui/primitives";
+import { Badge, Pill, Spinner, Icon } from "../../ui/primitives";
 import { Select } from "../../ui/forms";
 import React, { useMemo, ReactElement, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
@@ -199,7 +199,7 @@ export const Library = (): ReactElement => {
             id: "missingStatus",
             cell: () => (
               <div className="flex flex-col items-center gap-1.5 px-2 py-3 min-w-[80px]">
-                <i className="icon-[solar--file-corrupted-bold-duotone] w-8 h-8 text-red-500"></i>
+                <Icon icon="icon-[solar--file-corrupted-bold-duotone]" size="lg" className="text-red-500" />
                 <Pill tone="danger" dot={false}>MISSING</Pill>
               </div>
             ),

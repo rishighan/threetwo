@@ -2,7 +2,7 @@ import React, { ReactElement, useEffect, useId, useMemo, useRef, useState } from
 import { useSearchParams } from "react-router-dom";
 import type { ISettingDef } from "threetwo-ui-typings";
 import type { SettingsProps } from "../../../types";
-import { Button, PageHeader, SectionHeading, Spinner, eyebrowClass as eyebrow } from "../../ui/primitives";
+import { Button, PageHeader, SectionHeading, Spinner, eyebrowClass as eyebrow, Icon } from "../../ui/primitives";
 import { Input, Toggle } from "../../ui/forms";
 import { border, status, surface, text } from "../../ui/foundations";
 import { GroupForm } from "./GroupForm";
@@ -183,10 +183,7 @@ export const Settings = (_props: SettingsProps): ReactElement => {
           className={`shrink-0 rounded-xl border p-4 lg:sticky lg:top-6 lg:max-h-[calc(100vh-3rem)] lg:w-72 lg:overflow-y-auto ${border.base} ${surface.subtle}`}
         >
           <div className="relative mb-3">
-            <i
-              aria-hidden="true"
-              className="icon-[solar--magnifer-bold-duotone] pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400"
-            />
+            <Icon icon="icon-[solar--magnifer-bold-duotone]" size="sm" className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-slate-400" />
             <Input
               type="search"
               placeholder="Search settings"

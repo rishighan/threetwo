@@ -7,6 +7,7 @@
 import React, { ReactElement } from "react";
 import PropTypes from "prop-types";
 import { isEmpty, isNil } from "lodash";
+import { Icon } from "../primitives";
 
 /**
  * Props interface for the Card component.
@@ -175,7 +176,7 @@ const renderCard = (props: ICardProps): ReactElement => {
             )}
             {props.cardState === "missing" && (
               <div className="absolute inset-0 flex items-center justify-center rounded-t-md bg-card-missing/70">
-                <i className="icon-[solar--file-corrupted-bold-duotone] w-16 h-16 text-red-500" />
+                <Icon icon="icon-[solar--file-corrupted-bold-duotone]" size="lg" label="File missing" className="text-red-500" />
               </div>
             )}
           </div>

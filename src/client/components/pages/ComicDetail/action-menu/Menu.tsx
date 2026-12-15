@@ -1,6 +1,7 @@
 import React, { ReactElement } from "react";
 import Select, { StylesConfig, SingleValue } from "react-select";
 import { ActionOption } from "../actionMenuConfig";
+import { Icon } from "../../../ui/primitives";
 
 interface MenuConfiguration {
   filteredActionOptions: ActionOption[];
@@ -28,9 +29,7 @@ export const Menu = (props: MenuProps): ReactElement => {
     <Select<ActionOption, false>
       placeholder={
         <span className="inline-flex flex-row items-center gap-2 pt-1">
-          <div className="w-6 h-6">
-            <i className="icon-[solar--cursor-bold-duotone] w-6 h-6"></i>
-          </div>
+          <Icon icon="icon-[solar--cursor-bold-duotone]" size="lg" />
           <div>Select An Action</div>
         </span>
       }

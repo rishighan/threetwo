@@ -12,7 +12,7 @@ import {
   LIBRARY_SERVICE_BASE_URI,
 } from "../../../constants/endpoints";
 import axios from "axios";
-import { Button } from "../../ui/primitives";
+import { Button, Icon } from "../../ui/primitives";
 
 interface VolumeDetailsProps {
   [key: string]: unknown;
@@ -239,13 +239,13 @@ const VolumeDetails = (_props: VolumeDetailsProps): ReactElement => {
     {
       id: 1,
       name: "Issues in Volume",
-      icon: <i className="icon-[solar--documents-bold-duotone] w-6 h-6"></i>,
+      icon: <Icon icon="icon-[solar--documents-bold-duotone]" size="lg" />,
       content: <Issues />,
     },
     {
       id: 2,
       icon: (
-        <i className="icon-[solar--users-group-rounded-bold-duotone] w-6 h-6"></i>
+        <Icon icon="icon-[solar--users-group-rounded-bold-duotone]" size="lg" />
       ),
       name: "Characters",
       content: <div key={2}>Characters</div>,
@@ -253,7 +253,7 @@ const VolumeDetails = (_props: VolumeDetailsProps): ReactElement => {
     {
       id: 3,
       icon: (
-        <i className="icon-[solar--book-bookmark-bold-duotone] w-6 h-6"></i>
+        <Icon icon="icon-[solar--book-bookmark-bold-duotone]" size="lg" />
       ),
       name: "Story Arcs",
       content: (
