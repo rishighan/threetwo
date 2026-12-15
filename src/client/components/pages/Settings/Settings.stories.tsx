@@ -130,6 +130,19 @@ const group = (dark?: boolean, onSave: (p: Record<string, unknown>) => Promise<v
 export const GroupFormLight: Story = { name: "Group form (light)", render: () => group() };
 export const GroupFormDark: Story = { name: "Group form (dark)", render: () => group(true), globals: { theme: "dark" } };
 
+export const GroupFormRestartNotice: Story = {
+  name: "Group form: restart notice",
+  render: () => (
+    <Theme>
+      <div className="mx-auto max-w-3xl p-8">
+        <div className={`rounded-xl border p-6 shadow-sm border-slate-200 dark:border-slate-700 ${surface.base}`}>
+          <GroupForm defs={DEFS.filter((d) => d.group === "Acquisition/AirDC++")} values={VALUES} onSave={save} />
+        </div>
+      </div>
+    </Theme>
+  ),
+};
+
 export const GroupFormErrors: Story = {
   name: "Group form: row error (422)",
   render: () =>

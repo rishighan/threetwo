@@ -140,9 +140,41 @@ describe("GroupForm", () => {
     );
   });
 
-  it("shows restart badge, source, and read-only treatment", () => {
+  it("shows one restart note, no per-row pill", () => {
+    const labelled = defs.map((x) => (x.key === "s.dur" ? { ...x, label: "Timeout" } : x));
+    setup({ defs: labelled });
+    expect(screen.queryByText("restart required")).toBeNull();
+    const notes = screen.getAllByRole("note");
+    expect(notes).toHaveLength(1);
+    expect(notes[0]).toHaveTextContent("Changing Timeout takes effect after the service restarts.");
+  });
+
+  it("lists up to 4 restart labels, else first 3 and a count", () => {
+    const mk = (n: number) =>
+      Array.from({ length: n }, (_, i) => d({ key: `r.${i}`, label: `L${i}`, type: "string", apply: "restart" }));
+    const some = (n: number) => [...mk(n), d({ key: "x", label: "X", type: "string" })];
+    const { unmount } = setup({ defs: some(4), values: { version: 1, values: {} } });
+    expect(screen.getByRole("note")).toHaveTextContent("Changing L0, L1, L2, L3 takes effect");
+    unmount();
+    setup({ defs: some(5), values: { version: 1, values: {} } });
+    expect(screen.getByRole("note")).toHaveTextContent("Changing L0, L1, L2 and 2 more takes effect");
+  });
+
+  it("uses the group wording when every editable row needs a restart", () => {
+    setup({
+      defs: [d({ key: "a", type: "string", apply: "restart" }), d({ key: "b", type: "string", apply: "restart" }), d({ key: "ro", type: "string", readOnly: true })],
+      values: { version: 1, values: {} },
+    });
+    expect(screen.getByRole("note")).toHaveTextContent("Changes to this group take effect after the service restarts.");
+  });
+
+  it("shows no restart note when no row needs a restart", () => {
+    setup({ defs: [d({ key: "a", type: "string" })], values: { version: 1, values: {} } });
+    expect(screen.queryByRole("note")).toBeNull();
+  });
+
+  it("shows source and read-only treatment", () => {
     setup();
-    expect(within(row("s.dur")).getByText("restart required")).toBeInTheDocument();
     // Source badge: only env gets one, showing the variable name; db and default render nothing.
     expect(within(row("s.text")).queryByText(/Source:|Saved/)).toBeNull();
     expect(within(row("s.path")).getByTitle(/environment variable S_PATH/)).toHaveTextContent("Source: S_PATH");

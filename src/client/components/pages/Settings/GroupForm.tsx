@@ -104,6 +104,19 @@ export const GroupForm = ({ defs, values, onSave, onTest, onReload, badges }: Gr
     if (v !== undefined) initialValues[enc(d.key)] = v;
   }
 
+  const editable = rendered.filter((d) => !d.readOnly);
+  const restartRows = editable.filter((d) => d.apply === "restart");
+  const restartNotice =
+    restartRows.length === 0
+      ? null
+      : restartRows.length === editable.length
+        ? "Changes to this group take effect after the service restarts."
+        : `Changing ${
+            restartRows.length > 4
+              ? `${restartRows.slice(0, 3).map((d) => d.label).join(", ")} and ${restartRows.length - 3} more`
+              : restartRows.map((d) => d.label).join(", ")
+          } takes effect after the service restarts.`;
+
   const modified = rendered.filter((d) => !d.readOnly && isModified(d, values.values[d.key]));
 
   const submit = async (form: Record<string, unknown>) => {
@@ -167,6 +180,16 @@ export const GroupForm = ({ defs, values, onSave, onTest, onReload, badges }: Gr
               {message}
             </div>
           )}
+          {restartNotice && (
+            <p
+              role="note"
+              data-testid="restart-notice"
+              className={`mb-4 flex max-w-2xl items-center gap-2 rounded-lg px-4 py-3 text-sm ${status.info}`}
+            >
+              <i aria-hidden="true" className="icon-[solar--info-circle-bold] h-4 w-4 shrink-0" />
+              <span>{restartNotice}</span>
+            </p>
+          )}
           <div className={`max-w-2xl divide-y ${divider}`}>
           {rendered.map((def) => {
             const view = values.values[def.key];
@@ -199,7 +222,6 @@ export const GroupForm = ({ defs, values, onSave, onTest, onReload, badges }: Gr
                     <>
                       <SourceBadge source={view?.source ?? "default"} envKey={def.env} />
                       {pendingReset && <span className={`${pill} ${status.info}`}>will reset on save</span>}
-                      {def.apply === "restart" && <span className={`${pill} ${status.warning}`}>restart required</span>}
                       {def.readOnly && <span className={`${pill} ${neutralPill}`}>read-only</span>}
                       {badges?.[def.key] && <span className={`${pill} ${status.danger}`}>{badges[def.key]}</span>}
                     </>
