@@ -16,6 +16,8 @@ const SOLAR: { icons: Record<string, unknown> } = JSON.parse(
 const ALLOWED_NON_DUOTONE: Record<string, string> = {
   "icon-[solar--arrow-right-up-outline]":
     "Owner decision: the external-link arrow stays the slim outline glyph; the duotone arrow reads as a filled triangle.",
+  "icon-[solar--arrow-left-linear]": "Owner decision: table pager keeps the original slim linear arrows.",
+  "icon-[solar--arrow-right-linear]": "Owner decision: table pager keeps the original slim linear arrows.",
 };
 
 /** Documented exceptions to the Solar-only rule. Add a full class and say why; keep this empty if possible. */
