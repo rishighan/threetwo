@@ -123,7 +123,7 @@ export const PullList = (): ReactElement => {
                     {inputValue && (
                       <div className="text-sm">
                         Showing pull list for{" "}
-                        <Badge icon="icon-[solar--buildings-2-bold-duotone]" className="mb-2">{inputValue}</Badge>
+                        <Badge icon="icon-[solar--calendar-bold-duotone]" className="mb-2">{inputValue}</Badge>
                       </div>
                     )}
                   </div>
@@ -149,7 +149,7 @@ export const PullList = (): ReactElement => {
                       title={ellipsize(issue.name || 'Unknown', 25)}
                     >
                       <div className="px-1">
-                        <Badge icon="icon-[solar--buildings-2-bold-duotone]" className="mb-2">{issue.publisher || 'Unknown Publisher'}</Badge>
+                        <Badge icon="icon-[solar--calendar-bold-duotone]" className="mb-2">{issue.publisher || 'Unknown Publisher'}</Badge>
                         <div className="flex flex-row justify-end">
                           <Button
                             variant="primary"

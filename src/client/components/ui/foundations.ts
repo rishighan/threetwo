@@ -25,12 +25,28 @@ export const border = {
   control: "border-slate-300 dark:border-slate-600",
 } as const;
 
-/** Status colours: red / amber / blue / green (tinted background + readable text). */
+/**
+ * Status colours: red / amber / blue / green (tinted background + readable text).
+ * This is the BANNER recipe (alerts, callouts, full-width messages). Chips use `statusSoft` below.
+ */
 export const status = {
   danger: "bg-red-100 text-red-800 dark:bg-red-900/40 dark:text-red-300",
   warning: "bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300",
   info: "bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300",
   success: "bg-green-100 text-green-800 dark:bg-green-900/40 dark:text-green-300",
+} as const;
+
+/**
+ * Status colours for CHIPS (Badge and Pill), soft emphasis, plus a `neutral` tone. Brighter dark fills than `status`
+ * so a chip stays visible on slate-500 cards; the dark neutral is pale (slate-400, 6.79:1 text) on purpose.
+ * Tinted tones are blue/green/amber/red; `status` is the banner recipe.
+ */
+export const statusSoft = {
+  neutral: "bg-slate-100 text-slate-800 dark:bg-slate-400 dark:text-slate-900",
+  info: "bg-blue-100 text-blue-800 dark:bg-blue-600/50 dark:text-blue-50",
+  success: "bg-green-100 text-green-800 dark:bg-green-600/50 dark:text-green-50",
+  warning: "bg-amber-100 text-amber-800 dark:bg-amber-600/50 dark:text-amber-50",
+  danger: "bg-red-100 text-red-800 dark:bg-red-600/50 dark:text-red-50",
 } as const;
 
 /** Comic-state card colours (existing `card-*` tokens). */

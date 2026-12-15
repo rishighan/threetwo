@@ -8,16 +8,9 @@
  */
 import React, { ReactNode } from "react";
 import { cx } from "./cx";
+import { statusSoft } from "../foundations";
 
 export type PillTone = "neutral" | "info" | "success" | "warning" | "danger";
-
-const tones: Record<PillTone, string> = {
-  neutral: "bg-slate-100 text-slate-800 dark:bg-slate-500 dark:text-white",
-  info: "bg-blue-100 text-blue-800 dark:bg-blue-600/50 dark:text-blue-50",
-  success: "bg-green-100 text-green-800 dark:bg-green-600/50 dark:text-green-50",
-  warning: "bg-amber-100 text-amber-800 dark:bg-amber-600/50 dark:text-amber-50",
-  danger: "bg-red-100 text-red-800 dark:bg-red-600/50 dark:text-red-50",
-};
 
 const dots: Record<PillTone, string> = {
   neutral: "bg-slate-400",
@@ -39,7 +32,7 @@ export interface PillProps {
 }
 
 export const Pill = ({ tone = "neutral", dot = true, pulse = false, className, children }: PillProps) => (
-  <span className={cx("inline-flex max-w-full items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium", tones[tone], className)}>
+  <span className={cx("inline-flex max-w-full items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium", statusSoft[tone], className)}>
     {dot && (
       <span aria-hidden="true" className={cx("h-1.5 w-1.5 shrink-0 rounded-full", dots[tone], pulse && "motion-safe:animate-pulse")} />
     )}

@@ -6,29 +6,22 @@
  *
  * Forms: leading glyph + text, text only, icon-only (needs `label`), optional trailing `count`.
  * Emphasis: `soft` (default) or `solid` (stronger fill, for counts).
- * Tones come from foundations.status (light + dark); neutral is slate.
+ * Soft tones come from foundations.statusSoft (shared with Pill; the chip recipe, not the banner `status`); solid tones are local; neutral is slate.
  */
 import React, { ReactNode } from "react";
 import { cx } from "./cx";
+import { statusSoft } from "../foundations";
 
 export type BadgeTone = "neutral" | "info" | "success" | "warning" | "danger";
 export type BadgeEmphasis = "soft" | "solid";
 /** md (default): roomy, 18px glyph. sm: compact for dense table cells and field headers. */
 export type BadgeSize = "md" | "sm";
 
-const soft: Record<BadgeTone, string> = {
-  neutral: "bg-slate-100 text-slate-800 dark:bg-slate-500 dark:text-white",
-  info: "bg-blue-100 text-blue-800 dark:bg-blue-600/50 dark:text-blue-50",
-  success: "bg-green-100 text-green-800 dark:bg-green-600/50 dark:text-green-50",
-  warning: "bg-amber-100 text-amber-800 dark:bg-amber-600/50 dark:text-amber-50",
-  danger: "bg-red-100 text-red-800 dark:bg-red-600/50 dark:text-red-50",
-};
-
 const solid: Record<BadgeTone, string> = {
   neutral: "bg-slate-700 text-white dark:bg-slate-300 dark:text-slate-900",
   info: "bg-blue-700 text-white dark:bg-blue-400 dark:text-blue-950",
   success: "bg-green-700 text-white dark:bg-green-400 dark:text-green-950",
-  warning: "bg-amber-600 text-white dark:bg-amber-400 dark:text-amber-950",
+  warning: "bg-amber-700 text-white dark:bg-amber-400 dark:text-amber-950",
   danger: "bg-red-700 text-white dark:bg-red-400 dark:text-red-950",
 };
 
@@ -46,7 +39,7 @@ export interface TextBadgeProps extends BadgeCommon {
   children: ReactNode;
   /** Trailing count or short text, e.g. 12. */
   count?: ReactNode;
-  label?: string;
+  label?: undefined;
 }
 
 /** Icon-only badge: `label` is required because there is no text. */
@@ -70,7 +63,7 @@ export const Badge = ({ tone = "neutral", emphasis = "soft", size = "md", icon, 
         "inline-flex max-w-full items-center rounded-md text-xs font-medium",
         size === "sm" ? "gap-1 py-0.5" : "gap-1.5 py-1",
         size === "sm" ? (iconOnly ? "px-1" : "px-2") : iconOnly ? "p-1" : "px-2",
-        (emphasis === "solid" ? solid : soft)[tone],
+        (emphasis === "solid" ? solid : statusSoft)[tone],
         className,
       )}
       {...(iconOnly && label ? { role: "img", "aria-label": label } : {})}
