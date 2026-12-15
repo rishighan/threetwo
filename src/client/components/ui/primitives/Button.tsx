@@ -67,7 +67,7 @@ export const Button = ({
         <Spinner size="sm" />
       </span>
     ) : (
-      icon && <i aria-hidden="true" className={cx(icon, "h-4 w-4")} />
+      icon && <i aria-hidden="true" className={cx(icon, size === "sm" ? "h-4.5 w-4.5" : "h-5 w-5", "shrink-0")} />
     )}
     {children}
   </button>
