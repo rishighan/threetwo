@@ -8,6 +8,7 @@ import { determineCoverFile } from "../../../../shared/utils/metadata.utils";
 import Header from "../../../ui/layout/Header";
 import useEmblaCarousel from "embla-carousel-react";
 import { GetWantedComicsQuery } from "../../../../graphql/generated";
+import { Badge } from "../../../ui/primitives";
 
 type WantedComicsListProps = {
   comics?: GetWantedComicsQuery['getComicBooks']['docs'];
@@ -95,18 +96,10 @@ export const WantedComicsList = ({
                               {isComicBookMetadataAvailable &&
                               !isNil(detectIssueTypes(comicvine?.description)) ? (
                                 <div className="my-2">
-                                  <span className="inline-flex items-center bg-slate-50 text-slate-800 text-xs font-medium px-2.5 py-0.5 rounded-md dark:text-slate-900 dark:bg-slate-400">
-                                    <span className="pr-1 pt-1">
-                                      <i className="icon-[solar--book-2-line-duotone] w-5 h-5"></i>
-                                    </span>
-    
-                                    <span className="text-slate-500 dark:text-slate-900">
-                                      {
+                                  <Badge icon="icon-[solar--book-2-bold-duotone]">{
                                         detectIssueTypes(comicvine?.description)
                                           ?.displayName
-                                      }
-                                    </span>
-                                  </span>
+                                      }</Badge>
                                 </div>
                               ) : null}
                               {/* Wanted comics - info not available in current GraphQL query */}

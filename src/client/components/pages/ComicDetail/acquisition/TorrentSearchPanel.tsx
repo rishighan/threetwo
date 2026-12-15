@@ -9,7 +9,7 @@ import {
 import { isEmpty, isNil } from "lodash";
 import ellipsize from "ellipsize";
 import prettyBytes from "pretty-bytes";
-import { Button } from "../../../ui/primitives";
+import { Badge, Button } from "../../../ui/primitives";
 import { Input } from "../../../ui/forms";
 
 interface TorrentSearchPanelProps {
@@ -154,46 +154,14 @@ export const TorrentSearchPanel = (props: TorrentSearchPanelProps) => {
                     <p>{ellipsize(result.fileName, 90)}</p>
                     {/* Seeders/Leechers */}
                     <div className="flex gap-3 mt-2">
-                      <span className="inline-flex items-center bg-slate-50 text-slate-800 text-xs font-medium px-2 rounded-md dark:text-slate-900 dark:bg-slate-400">
-                        <span className="pr-1 pt-1">
-                          <i className="icon-[solar--archive-up-minimlistic-bold-duotone] w-5 h-5"></i>
-                        </span>
+                      <Badge icon="icon-[solar--archive-up-minimlistic-bold-duotone]">{result.seeders} seeders</Badge>
 
-                        <span className="text-slate-500 dark:text-slate-900">
-                          {result.seeders} seeders
-                        </span>
-                      </span>
-
-                      <span className="inline-flex items-center bg-slate-50 text-slate-800 text-xs font-medium px-2 rounded-md dark:text-slate-900 dark:bg-slate-400">
-                        <span className="pr-1 pt-1">
-                          <i className="icon-[solar--archive-down-minimlistic-bold-duotone] w-5 h-5"></i>
-                        </span>
-
-                        <span className="text-slate-500 dark:text-slate-900">
-                          {result.leechers} leechers
-                        </span>
-                      </span>
+                      <Badge icon="icon-[solar--archive-down-minimlistic-bold-duotone]">{result.leechers} leechers</Badge>
                       {/* Size */}
-                      <span className="inline-flex items-center bg-slate-50 text-slate-800 text-xs font-medium px-2 rounded-md dark:text-slate-900 dark:bg-slate-400">
-                        <span className="pr-1 pt-1">
-                          <i className="icon-[solar--mirror-right-bold-duotone] w-5 h-5"></i>
-                        </span>
-
-                        <span className="text-slate-500 dark:text-slate-900">
-                          {prettyBytes(result.size)}
-                        </span>
-                      </span>
+                      <Badge icon="icon-[solar--mirror-right-bold-duotone]">{prettyBytes(result.size)}</Badge>
 
                       {/* Files */}
-                      <span className="inline-flex items-center bg-slate-50 text-slate-800 text-xs font-medium px-2 rounded-md dark:text-slate-900 dark:bg-slate-400">
-                        <span className="pr-1 pt-1">
-                          <i className="icon-[solar--documents-bold-duotone] w-5 h-5"></i>
-                        </span>
-
-                        <span className="text-slate-500 dark:text-slate-900">
-                          {result.files} files
-                        </span>
-                      </span>
+                      <Badge icon="icon-[solar--documents-bold-duotone]">{result.files} files</Badge>
                     </div>
                   </td>
 

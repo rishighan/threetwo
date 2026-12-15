@@ -1,5 +1,5 @@
 import React, { ReactElement, useMemo } from "react";
-import { Spinner } from "../../ui/primitives";
+import { Badge, Spinner } from "../../ui/primitives";
 import Card from "../../ui/data-display/Carda";
 import T2Table from "../../ui/data-display/T2Table";
 import ellipsize from "ellipsize";
@@ -156,15 +156,7 @@ export const Volumes = (_props: VolumesProps): ReactElement => {
               return (
                 <div className="mt-5">
                   {/* issue count */}
-                  <span className="inline-flex items-center bg-slate-50 text-slate-800 font-medium px-2.5 py-0.5 rounded-md dark:text-slate-600 dark:bg-slate-400">
-                    <span className="pr-1 pt-1">
-                      <i className="icon-[solar--documents-minimalistic-bold-duotone] w-6 h-6"></i>
-                    </span>
-
-                    <span className="text-lg text-slate-500 dark:text-slate-900">
-                      {row}
-                    </span>
-                  </span>
+                  <Badge icon="icon-[solar--documents-minimalistic-bold-duotone]">{row}</Badge>
                 </div>
               );
             },

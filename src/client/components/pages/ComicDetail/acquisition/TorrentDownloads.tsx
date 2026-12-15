@@ -1,6 +1,7 @@
 import React from "react";
 import dayjs from "dayjs";
 import prettyBytes from "pretty-bytes";
+import { Badge } from "../../../ui/primitives";
 
 interface TorrentInfo {
   name: string;
@@ -64,44 +65,24 @@ export const TorrentDownloads = (props: TorrentDownloadsProps) => {
                   <span>{Math.floor(torrent.progress * 100)}%</span>
 
                   {/* downloaded/left */}
-                  <p className="inline-flex items-center bg-slate-200 text-green-800 dark:text-green-900 text-xs font-medium px-2.5 py-1 rounded-md dark:bg-slate-400">
-                    <span className="pr-1">
-                      <i className="icon-[solar--arrow-to-down-left-outline] h-4 w-4"></i>
-                    </span>
-                    <span>
+                  <span className="inline-flex items-center gap-2">
+                    <Badge tone="success" icon="icon-[solar--arrow-to-down-left-bold-duotone]">
                       {prettyBytes(torrent.downloaded)}
-                    </span>
+                    </Badge>
                     {/* uploaded */}
-                    <span className="pr-1 text-orange-800 dark:text-orange-900 ml-2">
-                      <i className="icon-[solar--arrow-to-top-left-outline] h-4 w-4"></i>
-                    </span>
-                    <span className="text-orange-800 dark:text-orange-900">
+                    <Badge tone="info" icon="icon-[solar--arrow-to-top-left-bold-duotone]">
                       {prettyBytes(torrent.uploaded)}
-                    </span>
-                  </p>
+                    </Badge>
+                  </span>
                 </>
               ) : null}
             </p>
             <div className="flex gap-4 mt-2">
               {/* Peers */}
-              <span className="inline-flex items-center bg-slate-200 text-slate-800 text-xs font-medium px-2.5 py-0.5 rounded-md dark:text-slate-900 dark:bg-slate-400">
-                <span className="pr-1">
-                  <i className="icon-[solar--station-minimalistic-line-duotone] h-5 w-5"></i>
-                </span>
-                <span className="text-slate-900">
-                  {torrent.trackers_count}
-                </span>
-              </span>
+              <Badge icon="icon-[solar--station-minimalistic-bold-duotone]">{torrent.trackers_count}</Badge>
 
               {/* Size */}
-              <span className="inline-flex items-center bg-slate-200 text-slate-800 text-xs font-medium px-2.5 py-0.5 rounded-md dark:text-slate-900 dark:bg-slate-400">
-                <span className="pr-1 pt-1">
-                  <i className="icon-[solar--mirror-right-bold-duotone] h-4 w-4"></i>
-                </span>
-                <span className="text-slate-900">
-                  {prettyBytes(torrent.total_size)}
-                </span>
-              </span>
+              <Badge icon="icon-[solar--mirror-right-bold-duotone]">{prettyBytes(torrent.total_size)}</Badge>
             </div>
           </dl>
         );

@@ -5,6 +5,7 @@ import { Card } from "./Carda";
 import { convert } from "html-to-text";
 import { determineCoverFile } from "../../../shared/utils/metadata.utils";
 import { isUndefined } from "lodash";
+import { Badge } from "../primitives";
 
 /**
  * Props for the {@link MetadataPanel} component.
@@ -27,21 +28,6 @@ interface IMetadatPanelProps {
   /** When `true`, renders a "missing file" visual state and warning icon. Defaults to `false`. */
   isMissing?: boolean;
 }
-
-/**
- * Small inline badge used to display file metadata (MIME type, file size, etc.).
- *
- * @param icon - Iconify/UnoCSS icon class string, e.g. `"icon-[solar--zip-file-bold-duotone]"`.
- * @param text - Label rendered beside the icon.
- */
-const Badge = ({ icon, text }: { icon: string; text: React.ReactNode }) => (
-  <span className="inline-flex items-center bg-slate-50 text-slate-800 text-xs font-medium px-1.5 sm:px-2 rounded-md dark:text-slate-900 dark:bg-slate-400">
-    <span className="pr-1 pt-1">
-      <i className={`${icon} w-4 h-4 sm:w-5 sm:h-5`} />
-    </span>
-    <span className="text-xs text-slate-500 dark:text-slate-900">{text}</span>
-  </span>
-);
 
 /**
  * Displays a comic book's cover art alongside a contextual metadata panel.
@@ -82,30 +68,19 @@ export const MetadataPanel = (props: IMetadatPanelProps): ReactElement => {
         </dd>
         {inferredMetadata.issue.number && (
           <dd className="my-2">
-            <span className="inline-flex items-center bg-slate-50 text-slate-800 text-xs font-medium px-2 rounded-md dark:text-slate-900 dark:bg-slate-400">
-              <span className="pr-1 pt-1">
-                <i className="icon-[solar--hashtag-outline] w-3.5 h-3.5" />
-              </span>
-              <span className="text-xs text-slate-900 dark:text-slate-900">
-                {inferredMetadata.issue.number}
-              </span>
-            </span>
+            <Badge icon="icon-[solar--hashtag-bold-duotone]">{inferredMetadata.issue.number}</Badge>
           </dd>
         )}
         <dd className="flex flex-row flex-wrap gap-1 sm:gap-2 w-full sm:w-max">
-          {rawFileDetails.mimeType && <Badge icon="icon-[solar--zip-file-bold-duotone]" text={rawFileDetails.mimeType} />}
-          {rawFileDetails.fileSize != null && <Badge icon="icon-[solar--database-bold-duotone]" text={prettyBytes(rawFileDetails.fileSize)} />}
+          {rawFileDetails.mimeType && <Badge icon="icon-[solar--zip-file-bold-duotone]">{rawFileDetails.mimeType}</Badge>}
+          {rawFileDetails.fileSize != null && <Badge icon="icon-[solar--database-bold-duotone]">{prettyBytes(rawFileDetails.fileSize)}</Badge>}
           {isMissing && (
             <span className="pr-2 pt-1" title="File backing this comic is missing">
               <i className="icon-[solar--file-corrupted-outline] w-5 h-5 text-red-600 shrink-0" />
             </span>
           )}
           {rawFileDetails.archive?.uncompressed && (
-            <span className="inline-flex items-center bg-slate-50 text-slate-800 text-xs px-2 rounded-md dark:text-slate-900 dark:bg-slate-400">
-              <span className="pr-1 pt-1">
-                <i className="icon-[solar--bookmark-bold-duotone] w-3.5 h-3.5" />
-              </span>
-            </span>
+            <Badge icon="icon-[solar--bookmark-bold-duotone]" label="Uncompressed archive" />
           )}
         </dd>
       </dl>

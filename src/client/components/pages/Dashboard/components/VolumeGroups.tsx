@@ -6,6 +6,7 @@ import Card from "../../../ui/data-display/Carda";
 import Header from "../../../ui/layout/Header";
 import useEmblaCarousel from "embla-carousel-react";
 import { GetVolumeGroupsQuery } from "../../../../graphql/generated";
+import { Badge } from "../../../ui/primitives";
 
 type VolumeGroupsProps = {
   volumeGroups?: GetVolumeGroupsQuery['getComicBookGroups'];
@@ -59,15 +60,7 @@ export const VolumeGroups = (props: VolumeGroupsProps): ReactElement | null => {
                         </Link>
                       </div>
                       {/* issue count */}
-                      <span className="inline-flex mt-1 items-center bg-slate-50 text-slate-800 text-xs font-medium px-2.5 py-0.5 rounded-md dark:text-slate-600 dark:bg-slate-400">
-                        <span className="pr-1 pt-1">
-                          <i className="icon-[solar--documents-minimalistic-bold-duotone] w-5 h-5"></i>
-                        </span>
-
-                        <span className="text-slate-500 dark:text-slate-900">
-                          {data.volumes?.count_of_issues || 0} issues
-                        </span>
-                      </span>
+                      <Badge icon="icon-[solar--documents-minimalistic-bold-duotone]" className="mt-1">{data.volumes?.count_of_issues || 0} issues</Badge>
                     </div>
                   </Card>
                   <div className="w-11/12 h-2 mx-auto bg-slate-900 rounded-b opacity-75"></div>

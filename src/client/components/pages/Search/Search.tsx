@@ -1,5 +1,5 @@
 import React, { ReactElement, useState } from "react";
-import { Button, Spinner } from "../../ui/primitives";
+import { Badge, Button, Spinner } from "../../ui/primitives";
 import { Input } from "../../ui/forms";
 import { isNil, isEmpty, isUndefined } from "lodash";
 import { detectIssueTypes } from "../../../shared/utils/tradepaperback.utils";
@@ -408,17 +408,9 @@ export const Search = ({}: SearchPageProps): ReactElement => {
                           {/* issue count */}
                           {result.count_of_issues && (
                             <div className="my-2">
-                              <span className="inline-flex items-center bg-slate-50 text-slate-800 text-xs font-medium px-2 rounded-md dark:text-slate-900 dark:bg-slate-400">
-                                <span className="pr-1 pt-1">
-                                  <i className="icon-[solar--documents-minimalistic-bold-duotone] w-5 h-5"></i>
-                                </span>
-
-                                <span className="text-slate-500 dark:text-slate-900">
-                                  {t("issueWithCount", {
+                              <Badge icon="icon-[solar--documents-minimalistic-bold-duotone]">{t("issueWithCount", {
                                     count: result.count_of_issues,
-                                  })}
-                                </span>
-                              </span>
+                                  })}</Badge>
                             </div>
                           )}
                           {/* type: TPB, one-shot, graphic novel etc. */}
@@ -429,18 +421,10 @@ export const Search = ({}: SearchPageProps): ReactElement => {
                                   detectIssueTypes(result.description),
                                 ) && (
                                   <div className="my-2">
-                                    <span className="inline-flex items-center bg-slate-50 text-slate-800 text-xs font-medium px-2 rounded-md dark:text-slate-900 dark:bg-slate-400">
-                                      <span className="pr-1 pt-1">
-                                        <i className="icon-[solar--book-2-line-duotone] w-5 h-5"></i>
-                                      </span>
-
-                                      <span className="text-slate-500 dark:text-slate-900">
-                                        {
+                                    <Badge icon="icon-[solar--book-2-bold-duotone]">{
                                           detectIssueTypes(result.description)
                                             .displayName
-                                        }
-                                      </span>
-                                    </span>
+                                        }</Badge>
                                   </div>
                                 )}
                               </>

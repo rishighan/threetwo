@@ -9,6 +9,7 @@ import { LIBRARY_SERVICE_HOST } from "../../../../constants/endpoints";
 import Header from "../../../ui/layout/Header";
 import useEmblaCarousel from "embla-carousel-react";
 import { GetRecentComicsQuery } from "../../../../graphql/generated";
+import { Badge } from "../../../ui/primitives";
 
 type RecentlyImportedProps = {
   comics: GetRecentComicsQuery['comics']['comics'];
@@ -84,31 +85,12 @@ export const RecentlyImported = (
                 <div>
                   <dd className="text-sm my-1 flex flex-row gap-1">
                     {/* Issue number */}
-                    <span className="inline-flex items-center bg-slate-50 text-slate-800 text-xs font-medium px-2.5 py-0.5 rounded-md dark:text-slate-900 dark:bg-slate-400">
-                      <span className="pr-1 pt-1">
-                        <i className="icon-[solar--hashtag-outline]"></i>
-                      </span>
-                      <span className="text-slate-900">
-                        {inferredMetadata?.issue?.number}
-                      </span>
-                    </span>
+                    <Badge icon="icon-[solar--hashtag-bold-duotone]">{inferredMetadata?.issue?.number}</Badge>
                     {/* File extension */}
-                    <span className="inline-flex items-center bg-slate-50 text-slate-800 text-xs font-medium px-2.5 py-0.5 rounded-md dark:text-slate-900 dark:bg-slate-400">
-                      <span className="pr-1 pt-1">
-                        <i className="icon-[solar--file-bold-duotone] w-4 h-4"></i>
-                      </span>
-
-                      <span className="text-slate-500 dark:text-slate-900">
-                        {rawFileDetails?.extension}
-                      </span>
-                    </span>
+                    <Badge icon="icon-[solar--file-bold-duotone]">{rawFileDetails?.extension}</Badge>
                     {/* Uncompressed status  */}
                     {rawFileDetails?.archive?.uncompressed ? (
-                      <span className="inline-flex items-center bg-slate-50 text-slate-800 text-xs font-medium px-2.5 py-0.5 rounded-md dark:text-slate-900 dark:bg-slate-400">
-                        <span className="pr-1 pt-1">
-                          <i className="icon-[solar--bookmark-bold-duotone] w-4 h-4"></i>
-                        </span>
-                      </span>
+                      <Badge icon="icon-[solar--bookmark-bold-duotone]" label="Uncompressed archive" />
                     ) : null}
                   </dd>
                 </div>

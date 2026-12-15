@@ -6,6 +6,7 @@
 import { ReactElement } from "react";
 import { format } from "date-fns";
 import type { JobResultStatistics } from "./import.types";
+import { Badge } from "../../../ui/primitives";
 
 /**
  * Props for the PastImportsTable component.
@@ -72,24 +73,10 @@ export const PastImportsTable = ({ data }: PastImportsTableProps): ReactElement 
                   <span className="tag">{jobResult.sessionId}</span>
                 </td>
                 <td className="whitespace-nowrap px-4 py-2 text-slate-700 dark:text-slate-300">
-                  <span className="inline-flex items-center justify-center rounded-full bg-emerald-100 px-2 py-0.5 text-emerald-700">
-                    <span className="h-5 w-6">
-                      <i className="icon-[solar--check-circle-line-duotone] h-5 w-5"></i>
-                    </span>
-                    <p className="whitespace-nowrap text-sm">
-                      {jobResult.completedJobs}
-                    </p>
-                  </span>
+                  <Badge tone="success" icon="icon-[solar--check-circle-bold-duotone]">{jobResult.completedJobs}</Badge>
                 </td>
                 <td className="whitespace-nowrap px-4 py-2 text-slate-700 dark:text-slate-300">
-                  <span className="inline-flex items-center justify-center rounded-full bg-red-100 px-2 py-0.5 text-red-700">
-                    <span className="h-5 w-6">
-                      <i className="icon-[solar--close-circle-line-duotone] h-5 w-5"></i>
-                    </span>
-                    <p className="whitespace-nowrap text-sm">
-                      {jobResult.failedJobs}
-                    </p>
-                  </span>
+                  <Badge tone="danger" icon="icon-[solar--close-circle-bold-duotone]">{jobResult.failedJobs}</Badge>
                 </td>
               </tr>
             ))}

@@ -15,7 +15,7 @@ import { AIRDCPP_SERVICE_BASE_URI } from "../../../../constants/endpoints";
 import { useSettingsValues } from "../../Settings/hooks";
 import type { Socket } from "socket.io-client";
 import type { AcquisitionPanelProps } from "../../../../types";
-import { Button } from "../../../ui/primitives";
+import { Badge, Button } from "../../../ui/primitives";
 import { Input } from "../../../ui/forms";
 
 interface HubData {
@@ -231,12 +231,7 @@ export const AcquisitionPanel = (
       </div>
       {/* configured hub */}
       {!isEmpty(hubs?.data) && (
-        <span className="inline-flex items-center bg-green-50 text-slate-800 text-xs font-medium px-2.5 py-0.5 rounded-md dark:text-slate-900 dark:bg-green-300">
-          <span className="pr-1 pt-1">
-            <i className="icon-[solar--server-2-bold-duotone] w-5 h-5"></i>
-          </span>
-          {hubs && hubs?.data[0].hub_url}
-        </span>
+        <Badge tone="success" icon="icon-[solar--server-2-bold-duotone]">{hubs && hubs?.data[0].hub_url}</Badge>
       )}
 
       {/* AirDC++ search instance details */}
@@ -332,23 +327,11 @@ export const AcquisitionPanel = (
                           <dd>
                             <div className="inline-flex flex-wrap gap-1">
                               {!isNil(dupe) && (
-                                <span className="inline-flex items-center gap-1 bg-slate-100 text-slate-800 text-xs font-medium py-0.5 px-2 rounded dark:bg-slate-400 dark:text-slate-900">
-                                  <i className="icon-[solar--copy-bold-duotone] w-4 h-4"></i>
-                                  Dupe
-                                </span>
+                                <Badge icon="icon-[solar--copy-bold-duotone]">Dupe</Badge>
                               )}
-                              <span className="inline-flex items-center gap-1 bg-slate-100 text-slate-800 text-xs font-medium py-0.5 px-2 rounded dark:bg-slate-400 dark:text-slate-900">
-                                <i className="icon-[solar--user-rounded-bold-duotone] w-4 h-4"></i>
-                                {users.user.nicks}
-                              </span>
+                              <Badge icon="icon-[solar--user-rounded-bold-duotone]">{users.user.nicks}</Badge>
                               {users.user.flags.map((flag, idx) => (
-                                <span
-                                  key={idx}
-                                  className="inline-flex items-center gap-1 bg-slate-100 text-slate-800 text-xs font-medium py-0.5 px-2 rounded dark:bg-slate-400 dark:text-slate-900"
-                                >
-                                  <i className="icon-[solar--tag-horizontal-bold-duotone] w-4 h-4"></i>
-                                  {flag}
-                                </span>
+                                <Badge key={idx} icon="icon-[solar--tag-horizontal-bold-duotone]">{flag}</Badge>
                               ))}
                             </div>
                           </dd>
@@ -357,18 +340,12 @@ export const AcquisitionPanel = (
 
                       {/* TYPE */}
                       <td className="px-2 py-3">
-                        <span className="inline-flex items-center gap-1 bg-slate-100 text-slate-800 text-xs font-medium py-0.5 px-2 rounded dark:bg-slate-400 dark:text-slate-900">
-                          <i className="icon-[solar--zip-file-bold-duotone] w-4 h-4"></i>
-                          {type.str}
-                        </span>
+                        <Badge icon="icon-[solar--zip-file-bold-duotone]">{type.str}</Badge>
                       </td>
 
                       {/* SLOTS */}
                       <td className="px-2 py-3">
-                        <span className="inline-flex items-center gap-1 bg-slate-100 text-slate-800 text-xs font-medium py-0.5 px-2 rounded dark:bg-slate-400 dark:text-slate-900">
-                          <i className="icon-[solar--settings-minimalistic-bold-duotone] w-4 h-4"></i>
-                          {slots.total} slots; {slots.free} free
-                        </span>
+                        <Badge icon="icon-[solar--settings-minimalistic-bold-duotone]">{slots.total} slots; {slots.free} free</Badge>
                       </td>
 
                       {/* ACTIONS */}

@@ -6,6 +6,7 @@ import {
   RawFileDetails as RawFileDetailsType,
   InferredMetadata,
 } from "../../../../graphql/generated";
+import { Badge } from "../../../ui/primitives";
 
 /**
  * Props for the RawFileDetails component.
@@ -128,15 +129,7 @@ export const RawFileDetails = (props: RawFileDetailsProps): ReactElement => {
                 MIMEType
               </dt>
               <dd className="mt-1 text-sm text-slate-500 dark:text-slate-900">
-                <span className="inline-flex items-center bg-slate-50 text-slate-800 text-xs font-medium px-2 rounded-md dark:text-slate-900 dark:bg-slate-400">
-                  {/* File type icon */}
-                  <span className="pt-1">
-                    <i className="icon-[solar--zip-file-bold-duotone] w-5 h-5"></i>
-                  </span>
-                  <span className="text-slate-500 dark:text-slate-900">
-                    {rawFileDetails?.mimeType}
-                  </span>
-                </span>
+                <Badge icon="icon-[solar--zip-file-bold-duotone]">{rawFileDetails?.mimeType}</Badge>
               </dd>
             </div>
 
@@ -146,16 +139,7 @@ export const RawFileDetails = (props: RawFileDetailsProps): ReactElement => {
                 File Size
               </dt>
               <dd className="mt-1 text-sm text-slate-500 dark:text-slate-900">
-                <span className="inline-flex items-center bg-slate-50 text-slate-800 text-xs font-medium px-2 rounded-md dark:text-slate-900 dark:bg-slate-400">
-                  {/* File size icon */}
-                  <span className="pr-1 pt-1">
-                    <i className="icon-[solar--mirror-right-bold-duotone] w-5 h-5"></i>
-                  </span>
-                  <span className="text-slate-500 dark:text-slate-900">
-                    {/* Use pretty-bytes library for human-readable file sizes, fallback to N/A */}
-                    {rawFileDetails?.fileSize ? prettyBytes(rawFileDetails.fileSize) : "N/A"}
-                  </span>
-                </span>
+                <Badge icon="icon-[solar--mirror-right-bold-duotone]">{rawFileDetails?.fileSize ? prettyBytes(rawFileDetails.fileSize) : "N/A"}</Badge>
               </dd>
             </div>
 

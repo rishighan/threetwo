@@ -1,5 +1,5 @@
 import React, { ReactElement, useState } from "react";
-import { Button, Spinner } from "../../../ui/primitives";
+import { Badge, Button, Spinner } from "../../../ui/primitives";
 import { map } from "lodash";
 import Card from "../../../ui/data-display/Carda";
 import Header from "../../../ui/layout/Header";
@@ -123,9 +123,7 @@ export const PullList = (): ReactElement => {
                     {inputValue && (
                       <div className="text-sm">
                         Showing pull list for{" "}
-                        <span className="inline-flex mb-2 items-center bg-slate-50 text-slate-800 text-xs font-medium px-2.5 py-1 rounded-md dark:text-slate-900 dark:bg-slate-400">
-                          {inputValue}
-                        </span>
+                        <Badge icon="icon-[solar--buildings-2-bold-duotone]" className="mb-2">{inputValue}</Badge>
                       </div>
                     )}
                   </div>
@@ -151,9 +149,7 @@ export const PullList = (): ReactElement => {
                       title={ellipsize(issue.name || 'Unknown', 25)}
                     >
                       <div className="px-1">
-                        <span className="inline-flex mb-2 items-center bg-slate-50 text-slate-800 text-xs font-medium px-2.5 py-1 rounded-md dark:text-slate-900 dark:bg-slate-400">
-                          {issue.publisher || 'Unknown Publisher'}
-                        </span>
+                        <Badge icon="icon-[solar--buildings-2-bold-duotone]" className="mb-2">{issue.publisher || 'Unknown Publisher'}</Badge>
                         <div className="flex flex-row justify-end">
                           <Button
                             variant="primary"

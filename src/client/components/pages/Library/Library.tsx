@@ -4,7 +4,7 @@
  * @module components/pages/Library/Library
  */
 
-import { Spinner } from "../../ui/primitives";
+import { Badge, Pill, Spinner } from "../../ui/primitives";
 import { Select } from "../../ui/forms";
 import React, { useMemo, ReactElement, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
@@ -177,33 +177,12 @@ export const Library = (): ReactElement => {
 
     return (
       <dl className="flex flex-col text-xs p-2 sm:p-3 ml-0 sm:ml-4 my-3 rounded-lg dark:bg-yellow-500 bg-yellow-300 w-full sm:w-max max-w-full">
-        <span className="inline-flex items-center w-fit bg-slate-50 text-slate-800 text-xs font-medium px-1.5 sm:px-2 rounded-md dark:text-slate-900 dark:bg-slate-400 max-w-full overflow-hidden">
-          <span className="pr-0.5 sm:pr-1 pt-1">
-            <i className="icon-[solar--bookmark-square-minimalistic-bold-duotone] w-4 h-4 sm:w-5 sm:h-5"></i>
-          </span>
-          <span className="text-xs text-slate-900 dark:text-slate-900 truncate">
-            {ellipsize(value.data.series[0], 25)}
-          </span>
-        </span>
+        <Badge icon="icon-[solar--bookmark-square-minimalistic-bold-duotone]" className="w-fit max-w-full overflow-hidden">{ellipsize(value.data.series[0], 25)}</Badge>
         <div className="flex flex-row flex-wrap mt-1 sm:mt-2 gap-1 sm:gap-2">
-          <span className="inline-flex items-center bg-slate-50 text-slate-800 text-xs px-1 sm:px-2 rounded-md dark:text-slate-900 dark:bg-slate-400">
-            <span className="pr-0.5 sm:pr-1 pt-1">
-              <i className="icon-[solar--notebook-minimalistic-bold-duotone] w-3.5 h-3.5 sm:w-5 sm:h-5"></i>
-            </span>
-            <span className="text-xs text-slate-900 dark:text-slate-900">
-              Pages: {value.data.pagecount[0]}
-            </span>
-          </span>
-          <span className="inline-flex items-center bg-slate-50 text-slate-800 text-xs px-1 sm:px-2 rounded-md dark:text-slate-900 dark:bg-slate-400">
-            <span className="pr-0.5 sm:pr-1 pt-1">
-              <i className="icon-[solar--hashtag-outline] w-3 h-3 sm:w-3.5 sm:h-3.5"></i>
-            </span>
-            <span className="text-slate-900 dark:text-slate-900">
-              {!isNil(value.data.number) && (
-                <span>{parseInt(value.data.number[0], 10)}</span>
-              )}
-            </span>
-          </span>
+          <Badge icon="icon-[solar--notebook-minimalistic-bold-duotone]">Pages: {value.data.pagecount[0]}</Badge>
+          <Badge icon="icon-[solar--hashtag-bold-duotone]">
+            {!isNil(value.data.number) && parseInt(value.data.number[0], 10)}
+          </Badge>
         </div>
       </dl>
     );
@@ -221,9 +200,7 @@ export const Library = (): ReactElement => {
             cell: () => (
               <div className="flex flex-col items-center gap-1.5 px-2 py-3 min-w-[80px]">
                 <i className="icon-[solar--file-corrupted-outline] w-8 h-8 text-red-500"></i>
-                <span className="inline-flex items-center rounded-md bg-red-100 px-2 py-1 text-xs font-semibold text-red-700 ring-1 ring-inset ring-red-600/20">
-                  MISSING
-                </span>
+                <Pill tone="danger" dot={false}>MISSING</Pill>
               </div>
             ),
           },
@@ -296,18 +273,8 @@ export const Library = (): ReactElement => {
             accessorKey: "_source.acquisition",
             cell: (info: any) => (
               <div className="flex flex-col gap-2 ml-3 my-3">
-                <span className="inline-flex items-center w-fit bg-slate-50 text-slate-800 text-xs px-2 rounded-md dark:text-slate-900 dark:bg-slate-400 whitespace-nowrap">
-                  <span className="pr-1 pt-1">
-                    <i className="icon-[solar--folder-path-connect-bold-duotone] w-5 h-5"></i>
-                  </span>
-                  DC++: {info.getValue().directconnect.downloads.length}
-                </span>
-                <span className="inline-flex items-center w-fit bg-slate-50 text-slate-800 text-xs px-2 rounded-md dark:text-slate-900 dark:bg-slate-400 whitespace-nowrap">
-                  <span className="pr-1 pt-1">
-                    <i className="icon-[solar--magnet-bold-duotone] w-5 h-5"></i>
-                  </span>
-                  Torrent: {info.getValue().torrent.length}
-                </span>
+                <Badge icon="icon-[solar--folder-path-connect-bold-duotone]" className="w-fit whitespace-nowrap">DC++: {info.getValue().directconnect.downloads.length}</Badge>
+                <Badge icon="icon-[solar--magnet-bold-duotone]" className="w-fit whitespace-nowrap">Torrent: {info.getValue().torrent.length}</Badge>
               </div>
             ),
           },

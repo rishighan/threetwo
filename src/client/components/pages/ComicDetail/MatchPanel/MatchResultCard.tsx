@@ -8,7 +8,7 @@
  * @module components/ComicDetail/MatchPanel/MatchResultCard
  */
 
-import { Button } from "../../../ui/primitives";
+import { Badge, Button } from "../../../ui/primitives";
 import React from "react";
 import { convert } from "html-to-text";
 import ellipsize from "ellipsize";
@@ -29,30 +29,10 @@ const handleBrokenImage = (e: React.SyntheticEvent<HTMLImageElement>) => {
 };
 
 /**
- * Badge component for displaying metadata with an icon.
- */
-const Badge: React.FC<{
-  icon: string;
-  children: React.ReactNode;
-}> = ({ icon, children }) => (
-  <span className="inline-flex items-center bg-slate-50 text-sm text-slate-800 font-medium px-2 rounded-md dark:text-slate-900 dark:bg-slate-400">
-    <span className="pr-1 pt-1">
-      <i className={`${icon} w-4 h-4`} />
-    </span>
-    <span className="text-slate-900 dark:text-slate-900">{children}</span>
-  </span>
-);
-
-/**
  * Score badge with green accent.
  */
 const ScoreBadge: React.FC<{ score: number }> = ({ score }) => (
-  <span className="inline-flex h-fit w-fit items-center bg-green-50 text-sm text-slate-800 font-medium px-2 rounded-md dark:text-slate-900 dark:bg-green-400">
-    <span className="pr-1 pt-1">
-      <i className="icon-[solar--course-up-line-duotone] w-4 h-4" />
-    </span>
-    <span className="text-slate-900 dark:text-slate-900">{score}</span>
-  </span>
+  <Badge tone="success" icon="icon-[solar--course-up-bold-duotone]" className="h-fit w-fit">{score}</Badge>
 );
 
 /**
@@ -207,7 +187,7 @@ export const MatchResultCard: React.FC<MatchResultCardProps> = ({
           
           {/* Core badges: issue number, cover date */}
           <span className="flex flex-row gap-2 mb-2 flex-wrap">
-            <Badge icon="icon-[solar--hashtag-outline]">
+            <Badge icon="icon-[solar--hashtag-bold-duotone]">
               {match.issue.number}
             </Badge>
             
@@ -222,19 +202,19 @@ export const MatchResultCard: React.FC<MatchResultCardProps> = ({
           {match.extended && (
             <span className="flex flex-row gap-2 mb-2 flex-wrap">
               {match.extended.pageCount && (
-                <Badge icon="icon-[solar--documents-minimalistic-line-duotone]">
+                <Badge icon="icon-[solar--documents-minimalistic-bold-duotone]">
                   {match.extended.pageCount} pages
                 </Badge>
               )}
               
               {match.extended.isbn && (
-                <Badge icon="icon-[solar--qr-code-line-duotone]">
+                <Badge icon="icon-[solar--qr-code-bold-duotone]">
                   ISBN: {match.extended.isbn}
                 </Badge>
               )}
               
               {match.extended.barcode && (
-                <Badge icon="icon-[solar--qr-code-line-duotone]">
+                <Badge icon="icon-[solar--qr-code-bold-duotone]">
                   {match.extended.barcode}
                 </Badge>
               )}
