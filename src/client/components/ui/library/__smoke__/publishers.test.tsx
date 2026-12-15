@@ -67,7 +67,7 @@ describe("PublisherLogo", () => {
     render(<PublisherLogo name="DC Entertainment" size="lg" />);
     const logo = screen.getByRole("img", { name: "DC Comics" });
     expect(logo).toHaveAttribute("data-publisher", "dc");
-    expect(logo).toHaveStyle({ height: "24px" });
+    expect(logo).toHaveStyle({ height: "28px" });
   });
 
   it("renders nothing for an unknown publisher when decorative (the name is written next to it)", () => {
@@ -164,23 +164,22 @@ describe("publisher logo assets", () => {
 
 describe("PublisherLogo minSize (a logo too small to read renders as its name)", () => {
   it("renders the name below the minimum size and the mark at or above it", () => {
-    const { rerender } = render(<PublisherLogo name="Mad Cave Studios" size="md" />);
+    const { rerender } = render(<PublisherLogo name="Mad Cave Studios" size="sm" />);
     expect(screen.queryByRole("img")).toBeNull();
     expect(screen.getByText("Mad Cave Studios")).toBeInTheDocument();
-    rerender(<PublisherLogo name="Mad Cave Studios" size="lg" />);
+    rerender(<PublisherLogo name="Mad Cave Studios" size="md" />);
     expect(screen.getByRole("img", { name: "Mad Cave Studios" })).toBeInTheDocument();
+    // Top Cow read at 20px, which is `sm` now, so it carries no flag.
     rerender(<PublisherLogo name="Top Cow" size="sm" />);
-    expect(screen.queryByRole("img")).toBeNull();
-    rerender(<PublisherLogo name="Top Cow" size="md" />);
     expect(screen.getByRole("img", { name: "Top Cow" })).toBeInTheDocument();
   });
 
   it("draws a narrow mark at its minimum height at every size instead of falling back to its name", () => {
     const { rerender } = render(<PublisherLogo name="Image Comics" size="sm" />);
-    expect(screen.getByRole("img", { name: "Image Comics" })).toHaveStyle({ height: "32px", width: "15px" });
+    expect(screen.getByRole("img", { name: "Image Comics" })).toHaveStyle({ height: "36px", width: "17px" });
     rerender(<PublisherLogo name="Image Comics" size="lg" />);
-    expect(screen.getByRole("img", { name: "Image Comics" })).toHaveStyle({ height: "32px" });
-    expect(resolvePublisher("Image")?.logo?.minHeight).toBe(32);
+    expect(screen.getByRole("img", { name: "Image Comics" })).toHaveStyle({ height: "36px" });
+    expect(resolvePublisher("Image")?.logo?.minHeight).toBe(36);
   });
 
   it("renders nothing for a decorative logo below its minimum size", () => {
@@ -188,7 +187,7 @@ describe("PublisherLogo minSize (a logo too small to read renders as its name)",
     expect(container.firstChild).toBeNull();
   });
 
-  it("leaves marks that read at 16px unflagged", () => {
+  it("leaves marks that read at 20px unflagged", () => {
     for (const id of ["dc", "marvel", "idw", "viz"]) expect(resolvePublisher(id)?.logo?.minSize).toBeUndefined();
   });
 });

@@ -24,12 +24,12 @@ const meta: Meta<{ name: string }> = {
   ...approvedMeta(
     usage({
       intro:
-        "A monochrome publisher mark resolved from any free-form publisher name (`PublisherLogo name=\"DC Comics\"`). The SVG is drawn through a CSS mask in `currentColor`, so it follows the text colour in light and dark. Sizes sm/md/lg = 16/20/24px high, width from the mark's aspect, capped at `max-w-24`.",
+        "A monochrome publisher mark resolved from any free-form publisher name (`PublisherLogo name=\"DC Comics\"`). The SVG is drawn through a CSS mask in `currentColor`, so it follows the text colour in light and dark. Sizes sm/md/lg = 20/24/28px high, width from the mark's aspect, capped at `max-w-28`.",
       useWhen: [
         "Wherever the app shows a publisher name: badges, card footers, table cells, detail headers. Keep the name reachable: the logo carries it as accessible name and `title` tooltip.",
         "Logo alone at every site, including a 'published by' line or a header (keep the lead-in words, replace only the name). The name is the accessible name and `title` tooltip; the plain-name text shows only when the publisher has no logo.",
         "The logo is a transparent silhouette: no plate, tile or background. Default colour `text-slate-900 dark:text-slate-100`; override with `colorClassName` (it replaces the default; `className` is layout only) only when the surface needs it (`dark:text-white` on the slate-500 comic cards, `text-slate-900` alone on the `bg-card-wanted` card, which is pale yellow in both themes).",
-        "A logo too small to read renders as its name: a map entry with `minSize` (\"md\" or \"lg\", set from a real-size contact sheet) shows the plain name below that size. Marks that read at 16px have no flag. The gallery marks them 'text below md/lg'.",
+        "A logo too small to read renders as its name: a map entry with `minSize` (\"md\", set from a real-size contact sheet) shows the plain name below that size. Marks that read at 20px have no flag. The gallery marks them 'text below md'.",
         "`sm` in dense rows and badges, `md` in headers.",
       ],
       dont: [

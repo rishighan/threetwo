@@ -45,7 +45,7 @@ describe("PublisherLogo alone, no badge", () => {
     render(<PublisherLogo name="DC Comics" size="sm" />);
     const el = screen.getByRole("img", { name: "DC Comics" });
     expect(el.getAttribute("title")).toBe("DC Comics");
-    expect(el.className).toContain("max-w-24");
+    expect(el.className).toContain("max-w-28");
   });
   it("renders the plain name for an unknown publisher", () => {
     render(<PublisherLogo name="Unknown Publisher" size="sm" />);

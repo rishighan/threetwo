@@ -5,7 +5,7 @@
  * takes the surrounding text colour in light and dark. No Iconify class is involved. When no logo is known the
  * publisher name is rendered as text; an unknown publisher renders the raw name.
  *
- * Layout: fixed height (16/20/24px), width from the mark's aspect ratio, capped at `max-w-24` so a wide wordmark cannot
+ * Layout: fixed height (20/24/28px), width from the mark's aspect ratio, capped at `max-w-28` so a wide wordmark cannot
  * blow out a card (the mask uses `contain`, so a capped mark shrinks instead of being cropped). The name stays available as
  * the accessible name and the `title` tooltip. `className` is layout only (margin, alignment). Don't render it for a search or filter input value or inside a form field.
  *
@@ -29,7 +29,7 @@ import { publisherLogoUrls } from "./publishers/logoUrls";
 export type PublisherLogoSize = "sm" | "md" | "lg";
 /** Default colour; `colorClassName` replaces it for a surface that needs another. */
 const DEFAULT_COLOUR = "text-slate-900 dark:text-slate-100";
-const HEIGHT: Record<PublisherLogoSize, number> = { sm: 16, md: 20, lg: 24 };
+const HEIGHT: Record<PublisherLogoSize, number> = { sm: 20, md: 24, lg: 28 };
 const RANK: Record<PublisherLogoSize, number> = { sm: 0, md: 1, lg: 2 };
 
 export interface PublisherLogoProps {
@@ -78,7 +78,7 @@ export const PublisherLogo = ({ name, size = "md", decorative = false, className
       aria-hidden={decorative ? true : undefined}
       title={decorative ? undefined : label}
       data-publisher={entry.id}
-      className={cx("inline-block max-w-24 shrink-0 bg-current align-middle", colour)}
+      className={cx("inline-block max-w-28 shrink-0 bg-current align-middle", colour)}
       style={{ height, width, ...maskStyle }}
     />
   );
