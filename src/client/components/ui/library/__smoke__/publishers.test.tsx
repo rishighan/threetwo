@@ -1,0 +1,121 @@
+/** Smoke tests for the PROPOSED publisher logo mapping, component and assets. */
+import fs from "fs";
+import path from "path";
+import React from "react";
+import { render, screen } from "@testing-library/react";
+import { PublisherLogo } from "../proposed/PublisherLogo";
+import { LIBRARY_SNAPSHOT, PUBLISHERS, normalisePublisherName, resolvePublisher } from "../proposed/publishers/publisherMap";
+import { publisherLogoUrls } from "../proposed/publishers/logoUrls";
+
+const ASSETS = path.resolve(__dirname, "../../../../assets/publishers");
+
+describe("resolvePublisher", () => {
+  it("resolves the real names found in the library", () => {
+    for (const { raw } of LIBRARY_SNAPSHOT.names) expect(resolvePublisher(raw)?.id).toBe("idw");
+  });
+
+  it.each([
+    ["DC Comics", "dc"],
+    ["dc", "dc"],
+    ["D.C. Comics", "dc"],
+    ["DC Entertainment", "dc"],
+    ["  Marvel   Comics, Inc. ", "marvel"],
+    ["MARVEL", "marvel"],
+    ["Marvel Comics Group", "marvel"],
+    ["The Dark Horse Comics LLC", "dark-horse"],
+    ["Dark Horse", "dark-horse"],
+    ["BOOM! Studios", "boom"],
+    ["Boom Studios", "boom"],
+    ["Image Comics", "image"],
+    ["Vertigo", "vertigo"],
+    ["DC Vertigo", "vertigo"],
+    ["Viz Media LLC", "viz"],
+    ["Drawn and Quarterly", "drawn-and-quarterly"],
+    ["Drawn & Quarterly", "drawn-and-quarterly"],
+    ["Tokyo Pop", "tokyopop"],
+    ["Seven Seas Entertainment", "seven-seas"],
+  ])("resolves %p to %p", (raw, id) => {
+    expect(resolvePublisher(raw)?.id ?? null).toBe(id);
+  });
+
+  it("keeps Vertigo and DC separate", () => {
+    expect(resolvePublisher("Vertigo")?.id).not.toBe(resolvePublisher("DC Comics")?.id);
+  });
+
+  it("returns null for unknown, empty and nullish names", () => {
+    expect(resolvePublisher("Acme Funnies")).toBeNull();
+    expect(resolvePublisher("")).toBeNull();
+    expect(resolvePublisher("   ")).toBeNull();
+    expect(resolvePublisher(undefined)).toBeNull();
+    expect(resolvePublisher(null)).toBeNull();
+    expect(normalisePublisherName("Comics")).toBe("comics");
+  });
+
+  it("has unique ids and at most 35 publishers", () => {
+    expect(new Set(PUBLISHERS.map((p) => p.id)).size).toBe(PUBLISHERS.length);
+    expect(PUBLISHERS.length).toBeLessThanOrEqual(35);
+  });
+});
+
+describe("PublisherLogo", () => {
+  it("renders a labelled image for a known publisher and for any alias", () => {
+    render(<PublisherLogo name="DC Entertainment" size="lg" />);
+    const logo = screen.getByRole("img", { name: "DC Comics" });
+    expect(logo).toHaveAttribute("data-publisher", "dc");
+    expect(logo).toHaveStyle({ height: "24px" });
+  });
+
+  it("is hidden from assistive tech when decorative", () => {
+    const { container } = render(<PublisherLogo name="Marvel" decorative />);
+    expect(screen.queryByRole("img")).toBeNull();
+    expect(container.firstElementChild).toHaveAttribute("aria-hidden", "true");
+  });
+
+  it("falls back to the name as text for a known publisher without a logo and for an unknown one", () => {
+    const { rerender } = render(<PublisherLogo name="Oni Press" />);
+    expect(screen.queryByRole("img")).toBeNull();
+    expect(screen.getByText("Oni Press")).toBeInTheDocument();
+    rerender(<PublisherLogo name="Acme Funnies" />);
+    expect(screen.getByText("Acme Funnies")).toBeInTheDocument();
+  });
+});
+
+describe("publisher logo assets", () => {
+  const files = fs.readdirSync(ASSETS).filter((f) => f.endsWith(".svg"));
+
+  it("has logo files", () => {
+    expect(files.length).toBeGreaterThan(0);
+  });
+
+  it.each(files)("%s is monochrome, self-contained and viewBox-normalised", (file) => {
+    const svg = fs.readFileSync(path.join(ASSETS, file), "utf8");
+    expect(svg).toMatch(/viewBox="[^"]+"/);
+    expect(svg).not.toMatch(/<(image|script|style|use|text|foreignObject|linearGradient|radialGradient|filter|mask|clipPath)\b/i);
+    expect(svg).not.toMatch(/\son[a-z]+=/i);
+    expect(svg.replace('xmlns="http://www.w3.org/2000/svg"', "")).not.toMatch(/href=|src=|url\(|https?:/i);
+    const colours = [...svg.matchAll(/\b(?:fill|stroke|stop-color|color)="([^"]*)"/g)].map((m) => m[1]);
+    expect(colours.length).toBeGreaterThan(0);
+    for (const c of colours) expect(["currentColor", "none"]).toContain(c);
+    expect(svg).not.toMatch(/style=/);
+    expect(svg.length).toBeLessThan(6000);
+  });
+
+  it("every non-null logo in the map exists, matches its viewBox aspect, is in logoUrls, and has provenance", () => {
+    for (const p of PUBLISHERS.filter((e) => e.logo)) {
+      const file = path.join(ASSETS, p.logo!.file);
+      expect(fs.existsSync(file)).toBe(true);
+      const [, , w, h] = /viewBox="([^"]+)"/.exec(fs.readFileSync(file, "utf8"))![1].split(/\s+/).map(Number);
+      expect(p.logo!.aspect).toBeCloseTo(w / h, 2);
+      expect(p.logo!.file).toBe(`${p.id}.svg`);
+      expect(publisherLogoUrls[p.id]).toBeTruthy();
+      expect(p.source?.url).toMatch(/^https:\/\//);
+      expect(p.source?.licence).toBeTruthy();
+    }
+  });
+
+  it("every file on disk is referenced by the map, and every logo-less entry says why", () => {
+    const mapped = new Set(PUBLISHERS.flatMap((p) => (p.logo ? [p.logo.file] : [])));
+    for (const f of files) expect(mapped.has(f)).toBe(true);
+    for (const p of PUBLISHERS.filter((e) => !e.logo)) expect(p.missingReason).toBeTruthy();
+  });
+});
