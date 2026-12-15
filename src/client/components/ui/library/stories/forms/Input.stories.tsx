@@ -3,11 +3,18 @@ import React from "react";
 import { expect, within } from "@storybook/test";
 import { Input } from "../../../forms";
 import { StatesGrid, focusPlay } from "./FormsKit";
+import { approvedMeta, usage } from "../DocsText";
 
-const meta: Meta = {
+const meta: Meta<typeof Input> = {
   title: "Components/Input",
-  tags: ["approved"],
-  parameters: { layout: "padded" },
+  component: Input,
+  ...approvedMeta(
+    usage({
+      intro: 'Boxed single-line text input (slate focus ring). `type="number"` hides the browser stepper.',
+      useWhen: ["Text, URL, path, number and secret entry, inside a Field."],
+      dont: ["Don't show number steppers (spin buttons); the approved Input hides them.", "Don't use a raw `<input className=...>`.", "Don't make a number input full width: use a compact width (about `w-40`)."],
+    }),
+  ),
 };
 export default meta;
 type Story = StoryObj;

@@ -3,11 +3,18 @@ import React from "react";
 import { expect, userEvent, within } from "@storybook/test";
 import { Field, Select } from "../../../forms";
 import { StatesGrid, focusPlay } from "./FormsKit";
+import { approvedMeta, usage } from "../DocsText";
 
-const meta: Meta = {
+const meta: Meta<typeof Select> = {
   title: "Components/Select",
-  tags: ["approved"],
-  parameters: { layout: "padded" },
+  component: Select,
+  ...approvedMeta(
+    usage({
+      intro: 'Boxed native `<select>` with the approved chevron.',
+      useWhen: ["Choosing one of a short, fixed list (protocol, mode), inside a Field."],
+      dont: ["Don't build a custom dropdown for a short list.", "Don't make it full width: use a compact width.", "react-select, date pickers and radio/checkbox chips are other widgets and are not part of this component."],
+    }),
+  ),
 };
 export default meta;
 type Story = StoryObj;
