@@ -57,7 +57,7 @@ export const SOURCE_LOGO_ASPECT: Partial<Record<SourceKey, number>> = {
   comicvine: 450.8 / 381.8,
   metron: 569 / 617,
   gcd: 763 / 536,
-  locg: 1038 / 587,
+  locg: 1219 / 240,
 }
 
 /**

@@ -134,6 +134,16 @@ describe("source logo assets", () => {
     expect(svg.match(/fill="[^"]*"/g)).toEqual(['fill="currentColor"']);
     expect(svg).toMatch(/viewBox="[\d. ]+"/);
   });
+  it.each(Object.entries(files))("%s: the source map's aspect equals the file's viewBox width / height", (src, id) => {
+    const svg = fs.readFileSync(path.resolve(__dirname, `../../../../../../assets/sources/${id}.svg`), "utf8");
+    const [, , w, h] = svg.match(/viewBox="([\d. ]+)"/)![1].split(" ").map(Number);
+    expect(SOURCE_LOGO_ASPECT[src as keyof typeof SOURCE_LOGO_ASPECT]).toBeCloseTo(w / h, 2);
+  });
+  it("LoCG is the traced official wordmark: wide (about 5:1), much more detailed than the old 'LCG' fallback trace", () => {
+    const svg = fs.readFileSync(path.resolve(__dirname, "../../../../../../assets/sources/locg.svg"), "utf8");
+    expect(SOURCE_LOGO_ASPECT.locg).toBeGreaterThan(4.5);
+    expect(svg.length).toBeGreaterThan(8000);
+  });
   it("every provider has a mask asset and an aspect", () => {
     for (const s of PROVIDERS) {
       expect(SOURCE_LOGO[s]).toBeTruthy();
