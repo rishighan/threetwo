@@ -46,12 +46,44 @@ const renderBody = (view: "side-by-side" | "merged", filter: any = "all") => {
 const fieldOrder = () => screen.getAllByRole("group").map((g) => g.getAttribute("data-field"));
 
 describe("side-by-side view", () => {
-  it("names the sources in a header row per group, in column order", () => {
-    renderBody("side-by-side");
+  it("names the sources in ONE sticky header row for the whole list, in column order; no per-group header", () => {
+    const { container } = renderBody("side-by-side");
     const headers = screen.getAllByTestId("reconciler-source-columns");
-    expect(headers).toHaveLength(3); // Identity, Publication, Story
+    expect(headers).toHaveLength(1);
     expect(within(headers[0]).getByText("ComicVine")).toBeInTheDocument();
     expect(headers[0].textContent).toMatch(/ComicVine.*Metron.*Grand Comics Database/);
+    // sticky at the top of the scrolling body, above (and outside) every group section
+    const bar = headers[0].closest(".sticky")!;
+    expect(bar.className).toContain("top-0");
+    expect(bar.closest("section")).toBeNull();
+    expect(bar.compareDocumentPosition(container.querySelector("section")!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    for (const section of Array.from(container.querySelectorAll("section"))) {
+      expect(within(section as HTMLElement).queryByTestId("reconciler-source-columns")).not.toBeInTheDocument();
+      // group headings do not stick in this view (they would cover the column header)
+      expect(section.querySelector(".sticky")).toBeNull();
+    }
+  });
+
+  it("a group where every field agrees is one quiet line: heading, count and the disclosure on the heading line", async () => {
+    const agreeing: any = {
+      ...state,
+      creators: { kind: "credits", items: [{ itemKey: "w", name: "Tom King", role: "Writer", source: "comicvine", selected: true }] },
+    };
+    render(
+      <ReconcilerBody state={agreeing} filter="all" view="side-by-side" activeSources={sources} onSelectScalar={jest.fn()} onToggleItem={jest.fn()} />,
+    );
+    const credits = screen.getByRole("region", { name: /^Credits/ });
+    expect(credits).toHaveAttribute("data-collapsed-group", "true");
+    expect(within(credits).getByRole("heading", { level: 3 })).toHaveTextContent("Credits 0 of 1 differ");
+    const toggle = within(credits).getByRole("button", { name: "Show 1 matching field" });
+    // the disclosure sits on the heading's own line (SectionHeading actions), no header bar, no rule, no rows
+    expect(toggle.closest("div")!.parentElement).toBe(within(credits).getByRole("heading", { level: 3 }).parentElement);
+    expect(credits.querySelector(".border-b")).toBeNull();
+    expect(within(credits).queryAllByRole("group")).toHaveLength(0);
+    await userEvent.click(toggle);
+    expect(within(credits).getByRole("group", { name: "Credits" })).toBeInTheDocument();
+    // groups with differences are not collapsed
+    expect(screen.getByRole("region", { name: /^Identity/ })).not.toHaveAttribute("data-collapsed-group");
   });
 
   it("puts one cell per source in source order, an empty cell where a source has no value", async () => {

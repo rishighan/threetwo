@@ -64,7 +64,7 @@ describe("source colour tokens", () => {
 });
 
 describe("source identity in the drawer", () => {
-  it("the control row has a legend (swatch + name per source) and swatches on Use all", () => {
+  it("the Use all buttons are the one source legend (swatch + name each); there is no separate legend row", () => {
     render(
       <ReconcilerHeader
         identity="Batman #12"
@@ -79,9 +79,10 @@ describe("source identity in the drawer", () => {
         onSetBaseSource={jest.fn()}
       />,
     );
-    const legend = screen.getByRole("list", { name: "Sources" });
-    expect(within(legend).getAllByRole("listitem").map((li) => li.textContent)).toEqual(SOURCE_ORDER.map((s) => SOURCE_LABELS[s]));
-    expect(legend.querySelectorAll("[data-swatch]")).toHaveLength(SOURCE_ORDER.length);
+    expect(screen.queryByRole("list", { name: "Sources" })).not.toBeInTheDocument();
+    expect(screen.queryByTestId("reconciler-source-legend")).not.toBeInTheDocument();
+    // each source is named exactly once in the header: on its Use all button
+    expect(Array.from(document.querySelectorAll("[data-swatch]")).map((s) => s.getAttribute("data-swatch"))).toEqual(SOURCE_ORDER);
     const useAll = within(screen.getByRole("group", { name: "Use all values from one source" })).getAllByRole("button");
     for (const b of useAll) expect(b.querySelector("[data-swatch]")).not.toBeNull();
     expect(useAll[0]).toHaveAccessibleName("Use all from ComicVine");

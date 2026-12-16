@@ -3,7 +3,7 @@ import { SourceKey, SOURCE_LABELS } from "./useReconciler"
 import { Button, IconButton, SectionHeading, eyebrowClass } from "../../../../ui/primitives"
 import { ChoiceChip } from "../../../../ui/forms"
 import { border, text, type } from "../../../../ui/foundations"
-import { FilterMode, ReconcilerSummary, ReconcilerView, SourceName, SourceSwatch, summaryLine } from "./reconciler.utils"
+import { FilterMode, ReconcilerSummary, ReconcilerView, SourceSwatch, summaryLine } from "./reconciler.utils"
 
 interface ReconcilerHeaderProps {
   /** The comic as it will be saved ("Series #Issue") */
@@ -44,7 +44,8 @@ const FILTER_LABELS: Record<FilterMode, string> = {
  *   the comic's name (h2)
  *   one status line: "N fields differ · M conflicts · K selected"
  *   one quiet control row: view (Side by side / Merged), filter (All / Conflicts / Changed) and
- *   "Use all from <source>".
+ *   "Use all from <source>". The "Use all from" buttons (dot + name) are the drawer's only source legend; the
+ *   side-by-side column header and the merged cards name their sources themselves.
  */
 export function ReconcilerHeader({
   identity,
@@ -136,15 +137,6 @@ export function ReconcilerHeader({
             </div>
           )}
 
-          {activeSources.length > 0 && (
-            <ul aria-label="Sources" data-testid="reconciler-source-legend" className={`flex flex-wrap items-center gap-x-3 gap-y-1 ${type.label} ${text.muted}`}>
-              {activeSources.map((src) => (
-                <li key={src}>
-                  <SourceName source={src} />
-                </li>
-              ))}
-            </ul>
-          )}
         </div>
       </div>
     </div>
