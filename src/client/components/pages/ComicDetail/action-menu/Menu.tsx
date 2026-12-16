@@ -1,7 +1,7 @@
 import React, { ReactElement } from "react";
 import Select, { SingleValue } from "react-select";
-import { ActionOption } from "../actionMenuConfig";
-import { multiSelectClassNames, multiSelectComponents } from "../../../ui/forms";
+import { ActionOption } from "./actionMenuConfig";
+import { formatMarkedOption, multiSelectClassNames, multiSelectComponents } from "../../../ui/forms";
 import { Icon } from "../../../ui/primitives";
 
 interface MenuConfiguration {
@@ -18,6 +18,11 @@ interface MenuProps {
   configuration: MenuConfiguration;
 }
 
+/**
+ * The ComicDetail Actions menu: a single-value react-select on the approved MultiSelect recipe at the Input / Button md size
+ * (38px trigger, text-sm, 20px glyphs), `w-64` wide, with compact option rows (`py-1.5`) and a menu at least as wide as the
+ * trigger that scrolls past `maxMenuHeight`. Match actions show their source's logo (SourceMark) beside the text.
+ */
 export const Menu = (props: MenuProps): ReactElement => {
   const {
     filteredActionOptions,
@@ -27,14 +32,17 @@ export const Menu = (props: MenuProps): ReactElement => {
   return (
     <Select<ActionOption, false>
       placeholder={
-        <span className="inline-flex flex-row items-center gap-2 pt-1">
-          <Icon icon="icon-[solar--cursor-bold-duotone]" size="lg" />
-          <div>Select An Action</div>
+        <span className="inline-flex items-center gap-2 text-sm">
+          <Icon icon="icon-[solar--cursor-bold-duotone]" size="md" />
+          <span>Select an action</span>
         </span>
       }
       unstyled
-      classNames={multiSelectClassNames<ActionOption, false>()}
+      className="w-64"
+      classNames={multiSelectClassNames<ActionOption, false>(false, { compact: true })}
       components={multiSelectComponents}
+      formatOptionLabel={formatMarkedOption}
+      maxMenuHeight={288}
       name="actions"
       aria-label="Actions"
       isSearchable={false}

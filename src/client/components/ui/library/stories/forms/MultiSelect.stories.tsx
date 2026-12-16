@@ -1,7 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import React from "react";
 import { expect, userEvent, within } from "@storybook/test";
-import { MultiSelect } from "../../../forms";
+import Select from "react-select";
+import { MultiSelect, formatMarkedOption, multiSelectClassNames, multiSelectComponents, type MarkedOption } from "../../../forms";
 import { approvedMeta, usage } from "../DocsText";
 
 const options = [
@@ -46,5 +47,36 @@ export const SelectsAndClears: Story = {
     await userEvent.click(c.getByRole("combobox", { name: "Publishers" }));
     await userEvent.click(await c.findByText("DC"));
     await expect(c.getByText("DC")).toBeInTheDocument();
+  },
+};
+
+const actions: MarkedOption[] = [
+  { value: "cv", label: "Match on ComicVine", source: "comicvine" },
+  { value: "metron", label: "Match on Metron", source: "metron" },
+  { value: "gcd", label: "Match on GCD", source: "gcd" },
+  { value: "edit", label: "Edit Metadata", icon: "icon-[solar--pen-2-bold-duotone]" },
+];
+
+/** The ComicDetail Actions menu: compact option rows, a menu at least the trigger's width, source logos beside the text. */
+export const CompactWithSourceMarks: Story = {
+  name: "Compact, with source marks (Actions menu)",
+  render: () => (
+    <Select<MarkedOption, false>
+      unstyled
+      className="w-64"
+      aria-label="Actions"
+      isSearchable={false}
+      placeholder="Select an action"
+      classNames={multiSelectClassNames<MarkedOption, false>(false, { compact: true })}
+      components={multiSelectComponents}
+      formatOptionLabel={formatMarkedOption}
+      maxMenuHeight={288}
+      options={actions}
+    />
+  ),
+  play: async ({ canvasElement }) => {
+    const c = within(canvasElement);
+    await userEvent.click(c.getByRole("combobox", { name: "Actions" }));
+    await expect(await c.findByRole("img", { name: "ComicVine" })).toBeInTheDocument();
   },
 };
