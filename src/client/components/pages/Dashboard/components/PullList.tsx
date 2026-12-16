@@ -24,7 +24,7 @@ export const PullList = (): ReactElement => {
     format(date, "yyyy/M/dd"),
   );
   const [pickedDate, setPickedDate] = useState<Date>(date);
-  // A cleared or invalid field keeps the last valid date and does not refetch.
+  // The picker always hands back a date; an empty value (never expected) keeps the last valid date and does not refetch.
   const handleDateChange = (d: Date | undefined) => {
     if (!d) return;
     setPickedDate(d);
@@ -121,7 +121,7 @@ export const PullList = (): ReactElement => {
           <div className="flex flex-row gap-4 my-3">
             <div role="group" aria-label="Pull list week" className="flex flex-col gap-2">
               <Field label="Week of">
-                {(c) => <DatePickerField {...c} value={pickedDate} onChange={handleDateChange} />}
+                {(c) => <DatePickerField {...c} variant="picker" value={pickedDate} onChange={handleDateChange} />}
               </Field>
               {inputValue && (
                 <div className="text-sm">

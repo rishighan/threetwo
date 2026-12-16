@@ -16,9 +16,9 @@ jest.mock("@tanstack/react-query", () => ({
 }));
 
 import { PullList } from "../PullList";
+import { formatPickerDate } from "../../../../ui/forms";
 
 const startDates = () => useQuery.mock.calls.map((c) => c[0].input.startDate);
-const distinct = () => Array.from(new Set(startDates()));
 
 beforeEach(() => {
   useQuery.mockReset();
@@ -26,43 +26,39 @@ beforeEach(() => {
 });
 
 describe("Dashboard PullList date field", () => {
-  it("starts on today in the original yyyy/M/dd format, with a DatePickerField (no old 'Pick a date' text button)", () => {
+  it("starts on today in the original yyyy/M/dd format, with a picker button and no text input", () => {
     render(<PullList />);
     expect(startDates()[0]).toMatch(/^\d{4}\/\d{1,2}\/\d{2}$/);
-    expect(screen.getByLabelText("Week of")).toHaveAttribute("placeholder", "yyyy-MM-dd");
-    expect(screen.queryByText("Pick a date")).not.toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Pick a date" })).toBeInTheDocument(); // the field's calendar IconButton
+    expect(screen.queryByRole("textbox")).toBeNull();
+    const btn = screen.getByLabelText("Week of");
+    expect(btn.tagName).toBe("BUTTON");
+    expect(btn).toHaveAttribute("data-variant", "picker");
+    expect(btn).toHaveAccessibleName(`Week of ${formatPickerDate(new Date())}`);
+    expect(btn).toHaveAttribute("aria-haspopup", "dialog");
   });
 
-  it("choosing a day updates the query's startDate as yyyy/MM/dd", () => {
+  it("choosing a day updates the query's startDate as yyyy/MM/dd and the button shows it", () => {
     render(<PullList />);
-    fireEvent.click(screen.getByRole("button", { name: "Pick a date" }));
+    fireEvent.click(screen.getByLabelText("Week of"));
     const dialog = screen.getByRole("dialog", { name: "Calendar" });
     fireEvent.click(dialog.querySelectorAll<HTMLElement>("td > button")[10]);
-    const last = startDates().at(-1);
+    const last = startDates().at(-1)!;
     expect(last).toMatch(/^\d{4}\/\d{2}\/\d{2}$/);
-    expect(screen.getByLabelText("Week of")).toHaveValue(last!.replace(/\//g, "-"));
+    const [y, m, d] = last.split("/").map(Number);
+    expect(screen.getByLabelText("Week of")).toHaveTextContent(formatPickerDate(new Date(y, m - 1, d)));
+    expect(screen.getByText(last)).toBeInTheDocument();
   });
 
-  it("typing a valid date refetches once with yyyy/MM/dd", () => {
+  it("re-picking the chosen day keeps the date: startDate is never empty and nothing refetches", () => {
     render(<PullList />);
-    const before = distinct().length;
-    fireEvent.change(screen.getByLabelText("Week of"), { target: { value: "2026-03-05" } });
-    expect(distinct()).toHaveLength(before + 1);
-    expect(startDates().at(-1)).toBe("2026/03/05");
-  });
-
-  it("clearing or typing an invalid date keeps the last valid date and does not refetch", () => {
-    render(<PullList />);
-    const input = screen.getByLabelText("Week of");
-    fireEvent.change(input, { target: { value: "2026-03-05" } });
+    fireEvent.click(screen.getByLabelText("Week of"));
+    fireEvent.click(screen.getByRole("dialog").querySelectorAll<HTMLElement>("td > button")[10]);
+    const chosen = startDates().at(-1);
     const calls = useQuery.mock.calls.length;
-    fireEvent.change(input, { target: { value: "" } });
-    fireEvent.change(input, { target: { value: "2026-13-45" } });
-    fireEvent.change(input, { target: { value: "not a date" } });
+    fireEvent.click(screen.getByLabelText("Week of"));
+    fireEvent.click(screen.getByRole("dialog").querySelector<HTMLElement>("td[data-selected] > button")!);
     expect(useQuery.mock.calls.length).toBe(calls);
-    expect(startDates().at(-1)).toBe("2026/03/05");
+    expect(startDates().at(-1)).toBe(chosen);
     expect(startDates().every((d) => !!d)).toBe(true);
-    expect(screen.getByText("2026/03/05")).toBeInTheDocument();
   });
 });
