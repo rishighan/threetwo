@@ -695,7 +695,7 @@ describe("react-select menu colours stay quiet", () => {
     const cn = multiSelectClassNames<unknown>(false, { compact: true });
     const selected = cn.option!({ isSelected: true, isFocused: false } as never);
     const focused = cn.option!({ isSelected: false, isFocused: true } as never);
-    expect(selected).toContain("dark:bg-slate-600");
+    expect(selected).toContain("dark:bg-slate-900");
     expect(selected).not.toMatch(/dark:bg-slate-(300|400)|bg-slate-700 /);
     expect(focused).toContain("dark:bg-slate-700");
     expect(cn.multiValue!({} as never)).not.toMatch(/dark:bg-slate-(300|400)/);
