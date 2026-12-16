@@ -50,16 +50,16 @@ describe("surface ladder", () => {
     expect(lum(r.tableHead)).toBeGreaterThan(lum(r.appPage));
   });
 
-  it("dark: the navbar sits one step darker than the page and lighter than the form controls' fill", () => {
+  it("dark: the navbar is darker than the form controls' fill, which are lighter than the dark page-level chrome and darker than the page", () => {
     const r = resolve("dark");
-    expect(lum(r.chrome)).toBeLessThan(lum(r.appPage));
-    expect(lum(r.chrome)).toBeGreaterThan(lum(r.control));
+    expect(lum(r.chrome)).toBeLessThan(lum(r.control));
+    expect(lum(r.control)).toBeLessThan(lum(r.appPage));
   });
 
-  it("the control surface is the approved Input/Select fill (slate-800 dark, white light, slate-600 / slate-300 border)", () => {
+  it("the control surface is the approved Input/Select fill (slate-700 dark, white light, slate-600 / slate-300 border)", () => {
     expect(bgToken(surface.control, "dark")).toBe(bgToken(control, "dark"));
     expect(bgToken(surface.control, "light")).toBe(bgToken(control, "light"));
-    expect(tokens(control)).toContain("dark:bg-slate-800");
+    expect(tokens(control)).toContain("dark:bg-slate-700");
   });
 
   it("the navbar has a hairline bottom border in light and dark", () => {

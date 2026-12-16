@@ -26,8 +26,8 @@ export const labelValue = {
  * Backgrounds. `base` / `subtle` / `subtleStrong` / `page` are the older card and drawer surfaces (`page` is the drawer and
  * sliding-pane surface, `theme-*`). The rest is the app's ONE SURFACE LADDER (owner, 2026-12-16: the navbar, the search field
  * and the table header were three competing dark navies). Dark, darkest to lightest (all slate, no new colour):
- *   control  slate-800   form controls (Input, Select, search field): read as inputs, not chrome
- *   chrome   slate-700   the navbar: quiet app chrome, one step darker than the page, a hairline border below it
+ *   chrome   slate-800   the navbar: quiet app chrome, the darkest surface, a hairline border below it
+ *   control  slate-700   form controls (Input, Select, search field): lighter than the chrome, darker than the page, read as inputs
  *   appPage  slate-600   the page (the `<body>`); rows and cards sit on it, they carry no fill of their own
  *   tableHead ~slate-550 slate-500 at 50% over the page: a tint LIGHTER than the rows, never darker than the navbar
  *   band     slate-500   the page header band (kept, unchanged)
@@ -44,10 +44,10 @@ export const surface = {
   /** The page header band (Library, Volumes, ...). Kept as is. */
   band: "bg-slate-200 dark:bg-slate-500",
   /** App chrome (the navbar): quiet, one step off the page, hairline `chromeBorder` below. */
-  chrome: "bg-slate-100 dark:bg-slate-700",
+  chrome: "bg-slate-100 dark:bg-slate-800",
   chromeBorder: "border-b border-slate-200 dark:border-slate-500",
   /** Form controls: the approved control fill (see `forms/controlStyles`: slate-800 fill, slate-600 border in dark). */
-  control: "bg-white dark:bg-slate-800",
+  control: "bg-white dark:bg-slate-700",
   /** Table header: a faint tint off the row surface (lighter than the rows in dark), never the darkest block. */
   tableHead: "bg-slate-50 dark:bg-slate-500/50",
   /** Rows and cards sit on the page surface (no fill of their own). */

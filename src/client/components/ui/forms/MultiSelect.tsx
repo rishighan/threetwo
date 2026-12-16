@@ -27,7 +27,7 @@ export const multiSelectClassNames = <O, M extends boolean = boolean, G extends 
 ): ClassNamesConfig<O, M, G> => ({
   control: (s) =>
     cx(
-      "min-h-[2.375rem] rounded-lg border bg-white px-1 text-sm text-slate-900 transition-colors dark:bg-slate-800 dark:text-white",
+      "min-h-[2.375rem] rounded-lg border bg-white px-1 text-sm text-slate-900 transition-colors dark:bg-slate-700 dark:text-white",
       s.isDisabled && "cursor-not-allowed bg-slate-100 text-slate-500 dark:bg-slate-900",
       s.isFocused ? "border-slate-500 ring-2 ring-slate-400/40 dark:border-slate-400" : invalid ? bad : boxIdle,
     ),
