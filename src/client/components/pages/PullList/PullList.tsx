@@ -7,7 +7,7 @@
 import React, { ReactElement, useEffect, useMemo, useState } from "react";
 import T2Table from "../../ui/data-display/T2Table";
 import Card from "../../ui/data-display/Carda";
-import { PageHeader, PublisherLogo } from "../../ui/primitives";
+import { Badge, PageHeader, PublisherLogo } from "../../ui/primitives";
 import ellipsize from "ellipsize";
 import { isNil } from "lodash";
 import type { CellContext } from "@tanstack/react-table";
@@ -101,13 +101,13 @@ export const PullList = (): ReactElement => {
                                 <dd className="mt-2">
                                   <div className="field">
                                     <div className="control">
-                                      <span className="tags">
-                                        <span className="tag">
+                                      <span className="flex flex-wrap items-center gap-1.5">
+                                        <Badge size="sm" icon="icon-[solar--tag-price-bold-duotone]">
                                           {item.price}
-                                        </span>
-                                        <span className="tag">
+                                        </Badge>
+                                        <Badge size="sm" icon="icon-[solar--users-group-rounded-bold-duotone]">
                                           {item.pulls}
-                                        </span>
+                                        </Badge>
                                       </span>
                                     </div>
                                   </div>

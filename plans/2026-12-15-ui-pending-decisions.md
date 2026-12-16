@@ -6,7 +6,7 @@ Not decided. Do not build on a guess; ask.
 | --- | --- | --- |
 | 1 | ~~`xl` icon size (40px / 64px)~~ | Resolved 2026-12-16: `xl` = 40px added to Icon; used for the Carda missing-file overlay. |
 | 2 | Logo source chips (publisher / metadata source logos) | Not approved; SVG, monochrome preferred. |
-| 3 | `<span className="tag">` chips (about 25 left) | Unstyled; follow-up after Badge. |
+| 3 | ~~`<span className="tag">` chips (about 25 left)~~ | Resolved 2026-12-16 (owner: "convert"): label/value pairs use `foundations.labelValue`, chips are Badge, ids are plain text; guarded by `no-tag-spans.test.ts`. |
 | 4 | ComicVine glyph: `library` | Used as a stand-in; needs confirmation. |
 | 5 | Force Re-Import colour | Danger red now; alternative is `secondary`. |
 | 6 | Alert dismiss button contrast | Slate on a tinted background; visual check. |

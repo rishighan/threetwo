@@ -72,7 +72,7 @@ export const DnD = ({ data, onClickHandler }: DnDProps) => {
                   onClick={() => onClickHandler(url)}
                 >
                   <div className="box p-2 control-palette">
-                    <span className="tag mr-2">{index}</span>
+                    <span className="mr-2 text-sm font-medium text-slate-900 dark:text-white">{index}</span>
                     {/* TODO: Switch to Solar icons */}
                     <span className="icon mr-2">
                       <i></i>

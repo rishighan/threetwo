@@ -11,6 +11,17 @@ export const text = {
   muted: "text-slate-500 dark:text-slate-400",
 } as const;
 
+/**
+ * Inline label / value pair (a label such as "ComicVine Id" beside its value): the label is `text-sm` muted, the value
+ * `text-sm` medium in the primary colour, `gap-1.5` between them. Use `<dl>` / `<dt>` / `<dd>` for a list of pairs.
+ * Replaces the old unstyled `<span className="tag">` pairs (2026-12-16).
+ */
+export const labelValue = {
+  row: "flex flex-wrap items-center gap-1.5 text-sm",
+  label: "text-sm text-slate-500 dark:text-slate-400",
+  value: "text-sm font-medium text-slate-900 dark:text-white",
+} as const;
+
 /** Backgrounds. */
 export const surface = {
   base: "bg-white dark:bg-slate-800",

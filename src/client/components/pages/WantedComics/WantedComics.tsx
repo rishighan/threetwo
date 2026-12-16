@@ -1,5 +1,5 @@
 import React, { ReactElement } from "react";
-import { Spinner } from "../../ui/primitives";
+import { Badge, Spinner } from "../../ui/primitives";
 import T2Table from "../../ui/data-display/T2Table";
 import MetadataPanel from "../../ui/data-display/MetadataPanel";
 import { useQuery } from "@tanstack/react-query";
@@ -93,7 +93,7 @@ export const WantedComics = (_props: WantedComicsProps): ReactElement => {
                 }}
               >
                 {downloads.length > 0 ? (
-                  <span className="tag">{downloads.length}</span>
+                  <Badge size="sm" icon="icon-[solar--download-minimalistic-bold-duotone]">{downloads.length}</Badge>
                 ) : null}
               </div>
             );

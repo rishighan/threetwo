@@ -82,7 +82,7 @@ export const Downloads = (_props: DownloadsProps): ReactElement => {
                               <td>{download.size}</td>
                               <td>{download.type.str}</td>
                               <td>
-                                <span className="tag">
+                                <span className="font-hasklig text-sm">
                                   {download.bundleId}
                                 </span>
                               </td>

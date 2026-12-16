@@ -6,6 +6,7 @@ import { convert } from "html-to-text";
 import { determineCoverFile } from "../../../shared/utils/metadata.utils";
 import { isUndefined } from "lodash";
 import { Badge, Icon } from "../primitives";
+import { labelValue } from "../foundations";
 
 /**
  * Props for the {@link MetadataPanel} component.
@@ -124,16 +125,16 @@ export const MetadataPanel = (props: IMetadatPanelProps): ReactElement => {
         <dd className="mt-2">
           <div className="field">
             <div className="control">
-              <span className="tags">
-                <span className="tag">{locg.price}</span>
-                <span className="tag">{locg.pulls}</span>
+              <span className="flex flex-wrap items-center gap-1.5">
+                <Badge size="sm" icon="icon-[solar--tag-price-bold-duotone]">{locg.price}</Badge>
+                <Badge size="sm" icon="icon-[solar--users-group-rounded-bold-duotone]">{locg.pulls}</Badge>
               </span>
             </div>
             <div className="control">
-              <div className="tags">
-                <span className="tag">rating</span>
-                <span className="tag">{locg.rating}</span>
-              </div>
+              <dl className={labelValue.row}>
+                <dt className={labelValue.label}>Rating</dt>
+                <dd className={labelValue.value}>{locg.rating}</dd>
+              </dl>
             </div>
           </div>
         </dd>

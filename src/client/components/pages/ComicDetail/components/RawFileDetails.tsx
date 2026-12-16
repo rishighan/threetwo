@@ -116,7 +116,7 @@ export const RawFileDetails = (props: RawFileDetailsProps): ReactElement => {
                 Series Name: {inferredMetadata?.issue?.name}
                 {/* Conditionally render issue number if available */}
                 {!isEmpty(inferredMetadata?.issue?.number) ? (
-                  <span className="tag">
+                  <span className="ml-1.5 font-medium">
                     {inferredMetadata?.issue?.number}
                   </span>
                 ) : null}

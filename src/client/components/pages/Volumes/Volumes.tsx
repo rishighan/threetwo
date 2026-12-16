@@ -133,7 +133,7 @@ export const Volumes = (_props: VolumesProps): ReactElement => {
                   }}
                 >
                   {row.length > 0 ? (
-                    <span className="tag">{row.length}</span>
+                    <Badge size="sm" icon="icon-[solar--book-2-bold-duotone]">{row.length}</Badge>
                   ) : null}
                 </div>
               );

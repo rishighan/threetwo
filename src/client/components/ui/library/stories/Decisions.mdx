@@ -83,6 +83,8 @@ The approved set itself is in `src/client/components/ui/APPROVED.md`.
 - **A logo too small to read renders as its name.** A map entry may carry `minSize: "md"`, set from the real-size contact sheet (sm = 20px, md = 24px, lg = 28px, `max-w-28`, on the real surfaces; sizes were raised about 25% from 16/20/24 and each mark keeps its pixel threshold, so the old `md` flags are gone and the old `lg` flags became `md`). Below that size the component shows the plain name, which inherits the surrounding font, wraps and is never truncated. Marks that read at 20px have no flag. The gallery marks flagged marks 'text below md'.
 - **Never for a search or filter input value or inside an editable field.**
 
+- **Tag spans converted (2026-12-16, owner: "convert"):** the 25 leftover `<span className="tag">` (the Bulma `.tag` style no longer exists) are gone. Label + value pairs are `<dl>` / `<dt>` / `<dd>` using `foundations.labelValue` (label `text-sm` muted, value `text-sm` medium, `gap-1.5`); standalone price / pulls / count / hub-name chips are `Badge size="sm"` with a Solar glyph; ids, issue numbers and indexes are plain text. A test (`ui/__tests__/no-tag-spans.test.ts`) fails if `className="tag"` or `"tags"` comes back. Not seen rendered (no browser).
+
 ## Settings page patterns
 
 - **Nav text is 14px (`md`).**

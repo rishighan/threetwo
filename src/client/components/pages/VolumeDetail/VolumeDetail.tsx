@@ -13,6 +13,7 @@ import {
 } from "../../../constants/endpoints";
 import axios from "axios";
 import { Button, Icon, PublisherLogo } from "../../ui/primitives";
+import { labelValue } from "../../ui/foundations";
 
 interface VolumeDetailsProps {
   [key: string]: unknown;
@@ -175,7 +176,7 @@ const VolumeDetails = (_props: VolumeDetailsProps): ReactElement => {
                   orientation={"cover-only"}
                   hasDetails={false}
                 />
-                <span className="tag mr-1">
+                <span className="mr-1 text-sm font-medium text-slate-900 dark:text-white">
                   {issue.issue_number}
                 </span>
                 {/* TODO: Switch to Solar icon */}
@@ -350,18 +351,18 @@ const VolumeDetails = (_props: VolumeDetailsProps): ReactElement => {
                   </span>
                   {/* Comicvine Id */}
                   <div className="control">
-                    <div className="tags">
-                      <span className="tag">ComicVine Id</span>
-                      <span className="tag">
+                    <dl className={labelValue.row}>
+                      <dt className={labelValue.label}>ComicVine Id</dt>
+                      <dd className={labelValue.value}>
                         {sourcedMetadata.comicvine.volumeInformation.id}
-                      </span>
-                    </div>
+                      </dd>
+                    </dl>
                   </div>
                   {/* Publisher */}
                   <div className="control">
-                    <div className="tags">
-                      <span className="tag">Publisher</span>
-                      <span className="tag inline-flex items-center gap-2">
+                    <dl className={labelValue.row}>
+                      <dt className={labelValue.label}>Publisher</dt>
+                      <dd className="inline-flex items-center gap-2">
                         <PublisherLogo
                           name={
                             sourcedMetadata.comicvine.volumeInformation.publisher
@@ -369,8 +370,8 @@ const VolumeDetails = (_props: VolumeDetailsProps): ReactElement => {
                           }
                           size="md"
                         />
-                      </span>
-                    </div>
+                      </dd>
+                    </dl>
                   </div>
                 </div>
 

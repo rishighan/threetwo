@@ -70,7 +70,7 @@ export const PastImportsTable = ({ data }: PastImportsTableProps): ReactElement 
                     : "N/A"}
                 </td>
                 <td className="whitespace-nowrap px-2 py-2 text-slate-700 dark:text-slate-300">
-                  <span className="tag">{jobResult.sessionId}</span>
+                  <span className="font-hasklig text-sm">{jobResult.sessionId}</span>
                 </td>
                 <td className="whitespace-nowrap px-4 py-2 text-slate-700 dark:text-slate-300">
                   <Badge size="sm" tone="success" icon="icon-[solar--check-circle-bold-duotone]">{jobResult.completedJobs}</Badge>

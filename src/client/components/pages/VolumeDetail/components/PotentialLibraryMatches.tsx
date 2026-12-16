@@ -7,6 +7,7 @@ import ellipsize from "ellipsize";
 import { LIBRARY_SERVICE_HOST, LIBRARY_SERVICE_BASE_URI } from "../../../../constants/endpoints";
 import { escapePoundSymbol } from "../../../../shared/utils/formatting.utils";
 import prettyBytes from "pretty-bytes";
+import { labelValue } from "../../../ui/foundations";
 
 interface PotentialLibraryMatchesProps {
   matches: string[];
@@ -62,20 +63,20 @@ const PotentialLibraryMatches = (props: PotentialLibraryMatchesProps): ReactElem
                   </pre>
                   <div className="field mt-4">
                     <div className="control">
-                      <div className="tags">
-                        <span className="tag">File Type</span>
-                        <span className="tag">
+                      <dl className={labelValue.row}>
+                        <dt className={labelValue.label}>File Type</dt>
+                        <dd className={labelValue.value}>
                           {match.rawFileDetails.extension}
-                        </span>
-                      </div>
+                        </dd>
+                      </dl>
                     </div>
                     <div className="control">
-                      <div className="tags">
-                        <span className="tag">File Size</span>
-                        <span className="tag">
+                      <dl className={labelValue.row}>
+                        <dt className={labelValue.label}>File Size</dt>
+                        <dd className={labelValue.value}>
                           {prettyBytes(match.rawFileDetails.fileSize)}
-                        </span>
-                      </div>
+                        </dd>
+                      </dl>
                     </div>
                   </div>
                 </div>

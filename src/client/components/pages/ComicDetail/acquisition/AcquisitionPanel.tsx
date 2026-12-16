@@ -242,9 +242,9 @@ export const AcquisitionPanel = (
                 <dt>
                   <div className="mb-1">
                     {hubs?.data.map((value: HubData, idx: number) => (
-                      <span className="tag" key={idx}>
+                      <Badge key={idx} size="sm" icon="icon-[solar--server-bold-duotone]" className="mr-1">
                         {value.identity.name}
-                      </span>
+                      </Badge>
                     ))}
                   </div>
                 </dt>

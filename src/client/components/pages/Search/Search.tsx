@@ -1,5 +1,6 @@
 import React, { ReactElement, useState } from "react";
 import { Badge, Button, Spinner, Icon } from "../../ui/primitives";
+import { labelValue } from "../../ui/foundations";
 import { ChoiceChip, Input } from "../../ui/forms";
 import { isNil, isEmpty, isUndefined } from "lodash";
 import { detectIssueTypes } from "../../../shared/utils/tradepaperback.utils";
@@ -320,13 +321,13 @@ export const Search = ({}: SearchPageProps): ReactElement => {
                         )}
                       </div>
                       {result.cover_date && (
-                        <p>
-                          <span className="tag">Cover date</span>
-                          {dayjs(result.cover_date).format("MMM D, YYYY")}
-                        </p>
+                        <dl className={labelValue.row}>
+                          <dt className={labelValue.label}>Cover date</dt>
+                          <dd className={labelValue.value}>{dayjs(result.cover_date).format("MMM D, YYYY")}</dd>
+                        </dl>
                       )}
 
-                      <p className="tag">{result.id}</p>
+                      <p className="text-sm font-medium text-slate-900 dark:text-white">{result.id}</p>
 
                       <a href={result.api_detail_url}>
                         {result.api_detail_url}
@@ -409,7 +410,7 @@ export const Search = ({}: SearchPageProps): ReactElement => {
                             )}
                         </div>
 
-                        <span className="tag">{result.id}</span>
+                        <span className="text-sm font-medium text-slate-900 dark:text-white">{result.id}</span>
                         <p>
                           <a href={result.api_detail_url}>
                             {result.api_detail_url}
