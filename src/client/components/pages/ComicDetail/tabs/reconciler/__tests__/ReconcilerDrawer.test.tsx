@@ -43,6 +43,9 @@ describe("ReconcilerDrawer reading order", () => {
 
     const dialog = await screen.findByRole("dialog");
     expect(dialog).toHaveAccessibleDescription("1 conflict");
+    // the dialog keeps its name from the sr-only Drawer.Title, wired by aria-labelledby (unchanged by the OverlayHeader swap)
+    expect(dialog).toHaveAccessibleName("Reconcile metadata sources");
+    expect(document.getElementById(dialog.getAttribute("aria-labelledby")!)).toHaveTextContent("Reconcile metadata sources");
     expect(screen.getByRole("button", { name: "Save Canonical Record" })).toHaveAccessibleDescription("1 conflict");
     expect(screen.getAllByRole("status")).toHaveLength(1);
 
