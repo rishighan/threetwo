@@ -2,9 +2,9 @@ import React from "react";
 import { render, screen, within } from "@testing-library/react";
 import { ReconcilerBody } from "../ReconcilerBody";
 import { ReconcilerHeader } from "../ReconcilerHeader";
-import { SourceChip } from "../SourceChip";
+import { SourceMark } from "../SourceMark";
 import { SOURCE_LABELS } from "../useReconciler";
-import { OPTION_SELECTED, SOURCE_GLYPH, SOURCE_LOGO, SOURCE_MARK, SOURCE_ORDER, SOURCE_SHORT } from "../reconciler.utils";
+import { OPTION_SELECTED, SOURCE_GLYPH, SOURCE_LOGO, SOURCE_MARK, SOURCE_ORDER, SOURCE_WORD } from "../reconciler.utils";
 import { sourceGlyph, sourceLogoSurface, sourceMark } from "../../../../../ui/foundations";
 
 const scalar = (values: Array<[string, string]>, selectedSource: string | null = null) => ({
@@ -52,25 +52,29 @@ const header = () => (
   />
 );
 
-/** The chip's written name: short in sm chips, the full label in md chips. */
-const chipName = (src: keyof typeof SOURCE_LABELS, size: string | null) => (size === "md" ? SOURCE_LABELS[src] : SOURCE_SHORT[src]);
-
-/** Every source chip on screen: logo (decorative, name written) on the logo surface, or document glyph; always the name; Badge shape. */
-const expectNamedMarks = (root: HTMLElement): number => {
+/** Every source mark on screen: provider = logo alone (role=img named by the source, tooltip, no visible name) on the logo surface; local = glyph + short word. */
+const expectMarks = (root: HTMLElement): number => {
   const marks = Array.from(root.querySelectorAll<HTMLElement>("[data-source-mark]"));
   for (const m of marks) {
     const src = m.getAttribute("data-source-mark") as keyof typeof SOURCE_LABELS;
-    expect(m.textContent).toBe(chipName(src, m.getAttribute("data-chip-size")));
-    const badge = m.firstElementChild as HTMLElement;
-    expect(badge.className).toContain("rounded-md");
-    expect(badge.className).toContain("text-xs");
-    const img = m.querySelector("img");
-    if (img) {
-      expect(SOURCE_LOGO[src]).toBeTruthy();
+    const size = m.getAttribute("data-mark-size") as "sm" | "md";
+    expect(m).toHaveAttribute("title", SOURCE_LABELS[src]);
+    expect(m.className).not.toContain("rounded-md");
+    if (SOURCE_LOGO[src]) {
+      expect(m).toHaveAttribute("role", "img");
+      expect(m).toHaveAttribute("aria-label", SOURCE_LABELS[src]);
+      expect(m.className).toContain(sourceLogoSurface);
+      expect(m.className).toContain("max-w-28");
+      expect(m.className).toContain(size === "md" ? "h-6" : "h-5");
+      expect(m.textContent).toBe("");
+      const img = m.querySelector("img")!;
+      expect(img).toHaveAttribute("src", SOURCE_LOGO[src]);
       expect(img).toHaveAttribute("alt", "");
-      expect(img.parentElement!.className).toContain(sourceLogoSurface);
       expect(m.querySelector("i")).toBeNull();
     } else {
+      expect(m.querySelector("img")).toBeNull();
+      expect(m.className).toContain("text-xs");
+      expect(m.textContent).toBe(SOURCE_WORD[src]![size]);
       expect(m.querySelector("i")!.className).toContain(SOURCE_GLYPH[src]);
       expect(m.querySelector("i")).toHaveAttribute("aria-hidden", "true");
     }
@@ -78,38 +82,40 @@ const expectNamedMarks = (root: HTMLElement): number => {
   return marks.length;
 };
 
-describe("SourceChip", () => {
-  it("providers: logo on the shared logo surface + the written name, in the Badge shape", () => {
+describe("SourceMark", () => {
+  it("providers: the logo alone on the shared logo surface, named by role=img + aria-label + title, no visible name", () => {
     for (const src of PROVIDERS) {
-      const { container, unmount } = render(<SourceChip source={src} />);
-      const img = container.querySelector("img")!;
-      expect(img).toHaveAttribute("src", SOURCE_LOGO[src]);
-      expect(img.parentElement!.className).toContain(sourceLogoSurface);
-      expect(container.querySelector("i")).toBeNull();
-      expect(container).toHaveTextContent(SOURCE_SHORT[src]);
-      expect((container.querySelector("[data-source-mark]")!.firstElementChild as HTMLElement).className).toContain("rounded-md");
-      unmount();
+      for (const size of ["sm", "md"] as const) {
+        const { container, unmount } = render(<SourceMark source={src} size={size} />);
+        expect(screen.getByRole("img", { name: SOURCE_LABELS[src] })).toBe(container.firstElementChild);
+        expect(container.textContent).toBe("");
+        expect(container.querySelector("[data-source-mark] > img")).toHaveAttribute("src", SOURCE_LOGO[src]);
+        expectMarks(container);
+        unmount();
+      }
     }
   });
 
-  it("local metadata: document glyph + name in the same chip shape", () => {
-    for (const src of LOCAL) {
-      const { container, unmount } = render(<SourceChip source={src} />);
-      expect(container.querySelector("img")).toBeNull();
-      expect(container.querySelector("i")!.className).toContain("icon-[solar--document-text-bold-duotone]");
-      expect(container).toHaveTextContent(SOURCE_SHORT[src]);
-      unmount();
+  it("local metadata: document glyph + short word (Local / ComicInfo; md Local file / ComicInfo), plain text, no badge", () => {
+    const words = { sm: ["ComicInfo", "Local"], md: ["ComicInfo", "Local file"] };
+    for (const size of ["sm", "md"] as const) {
+      LOCAL.forEach((src, i) => {
+        const { container, unmount } = render(<SourceMark source={src} size={size} />);
+        expect(container.querySelector("img")).toBeNull();
+        expect(container.querySelector("i")!.className).toContain("icon-[solar--document-text-bold-duotone]");
+        expect(container).toHaveTextContent(new RegExp(`^${words[size][i]}$`));
+        expectMarks(container);
+        unmount();
+      });
     }
   });
 
-  it("md writes the full name and uses the roomier Badge padding; sm the short name", () => {
-    const md = render(<SourceChip source="gcd" size="md" />);
-    expect(md.container).toHaveTextContent("Grand Comics Database");
-    expect((md.container.firstElementChild!.firstElementChild as HTMLElement).className).toContain("py-1");
+  it("md logos are taller than sm logos", () => {
+    const md = render(<SourceMark source="gcd" size="md" />);
+    expect(md.container.firstElementChild!.className).toContain("h-6");
     md.unmount();
-    const sm = render(<SourceChip source="gcd" size="sm" />);
-    expect(sm.container).toHaveTextContent(/^GCD$/);
-    expect((sm.container.firstElementChild!.firstElementChild as HTMLElement).className).toContain("py-0.5");
+    const sm = render(<SourceMark source="gcd" size="sm" />);
+    expect(sm.container.firstElementChild!.className).toContain("h-5");
   });
 });
 
@@ -157,12 +163,12 @@ describe("no colour dots", () => {
       if (owner) expect(owner).toHaveAttribute("aria-pressed", "true");
       else expect(el.closest('[data-testid="reconciler-source-columns"]')).not.toBeNull();
     }
-    expectNamedMarks(container);
+    expectMarks(container);
   });
 });
 
 describe("source identity in the drawer", () => {
-  it("Use all from: one real <button> per source with a md chip (logo or glyph + full name), focus ring, accessible name 'Use all from X'", () => {
+  it("Use all from: one real <button> per source with a md mark (logo alone, or glyph + word), focus ring, accessible name 'Use all from <full name>'", () => {
     render(header());
     const useAll = within(screen.getByRole("group", { name: "Use all values from one source" })).getAllByRole("button");
     expect(useAll.map((b) => b.getAttribute("aria-label"))).toEqual(SOURCE_ORDER.map((s) => `Use all from ${SOURCE_LABELS[s]}`));
@@ -170,18 +176,21 @@ describe("source identity in the drawer", () => {
       expect(useAll[i].querySelector(`[data-source-mark="${s}"]`)).not.toBeNull();
       expect(useAll[i].tagName).toBe("BUTTON");
       expect(useAll[i].className).toContain("focus-visible:ring-2");
-      expect(useAll[i]).toHaveTextContent(SOURCE_LABELS[s]);
+      if (SOURCE_LOGO[s]) expect(useAll[i].textContent).toBe("");
     }
     expect(screen.queryByTestId("reconciler-source-legend")).not.toBeInTheDocument();
-    expectNamedMarks(document.body);
+    expectMarks(document.body);
   });
 
-  it("each column header is the source's mark + full name over a 2px underline in its colour", () => {
+  it("each column header is the source's mark (logo alone; local: glyph + word) over a 2px underline in its colour", () => {
     renderBody();
     const columns = screen.getByTestId("reconciler-source-columns");
     expect(Array.from(columns.querySelectorAll("[data-source-mark]")).map((s) => s.getAttribute("data-source-mark"))).toEqual(SOURCE_ORDER);
-    expect(columns).toHaveTextContent("ComicVine");
-    expect(columns).toHaveTextContent("Local File");
+    expect(within(columns).getByRole("img", { name: "ComicVine" })).toHaveAttribute("title", "ComicVine");
+    for (const s of PROVIDERS) expect(within(columns).getByRole("img", { name: SOURCE_LABELS[s] })).toBeInTheDocument();
+    expect(columns).not.toHaveTextContent("ComicVine");
+    expect(columns).toHaveTextContent("Local file");
+    expect(columns).toHaveTextContent("ComicInfo");
     const lines = Array.from(columns.querySelectorAll<HTMLElement>("[data-accent]"));
     expect(lines.map((l) => l.getAttribute("data-accent"))).toEqual(SOURCE_ORDER);
     for (const l of lines) {
@@ -206,13 +215,13 @@ describe("source identity in the drawer", () => {
     expect(screen.getByRole("group", { name: "Issue Number" }).querySelector("[data-accent]")).toBeNull();
   });
 
-  it("mixed-source lists mark each item with its source (chip: logo or glyph + name)", () => {
+  it("mixed-source lists mark each item with its source (logo alone, or glyph + word)", () => {
     renderBody();
     const characters = screen.getByRole("group", { name: "Characters" });
-    expect(within(characters).getByRole("checkbox", { name: /Batman.*ComicVine/ })).toBeInTheDocument();
+    expect(within(characters).getByRole("checkbox", { name: /Batman/ })).toBeInTheDocument();
     const creators = screen.getByRole("group", { name: "Credits" });
     expect(creators.querySelector('[data-source-mark="comicInfo"] i')!.className).toContain("document-text");
-    expectNamedMarks(document.body);
+    expectMarks(document.body);
   });
 });
 

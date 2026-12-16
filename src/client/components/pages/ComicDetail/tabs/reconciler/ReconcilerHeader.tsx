@@ -3,7 +3,7 @@ import { SourceKey, SOURCE_LABELS } from "./useReconciler"
 import { IconButton, SectionHeading, eyebrowClass } from "../../../../ui/primitives"
 import { border, text, type } from "../../../../ui/foundations"
 import { ReconcilerSummary, reconcilerType, summaryLine } from "./reconciler.utils"
-import { SourceChip } from "./SourceChip"
+import { SourceMark } from "./SourceMark"
 
 interface ReconcilerHeaderProps {
   /** The comic as it will be saved ("Series #Issue") */
@@ -63,7 +63,7 @@ export function ReconcilerHeader({
                   onClick={() => onSetBaseSource(src)}
                   className="inline-flex max-w-full rounded-md transition-opacity hover:opacity-80 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-offset-2 dark:focus-visible:ring-slate-300 dark:focus-visible:ring-offset-slate-900"
                 >
-                  <SourceChip source={src} size="md" />
+                  <SourceMark source={src} size="md" />
                 </button>
               ))}
             </div>

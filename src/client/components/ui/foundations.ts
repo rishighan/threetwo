@@ -85,7 +85,7 @@ export const sourceMark = {
 } as const;
 
 /**
- * The surface every provider logo sits on (reconciler `SourceChip`), the same for all four logos in both themes:
+ * The surface every provider logo sits on (reconciler `SourceMark`, logo alone), the same for all four logos in both themes:
  * Metron's logo is white on transparent and disappears on the light page without it.
  */
 export const sourceLogoSurface = "bg-slate-800";

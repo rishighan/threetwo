@@ -7,16 +7,10 @@ import metronLogo from "../../../../../assets/img/metron_logo.png"
 import { Badge, cx } from "../../../../ui/primitives"
 import { border, conflictShade, sourceGlyph, sourceMark, surface, text, type } from "../../../../ui/foundations"
 
-/**
- * Short chip names (sm chips); md chips write the full SOURCE_LABELS name.
- */
-export const SOURCE_SHORT: Record<SourceKey, string> = {
-  comicvine: "ComicVine",
-  metron: "Metron",
-  gcd: "GCD",
-  locg: "LoCG",
-  comicInfo: "ComicInfo",
-  inferredMetadata: "Local",
+/** The short plain word shown beside the document glyph, only for the two sources without a logo (sm / md). */
+export const SOURCE_WORD: Partial<Record<SourceKey, { sm: string; md: string }>> = {
+  comicInfo: { sm: "ComicInfo", md: "ComicInfo" },
+  inferredMetadata: { sm: "Local", md: "Local file" },
 }
 
 /**

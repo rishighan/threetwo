@@ -46,8 +46,8 @@ describe("reconciler layout", () => {
     const { container } = renderBody();
     const headers = screen.getAllByTestId("reconciler-source-columns");
     expect(headers).toHaveLength(1);
-    expect(within(headers[0]).getByText("ComicVine")).toBeInTheDocument();
-    expect(headers[0].textContent).toMatch(/ComicVine.*Metron.*Grand Comics Database/);
+    expect(within(headers[0]).getByRole("img", { name: "ComicVine" })).toBeInTheDocument();
+    expect(within(headers[0]).getAllByRole("img").map((i) => i.getAttribute("aria-label"))).toEqual(["ComicVine", "Metron", "Grand Comics Database"]);
     // sticky at the top of the scrolling body, above (and outside) every group section
     const bar = headers[0].closest(".sticky")!;
     expect(bar.className).toContain("top-0");
