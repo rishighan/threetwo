@@ -4,7 +4,15 @@ import { Checkbox } from "../../../../ui/forms"
 import { Icon } from "../../../../ui/primitives"
 import { surface, text, type } from "../../../../ui/foundations"
 import type { FieldConfig } from "./reconciler.fieldConfig"
-import { getOptionClasses, getItemClasses, ConflictWarning, ReconcilerView, SourceName } from "./reconciler.utils"
+import {
+  getOptionClasses,
+  getItemClasses,
+  ConflictWarning,
+  ReconcilerView,
+  SourceName,
+  ROW_INSET,
+  reconcilerType,
+} from "./reconciler.utils"
 
 /*
  * Two views share these rows (see ReconcilerView):
@@ -12,7 +20,8 @@ import { getOptionClasses, getItemClasses, ConflictWarning, ReconcilerView, Sour
  *   merged: the row reads left to right in three steps of decreasing weight:
  *   label (strong)  ->  the value that will be saved (prominent, source as a small muted marker)
  *                   ->  the alternatives, one per source (quiet, aligned in source columns, one selected state).
- * The only loud element is the Conflict badge on a field that still needs a value.
+ * The only loud element is the conflict marker (Badge beside the label + quiet amber left rule on the row).
+ * Type roles: see `reconcilerType` (label text-sm medium, value text-sm regular strongest colour, meta text-xs muted).
  */
 
 // ── Row label ──────────────────────────────────────────────────────────────────
@@ -20,7 +29,7 @@ import { getOptionClasses, getItemClasses, ConflictWarning, ReconcilerView, Sour
 /** Id of a row's label; the row wrapper in ReconcilerBody points `aria-labelledby` at it. */
 export const reconcilerLabelId = (fieldKey: string): string => `reconciler-${fieldKey}-label`
 
-/** Label column: the field name (strong), the ComicInfo export key (muted, code), then the conflict badge if any. */
+/** Label column: the field name with the conflict badge on the same line (equal 20px heights), then the ComicInfo key. */
 function RowLabel({
   fieldKey,
   fieldConfig,
@@ -31,14 +40,14 @@ function RowLabel({
   children?: React.ReactNode
 }): ReactElement {
   return (
-    <div className="flex flex-col items-start gap-1 pr-2">
-      <span id={reconcilerLabelId(fieldKey)} className={`${type.body} ${type.weightHeading} ${text.primary} leading-tight`}>
-        {fieldConfig.label}
-      </span>
-      {fieldConfig.comicInfoKey && (
-        <span className={`${type.label} ${type.code} ${text.muted} leading-none`}>{fieldConfig.comicInfoKey}</span>
-      )}
-      {children}
+    <div className="flex min-w-0 flex-col items-start gap-1 pr-2">
+      <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+        <span id={reconcilerLabelId(fieldKey)} className={reconcilerType.label}>
+          {fieldConfig.label}
+        </span>
+        {children}
+      </div>
+      {fieldConfig.comicInfoKey && <span className={reconcilerType.code}>{fieldConfig.comicInfoKey}</span>}
     </div>
   )
 }
@@ -46,7 +55,7 @@ function RowLabel({
 /** Small muted source marker ("from ● ComicVine"): meta text, the source's colour swatch beside its written name. */
 function SourceMarker({ children, testId }: { children: React.ReactNode; testId?: string }): ReactElement {
   return (
-    <span data-testid={testId} className={`inline-flex flex-wrap items-center gap-x-1.5 ${type.label} ${text.muted}`}>
+    <span data-testid={testId} className={`inline-flex flex-wrap items-center gap-x-1.5 ${reconcilerType.meta}`}>
       {children}
     </span>
   )
@@ -66,6 +75,7 @@ function ValueOption({
   fieldConfig,
   onClick,
   showSource = true,
+  quiet = true,
 }: {
   candidate: ScalarCandidate
   isSelected: boolean
@@ -73,14 +83,16 @@ function ValueOption({
   onClick: () => void
   /** Name the source inside the card (merged view); the side-by-side column header names it instead */
   showSource?: boolean
+  /** Muted unselected text (merged alternates); false for side-by-side cells, which are the values themselves */
+  quiet?: boolean
 }): ReactElement {
   const isImage = fieldConfig.renderAs === "image"
   const isLongtext = fieldConfig.renderAs === "longtext"
 
   return (
-    <button type="button" onClick={onClick} aria-pressed={isSelected} className={getOptionClasses(isSelected, isImage)}>
+    <button type="button" onClick={onClick} aria-pressed={isSelected} className={getOptionClasses(isSelected, isImage, quiet)}>
       {(showSource || isSelected) && (
-        <span aria-hidden="true" className={`flex items-center gap-1 ${type.weightLabel} ${text.muted}`}>
+        <span aria-hidden="true" className={`flex items-center gap-1.5 ${reconcilerType.meta}`}>
           {showSource && <SourceName source={candidate.source} short />}
           {isSelected && <Icon icon="icon-[solar--check-circle-bold-duotone]" size="sm" className={text.secondary} />}
         </span>
@@ -161,9 +173,9 @@ function ChosenValue({
 
   const isLongtext = fieldConfig.renderAs === "longtext"
   return (
-    <div className={isLongtext ? "flex flex-col gap-1" : "flex min-w-0 items-baseline gap-2"}>
+    <div className={isLongtext ? "flex flex-col gap-1" : "flex min-w-0 items-center gap-2"}>
       <span
-        className={`${type.body} ${type.weightLabel} ${text.primary} ${
+        className={`${reconcilerType.value} ${
           isLongtext ? "line-clamp-4 whitespace-normal leading-relaxed" : "truncate"
         }`}
       >
@@ -232,6 +244,7 @@ export function ScalarFieldRow({
                   isSelected={selectedSource === src}
                   fieldConfig={fieldConfig}
                   showSource={false}
+                  quiet={false}
                   onClick={() => onSelect(fieldKey, src)}
                 />
               ) : (
@@ -291,7 +304,7 @@ export function SourceColumnHeaders({ activeSources }: { activeSources: SourceKe
   return (
     <div
       data-testid="reconciler-source-columns"
-      className="grid items-end gap-x-3"
+      className={`grid items-end gap-x-3 border-l-transparent ${ROW_INSET}`}
       style={{ gridTemplateColumns: sideBySideColumns(activeSources.length) }}
     >
       <span aria-hidden="true" />
@@ -334,7 +347,7 @@ function ListSummary({ items }: { items: Array<{ selected: boolean; source: Sour
   const sources = Array.from(new Set(items.map((i) => i.source)))
   return (
     <div className="flex items-baseline gap-2">
-      <span className={`${type.body} ${type.weightLabel} ${text.primary}`}>
+      <span className={reconcilerType.value}>
         {kept} of {items.length} kept
       </span>
       <SourceMarker>
@@ -444,8 +457,8 @@ export function CreditsFieldRow({ fieldKey, fieldConfig, items, onToggle }: Cred
                     onChange={(e) => onToggle(fieldKey, item.itemKey, e.target.checked)}
                     label={
                       <span className="flex items-baseline gap-2">
-                        <span className={`${type.weightLabel} ${item.selected ? text.secondary : text.muted}`}>{item.name}</span>
-                        <span className={`${type.label} ${text.muted}`}>{item.role}</span>
+                        <span className={item.selected ? text.secondary : text.muted}>{item.name}</span>
+                        <span className={reconcilerType.meta}>{item.role}</span>
                         {mixed && (
                           <span className="ml-auto flex-none">
                             <SourceMarker>

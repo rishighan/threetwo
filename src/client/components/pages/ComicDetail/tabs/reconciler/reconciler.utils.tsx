@@ -5,7 +5,7 @@ import locgLogo from "../../../../../assets/img/locglogo.svg"
 import gcdLogo from "../../../../../assets/img/gcd_logo.png"
 import metronLogo from "../../../../../assets/img/metron_logo.png"
 import { Badge, cx } from "../../../../ui/primitives"
-import { border, sourceMark, surface, text } from "../../../../ui/foundations"
+import { border, sourceMark, surface, text, type } from "../../../../ui/foundations"
 
 /**
  * Abbreviated source names for the quiet source markers next to values.
@@ -210,27 +210,65 @@ export function comicIdentity(record: CanonicalRecord): string {
   return str("title") || "Untitled comic"
 }
 
+// ── Type roles ────────────────────────────────────────────────────────────────
+
+/**
+ * The drawer's type scale, one recipe per role (foundations `type` / `text`). The VALUE is the most prominent text in
+ * its row: same size as the label, regular weight, but the strongest colour; the label is a step quieter in colour.
+ *   title          SectionHeading level 2           text-xl semibold slate-700 / slate-200
+ *   group heading  SectionHeading level 3           text-lg semibold slate-700 / slate-200 (count: text-sm muted)
+ *   label          field name                       text-sm medium   slate-700 / slate-300
+ *   value          chosen value, side-by-side cell  text-sm regular  slate-900 / white
+ *   altValue       merged alternate card value      text-sm regular  muted (selected card: slate-700 / slate-200)
+ *   meta           source names, "from X", counts   text-xs          slate-500 / slate-400
+ *   code           ComicInfo key                    text-xs hasklig  slate-500 / slate-400
+ * No other sizes in the reconciler (enforced by a test).
+ */
+export const reconcilerType = {
+  label: `${type.body} ${type.weightLabel} text-slate-700 dark:text-slate-300`,
+  value: `${type.body} font-normal ${text.primary}`,
+  meta: `${type.label} ${text.muted}`,
+  code: `${type.label} ${type.code} ${text.muted}`,
+} as const
+
+/**
+ * Inset shared by every field row and the side-by-side column headers: room for the conflict rule on the left, kept
+ * on every row (transparent when resolved) so columns stay aligned.
+ */
+export const ROW_INSET = "border-l-2 pl-3"
+
+/**
+ * The quiet left rule of a row that still needs a value (paired with the Conflict badge; never colour alone).
+ * Resolved rows repeat `dark:` transparent because the row's `dark:border-slate-700` (all sides) would otherwise win.
+ */
+export function rowRuleClass(isUnresolved: boolean): string {
+  return isUnresolved ? "border-l-amber-600 dark:border-l-amber-400" : "border-l-transparent dark:border-l-transparent"
+}
+
 // ── Class recipes ─────────────────────────────────────────────────────────────
 
 /**
- * A selectable alternate value (one per source). Quiet by default; the selected one gets a slate ring.
+ * A selectable value from one source (merged alternate card or side-by-side cell). Value text is text-sm; the selected
+ * one gets a slate ring.
  *
  * @param isSelected - Whether this source's value is the chosen one
  * @param fitContent - Shrink-wrap (image cells) instead of filling the column
+ * @param quiet - Merged alternates: the chosen value is stated above, so unselected cards are muted. Side-by-side
+ *   cells ARE the values, so they use the value colour.
  */
-export function getOptionClasses(isSelected: boolean, fitContent = false): string {
-  const base = `${fitContent ? "w-fit" : "w-full"} flex min-w-0 flex-col gap-0.5 text-left text-xs px-2 py-1.5 rounded-md border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 dark:focus-visible:ring-slate-300`
+export function getOptionClasses(isSelected: boolean, fitContent = false, quiet = true): string {
+  const base = `${fitContent ? "w-fit" : "w-full"} flex min-w-0 flex-col gap-0.5 text-left ${type.body} font-normal px-2 py-1.5 rounded-md border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 dark:focus-visible:ring-slate-300`
   if (isSelected) {
-    return `${base} border-slate-700 dark:border-slate-300 ${surface.base} ${text.secondary}`
+    return `${base} border-slate-700 dark:border-slate-300 ${surface.base} ${quiet ? text.secondary : text.primary}`
   }
-  return `${base} ${border.base} ${text.muted} hover:border-slate-300 dark:hover:border-slate-600 hover:bg-slate-50 dark:hover:bg-slate-700`
+  return `${base} ${border.base} ${quiet ? text.muted : text.secondary} hover:border-slate-300 dark:hover:border-slate-600 hover:bg-slate-50 dark:hover:bg-slate-700`
 }
 
 /**
  * A kept / dropped list item (array chip or credit line).
  */
 export function getItemClasses(selected: boolean): string {
-  const base = "inline-flex items-center rounded-md border px-2 py-1 text-sm transition-colors select-none"
+  const base = `inline-flex items-center rounded-md border px-2 py-1 ${type.body} transition-colors select-none`
   if (selected) return `${base} ${border.base} ${surface.base}`
   return `${base} border-dashed ${border.base} ${text.muted}`
 }
@@ -238,11 +276,12 @@ export function getItemClasses(selected: boolean): string {
 // ── Reusable bits ─────────────────────────────────────────────────────────────
 
 /**
- * The one loud element on a row: the field has competing values and none is chosen yet.
+ * The conflict marker's text half: one compact warning Badge (glyph + the word), sized to the label line (Badge sm is
+ * 20px high, the text-sm label line is 20px). The row adds a quiet amber left rule (`rowRuleClass`). Never colour alone.
  */
 export function ConflictWarning(): ReactElement {
   return (
-    <Badge size="sm" tone="warning" icon="icon-[solar--danger-triangle-bold-duotone]" className="w-fit">
+    <Badge size="sm" tone="warning" icon="icon-[solar--danger-triangle-bold-duotone]" className="w-fit shrink-0">
       Conflict
     </Badge>
   )

@@ -1,7 +1,16 @@
 import React, { ReactElement, useState } from "react"
 import { SourceKey, ReconcilerState } from "./useReconciler"
 import { FIELD_CONFIG, FIELD_GROUPS, FieldConfig, FieldGroup } from "./reconciler.fieldConfig"
-import { FilterMode, ReconcilerView, fieldDiffers, fieldTier, isFieldUnresolved, shouldShowField } from "./reconciler.utils"
+import {
+  FilterMode,
+  ReconcilerView,
+  ROW_INSET,
+  fieldDiffers,
+  fieldTier,
+  isFieldUnresolved,
+  rowRuleClass,
+  shouldShowField,
+} from "./reconciler.utils"
 import {
   ScalarFieldRow,
   ArrayFieldRow,
@@ -75,7 +84,8 @@ export function ReconcilerBody({
         role="group"
         aria-labelledby={reconcilerLabelId(fieldKey)}
         data-field={fieldKey}
-        className={`grid items-start gap-y-2 py-4 border-b last:border-b-0 ${border.base} ${
+        data-conflict={isUnresolved || undefined}
+        className={`grid items-start gap-y-2 py-4 border-b last:border-b-0 ${border.base} ${ROW_INSET} ${rowRuleClass(isUnresolved)} ${
           sideBySide ? "gap-x-3" : "grid-cols-[10rem_minmax(0,1fr)] gap-x-6 sm:grid-cols-[12rem_minmax(0,1fr)]"
         }`}
         style={sideBySide ? { gridTemplateColumns: sideBySideColumns(activeSources.length) } : undefined}
