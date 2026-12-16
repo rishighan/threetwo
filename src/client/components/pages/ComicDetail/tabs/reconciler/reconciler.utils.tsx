@@ -181,8 +181,8 @@ export function comicIdentity(record: CanonicalRecord): string {
  * The drawer's type scale, one recipe per role (foundations `type` / `text`). The VALUE is the most prominent text in
  * its row: same size as the label, regular weight, but the strongest colour; the label is a step quieter in colour.
  *   title          SectionHeading level 2           text-xl semibold slate-700 / slate-200
- *   group heading  SectionHeading level 3           text-lg semibold slate-700 / slate-200 (no count)
- *                  (SectionHeading's own classes; text-base is not in the approved type scale, see Decisions)
+ *   group heading  SectionHeading level 3 size sm   text-base semibold slate-700 / slate-200 (no count)
+ *                  (SectionHeading's own classes; 16px is in the approved scale as `type.sectionXs`, see Decisions)
  *   controls       Button sm                        text-xs (column-header "Use all")
  *   label          field name                       text-sm medium   slate-700 / slate-300
  *   value          list summary line                text-sm regular  slate-900 / white

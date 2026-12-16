@@ -49,6 +49,21 @@ describe("approved primitives", () => {
     expect(screen.getByRole("heading", { level: 1, name: "Settings" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 2, name: "Section" })).toBeInTheDocument();
   });
+
+  it("SectionHeading sizes: h2 20px, h3 18px, size=sm 16px (text-base semibold); sizes are unchanged without the prop", () => {
+    render(
+      <>
+        <SectionHeading>Two</SectionHeading>
+        <SectionHeading level={3}>Three</SectionHeading>
+        <SectionHeading level={3} size="sm">Compact</SectionHeading>
+      </>,
+    );
+    expect(screen.getByRole("heading", { name: "Two" }).className).toMatch(/\btext-xl\b/);
+    expect(screen.getByRole("heading", { name: "Three" }).className).toMatch(/\btext-lg\b/);
+    const sm = screen.getByRole("heading", { name: "Compact" });
+    expect(sm.className).toMatch(/\btext-base\b.*\bfont-semibold\b/);
+    expect(sm.className).not.toMatch(/\btext-(lg|xl)\b/);
+  });
 });
 
 describe("approved forms", () => {

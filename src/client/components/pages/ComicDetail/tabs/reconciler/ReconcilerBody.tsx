@@ -143,7 +143,7 @@ export function ReconcilerBody({
           >
             <div className={surface.page}>
               <div className="px-6 pt-6">
-                <SectionHeading id={headingId} level={3}>
+                <SectionHeading id={headingId} level={3} size="sm">
                   {group}
                 </SectionHeading>
               </div>

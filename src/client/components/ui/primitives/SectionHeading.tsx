@@ -18,18 +18,20 @@ export interface SectionHeadingProps {
   level?: 2 | 3;
   /** "title" = normal section title, "eyebrow" = small uppercase label above a group. */
   variant?: "title" | "eyebrow";
+  /** "sm" = compact 16px (`text-base`) semibold heading for group headings; omitted = the level's size (h2 20px, h3 18px). */
+  size?: "sm";
   /** Draw a hairline rule after the text (audit: ConnectionForm / PastImportsTable / MatchPanel). */
   rule?: boolean;
   actions?: ReactNode;
   children: ReactNode;
 }
 
-export const SectionHeading = ({ id, level = 2, variant = "title", rule = false, actions, children }: SectionHeadingProps) => {
+export const SectionHeading = ({ id, level = 2, variant = "title", size, rule = false, actions, children }: SectionHeadingProps) => {
   const Tag = level === 2 ? "h2" : "h3";
   const text =
     variant === "eyebrow"
       ? eyebrowClass
-      : cx(level === 2 ? "text-xl" : "text-lg", "font-semibold text-slate-700 dark:text-slate-200");
+      : cx(size === "sm" ? "text-base" : level === 2 ? "text-xl" : "text-lg", "font-semibold text-slate-700 dark:text-slate-200");
   return (
     <div className="mb-3 flex items-center gap-4">
       <Tag id={id} className={text}>{children}</Tag>

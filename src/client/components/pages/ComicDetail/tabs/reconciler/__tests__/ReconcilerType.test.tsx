@@ -21,6 +21,11 @@ describe("reconciler type scale (source)", () => {
     expect(bad).toEqual([]);
   });
 
+  it("group headings use SectionHeading size=\"sm\" (the only place 16px appears)", () => {
+    const body = sources().find(({ f }) => f === "ReconcilerBody.tsx")!.src;
+    expect(body).toMatch(/<SectionHeading[^>]*level=\{3\}[^>]*size="sm"/);
+  });
+
   it("uses no arbitrary sizes (text-[..], [..px])", () => {
     const bad = sources().flatMap(({ f, src }) => (src.match(/text-\[[^\]]*\]|\[[0-9.]+px\]/g) ?? []).map((m) => `${f}: ${m}`));
     expect(bad).toEqual([]);
@@ -60,14 +65,14 @@ const renderAll = () =>
   );
 
 describe("reconciler type roles", () => {
-  it("only the title (h2, text-xl) and group headings (h3, text-lg) are larger than text-sm", () => {
+  it("only the title (h2, text-xl) and group headings (h3, text-base) are larger than text-sm", () => {
     renderAll();
     const large = Array.from(document.querySelectorAll<HTMLElement>("[class]")).filter((el) =>
       /\btext-(base|lg|xl|[2-9]xl)\b/.test(el.className),
     );
-    const tags = large.map((el) => `${el.tagName}.${el.className.match(/text-(lg|xl)/)?.[0]}`);
+    const tags = large.map((el) => `${el.tagName}.${el.className.match(/text-(base|lg|xl)/)?.[0]}`);
     expect(tags[0]).toBe("H2.text-xl");
-    expect(tags.slice(1)).toEqual(screen.getAllByRole("heading", { level: 3 }).map(() => "H3.text-lg"));
+    expect(tags.slice(1)).toEqual(screen.getAllByRole("heading", { level: 3 }).map(() => "H3.text-base"));
     expect(tags.length).toBeGreaterThan(2);
   });
 
@@ -193,11 +198,12 @@ describe("title zone and type sizes", () => {
     expect(screen.queryByRole("group", { name: "Use all values from one source" })).not.toBeInTheDocument();
   });
 
-  it("title : group heading : label : value : meta = xl : lg : sm : sm : xs; group headings carry no count", () => {
+  it("title : group heading : label : value : meta = xl : base : sm : sm : xs; group headings carry no count", () => {
     renderAll();
     expect(screen.getByRole("heading", { level: 2 }).className).toMatch(/\btext-xl\b/);
     const h3 = screen.getAllByRole("heading", { level: 3 })[0];
-    expect(h3.className).toMatch(/\btext-lg\b/);
+    expect(h3.className).toMatch(/\btext-base\b/);
+    expect(h3.className).not.toMatch(/\btext-lg\b/);
     expect(h3.querySelector("span")).toBeNull();
     expect(reconcilerType.label).toMatch(/\btext-sm\b/);
     expect(reconcilerType.value).toMatch(/\btext-sm\b/);

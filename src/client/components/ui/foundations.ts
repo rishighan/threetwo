@@ -114,10 +114,12 @@ export const theme = {
   accent: "bg-theme-light-accent dark:bg-theme-dark-accent",
 } as const;
 
-/** Type scale: xs labels/badges/table headers, sm body and controls, lg/xl section headings, 2xl-3xl page title. */
+/** Type scale: xs labels/badges/table headers, sm body and controls, base compact section/group heading, lg/xl section headings, 2xl-3xl page title. */
 export const type = {
   label: "text-xs",
   body: "text-sm",
+  /** 16px compact section heading / group heading (owner 2026-12-16: "add it to the scale"); `SectionHeading size="sm"`. */
+  sectionXs: "text-base",
   sectionSm: "text-lg",
   section: "text-xl",
   page: "text-2xl sm:text-3xl",
