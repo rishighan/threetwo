@@ -47,14 +47,13 @@ const renderAll = () =>
         identity="TMNT #1"
         summary={{ differ: 3, conflicts: 1 }}
         onClose={jest.fn()}
-        activeSources={["comicvine", "metron", "gcd", "inferredMetadata"] as any}
-        onSetBaseSource={jest.fn()}
       />
       <ReconcilerBody
         state={state}
         activeSources={["comicvine", "metron", "gcd", "inferredMetadata"] as any}
         onSelectScalar={jest.fn()}
         onToggleItem={jest.fn()}
+        onSetBaseSource={jest.fn()}
       />
       <ReconcilerFooter unresolvedCount={1} canonicalRecord={{} as any} onCancel={jest.fn()} onSave={jest.fn()} onReset={jest.fn()} />
     </div>,
@@ -185,18 +184,13 @@ describe("selected state", () => {
   });
 });
 
-describe("control row and type sizes", () => {
-  it("one quiet line: 'Use all from [logos]' right-aligned; no view switch, no filter", () => {
+describe("title zone and type sizes", () => {
+  it("no control row: no 'Use all from' line, no view switch, no filter", () => {
     renderAll();
-    const controls = screen.getByTestId("reconciler-controls");
-    const [useAll] = Array.from(controls.children) as HTMLElement[];
-    expect(controls.children).toHaveLength(1);
+    expect(screen.queryByTestId("reconciler-controls")).not.toBeInTheDocument();
     expect(screen.queryByRole("radio")).not.toBeInTheDocument();
     expect(screen.queryByRole("group", { name: "Show fields" })).not.toBeInTheDocument();
-    expect(useAll).toHaveAttribute("aria-label", "Use all values from one source");
-    expect(useAll.className).toContain("ml-auto");
-    expect(within(useAll).getByText("Use all from").className).toBe(reconcilerType.meta);
-    for (const b of within(useAll).getAllByRole("button")) expect(b.querySelector("[data-source-chip]")).not.toBeNull();
+    expect(screen.queryByRole("group", { name: "Use all values from one source" })).not.toBeInTheDocument();
   });
 
   it("title : group heading : label : value : meta = xl : lg : sm : sm : xs; group headings carry no count", () => {
@@ -232,10 +226,10 @@ describe("values wrap, never truncate", () => {
     expect(picked.className).toContain("gap-2");
   });
 
-  it("source words share one role in column headers and Use all from", () => {
+  it("source words share one role in the column headers; each header's Use all is text-xs", () => {
     renderAll();
-    const useAll = screen.getByTestId("reconciler-controls");
-    for (const b of within(useAll).getAllByRole("button")) expect(b.className).toContain(reconcilerType.sourceWord);
-    expect(screen.getByTestId("reconciler-source-columns").children[1].className).toContain(reconcilerType.sourceWord);
+    const cols = screen.getByTestId("reconciler-source-columns");
+    expect(cols.children[1].className).toContain(reconcilerType.sourceWord);
+    for (const b of within(cols).getAllByRole("button")) expect(b.className).toContain("text-xs");
   });
 });

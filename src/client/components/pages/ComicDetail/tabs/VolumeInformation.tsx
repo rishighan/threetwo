@@ -7,7 +7,7 @@ import { fetcher } from "../../../../graphql/fetcher";
 import { useGetComicByIdQuery } from "../../../../graphql/generated";
 import type { CanonicalRecord, SourceKey } from "./reconciler/useReconciler";
 import type { RawFileDetails as RawFileDetailsType } from "../../../../graphql/generated";
-import { SourceChip } from "./reconciler/SourceChip";
+import { SOURCE_ICONS, SOURCE_BG_COLORS } from "./reconciler/reconciler.utils";
 import { Button, Icon } from "../../../ui/primitives";
 
 interface ComicVineMetadata {
@@ -83,12 +83,33 @@ const MetadataSourceChips = ({
       </div>
       <dl className="flex flex-row flex-wrap gap-2">
         {sources.map((source) => {
+          const iconValue = SOURCE_ICONS[source];
+          const isIconClass = iconValue.startsWith("icon-[");
+          const bgColor = SOURCE_BG_COLORS[source];
+
           return (
             <dd
               className="mt-1 text-sm text-slate-500 dark:text-slate-100"
               key={source}
             >
-              <SourceChip source={source} />
+              <span
+                className={`inline-flex items-center ${bgColor} text-slate-800 text-xs font-medium px-2 rounded-md dark:text-slate-100`}
+              >
+                <span className="pr-1 pt-1">
+                  {isIconClass ? (
+                    <Icon icon={iconValue} size="sm" />
+                  ) : (
+                    <img
+                      src={iconValue}
+                      alt={SOURCE_LABELS[source]}
+                      className="w-5 h-5 object-contain"
+                    />
+                  )}
+                </span>
+                <span className="text-slate-500 dark:text-slate-100">
+                  {SOURCE_LABELS[source] ?? source}
+                </span>
+              </span>
             </dd>
           );
         })}

@@ -28,6 +28,8 @@ interface ReconcilerBodyProps {
   onSelectScalar: (fieldKey: string, source: SourceKey) => void
   /** Callback when an array/credit item is toggled */
   onToggleItem: (fieldKey: string, itemKey: string, selected: boolean) => void
+  /** Bulk-select every value from one source (the "Use all" button beside each column header) */
+  onSetBaseSource?: (source: SourceKey) => void
 }
 
 type FieldEntry = [string, FieldConfig]
@@ -54,13 +56,14 @@ export function orderGroupFields(state: ReconcilerState, group: FieldGroup): Fie
  * between groups and no rules between rows. Every field is always shown
  * listed and expanded (nothing filters, hides or collapses a field); fields whose sources agree sort last in their group
  * and are drawn quieter (`data-matching`) but stay fully selectable. There is ONE sticky source column header for the whole list (it
- * stays under the control row while scrolling); group headings do not stick.
+ * stays under the title zone while scrolling); group headings do not stick.
  */
 export function ReconcilerBody({
   state,
   activeSources,
   onSelectScalar,
   onToggleItem,
+  onSetBaseSource,
 }: ReconcilerBodyProps): ReactElement {
   const renderRow = ([fieldKey, fieldCfg]: FieldEntry): ReactElement | null => {
     const fieldState = state[fieldKey]
@@ -124,7 +127,7 @@ export function ReconcilerBody({
       {activeSources.length > 0 && (
         <div className={`sticky top-0 z-10 ${surface.page}`}>
           <div className="mx-auto w-full max-w-6xl px-6 pt-3">
-            <SourceColumnHeaders activeSources={activeSources} />
+            <SourceColumnHeaders activeSources={activeSources} onSetBaseSource={onSetBaseSource} />
           </div>
         </div>
       )}

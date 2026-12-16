@@ -32,10 +32,9 @@ export interface ReconcilerDrawerProps {
  * A full-screen drawer for reconciling metadata from multiple sources.
  *
  * Reading order (most important first):
- * - title zone: the comic's name and one status line ("N fields differ · M conflicts · K selected"),
- *   a quiet control row: "Use all from <source>"
+ * - title zone: the comic's name and one status line ("N fields differ · M conflicts · K selected")
  * - fields grouped by meaning, conflicts first within each group; each row is one selectable cell per source
- *   under one sticky column header naming the sources; fields whose sources agree are shown quieter
+ *   under one sticky column header naming the sources, each with a quiet "Use all" button; fields whose sources agree are shown quieter
  * - a pinned action bar: "Reset to saved" on the left; Save (primary), Cancel on the right
  *
  * The reconciler enforces that all conflicts must be resolved before
@@ -109,8 +108,6 @@ export function ReconcilerDrawer({
             identity={identity}
             summary={summary}
             onClose={() => onOpenChange(false)}
-            activeSources={activeSources}
-            onSetBaseSource={setBaseSource}
           />
 
           <ReconcilerBody
@@ -118,6 +115,7 @@ export function ReconcilerDrawer({
             activeSources={activeSources}
             onSelectScalar={selectScalar}
             onToggleItem={toggleItem}
+            onSetBaseSource={setBaseSource}
           />
 
           <ReconcilerFooter

@@ -22,8 +22,6 @@ describe("reconciler title zone", () => {
       identity: "Batman #12",
       summary: { differ: 4, conflicts: 3 },
       onClose: jest.fn(),
-      activeSources: ["comicvine", "metron"] as any,
-      onSetBaseSource: jest.fn(),
       ...over,
     };
     render(<ReconcilerHeader {...props} />);
@@ -64,19 +62,16 @@ describe("reconciler title zone", () => {
     expect(p.onClose).toHaveBeenCalled();
   });
 
-  it("keeps per-source Use all", async () => {
-    const p = setup();
-    const useAll = within(screen.getByRole("group", { name: "Use all values from one source" })).getAllByRole("button");
-    expect(useAll.map((b) => b.getAttribute("aria-label"))).toEqual(["Use all from ComicVine", "Use all from Metron"]);
-    await userEvent.click(useAll[1]);
-    expect(p.onSetBaseSource).toHaveBeenCalledWith("metron");
+  it("has no 'Use all from' row in the title zone", () => {
+    setup();
+    expect(screen.queryByTestId("reconciler-controls")).not.toBeInTheDocument();
+    expect(screen.queryByRole("group", { name: "Use all values from one source" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Use all/ })).not.toBeInTheDocument();
   });
 
   it("has no raw hex colours or blue/purple/orange/teal source tints", () => {
     setup();
-    // The "Use all from" buttons carry the details page's tinted source chip (intentional, owner request); everything else has none.
-    const html = document.body.innerHTML.replace(/<span data-source-chip=.*?<\/span><\/span>/g, "");
-    expect(html).not.toMatch(/bg-\[#|purple|orange|teal/);
+    expect(document.body.innerHTML).not.toMatch(/bg-\[#|purple|orange|teal/);
   });
 });
 

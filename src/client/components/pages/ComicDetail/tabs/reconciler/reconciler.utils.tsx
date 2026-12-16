@@ -186,7 +186,7 @@ export function comicIdentity(record: CanonicalRecord): string {
  *   title          SectionHeading level 2           text-xl semibold slate-700 / slate-200
  *   group heading  SectionHeading level 3           text-lg semibold slate-700 / slate-200 (no count)
  *                  (SectionHeading's own classes; text-base is not in the approved type scale, see Decisions)
- *   controls       Button sm                        text-xs ("Use all from": meta)
+ *   controls       Button sm                        text-xs (column-header "Use all")
  *   label          field name                       text-sm medium   slate-700 / slate-300
  *   value          list summary line                text-sm regular  slate-900 / white
  *   (side-by-side cells are text-sm: slate-700 / 200, selected slate-900 / white; matching rows muted)
@@ -199,7 +199,7 @@ export const reconcilerType = {
   label: `${type.body} ${type.weightLabel} text-slate-700 dark:text-slate-300`,
   value: `${type.body} font-normal ${text.primary}`,
   meta: `${type.label} ${text.muted}`,
-  /** A source's short name (column header, "Use all from" buttons): one size, weight and colour everywhere. */
+  /** A source's short name (column header): one size, weight and colour everywhere. */
   sourceWord: `${type.label} ${type.weightLabel} ${text.secondary}`,
 } as const
 

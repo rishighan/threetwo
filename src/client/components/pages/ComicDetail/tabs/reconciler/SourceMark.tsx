@@ -24,7 +24,7 @@ const DEFAULT_COLOUR = "text-slate-900 dark:text-slate-100"
  *   source's full name as `aria-label` and `title` (tooltip). Heights: sm 20px, md 24px; width from the mark's aspect, `max-w-28`.
  * - Local metadata (ComicInfo.xml, Local File): the Solar document glyph (20px, h-5 w-5) + a short plain word (text-xs, no badge).
  * The source's colour is not used here: it marks only the selected value and the column-header underline.
- * Non-interactive (a span). A clickable mark is wrapped in a real <button> (see `ReconcilerHeader`).
+ * Non-interactive (a span). The "Use all" button sits beside it in the column header (see `SourceColumnHeaders`).
  */
 export function SourceMark({ source, size = "sm", className, colorClassName = DEFAULT_COLOUR }: SourceMarkProps): ReactElement {
   const logo = SOURCE_LOGO[source]

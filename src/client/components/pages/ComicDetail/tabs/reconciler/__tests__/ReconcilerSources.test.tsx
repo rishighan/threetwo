@@ -2,11 +2,12 @@ import React from "react";
 import fs from "fs";
 import path from "path";
 import { render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { ReconcilerBody } from "../ReconcilerBody";
 import { ReconcilerHeader } from "../ReconcilerHeader";
 import { SourceMark } from "../SourceMark";
 import { SOURCE_LABELS } from "../useReconciler";
-import { OPTION_SELECTED, SOURCE_BG_COLORS, SOURCE_ICONS, SOURCE_GLYPH, SOURCE_LOGO, SOURCE_LOGO_ASPECT, SOURCE_MARK, SOURCE_ORDER, SOURCE_WORD } from "../reconciler.utils";
+import { OPTION_SELECTED, SOURCE_GLYPH, SOURCE_LOGO, SOURCE_LOGO_ASPECT, SOURCE_MARK, SOURCE_ORDER, SOURCE_WORD } from "../reconciler.utils";
 import { sourceGlyph, sourceMark } from "../../../../../ui/foundations";
 
 const scalar = (values: Array<[string, string]>, selectedSource: string | null = null) => ({
@@ -49,8 +50,6 @@ const header = () => (
     identity="Batman #12"
     summary={{ differ: 1, conflicts: 1 }}
     onClose={jest.fn()}
-    activeSources={all}
-    onSetBaseSource={jest.fn()}
   />
 );
 
@@ -192,23 +191,44 @@ describe("no colour dots", () => {
 });
 
 describe("source identity in the drawer", () => {
-  it("Use all from: one real <button> per source with a md mark (logo alone, or glyph + word), focus ring, accessible name 'Use all from <full name>'", () => {
-    render(header());
-    const useAll = within(screen.getByRole("group", { name: "Use all values from one source" })).getAllByRole("button");
+  it("Use all: one real <button> per column header (after the source mark, down-arrow glyph), accessible name 'Use all from <full name>'; no 'Use all from' row, no badges", async () => {
+    const onSetBaseSource = jest.fn();
+    render(<ReconcilerBody state={state} activeSources={all} onSelectScalar={jest.fn()} onToggleItem={jest.fn()} onSetBaseSource={onSetBaseSource} />);
+    const columns = screen.getByTestId("reconciler-source-columns");
+    const useAll = within(columns).getAllByRole("button");
     expect(useAll.map((b) => b.getAttribute("aria-label"))).toEqual(SOURCE_ORDER.map((s) => `Use all from ${SOURCE_LABELS[s]}`));
     for (const [i, s] of SOURCE_ORDER.entries()) {
-      // The same badge as the comic details page (SourceChip): tinted chip + coloured logo + full name; not a mono mark, no dark tile.
-      const chip = useAll[i].querySelector(`[data-source-chip="${s}"]`) as HTMLElement;
-      expect(chip.className).toContain(SOURCE_BG_COLORS[s]);
-      expect(chip).toHaveTextContent(SOURCE_LABELS[s]);
-      expect(useAll[i].querySelector("[data-source-mark]")).toBeNull();
-      expect(useAll[i].querySelector("[data-mark-tile]")).toBeNull();
-      expect(useAll[i].tagName).toBe("BUTTON");
-      expect(useAll[i].className).toContain("focus-visible:ring-2");
-      if (SOURCE_LOGO[s]) expect(useAll[i].querySelector("img")).toHaveAttribute("src", SOURCE_ICONS[s]);
+      const b = useAll[i];
+      expect(b.tagName).toBe("BUTTON");
+      expect(b.className).toContain("focus-visible:ring-2");
+      expect(b).toHaveTextContent(/^Use all$/);
+      expect(b.querySelector("i")!.className).toContain("icon-[solar--arrow-down-linear]");
+      expect(b.querySelector("i")).toHaveAttribute("aria-hidden", "true");
+      // Same header cell as the source mark, after it, above the coloured underline.
+      const cell = b.closest(`span.flex-col`)!;
+      expect(cell.querySelector(`[data-source-mark="${s}"]`)!.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+      expect(cell.querySelector(`[data-accent="${s}"]`)).not.toBeNull();
+      // Centred in the column; the underline stays full width.
+      expect(cell.className).toContain("text-center");
+      expect(b.parentElement!.className).toContain("justify-center");
+      expect(b.parentElement!.className).toContain("self-center");
+      expect(cell.querySelector(`[data-accent="${s}"]`)!.className).toContain("w-full");
     }
-    expect(screen.queryByTestId("reconciler-source-legend")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("reconciler-controls")).not.toBeInTheDocument();
+    expect(document.body.querySelector("[data-mark-tile], [data-source-chip]")).toBeNull();
+    await userEvent.click(useAll[1]);
+    expect(onSetBaseSource).toHaveBeenCalledWith(SOURCE_ORDER[1]);
     expectMarks(document.body);
+  });
+
+  it("Use all is absent with a single source or no handler", () => {
+    const one = render(<ReconcilerBody state={state} activeSources={[all[0]]} onSelectScalar={jest.fn()} onToggleItem={jest.fn()} onSetBaseSource={jest.fn()} />);
+    expect(within(screen.getByTestId("reconciler-source-columns")).queryByRole("button")).toBeNull();
+    // Single-source header is centred in its bounded column too.
+    expect(screen.getByTestId("reconciler-source-columns").querySelector(`[data-source-mark="${all[0]}"]`)!.parentElement!.className).toContain("justify-center");
+    one.unmount();
+    renderBody();
+    expect(within(screen.getByTestId("reconciler-source-columns")).queryByRole("button")).toBeNull();
   });
 
   it("each column header is the source's mark (logo alone; local: glyph + word) over a 2px underline in its colour", () => {
@@ -217,7 +237,6 @@ describe("source identity in the drawer", () => {
     expect(Array.from(columns.querySelectorAll("[data-source-mark]")).map((s) => s.getAttribute("data-source-mark"))).toEqual(SOURCE_ORDER);
     expect(within(columns).getByRole("img", { name: "ComicVine" })).toHaveAttribute("title", "ComicVine");
     for (const s of PROVIDERS) expect(within(columns).getByRole("img", { name: SOURCE_LABELS[s] })).toBeInTheDocument();
-    expect(columns.querySelector("[data-source-chip]")).toBeNull();
     expect(columns).not.toHaveTextContent("ComicVine");
     expect(columns).toHaveTextContent("Local file");
     expect(columns).toHaveTextContent("ComicInfo");

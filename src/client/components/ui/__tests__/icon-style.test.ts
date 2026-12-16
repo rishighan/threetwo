@@ -18,6 +18,8 @@ const ALLOWED_NON_DUOTONE: Record<string, string> = {
     "Owner decision: the external-link arrow stays the slim outline glyph; the duotone arrow reads as a filled triangle.",
   "icon-[solar--arrow-left-linear]": "Owner decision: table pager keeps the original slim linear arrows.",
   "icon-[solar--arrow-right-linear]": "Owner decision: table pager keeps the original slim linear arrows.",
+  "icon-[solar--arrow-down-linear]":
+    "Owner decision: the reconciler column header 'Use all' button ends in a slim linear down arrow; the filled-triangle arrows are rejected.",
   "icon-[solar--alt-arrow-right-linear]":
     "Disclosure chevron of the Match panel 'Manual Search' toggle (rotates 90deg when open); replaces the filled-triangle bold-duotone alt-arrow.",
 };

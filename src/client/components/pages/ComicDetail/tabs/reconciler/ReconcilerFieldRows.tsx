@@ -1,7 +1,7 @@
 import React, { ReactElement } from "react"
 import { SourceKey, SOURCE_LABELS } from "./useReconciler"
 import { Checkbox } from "../../../../ui/forms"
-import { Icon, cx } from "../../../../ui/primitives"
+import { Button, Icon, cx } from "../../../../ui/primitives"
 import { surface, text, type } from "../../../../ui/foundations"
 import type { FieldConfig } from "./reconciler.fieldConfig"
 import {
@@ -202,10 +202,18 @@ export function ScalarFieldRow({
 }
 
 /**
- * Header row of the source columns: an empty label cell, then each source's name above its column. Uses the same
+ * Header row of the source columns (each cell's content is centred in its column; the 2px underline spans the full column): an empty label cell, then each source's mark above its column, followed by a quiet "Use all" button
+ * (down-arrow glyph after the text; accessible name "Use all from <full name>") when `onSetBaseSource` is given and there is more than one source. Uses the same
  * grid template as the rows (`sideBySideColumns`), so names sit exactly above their values.
  */
-export function SourceColumnHeaders({ activeSources }: { activeSources: SourceKey[] }): ReactElement {
+export function SourceColumnHeaders({
+  activeSources,
+  onSetBaseSource,
+}: {
+  activeSources: SourceKey[]
+  /** Bulk-select every value from one source; each column header gets a "Use all" button (only with more than one source). */
+  onSetBaseSource?: (source: SourceKey) => void
+}): ReactElement {
   return (
     <div
       data-testid="reconciler-source-columns"
@@ -214,8 +222,22 @@ export function SourceColumnHeaders({ activeSources }: { activeSources: SourceKe
     >
       <span aria-hidden="true" />
       {activeSources.map((src) => (
-        <span key={src} className={`flex min-w-0 flex-col gap-1.5 pb-2 ${reconcilerType.sourceWord}`}>
-          <SourceMark source={src} size="md" className="self-start" />
+        <span key={src} className={`flex min-w-0 flex-col gap-1.5 pb-2 text-center ${reconcilerType.sourceWord}`}>
+          <span className="flex min-w-0 items-center justify-center gap-2 self-center">
+            <SourceMark source={src} size="md" />
+            {onSetBaseSource && activeSources.length > 1 && (
+              <Button
+                variant="ghost"
+                size="sm"
+                aria-label={`Use all from ${SOURCE_LABELS[src]}`}
+                onClick={() => onSetBaseSource(src)}
+                className="shrink-0 gap-1 px-1.5 py-0.5"
+              >
+                Use all
+                <Icon icon="icon-[solar--arrow-down-linear]" size="sm" />
+              </Button>
+            )}
+          </span>
           {/* the source's identity colour, once per column (see SOURCE_MARK) */}
           <span aria-hidden="true" data-accent={src} className={cx("block h-0.5 w-full rounded-full", SOURCE_MARK[src])} />
         </span>
