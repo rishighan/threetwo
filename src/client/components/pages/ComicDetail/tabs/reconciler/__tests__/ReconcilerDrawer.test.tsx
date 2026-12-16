@@ -71,3 +71,29 @@ describe("ReconcilerDrawer reading order", () => {
     expect(onOpenChange).toHaveBeenCalledWith(false);
   });
 });
+
+describe("ReconcilerDrawer view preference", () => {
+  beforeEach(() => window.localStorage.clear());
+
+  it("opens side by side by default, switches to Merged from the keyboard, and remembers it", async () => {
+    const first = render(<ReconcilerDrawer open onOpenChange={jest.fn()} sourcedMetadata={{} as any} onSave={jest.fn()} />);
+    await screen.findByRole("dialog");
+    expect(screen.getByRole("radio", { name: "Side by side" })).toBeChecked();
+    expect(screen.getAllByTestId("reconciler-source-columns").length).toBeGreaterThan(0);
+
+    screen.getByRole("radio", { name: "Side by side" }).focus();
+    await userEvent.keyboard("{ArrowRight}");
+    expect(screen.getByRole("radio", { name: "Merged" })).toBeChecked();
+    expect(screen.queryByTestId("reconciler-source-columns")).not.toBeInTheDocument();
+    expect(window.localStorage.getItem("reconciler.view")).toBe("merged");
+    // same selection model in both views
+    screen.getByRole("button", { name: "Metron: 012" }).focus();
+    await userEvent.keyboard("{Enter}");
+    expect(selectScalar).toHaveBeenLastCalledWith("issueNumber", "metron");
+    first.unmount();
+
+    render(<ReconcilerDrawer open onOpenChange={jest.fn()} sourcedMetadata={{} as any} onSave={jest.fn()} />);
+    await screen.findByRole("dialog");
+    expect(screen.getByRole("radio", { name: "Merged" })).toBeChecked();
+  });
+});

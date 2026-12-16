@@ -91,3 +91,7 @@ The approved set itself is in `src/client/components/ui/APPROVED.md`.
 - **Service Status is a set of per-node cards**, each with an availability Pill per service, a "N of M services up" Pill, and a stale-data banner when a refresh fails after data was shown (the old data stays visible, dimmed).
 - **Link arrow:** external links end in `arrow-right-up-outline` at `Icon size="inline"`.
 - **One size for every search box (2026-12-15):** every search input (library, global/Search page, DC++ and torrent search panels, Settings filter) uses the approved `Input` at its default `text-sm`, so its height (38px with border) equals a `Button` `md` beside it. No `text-base!` or other per-box text size; only `pl-10` (icon inset) and `rounded-r-none` (joined button) are allowed.
+
+## Reconciler drawer
+
+- **Two views, the user's choice (2026-12-16):** "View: Side by side | Merged" (two `ChoiceChip` radios in a `fieldset`) in the drawer's control row, persisted in `localStorage` under `reconciler.view`; default **Side by side** (the owner's original layout: one column per source with a header row naming the sources, values aligned across rows). Merged states the chosen value, then the per-source alternates. Both share the selection model, groups, summary line, filter, matching-fields collapse and pinned footer.

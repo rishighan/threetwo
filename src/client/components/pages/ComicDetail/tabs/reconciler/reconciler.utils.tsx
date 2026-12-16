@@ -1,4 +1,4 @@
-import React, { ReactElement } from "react"
+import React, { ReactElement, useCallback, useState } from "react"
 import { SourceKey, ReconcilerState, CanonicalRecord } from "./useReconciler"
 import cvLogo from "../../../../../assets/img/cvlogo.svg"
 import locgLogo from "../../../../../assets/img/locglogo.svg"
@@ -63,6 +63,44 @@ export const SOURCE_ORDER: SourceKey[] = [
  * - changed: fields whose sources disagree (resolved or not)
  */
 export type FilterMode = "all" | "conflicts" | "changed"
+
+/**
+ * How the drawer lays out a scalar field. Both views share the same state, selection model, groups, filter and
+ * matching-fields collapse; only the row layout differs.
+ * - side-by-side: one column per source (header row names the sources), the selectable values aligned across rows
+ * - merged: the chosen value stated plainly, then the per-source alternates
+ */
+export type ReconcilerView = "side-by-side" | "merged"
+
+/** localStorage key of the user's preferred view. */
+export const RECONCILER_VIEW_KEY = "reconciler.view"
+
+/** The default view: the owner's original layout. */
+export const DEFAULT_RECONCILER_VIEW: ReconcilerView = "side-by-side"
+
+/** Read the persisted view; anything unknown (or no storage) falls back to the default. */
+export function readReconcilerView(): ReconcilerView {
+  try {
+    const stored = window.localStorage.getItem(RECONCILER_VIEW_KEY)
+    return stored === "merged" || stored === "side-by-side" ? stored : DEFAULT_RECONCILER_VIEW
+  } catch {
+    return DEFAULT_RECONCILER_VIEW
+  }
+}
+
+/** The view preference, persisted to localStorage on every change. */
+export function useReconcilerView(): [ReconcilerView, (view: ReconcilerView) => void] {
+  const [view, setViewState] = useState<ReconcilerView>(readReconcilerView)
+  const setView = useCallback((next: ReconcilerView) => {
+    setViewState(next)
+    try {
+      window.localStorage.setItem(RECONCILER_VIEW_KEY, next)
+    } catch {
+      // storage unavailable (private mode, quota): the choice still applies for this session
+    }
+  }, [])
+  return [view, setView]
+}
 
 type FieldState = ReconcilerState[string]
 

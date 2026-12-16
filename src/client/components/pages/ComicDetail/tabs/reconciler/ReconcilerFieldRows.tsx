@@ -4,10 +4,12 @@ import { Checkbox } from "../../../../ui/forms"
 import { Icon } from "../../../../ui/primitives"
 import { surface, text, type } from "../../../../ui/foundations"
 import type { FieldConfig } from "./reconciler.fieldConfig"
-import { getOptionClasses, getItemClasses, ConflictWarning, SOURCE_SHORT } from "./reconciler.utils"
+import { getOptionClasses, getItemClasses, ConflictWarning, SOURCE_SHORT, ReconcilerView } from "./reconciler.utils"
 
 /*
- * Every row reads left to right in three steps of decreasing weight:
+ * Two views share these rows (see ReconcilerView):
+ *   side-by-side: label | one cell per source, aligned under the source column headers (SourceColumnHeaders)
+ *   merged: the row reads left to right in three steps of decreasing weight:
  *   label (strong)  ->  the value that will be saved (prominent, source as a small muted marker)
  *                   ->  the alternatives, one per source (quiet, aligned in source columns, one selected state).
  * The only loud element is the Conflict badge on a field that still needs a value.
@@ -59,21 +61,26 @@ function ValueOption({
   isSelected,
   fieldConfig,
   onClick,
+  showSource = true,
 }: {
   candidate: ScalarCandidate
   isSelected: boolean
   fieldConfig: FieldConfig
   onClick: () => void
+  /** Name the source inside the card (merged view); the side-by-side column header names it instead */
+  showSource?: boolean
 }): ReactElement {
   const isImage = fieldConfig.renderAs === "image"
   const isLongtext = fieldConfig.renderAs === "longtext"
 
   return (
     <button type="button" onClick={onClick} aria-pressed={isSelected} className={getOptionClasses(isSelected, isImage)}>
-      <span aria-hidden="true" className={`flex items-center gap-1 ${type.weightLabel} ${text.muted}`}>
-        {SOURCE_SHORT[candidate.source]}
-        {isSelected && <Icon icon="icon-[solar--check-circle-bold-duotone]" size="sm" className={text.secondary} />}
-      </span>
+      {(showSource || isSelected) && (
+        <span aria-hidden="true" className={`flex items-center gap-1 ${type.weightLabel} ${text.muted}`}>
+          {showSource && SOURCE_SHORT[candidate.source]}
+          {isSelected && <Icon icon="icon-[solar--check-circle-bold-duotone]" size="sm" className={text.secondary} />}
+        </span>
+      )}
       <span className="sr-only">{SOURCE_LABELS[candidate.source]}: </span>
       {isImage ? (
         <img
@@ -161,14 +168,29 @@ interface ScalarFieldRowProps {
   selectedSource: SourceKey | null
   /** User-typed override (takes precedence over a source value) */
   userValue?: string
-  /** Active sources in the reconciler: one alternate column each, so values line up between rows */
+  /** Active sources in the reconciler: one column each, so values line up between rows */
   activeSources: SourceKey[]
   isUnresolved: boolean
   onSelect: (fieldKey: string, source: SourceKey) => void
+  /** Row layout; defaults to merged */
+  view?: ReconcilerView
+}
+
+/** Placeholder for a source that has no value for this field (side-by-side view). */
+function EmptyCell({ source }: { source: SourceKey }): ReactElement {
+  return (
+    <span className={`block px-2 py-1.5 ${type.body} ${text.muted}`}>
+      <span aria-hidden="true">—</span>
+      <span className="sr-only">No value from {SOURCE_LABELS[source]}</span>
+    </span>
+  )
 }
 
 /**
- * Scalar row: label -> chosen value -> alternates. A field with a single source has no alternates to show.
+ * Scalar row.
+ * - side-by-side: label, then one selectable cell per active source (an empty cell where a source has no value);
+ *   the row's grid (ReconcilerBody) has one column per source so cells line up under the column headers.
+ * - merged: label -> chosen value -> alternates. A field with a single source has no alternates to show.
  */
 export function ScalarFieldRow({
   fieldKey,
@@ -179,14 +201,43 @@ export function ScalarFieldRow({
   activeSources,
   isUnresolved,
   onSelect,
+  view = "merged",
 }: ScalarFieldRowProps): ReactElement {
+  if (view === "side-by-side") {
+    return (
+      <>
+        <RowLabel fieldKey={fieldKey} fieldConfig={fieldConfig}>
+          {isUnresolved && <ConflictWarning />}
+        </RowLabel>
+        {activeSources.map((src) => {
+          const candidate = candidates.find((c) => c.source === src)
+          return (
+            <div key={src} data-source={src} className="min-w-0">
+              {candidate ? (
+                <ValueOption
+                  candidate={candidate}
+                  isSelected={selectedSource === src}
+                  fieldConfig={fieldConfig}
+                  showSource={false}
+                  onClick={() => onSelect(fieldKey, src)}
+                />
+              ) : (
+                <EmptyCell source={src} />
+              )}
+            </div>
+          )
+        })}
+      </>
+    )
+  }
+
   return (
     <>
       <RowLabel fieldKey={fieldKey} fieldConfig={fieldConfig}>
         {isUnresolved && <ConflictWarning />}
       </RowLabel>
 
-      <div className="flex min-w-0 flex-col gap-2">
+      <div className="flex min-w-0 flex-col gap-2" style={SPAN_VALUES}>
         <ChosenValue
           fieldConfig={fieldConfig}
           candidates={candidates}
@@ -218,6 +269,34 @@ export function ScalarFieldRow({
     </>
   )
 }
+
+/**
+ * Header row of the side-by-side view: an empty label cell, then each source's name above its column. Uses the same
+ * grid template as the rows (`sideBySideColumns`), so names sit exactly above their values.
+ */
+export function SourceColumnHeaders({ activeSources }: { activeSources: SourceKey[] }): ReactElement {
+  return (
+    <div
+      data-testid="reconciler-source-columns"
+      className="grid items-end gap-x-3"
+      style={{ gridTemplateColumns: sideBySideColumns(activeSources.length) }}
+    >
+      <span aria-hidden="true" />
+      {activeSources.map((src) => (
+        <span key={src} className={`truncate pb-2 ${type.label} ${type.weightLabel} ${text.secondary}`}>
+          {SOURCE_LABELS[src]}
+        </span>
+      ))}
+    </div>
+  )
+}
+
+/** Grid template of a side-by-side row: label column, then one equal column per source. */
+export const sideBySideColumns = (sourceCount: number): string =>
+  `12rem repeat(${Math.max(sourceCount, 1)}, minmax(0, 1fr))`
+
+/** Value content of a list / merged row spans every column after the label (2 columns merged, 1+N side-by-side). */
+const SPAN_VALUES: React.CSSProperties = { gridColumn: "2 / -1" }
 
 // ── List fields (array, credits) ───────────────────────────────────────────────
 
@@ -271,7 +350,7 @@ export function ArrayFieldRow({ fieldKey, fieldConfig, items, onToggle }: ArrayF
     <>
       <RowLabel fieldKey={fieldKey} fieldConfig={fieldConfig} />
 
-      <div className="flex min-w-0 flex-col gap-2">
+      <div className="flex min-w-0 flex-col gap-2" style={SPAN_VALUES}>
         {items.length === 0 ? (
           <NoData />
         ) : (
@@ -318,7 +397,7 @@ export function CreditsFieldRow({ fieldKey, fieldConfig, items, onToggle }: Cred
     <>
       <RowLabel fieldKey={fieldKey} fieldConfig={fieldConfig} />
 
-      <div className="flex min-w-0 flex-col gap-2">
+      <div className="flex min-w-0 flex-col gap-2" style={SPAN_VALUES}>
         {items.length === 0 ? (
           <NoData />
         ) : (
@@ -362,7 +441,9 @@ export function UnsupportedFieldRow({ fieldKey, fieldConfig }: { fieldKey: strin
   return (
     <>
       <RowLabel fieldKey={fieldKey} fieldConfig={fieldConfig} />
-      <span className={`${type.body} ${text.muted}`}>Not editable here yet</span>
+      <span className={`${type.body} ${text.muted}`} style={SPAN_VALUES}>
+        Not editable here yet
+      </span>
     </>
   )
 }

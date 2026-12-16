@@ -3,7 +3,7 @@ import { SourceKey, SOURCE_LABELS } from "./useReconciler"
 import { Button, IconButton, SectionHeading, eyebrowClass } from "../../../../ui/primitives"
 import { ChoiceChip } from "../../../../ui/forms"
 import { border, text, type } from "../../../../ui/foundations"
-import { FilterMode, ReconcilerSummary, summaryLine } from "./reconciler.utils"
+import { FilterMode, ReconcilerSummary, ReconcilerView, summaryLine } from "./reconciler.utils"
 
 interface ReconcilerHeaderProps {
   /** The comic as it will be saved ("Series #Issue") */
@@ -13,6 +13,9 @@ interface ReconcilerHeaderProps {
   /** Current filter mode */
   filter: FilterMode
   onFilterChange: (mode: FilterMode) => void
+  /** Current row layout (default side-by-side when omitted) */
+  view?: ReconcilerView
+  onViewChange?: (view: ReconcilerView) => void
   onReset: () => void
   onClose: () => void
   /** Sources that contributed data (one "Use all" action each) */
@@ -23,6 +26,11 @@ interface ReconcilerHeaderProps {
 
 /** Id of the status line (the drawer's description). */
 export const RECONCILER_SUMMARY_ID = "reconciler-summary"
+
+const VIEW_LABELS: Record<ReconcilerView, string> = {
+  "side-by-side": "Side by side",
+  merged: "Merged",
+}
 
 const FILTER_LABELS: Record<FilterMode, string> = {
   all: "All",
@@ -35,13 +43,16 @@ const FILTER_LABELS: Record<FilterMode, string> = {
  *   eyebrow "Reconcile metadata" (+ Reset, Close)
  *   the comic's name (h2)
  *   one status line: "N fields differ · M conflicts · K selected"
- *   one quiet control row: filter (All / Conflicts / Changed) and "Use all from <source>".
+ *   one quiet control row: view (Side by side / Merged), filter (All / Conflicts / Changed) and
+ *   "Use all from <source>".
  */
 export function ReconcilerHeader({
   identity,
   summary,
   filter,
   onFilterChange,
+  view = "side-by-side",
+  onViewChange,
   onReset,
   onClose,
   activeSources,
@@ -68,6 +79,25 @@ export function ReconcilerHeader({
         </p>
 
         <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2">
+          {onViewChange && (
+            <fieldset className="flex min-w-0 items-center gap-2 border-0 p-0">
+              <legend className="sr-only">View</legend>
+              <span aria-hidden="true" className={`${type.label} ${text.muted}`}>
+                View
+              </span>
+              {(Object.keys(VIEW_LABELS) as ReconcilerView[]).map((mode) => (
+                <ChoiceChip
+                  key={mode}
+                  name="reconciler-view"
+                  value={mode}
+                  checked={view === mode}
+                  onChange={() => onViewChange(mode)}
+                  label={VIEW_LABELS[mode]}
+                />
+              ))}
+            </fieldset>
+          )}
+
           <fieldset className="flex min-w-0 items-center gap-2 border-0 p-0">
             <legend className="sr-only">Show fields</legend>
             {filterModes.map((mode) => (

@@ -1,13 +1,15 @@
 import React, { ReactElement, useState } from "react"
 import { SourceKey, ReconcilerState } from "./useReconciler"
 import { FIELD_CONFIG, FIELD_GROUPS, FieldConfig, FieldGroup } from "./reconciler.fieldConfig"
-import { FilterMode, fieldDiffers, fieldTier, isFieldUnresolved, shouldShowField } from "./reconciler.utils"
+import { FilterMode, ReconcilerView, fieldDiffers, fieldTier, isFieldUnresolved, shouldShowField } from "./reconciler.utils"
 import {
   ScalarFieldRow,
   ArrayFieldRow,
   CreditsFieldRow,
   UnsupportedFieldRow,
+  SourceColumnHeaders,
   reconcilerLabelId,
+  sideBySideColumns,
 } from "./ReconcilerFieldRows"
 import { Button, SectionHeading } from "../../../../ui/primitives"
 import { border, surface, text, type } from "../../../../ui/foundations"
@@ -17,6 +19,8 @@ interface ReconcilerBodyProps {
   state: ReconcilerState
   /** Active filter mode */
   filter: FilterMode
+  /** Row layout: one column per source, or chosen value + alternates (default merged) */
+  view?: ReconcilerView
   /** Active sources that have contributed data (one alternate column each) */
   activeSources: SourceKey[]
   /** Callback when a scalar value is selected */
@@ -46,15 +50,18 @@ export function orderGroupFields(state: ReconcilerState, group: FieldGroup): Fie
 /**
  * Scrollable body of the ReconcilerDrawer: one section per meaning group (Identity, Publication, Credits, Story,
  * Identifiers & links), each with a heading that says how many of its fields differ. Fields whose sources agree are
- * collapsed behind one quiet toggle per group under the "All" filter.
+ * collapsed behind one quiet toggle per group under the "All" filter. In the side-by-side view each group's sticky bar
+ * also carries the source column headers, so the names stay above their columns while scrolling.
  */
 export function ReconcilerBody({
   state,
   filter,
+  view = "merged",
   activeSources,
   onSelectScalar,
   onToggleItem,
 }: ReconcilerBodyProps): ReactElement {
+  const sideBySide = view === "side-by-side"
   const [expanded, setExpanded] = useState<Partial<Record<FieldGroup, boolean>>>({})
 
   const renderRow = ([fieldKey, fieldCfg]: FieldEntry): ReactElement | null => {
@@ -68,7 +75,10 @@ export function ReconcilerBody({
         role="group"
         aria-labelledby={reconcilerLabelId(fieldKey)}
         data-field={fieldKey}
-        className={`grid grid-cols-[10rem_minmax(0,1fr)] items-start gap-x-6 gap-y-2 py-4 border-b last:border-b-0 ${border.base} sm:grid-cols-[12rem_minmax(0,1fr)]`}
+        className={`grid items-start gap-y-2 py-4 border-b last:border-b-0 ${border.base} ${
+          sideBySide ? "gap-x-3" : "grid-cols-[10rem_minmax(0,1fr)] gap-x-6 sm:grid-cols-[12rem_minmax(0,1fr)]"
+        }`}
+        style={sideBySide ? { gridTemplateColumns: sideBySideColumns(activeSources.length) } : undefined}
       >
         {fieldState.kind === "scalar" ? (
           <ScalarFieldRow
@@ -80,6 +90,7 @@ export function ReconcilerBody({
             activeSources={activeSources}
             isUnresolved={isUnresolved}
             onSelect={onSelectScalar}
+            view={view}
           />
         ) : fieldState.kind === "array" ? (
           <ArrayFieldRow fieldKey={fieldKey} fieldConfig={fieldCfg} items={fieldState.items} onToggle={onToggleItem} />
@@ -132,6 +143,7 @@ export function ReconcilerBody({
                     {differCount} of {fields.length} differ
                   </span>
                 </SectionHeading>
+                {sideBySide && activeSources.length > 0 && <SourceColumnHeaders activeSources={activeSources} />}
               </div>
             </div>
 
