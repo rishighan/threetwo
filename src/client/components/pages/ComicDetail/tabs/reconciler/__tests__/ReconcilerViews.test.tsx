@@ -64,7 +64,7 @@ describe("side-by-side view", () => {
     }
   });
 
-  it("a group where every field agrees is one quiet line: heading, count and the disclosure on the heading line", async () => {
+  it("a group where every field agrees is still fully shown: heading, 'x of y differ' and its rows, no disclosure", () => {
     const agreeing: any = {
       ...state,
       creators: { kind: "credits", items: [{ itemKey: "w", name: "Tom King", role: "Writer", source: "comicvine", selected: true }] },
@@ -73,17 +73,12 @@ describe("side-by-side view", () => {
       <ReconcilerBody state={agreeing} filter="all" view="side-by-side" activeSources={sources} onSelectScalar={jest.fn()} onToggleItem={jest.fn()} />,
     );
     const credits = screen.getByRole("region", { name: /^Credits/ });
-    expect(credits).toHaveAttribute("data-collapsed-group", "true");
+    expect(credits).not.toHaveAttribute("data-collapsed-group");
     expect(within(credits).getByRole("heading", { level: 3 })).toHaveTextContent("Credits 0 of 1 differ");
-    const toggle = within(credits).getByRole("button", { name: "Show 1 matching field" });
-    // the disclosure sits on the heading's own line (SectionHeading actions), no header bar, no rule, no rows
-    expect(toggle.closest("div")!.parentElement).toBe(within(credits).getByRole("heading", { level: 3 }).parentElement);
-    expect(credits.querySelector(".border-b")).toBeNull();
-    expect(within(credits).queryAllByRole("group")).toHaveLength(0);
-    await userEvent.click(toggle);
-    expect(within(credits).getByRole("group", { name: "Credits" })).toBeInTheDocument();
-    // groups with differences are not collapsed
-    expect(screen.getByRole("region", { name: /^Identity/ })).not.toHaveAttribute("data-collapsed-group");
+    expect(within(credits).queryByRole("button", { name: /matching field/ })).not.toBeInTheDocument();
+    const row = within(credits).getByRole("group", { name: "Credits" });
+    expect(row).toHaveAttribute("data-matching", "true");
+    expect(within(row).getByRole("checkbox")).toBeChecked();
   });
 
   it("puts one cell per source in source order, an empty cell where a source has no value", async () => {
@@ -107,15 +102,12 @@ describe("side-by-side view", () => {
 
   it("a single-source field is still a selectable cell in its column", async () => {
     renderBody("side-by-side");
-    await userEvent.click(screen.getByRole("button", { name: "Show 2 matching fields" }));
     expect(screen.getByRole("group", { name: "Title" }).querySelectorAll("button")).toHaveLength(1);
   });
 
-  it("shares groups, ordering, conflict badges, filters and the matching-fields collapse with the merged view", async () => {
+  it("shares groups, ordering, conflict badges and filters with the merged view; every field is shown", () => {
     renderBody("side-by-side");
-    expect(fieldOrder()).toEqual(["issueNumber", "publisher", "characters"]);
     expect(screen.getAllByText("Conflict")).toHaveLength(1);
-    await userEvent.click(screen.getByRole("button", { name: "Show 2 matching fields" }));
     expect(fieldOrder()).toEqual(["issueNumber", "series", "title", "publisher", "characters"]);
   });
 
@@ -143,7 +135,7 @@ describe("merged view", () => {
     expect(marker).toHaveTextContent("from Grand Comics Database");
     expect(marker.querySelector('[data-swatch="gcd"]')).toHaveClass("bg-gcd");
     expect(within(publisher).getByRole("button", { name: "Grand Comics Database: DC" })).toHaveAttribute("aria-pressed", "true");
-    expect(fieldOrder()).toEqual(["issueNumber", "publisher", "characters"]);
+    expect(fieldOrder()).toEqual(["issueNumber", "series", "title", "publisher", "characters"]);
     expect(screen.getAllByText("Conflict")).toHaveLength(1);
   });
 });

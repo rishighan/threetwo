@@ -228,26 +228,20 @@ describe("reconciler body hierarchy", () => {
     expect(screen.getByRole("region", { name: /Identity/ })).toBeInTheDocument();
   });
 
-  it("orders differing fields first and collapses the ones whose sources agree", async () => {
+  it("orders differing fields first and shows every field expanded, the agreeing ones quieter", () => {
     renderBody();
     const identity = screen.getByRole("region", { name: /Identity/ });
-    const rows = () => within(identity).getAllByRole("group").map((g) => g.getAttribute("data-field"));
-    expect(rows()).toEqual(["issueNumber", "title"]);
-    const toggle = within(identity).getByRole("button", { name: "Show 2 matching fields" });
-    expect(toggle).toHaveAttribute("aria-expanded", "false");
-    await userEvent.click(toggle);
-    expect(within(identity).getByRole("button", { name: "Hide 2 matching fields" })).toHaveAttribute("aria-expanded", "true");
-    expect(rows()).toEqual(["issueNumber", "title", "series", "volume"]);
-    expect(within(screen.getByRole("group", { name: "Series" })).getByTestId("reconciler-chosen-source")).toHaveTextContent("CV Metron agree");
-  });
-
-  it("the matching-fields toggle uses the slim linear chevron, never the filled-triangle glyph", async () => {
-    renderBody();
-    const toggle = within(screen.getByRole("region", { name: /Identity/ })).getByRole("button", { name: /matching field/ });
-    expect(toggle.querySelector("i")!.className).toContain("icon-[solar--alt-arrow-down-linear]");
-    await userEvent.click(toggle);
-    expect(toggle.querySelector("i")!.className).toContain("icon-[solar--alt-arrow-up-linear]");
-    expect(document.body.innerHTML).not.toMatch(/alt-arrow-[a-z]+-bold/);
+    const rows = within(identity).getAllByRole("group");
+    expect(rows.map((g) => g.getAttribute("data-field"))).toEqual(["issueNumber", "title", "series", "volume"]);
+    expect(rows.map((g) => g.hasAttribute("data-matching"))).toEqual([false, false, true, true]);
+    expect(screen.queryByRole("button", { name: /matching field/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { expanded: false })).not.toBeInTheDocument();
+    const series = screen.getByRole("group", { name: "Series" });
+    expect(within(series).getByTestId("reconciler-chosen-source")).toHaveTextContent("CV Metron agree");
+    // quiet, but fully visible with its values and source cells; no conflict rule, no hint
+    expect(series.className).toContain("border-l-transparent");
+    expect(within(series).queryByTestId("reconciler-pick-hint")).not.toBeInTheDocument();
+    expect(within(series).getAllByRole("button").length).toBeGreaterThan(0);
   });
 
   it("rows are labelled groups; only unresolved rows carry a Conflict badge", () => {

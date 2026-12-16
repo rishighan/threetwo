@@ -81,15 +81,14 @@ export const SOURCE_ORDER: SourceKey[] = [
 
 /**
  * Filter modes for the reconciler view.
- * - all: every field (identical fields collapsed per group)
+ * - all: every field (the default; identical fields are shown quieter, never collapsed)
  * - conflicts: scalar fields whose sources disagree and that have no chosen value yet (they block Save)
  * - changed: fields whose sources disagree (resolved or not)
  */
 export type FilterMode = "all" | "conflicts" | "changed"
 
 /**
- * How the drawer lays out a scalar field. Both views share the same state, selection model, groups, filter and
- * matching-fields collapse; only the row layout differs.
+ * How the drawer lays out a scalar field. Both views share the same state, selection model, groups and filter; only the row layout differs.
  * - side-by-side: one column per source (header row names the sources), the selectable values aligned across rows
  * - merged: the chosen value stated plainly, then the per-source alternates
  */

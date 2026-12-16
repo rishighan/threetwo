@@ -36,7 +36,7 @@ export interface ReconcilerDrawerProps {
  *   a quiet control row: view (Side by side / Merged, persisted), filter (All / Conflicts / Changed) and
  *   "Use all from <source>"
  * - fields grouped by meaning, conflicts first within each group; each row states the value that will be
- *   saved, then the per-source alternatives; fields whose sources agree are collapsed
+ *   saved, then the per-source alternatives; fields whose sources agree are shown quieter
  * - a pinned action bar: Save (primary), Cancel
  *
  * The reconciler enforces that all conflicts must be resolved before

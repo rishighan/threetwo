@@ -161,7 +161,9 @@ function ChosenValue({
   selectedSource,
   userValue,
   isUnresolved,
+  matching = false,
 }: {
+  matching?: boolean
   fieldKey: string
   fieldConfig: FieldConfig
   candidates: readonly ScalarCandidate[]
@@ -226,7 +228,7 @@ function ChosenValue({
   return (
     <div className={isLongtext ? "flex flex-col gap-1" : "flex min-w-0 items-center gap-2"}>
       <span
-        className={`${reconcilerType.value} ${
+        className={`${matching ? `${type.body} font-normal ${text.secondary}` : reconcilerType.value} ${
           isLongtext ? "line-clamp-4 whitespace-normal leading-relaxed" : "truncate"
         }`}
       >
@@ -247,6 +249,8 @@ interface ScalarFieldRowProps {
   /** Active sources in the reconciler: one column each, so values line up between rows */
   activeSources: SourceKey[]
   isUnresolved: boolean
+  /** Every source agrees: the row is drawn quieter, never hidden */
+  matching?: boolean
   onSelect: (fieldKey: string, source: SourceKey) => void
   /** Row layout; defaults to merged */
   view?: ReconcilerView
@@ -276,6 +280,7 @@ export function ScalarFieldRow({
   userValue,
   activeSources,
   isUnresolved,
+  matching = false,
   onSelect,
   view = "merged",
 }: ScalarFieldRowProps): ReactElement {
@@ -298,7 +303,7 @@ export function ScalarFieldRow({
                   isSelected={selectedSource === src}
                   fieldConfig={fieldConfig}
                   showSource={false}
-                  quiet={false}
+                  quiet={matching}
                   {...pub(candidate)}
                   onClick={() => onSelect(fieldKey, src)}
                 />
@@ -326,6 +331,7 @@ export function ScalarFieldRow({
           selectedSource={selectedSource}
           userValue={userValue}
           isUnresolved={isUnresolved}
+          matching={matching}
         />
         {candidates.length > 1 && (
           <div

@@ -1,4 +1,4 @@
-import React, { ReactElement, useState } from "react"
+import React, { ReactElement } from "react"
 import { SourceKey, ReconcilerState } from "./useReconciler"
 import { FIELD_CONFIG, FIELD_GROUPS, FieldConfig, FieldGroup } from "./reconciler.fieldConfig"
 import {
@@ -21,7 +21,7 @@ import {
   reconcilerLabelId,
   sideBySideColumns,
 } from "./ReconcilerFieldRows"
-import { Button, SectionHeading } from "../../../../ui/primitives"
+import { SectionHeading } from "../../../../ui/primitives"
 import { border, surface, text, type } from "../../../../ui/foundations"
 
 interface ReconcilerBodyProps {
@@ -59,9 +59,9 @@ export function orderGroupFields(state: ReconcilerState, group: FieldGroup): Fie
 
 /**
  * Scrollable body of the ReconcilerDrawer: one section per meaning group (Identity, Publication, Credits, Story,
- * Identifiers & links), each with a heading that says how many of its fields differ. Fields whose sources agree are
- * collapsed behind one quiet toggle per group under the "All" filter; a group where every field agrees is a single quiet
- * line (heading, count, disclosure). The side-by-side view has ONE sticky source column header for the whole list (it
+ * Identifiers & links), each with a heading that says how many of its fields differ. Every field is always shown
+ * expanded (the filter, not a collapse, decides what is listed); fields whose sources agree sort last in their group
+ * and are drawn quieter (`data-matching`) but stay fully selectable. The side-by-side view has ONE sticky source column header for the whole list (it
  * stays under the control row while scrolling); the merged view keeps each group's heading sticky instead.
  */
 export function ReconcilerBody({
@@ -73,12 +73,13 @@ export function ReconcilerBody({
   onToggleItem,
 }: ReconcilerBodyProps): ReactElement {
   const sideBySide = view === "side-by-side"
-  const [expanded, setExpanded] = useState<Partial<Record<FieldGroup, boolean>>>({})
 
   const renderRow = ([fieldKey, fieldCfg]: FieldEntry): ReactElement | null => {
     const fieldState = state[fieldKey]
     if (!fieldState) return null
     const isUnresolved = isFieldUnresolved(fieldState)
+    // Identical in every source: still shown in full and selectable, only quieter (no rule, no hint).
+    const isMatching = fieldTier(fieldState) === 2
 
     return (
       <div
@@ -87,6 +88,7 @@ export function ReconcilerBody({
         aria-labelledby={reconcilerLabelId(fieldKey)}
         data-field={fieldKey}
         data-conflict={isUnresolved || undefined}
+        data-matching={isMatching || undefined}
         className={`grid items-start gap-y-2 py-4 border-b last:border-b-0 ${border.base} ${ROW_INSET} ${rowRuleClass(isUnresolved)} ${
           sideBySide ? "gap-x-3" : "grid-cols-[12rem_minmax(0,1fr)] gap-x-6 sm:grid-cols-[14rem_minmax(0,1fr)]"
         }`}
@@ -101,6 +103,7 @@ export function ReconcilerBody({
             userValue={fieldState.userValue}
             activeSources={activeSources}
             isUnresolved={isUnresolved}
+            matching={isMatching}
             onSelect={onSelectScalar}
             view={view}
           />
@@ -118,11 +121,10 @@ export function ReconcilerBody({
   const sections = FIELD_GROUPS.map((group) => {
     const fields = orderGroupFields(state, group)
     const differCount = fields.filter(([key]) => fieldDiffers(state[key])).length
+    // The filter decides what is shown; nothing is ever collapsed.
     const visible = fields.filter(([key]) => shouldShowField(state[key], filter))
-    const primary = filter === "all" ? visible.filter(([key]) => fieldTier(state[key]) < 2) : visible
-    const matching = filter === "all" ? visible.filter(([key]) => fieldTier(state[key]) === 2) : []
-    return { group, fields, differCount, primary, matching }
-  }).filter((s) => s.primary.length + s.matching.length > 0)
+    return { group, fields, differCount, visible }
+  }).filter((s) => s.visible.length > 0)
 
   if (sections.length === 0) {
     return (
@@ -148,72 +150,22 @@ export function ReconcilerBody({
         </div>
       )}
 
-      {sections.map(({ group, fields, differCount, primary, matching }) => {
+      {sections.map(({ group, fields, differCount, visible }) => {
         const headingId = reconcilerGroupId(group)
-        const listId = `${headingId}-matching`
-        const isOpen = !!expanded[group]
-        // A group where every source agrees is one quiet line: heading, count and the disclosure, nothing else.
-        const collapsedLine = primary.length === 0
-
-        const heading = (actions?: ReactElement) => (
-          <SectionHeading id={headingId} level={3} actions={actions}>
-            {group}{" "}
-            <span className={`ml-1 ${reconcilerType.meta} font-normal`}>
-              {differCount} of {fields.length} differ
-            </span>
-          </SectionHeading>
-        )
-
-        const toggle =
-          matching.length > 0 ? (
-            <Button
-              variant="ghost"
-              size="sm"
-              aria-expanded={isOpen}
-              aria-controls={listId}
-              icon={isOpen ? "icon-[solar--alt-arrow-up-linear]" : "icon-[solar--alt-arrow-down-linear]"}
-              onClick={() => setExpanded((prev) => ({ ...prev, [group]: !prev[group] }))}
-            >
-              {isOpen
-                ? `Hide ${matching.length} matching field${matching.length === 1 ? "" : "s"}`
-                : `Show ${matching.length} matching field${matching.length === 1 ? "" : "s"}`}
-            </Button>
-          ) : null
-
-        const matchingList =
-          matching.length > 0 ? (
-            <div id={listId} hidden={!isOpen}>
-              {isOpen && matching.map(renderRow)}
-            </div>
-          ) : null
-
-        if (collapsedLine) {
-          return (
-            <section key={group} aria-labelledby={headingId} data-collapsed-group="true" className="pt-3">
-              <div className="mx-auto w-full max-w-6xl px-6">
-                {heading(toggle ?? undefined)}
-                {matchingList}
-              </div>
-            </section>
-          )
-        }
-
         return (
           <section key={group} aria-labelledby={headingId} className="pb-2">
             <div className={`border-b ${border.base} ${surface.page} ${sideBySide ? "" : "sticky top-0 z-10"}`}>
-              <div className="mx-auto w-full max-w-6xl px-6 pt-5">{heading()}</div>
+              <div className="mx-auto w-full max-w-6xl px-6 pt-5">
+                <SectionHeading id={headingId} level={3}>
+                  {group}{" "}
+                  <span className={`ml-1 ${reconcilerType.meta} font-normal`}>
+                    {differCount} of {fields.length} differ
+                  </span>
+                </SectionHeading>
+              </div>
             </div>
 
-            <div className="mx-auto w-full max-w-6xl px-6">
-              {primary.map(renderRow)}
-
-              {toggle && (
-                <div className="py-3">
-                  {toggle}
-                  {matchingList}
-                </div>
-              )}
-            </div>
+            <div className="mx-auto w-full max-w-6xl px-6">{visible.map(renderRow)}</div>
           </section>
         )
       })}

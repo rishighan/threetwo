@@ -50,7 +50,7 @@ describe("ReconcilerDrawer reading order", () => {
       screen.getByRole("group", { name: "Show fields" }),
       screen.getByRole("heading", { level: 3, name: /Identity/ }),
       screen.getByRole("group", { name: "Issue Number" }),
-      screen.getAllByRole("button", { name: "Show 1 matching field" })[0],
+      screen.getByRole("group", { name: "Series" }),
       screen.getByRole("heading", { level: 3, name: /Publication/ }),
       screen.getByRole("button", { name: "Save Canonical Record" }),
       screen.getByRole("button", { name: "Cancel" }),
