@@ -3,7 +3,7 @@ import React, { useState } from "react";
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Alert, SourceMark, Badge, Button, Icon, IconButton, OverlayFooter, OverlayHeader, PageHeader, Pill, SectionHeading, Skeleton, Spinner } from "../../primitives";
-import { Checkbox, ChoiceChip, DatePickerField, Field, Input, MultiSelect, Select, SourceBadge, TextArea, Toggle, textAreaClassName } from "../../forms";
+import { Checkbox, ChoiceChip, DatePickerField, Field, formatPickerDate, Input, MultiSelect, Select, SourceBadge, TextArea, Toggle, textAreaClassName } from "../../forms";
 import { StatsCard } from "../../feedback/StatsCard";
 import { AlertCard } from "../../feedback/AlertCard";
 import * as foundations from "../../foundations";
@@ -375,6 +375,72 @@ describe("approved DatePickerField", () => {
     expect(dialog.textContent).toContain("February 2027");
     fireEvent.click(next);
     expect(dialog.textContent).toContain("March 2027");
+  });
+});
+
+describe("approved DatePickerField, picker mode", () => {
+  it("is one Button-style trigger with the calendar glyph and a readable date, and no text input", () => {
+    render(
+      <Field label="Week of">{(c) => <DatePickerField {...c} variant="picker" value={new Date(2026, 11, 9)} onChange={() => {}} />}</Field>,
+    );
+    expect(screen.queryByRole("textbox")).toBeNull();
+    expect(screen.queryByPlaceholderText("yyyy-MM-dd")).toBeNull();
+    const btn = screen.getByRole("button", { name: "Week of Wed, Dec 9, 2026" });
+    expect(btn).toHaveAttribute("aria-haspopup", "dialog");
+    expect(btn).toHaveAttribute("aria-expanded", "false");
+    expect(btn.className).toContain("text-sm"); // Button md
+    expect(btn.className).toContain("rounded-lg");
+    expect(btn.querySelector("i")!.className).toContain("icon-[solar--calendar-bold-duotone]");
+    expect(screen.getByLabelText("Week of")).toBe(btn);
+    expect(formatPickerDate(new Date(2026, 11, 9))).toBe("Wed, Dec 9, 2026");
+  });
+
+  it("reads 'Pick a date' with no value", () => {
+    render(<DatePickerField variant="picker" onChange={() => {}} />);
+    expect(screen.getByRole("button", { name: "Pick a date" })).toBeInTheDocument();
+  });
+
+  it("opens the calendar focused on the chosen day; picking a day calls onChange, closes and returns focus", () => {
+    const onChange = jest.fn();
+    render(<DatePickerField variant="picker" value={new Date(2026, 11, 9)} onChange={onChange} />);
+    const btn = screen.getByRole("button", { name: "Wed, Dec 9, 2026" });
+    fireEvent.click(btn);
+    const dialog = screen.getByRole("dialog", { name: "Calendar" });
+    expect(btn).toHaveAttribute("aria-expanded", "true");
+    expect(btn.getAttribute("aria-controls")).toBe(dialog.id);
+    expect(document.activeElement!.textContent).toBe("9");
+    fireEvent.click(screen.getByRole("button", { name: /December 16th, 2026/ }));
+    expect(onChange).toHaveBeenCalledWith(new Date(2026, 11, 16));
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(document.activeElement).toBe(btn);
+  });
+
+  it("re-picking the chosen day keeps the date (never clears) and closes", () => {
+    const onChange = jest.fn();
+    render(<DatePickerField variant="picker" value={new Date(2026, 11, 9)} onChange={onChange} />);
+    fireEvent.click(screen.getByRole("button", { name: "Wed, Dec 9, 2026" }));
+    fireEvent.click(screen.getByRole("button", { name: /December 9th, 2026/ }));
+    expect(onChange).not.toHaveBeenCalled();
+    expect(screen.queryByRole("dialog")).toBeNull();
+  });
+
+  it("Escape and an outside click close it; Escape returns focus to the trigger", () => {
+    render(<DatePickerField variant="picker" value={new Date(2026, 11, 9)} onChange={() => {}} />);
+    const btn = screen.getByRole("button", { name: "Wed, Dec 9, 2026" });
+    fireEvent.click(btn);
+    fireEvent.keyDown(document.activeElement as Element, { key: "Escape" });
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(document.activeElement).toBe(btn);
+    fireEvent.click(btn);
+    act(() => {
+      fireEvent.mouseDown(document.body);
+    });
+    expect(screen.queryByRole("dialog")).toBeNull();
+  });
+
+  it("the default mode is still the typeable input", () => {
+    render(<DatePickerField onChange={() => {}} />);
+    expect(screen.getByPlaceholderText("yyyy-MM-dd")).toBeInTheDocument();
   });
 });
 
