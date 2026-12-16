@@ -3,6 +3,7 @@ import React, { useState } from "react";
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Alert, SourceMark, Badge, Button, Icon, IconButton, OverlayFooter, OverlayHeader, PageHeader, Pill, SectionHeading, Skeleton, Spinner, TabPanel, Tabs } from "../../primitives";
+import { multiSelectClassNames } from "../../forms/MultiSelect";
 import { Checkbox, ChoiceChip, DatePickerField, Field, formatPickerDate, Input, MultiSelect, Select, SourceBadge, TextArea, Toggle, textAreaClassName } from "../../forms";
 import { StatsCard } from "../../feedback/StatsCard";
 import { AlertCard } from "../../feedback/AlertCard";
@@ -686,5 +687,17 @@ describe("approved TabsNav (Tabs + TabPanel)", () => {
     const path = require("path");
     expect(fs.existsSync(path.resolve(__dirname, "../proposed/TabsNav.tsx"))).toBe(false);
     expect(fs.existsSync(path.resolve(__dirname, "../proposed/SideNav.tsx"))).toBe(true);
+  });
+});
+
+describe("react-select menu colours stay quiet", () => {
+  it("the selected option and the tags never use a pale slab in dark mode", () => {
+    const cn = multiSelectClassNames<unknown>(false, { compact: true });
+    const selected = cn.option!({ isSelected: true, isFocused: false } as never);
+    const focused = cn.option!({ isSelected: false, isFocused: true } as never);
+    expect(selected).toContain("dark:bg-slate-600");
+    expect(selected).not.toMatch(/dark:bg-slate-(300|400)|bg-slate-700 /);
+    expect(focused).toContain("dark:bg-slate-700");
+    expect(cn.multiValue!({} as never)).not.toMatch(/dark:bg-slate-(300|400)/);
   });
 });
