@@ -19,6 +19,13 @@ export const surface = {
   page: "bg-theme-light-bg dark:bg-theme-dark-bg",
 } as const;
 
+/**
+ * The faint shade of a row that needs a decision (the reconciler's unresolved conflicts), in the same amber as the
+ * row's left rule and Conflict badge: a left-to-right gradient, 7% amber on light / 10% on dark at the left edge,
+ * fully transparent by 60% of the width. Text contrast is unaffected (the shade never exceeds 10% alpha).
+ */
+export const conflictShade = "bg-linear-to-r from-amber-500/[0.07] to-transparent to-60% dark:from-amber-500/10";
+
 /** Borders (`control` is for form controls). */
 export const border = {
   base: "border-slate-200 dark:border-slate-700",

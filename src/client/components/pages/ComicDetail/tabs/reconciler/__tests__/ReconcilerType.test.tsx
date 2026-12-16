@@ -1,3 +1,4 @@
+import { conflictShade } from "../../../../../ui/foundations";
 import fs from "fs";
 import path from "path";
 import React from "react";
@@ -81,6 +82,22 @@ describe.each(["side-by-side", "merged"] as const)("reconciler type roles (%s)",
       expect(label.className).toBe(`${reconcilerType.label} min-w-0 truncate`);
       expect(label.className).toMatch(/\btext-sm\b.*\bfont-medium\b.*text-slate-700 dark:text-slate-300/);
     }
+  });
+
+  it("only conflict rows carry the faint amber gradient (same amber as the rule), no other row is tinted", () => {
+    const { container } = renderAll(view);
+    const rows = Array.from(container.querySelectorAll<HTMLElement>("[data-field]"));
+    expect(rows.some((r) => r.hasAttribute("data-conflict"))).toBe(true);
+    expect(rows.some((r) => !r.hasAttribute("data-conflict"))).toBe(true);
+    for (const r of rows) {
+      const shaded = r.className.includes(conflictShade);
+      expect(shaded).toBe(r.hasAttribute("data-conflict"));
+      expect(/\bbg-/.test(r.className.replace(conflictShade, ""))).toBe(false);
+    }
+    expect(conflictShade).toContain("bg-linear-to-r");
+    expect(conflictShade).toContain("from-amber-500/[0.07]");
+    expect(conflictShade).toContain("dark:from-amber-500/10");
+    expect(conflictShade).toContain("to-transparent");
   });
 
   it("the conflict marker is one sm warning Badge on the label line plus a quiet left rule", () => {

@@ -5,7 +5,7 @@ import locgLogo from "../../../../../assets/img/locglogo.svg"
 import gcdLogo from "../../../../../assets/img/gcd_logo.png"
 import metronLogo from "../../../../../assets/img/metron_logo.png"
 import { Badge, PublisherLogo, cx, resolvePublisher } from "../../../../ui/primitives"
-import { border, sourceGlyph, sourceMark, surface, text, type } from "../../../../ui/foundations"
+import { border, conflictShade, sourceGlyph, sourceMark, surface, text, type } from "../../../../ui/foundations"
 
 /**
  * Short chip names (sm chips); md chips write the full SOURCE_LABELS name.
@@ -229,11 +229,14 @@ export const reconcilerType = {
 export const ROW_INSET = "border-l-2 pl-3"
 
 /**
- * The quiet left rule of a row that still needs a value (paired with the Conflict badge; never colour alone).
+ * The quiet left rule of a row that still needs a value (paired with the Conflict badge; never colour alone), plus its
+ * faint amber gradient shade (`foundations.conflictShade`). Conflict = amber rule + badge + faint gradient; no other row is tinted.
  * Resolved rows repeat `dark:` transparent because the row's `dark:border-slate-700` (all sides) would otherwise win.
  */
 export function rowRuleClass(isUnresolved: boolean): string {
-  return isUnresolved ? "border-l-amber-600 dark:border-l-amber-400" : "border-l-transparent dark:border-l-transparent"
+  return isUnresolved
+    ? `border-l-amber-600 dark:border-l-amber-400 ${conflictShade}`
+    : "border-l-transparent dark:border-l-transparent"
 }
 
 // ── Class recipes ─────────────────────────────────────────────────────────────
