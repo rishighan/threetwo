@@ -23,4 +23,6 @@ export { resolvePublisher } from "./publishers/publisherMap";
 export { OverlayHeader } from "./OverlayHeader";
 export type { OverlayHeaderProps } from "./OverlayHeader";
 export { OverlayFooter } from "./OverlayFooter";
+export { TabPanel, Tabs, tabId, tabPanelId } from "./TabsNav";
+export type { TabItem, TabPanelProps, TabsProps } from "./TabsNav";
 export type { OverlayFooterProps } from "./OverlayFooter";

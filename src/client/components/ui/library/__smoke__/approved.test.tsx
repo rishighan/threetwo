@@ -1,8 +1,8 @@
 /** Smoke tests for the approved library components (ui/primitives, ui/forms, ui/foundations). */
 import React, { useState } from "react";
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { Alert, SourceMark, Badge, Button, Icon, IconButton, OverlayFooter, OverlayHeader, PageHeader, Pill, SectionHeading, Skeleton, Spinner } from "../../primitives";
+import { Alert, SourceMark, Badge, Button, Icon, IconButton, OverlayFooter, OverlayHeader, PageHeader, Pill, SectionHeading, Skeleton, Spinner, TabPanel, Tabs } from "../../primitives";
 import { Checkbox, ChoiceChip, DatePickerField, Field, formatPickerDate, Input, MultiSelect, Select, SourceBadge, TextArea, Toggle, textAreaClassName } from "../../forms";
 import { StatsCard } from "../../feedback/StatsCard";
 import { AlertCard } from "../../feedback/AlertCard";
@@ -580,5 +580,79 @@ describe("approved Alert", () => {
     expect(screen.getByRole("button", { name: "Retry" })).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Dismiss" }));
     expect(onDismiss).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("approved TabsNav (Tabs + TabPanel)", () => {
+  const tabs = [
+    { id: "a", label: "Metadata", icon: "icon-[solar--book-2-bold-duotone]" },
+    { id: "b", label: "Archive" },
+    { id: "c", label: "Downloads", count: 3, testId: "tab-downloads" },
+  ];
+  const Demo = ({ activation, onChange }: { activation?: "auto" | "manual"; onChange?: (id: string) => void }) => {
+    const [active, setActive] = useState("a");
+    return (
+      <>
+        <Tabs tabs={tabs} active={active} onChange={(id) => { onChange?.(id); setActive(id); }} label="Sections" panelIdPrefix="p" activation={activation} />
+        {tabs.map((t) => (
+          <TabPanel key={t.id} id={t.id} panelIdPrefix="p" selected={t.id === active}>
+            {t.id === active ? `Panel ${t.label}` : null}
+          </TabPanel>
+        ))}
+      </>
+    );
+  };
+
+  it("is a named tablist of tabs with aria-selected, aria-controls and a roving tabindex; panels are labelled by their tab", () => {
+    render(<Demo />);
+    const list = screen.getByRole("tablist", { name: "Sections" });
+    const all = within(list).getAllByRole("tab");
+    expect(all.map((t) => t.getAttribute("aria-selected"))).toEqual(["true", "false", "false"]);
+    expect(all.map((t) => t.tabIndex)).toEqual([0, -1, -1]);
+    const panel = screen.getByRole("tabpanel", { name: "Metadata" });
+    expect(all[0].getAttribute("aria-controls")).toBe(panel.id);
+    expect(panel).toHaveTextContent("Panel Metadata");
+    expect(all[0].querySelector("i")!.className).toContain("h-5 w-5");
+    expect(screen.getByTestId("tab-downloads")).toHaveTextContent("Downloads3");
+    expect(all[0].className).toContain("border-slate-800");
+  });
+
+  it("auto activation: Right / Left wrap, Home / End jump, and each selects", () => {
+    render(<Demo />);
+    const [a, b, c] = screen.getAllByRole("tab");
+    act(() => a.focus());
+    fireEvent.keyDown(a, { key: "ArrowLeft" });
+    expect(c).toHaveFocus();
+    expect(c).toHaveAttribute("aria-selected", "true");
+    fireEvent.keyDown(c, { key: "ArrowRight" });
+    expect(a).toHaveFocus();
+    fireEvent.keyDown(a, { key: "End" });
+    expect(c).toHaveAttribute("aria-selected", "true");
+    fireEvent.keyDown(c, { key: "Home" });
+    expect(a).toHaveAttribute("aria-selected", "true");
+    fireEvent.keyDown(a, { key: "ArrowRight" });
+    expect(b).toHaveAttribute("aria-selected", "true");
+    expect(b.tabIndex).toBe(0);
+  });
+
+  it("manual activation: arrows move focus only; a click (Enter / Space on a button) selects", () => {
+    const onChange = jest.fn();
+    render(<Demo activation="manual" onChange={onChange} />);
+    const [a, b] = screen.getAllByRole("tab");
+    act(() => a.focus());
+    fireEvent.keyDown(a, { key: "ArrowRight" });
+    expect(b).toHaveFocus();
+    expect(a).toHaveAttribute("aria-selected", "true");
+    expect(onChange).not.toHaveBeenCalled();
+    fireEvent.click(b);
+    expect(onChange).toHaveBeenCalledWith("b");
+    expect(b).toHaveAttribute("aria-selected", "true");
+  });
+
+  it("the proposal is gone: SideNav stays proposed, Tabs are only in ui/primitives", () => {
+    const fs = require("fs");
+    const path = require("path");
+    expect(fs.existsSync(path.resolve(__dirname, "../proposed/TabsNav.tsx"))).toBe(false);
+    expect(fs.existsSync(path.resolve(__dirname, "../proposed/SideNav.tsx"))).toBe(true);
   });
 });
