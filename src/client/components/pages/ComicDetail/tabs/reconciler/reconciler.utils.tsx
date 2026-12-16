@@ -183,6 +183,8 @@ export const reconcilerType = {
   label: `${type.body} ${type.weightLabel} text-slate-700 dark:text-slate-300`,
   value: `${type.body} font-normal ${text.primary}`,
   meta: `${type.label} ${text.muted}`,
+  /** A source's short name (column header, "Use all from" buttons): one size, weight and colour everywhere. */
+  sourceWord: `${type.label} ${type.weightLabel} ${text.secondary}`,
 } as const
 
 /**
@@ -219,7 +221,7 @@ export const OPTION_SELECTED = "border-slate-700 ring-1 ring-inset ring-slate-70
  * @param bare - Every source agrees (matching row): muted text and unselected options drop their hairline box, so the row reads lighter
  */
 export function getOptionClasses(isSelected: boolean, fitContent = false, bare = false): string {
-  const base = `relative ${fitContent ? "w-fit" : "w-full"} flex min-w-0 flex-row items-center justify-between gap-2 text-left ${type.body} font-normal px-2 py-1.5 rounded-md border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 dark:focus-visible:ring-slate-300`
+  const base = `relative ${fitContent ? "w-fit" : "w-full"} flex min-w-0 flex-row items-start justify-between gap-2 text-left ${type.body} font-normal px-2 py-1.5 rounded-md border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 dark:focus-visible:ring-slate-300`
   if (isSelected) {
     return `${base} ${OPTION_SELECTED} ${bare ? text.secondary : text.primary}`
   }

@@ -61,7 +61,7 @@ export function ReconcilerHeader({
                   type="button"
                   aria-label={`Use all from ${SOURCE_LABELS[src]}`}
                   onClick={() => onSetBaseSource(src)}
-                  className="inline-flex max-w-full rounded-md transition-opacity hover:opacity-80 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-offset-2 dark:focus-visible:ring-slate-300 dark:focus-visible:ring-offset-slate-900"
+                  className={`inline-flex max-w-full rounded-md transition-opacity hover:opacity-80 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-offset-2 dark:focus-visible:ring-slate-300 dark:focus-visible:ring-offset-slate-900 ${reconcilerType.sourceWord}`}
                 >
                   <SourceMark source={src} size="md" />
                 </button>

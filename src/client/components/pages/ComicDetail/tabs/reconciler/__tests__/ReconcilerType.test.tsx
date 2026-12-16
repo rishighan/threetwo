@@ -210,3 +210,32 @@ describe("control row and type sizes", () => {
     expect(reconcilerType.meta).toMatch(/\btext-xs\b/);
   });
 });
+
+describe("values wrap, never truncate", () => {
+  it("value cells wrap long text top-aligned, with the check reserved top-right; no truncation classes", () => {
+    renderAll();
+    const picked = within(screen.getByRole("group", { name: "Publisher" })).getByRole("button", { name: "Grand Comics Database: IDW" });
+    const other = within(screen.getByRole("group", { name: "Publisher" })).getByRole("button", { name: "Metron: IDW Publishing" });
+    for (const cell of [picked, other]) {
+      expect(cell.className).toContain("items-start");
+      expect(cell.className).toContain("py-1.5"); // min height for short values unchanged
+      expect(cell.className).not.toMatch(/truncate|text-ellipsis|line-clamp/);
+      const value = cell.querySelector("span:not(.sr-only)")!;
+      expect(value.className).toContain("whitespace-normal");
+      expect(value.className).toContain("break-words");
+      expect(value.className).toContain("min-w-0");
+      expect(value.className).not.toMatch(/truncate|text-ellipsis|line-clamp/);
+    }
+    const check = picked.querySelector('i[class*="check-circle"]')!;
+    expect(check.className).toContain("shrink-0");
+    expect(check.className).toContain("mt-0.5");
+    expect(picked.className).toContain("gap-2");
+  });
+
+  it("source words share one role in column headers and Use all from", () => {
+    renderAll();
+    const useAll = screen.getByTestId("reconciler-controls");
+    for (const b of within(useAll).getAllByRole("button")) expect(b.className).toContain(reconcilerType.sourceWord);
+    expect(screen.getByTestId("reconciler-source-columns").children[1].className).toContain(reconcilerType.sourceWord);
+  });
+});

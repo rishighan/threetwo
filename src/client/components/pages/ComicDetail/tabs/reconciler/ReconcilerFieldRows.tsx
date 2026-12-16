@@ -94,9 +94,8 @@ function ValueOption({
   bare?: boolean
 }): ReactElement {
   const isImage = fieldConfig.renderAs === "image"
-  const isLongtext = fieldConfig.renderAs === "longtext"
   // The column header names the source, so the check sits at the end of the value's own line.
-  const check = <Icon icon="icon-[solar--check-circle-bold-duotone]" size="sm" className={`shrink-0 ${text.secondary}`} />
+  const check = <Icon icon="icon-[solar--check-circle-bold-duotone]" size="sm" className={`mt-0.5 shrink-0 ${text.secondary}`} />
 
   return (
     <button
@@ -117,7 +116,7 @@ function ValueOption({
           }}
         />
       ) : (
-        <span className={`block min-w-0 ${isLongtext ? "line-clamp-2 whitespace-normal" : "truncate"}`}>{candidate.value}</span>
+        <span className="block min-w-0 flex-1 whitespace-normal break-words">{candidate.value}</span>
       )}
       {isSelected && check}
       {isSelected && <SourceAccent source={candidate.source} />}
@@ -215,7 +214,7 @@ export function SourceColumnHeaders({ activeSources }: { activeSources: SourceKe
     >
       <span aria-hidden="true" />
       {activeSources.map((src) => (
-        <span key={src} className={`flex min-w-0 flex-col gap-1.5 pb-2 ${type.label} ${type.weightLabel} ${text.secondary}`}>
+        <span key={src} className={`flex min-w-0 flex-col gap-1.5 pb-2 ${reconcilerType.sourceWord}`}>
           <SourceMark source={src} size="md" className="self-start" />
           {/* the source's identity colour, once per column (see SOURCE_MARK) */}
           <span aria-hidden="true" data-accent={src} className={cx("block h-0.5 w-full rounded-full", SOURCE_MARK[src])} />
