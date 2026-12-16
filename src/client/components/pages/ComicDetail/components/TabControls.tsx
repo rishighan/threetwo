@@ -1,26 +1,34 @@
-import React, { ReactElement, Suspense, useState } from "react";
-import { isNil } from "lodash";
-import { Icon } from "../../../ui/primitives";
+import React, { ReactElement, ReactNode, Suspense, useId, useState } from "react";
+import { TabPanel, Tabs } from "../../../ui/primitives";
 
 interface TabItem {
   id: number;
   name: string;
-  icon: React.ReactNode;
-  content: React.ReactNode;
+  /** Full literal Iconify class (Solar bold-duotone) shown before the name. */
+  icon?: string;
+  /** Count chip after the name (Downloads). */
+  count?: number;
+  content: ReactNode;
   shouldShow?: boolean;
 }
 
 interface TabControlsProps {
   filteredTabs: TabItem[];
-  downloadCount: number;
   activeTab?: number;
   setActiveTab?: (id: number) => void;
 }
 
+/**
+ * ComicDetail's tab bar: the approved `Tabs` (TabsNav) with one `TabPanel` per tab. Activation is manual (arrow keys move focus,
+ * Enter / Space / click selects) because showing DC++ or Torrent Search starts work. Only the selected panel's content is
+ * rendered (lazy panels load when first shown, inside Suspense). Active state is controlled by the parent when it passes
+ * `activeTab` / `setActiveTab` (e.g. back to Metadata after a match is applied), else kept here, starting on the first tab.
+ */
 export const TabControls = (props: TabControlsProps): ReactElement => {
-  const { filteredTabs, downloadCount, activeTab, setActiveTab } = props;
+  const { filteredTabs, activeTab, setActiveTab } = props;
   const [active, setActive] = useState(filteredTabs[0].id);
-  
+  const prefix = `comic-detail-${useId()}`;
+
   // Use controlled state if provided, otherwise use internal state
   const currentActive = activeTab !== undefined ? activeTab : active;
   const handleSetActive = (id: number) => {
@@ -33,47 +41,21 @@ export const TabControls = (props: TabControlsProps): ReactElement => {
 
   return (
     <>
-      <div className="hidden sm:block mt-7 mb-3 w-fit">
-        <div className="border-b border-slate-200">
-          <nav className="flex gap-6" aria-label="Tabs">
-            {filteredTabs.map(({ id, name, icon }: TabItem) => (
-              <a
-                key={id}
-                className={`inline-flex shrink-0 items-center gap-2 px-1 py-1 font-medium text-slate-500 dark:text-slate-400 hover:border-slate-300 hover:border-b hover:dark:text-slate-200 ${
-                  currentActive === id
-                    ? "border-b border-cyan-50 dark:text-slate-200"
-                    : "border-b border-transparent"
-                }`}
-                aria-current="page"
-                onClick={() => handleSetActive(id)}
-              >
-                {/* Downloads tab and count badge */}
-                <>
-                  {id === 6 && !isNil(downloadCount) ? (
-                    <span className="inline-flex flex-row">
-                      {/* download count */}
-                      <span className="inline-flex mx-2 items-center bg-slate-200 text-slate-800 text-xs font-medium px-2 rounded-md dark:text-slate-900 dark:bg-orange-400">
-                        <span className="text-slate-500 dark:text-slate-900">
-                          {icon}
-                        </span>
-                      </span>
-                      <Icon icon="icon-[solar--download-bold-duotone]" className="text-slate-500 dark:text-slate-300" />
-                    </span>
-                  ) : (
-                    <span className="w-5 h-5">{icon}</span>
-                  )}
-                  {name}
-                </>
-              </a>
-            ))}
-          </nav>
-        </div>
+      <div className="hidden sm:block mt-7 mb-3">
+        <Tabs
+          label="Comic sections"
+          panelIdPrefix={prefix}
+          activation="manual"
+          active={String(currentActive)}
+          onChange={(id) => handleSetActive(Number(id))}
+          tabs={filteredTabs.map(({ id, name, icon, count }) => ({ id: String(id), label: name, icon, count }))}
+        />
       </div>
       <Suspense fallback={null}>
         {filteredTabs.map(({ id, content }: TabItem) => (
-          <React.Fragment key={id}>
+          <TabPanel key={id} id={String(id)} panelIdPrefix={prefix} selected={currentActive === id}>
             {currentActive === id ? content : null}
-          </React.Fragment>
+          </TabPanel>
         ))}
       </Suspense>
     </>

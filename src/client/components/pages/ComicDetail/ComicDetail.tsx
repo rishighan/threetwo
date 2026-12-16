@@ -465,7 +465,6 @@ export const ComicDetail = (data: ComicDetailProps): ReactElement => {
 
             <TabControls
               filteredTabs={filteredTabs}
-              downloadCount={acquisition?.directconnect?.downloads?.length || 0}
               activeTab={activeTab}
               setActiveTab={setActiveTab}
             />

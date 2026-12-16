@@ -55,7 +55,10 @@ export type ComicDetailProps = {
 export type TabConfig = {
   id: number;
   name: string;
-  icon: ReactElement;
+  /** Full literal Iconify class (Solar bold-duotone) for the tab's glyph. */
+  icon: string;
+  /** Count chip after the name (Downloads). */
+  count?: number;
   content: ReactElement | null;
   shouldShow: boolean;
 };
