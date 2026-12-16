@@ -29,6 +29,21 @@ Neutrals are slate only. Accents:
 | Border | `border-slate-200` (`-300` on controls) | `dark:border-slate-700` (`-600` on controls) |
 | Page background | `bg-theme-light-bg` | `dark:bg-theme-dark-bg` |
 
+## Surface ladder
+
+One small ladder of backgrounds, `foundations.surface` (+ `tableHead`), used by the whole app. Dark runs darkest to lightest: control, chrome, page, table header, band.
+
+| Step | Token | Light | Dark |
+| --- | --- | --- | --- |
+| Form control (Input, Select, search field) | `surface.control` | `bg-white` + slate-300 border | `dark:bg-slate-800` + slate-600 border |
+| Chrome (navbar) | `surface.chrome`, `surface.chromeBorder` | `bg-slate-100`, hairline slate-200 | `dark:bg-slate-700`, hairline slate-500 |
+| Page (the `<body>`) | `surface.appPage` | `bg-white` | `dark:bg-slate-600` |
+| Rows, cards | `surface.row` | on the page | on the page |
+| Table header | `surface.tableHead`, `tableHead.cell` | `bg-slate-50`, slate-600 text | `dark:bg-slate-500/50`, slate-200 text |
+| Page band | `surface.band` | `bg-slate-200` | `dark:bg-slate-500` |
+
+Story: Patterns / Surface ladder. Guard: `ui/__tests__/surfaceLadder.test.ts`.
+
 ## Icon style
 
 Solar **bold-duotone** is the house icon style: every Iconify class matches `solar--*-bold-duotone`, for example
