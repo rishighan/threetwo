@@ -260,21 +260,10 @@ describe("approved ChoiceChip", () => {
     await userEvent.keyboard(" ");
     expect(chip).toBeChecked();
   });
-  it("size sm is the compact text-xs chip with Button sm's padding and line height; md (default) is text-sm", () => {
-    render(
-      <>
-        <ChoiceChip name="s" label="Compact" size="sm" />
-        <ChoiceChip name="s" label="Default" />
-      </>,
-    );
-    const sm = screen.getByText("Compact");
-    expect(sm.className).toMatch(/\btext-xs\b/);
-    expect(sm.className).toContain("px-2.5 py-1.5 text-xs leading-[18px]");
-    expect(sm.className).not.toMatch(/\btext-sm\b/);
-    const md = screen.getByText("Default");
-    expect(md.className).toContain("px-3 py-1.5 text-sm");
-    // size is not forwarded to the hidden input
-    expect(screen.getByRole("radio", { name: "Compact" })).not.toHaveAttribute("size");
+  it("has one size: the text-sm chip (no compact size prop)", () => {
+    render(<ChoiceChip name="s" label="Default" />);
+    expect(screen.getByText("Default").className).toContain("px-3 py-1.5 text-sm");
+    expect(screen.getByText("Default").className).not.toMatch(/\btext-xs\b/);
   });
 });
 
