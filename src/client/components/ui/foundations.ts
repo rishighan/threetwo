@@ -75,6 +75,22 @@ export const sourceMark = {
   local: "bg-transparent ring-1 ring-inset ring-slate-500 dark:ring-slate-300",
 } as const;
 
+/**
+ * One Solar bold-duotone glyph per metadata source, keyed like `sourceMark`. The dot carries colour (identity), the glyph
+ * carries shape (what kind of source it is), the written name is always beside them. Literal classes so the Tailwind
+ * Iconify plugin sees them; render with `Icon` (size `sm` or `inline`).
+ *   comicvine  library          Metron  planet          gcd  database
+ *   locg       calendar-mark    comicinfo  code-file    local  folder
+ */
+export const sourceGlyph = {
+  comicvine: "icon-[solar--library-bold-duotone]",
+  metron: "icon-[solar--planet-bold-duotone]",
+  gcd: "icon-[solar--database-bold-duotone]",
+  locg: "icon-[solar--calendar-mark-bold-duotone]",
+  comicinfo: "icon-[solar--code-file-bold-duotone]",
+  local: "icon-[solar--folder-bold-duotone]",
+} as const;
+
 /** Theme heading/accent tokens. */
 export const theme = {
   heading: "text-theme-light-heading dark:text-theme-dark-heading",

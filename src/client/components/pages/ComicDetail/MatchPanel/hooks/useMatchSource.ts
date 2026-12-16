@@ -9,6 +9,7 @@
  */
 
 import type { MetadataSource, SourceConfig } from "../types";
+import { sourceGlyph } from "../../../../ui/foundations";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Source Configurations
@@ -22,21 +23,21 @@ const SOURCE_CONFIGS: Record<MetadataSource, SourceConfig> = {
   comicvine: {
     displayName: "ComicVine",
     shortName: "CV",
-    iconClass: "icon-[solar--library-bold-duotone]",
+    iconClass: sourceGlyph.comicvine,
     emptyMessage: "ComicVine match results are an approximation. If you see no results or poor quality ones, you can override the search query parameters to get better matches.",
     accentColor: "text-red-500",
   },
   gcd: {
     displayName: "Grand Comics Database",
     shortName: "GCD",
-    iconClass: "icon-[solar--database-bold-duotone]",
+    iconClass: sourceGlyph.gcd,
     emptyMessage: "GCD match results are an approximation based on series name, issue number, and year. The Grand Comics Database provides comprehensive metadata including detailed credits, story information, and publication details.",
     accentColor: "text-green-600",
   },
   metron: {
     displayName: "Metron",
     shortName: "Metron",
-    iconClass: "icon-[solar--planet-bold-duotone]",
+    iconClass: sourceGlyph.metron,
     emptyMessage: "Metron match results are an approximation. If you see no results or poor quality ones, you can override the search query parameters to get better matches.",
     accentColor: "text-blue-500",
   },

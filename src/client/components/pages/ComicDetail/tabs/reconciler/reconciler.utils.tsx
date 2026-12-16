@@ -4,8 +4,8 @@ import cvLogo from "../../../../../assets/img/cvlogo.svg"
 import locgLogo from "../../../../../assets/img/locglogo.svg"
 import gcdLogo from "../../../../../assets/img/gcd_logo.png"
 import metronLogo from "../../../../../assets/img/metron_logo.png"
-import { Badge, PublisherLogo, cx, resolvePublisher } from "../../../../ui/primitives"
-import { border, sourceMark, surface, text, type } from "../../../../ui/foundations"
+import { Badge, Icon, PublisherLogo, cx, resolvePublisher } from "../../../../ui/primitives"
+import { border, sourceGlyph, sourceMark, surface, text, type } from "../../../../ui/foundations"
 
 /**
  * Abbreviated source names for the quiet source markers next to values.
@@ -30,6 +30,16 @@ export const SOURCE_MARK: Record<SourceKey, string> = {
   locg: sourceMark.locg,
   comicInfo: sourceMark.comicinfo,
   inferredMetadata: sourceMark.local,
+}
+
+/** Solar bold-duotone glyph for each source (foundations.sourceGlyph): shape beside the dot's colour. */
+export const SOURCE_GLYPH: Record<SourceKey, string> = {
+  comicvine: sourceGlyph.comicvine,
+  metron: sourceGlyph.metron,
+  gcd: sourceGlyph.gcd,
+  locg: sourceGlyph.locg,
+  comicInfo: sourceGlyph.comicinfo,
+  inferredMetadata: sourceGlyph.local,
 }
 
 /**
@@ -313,11 +323,19 @@ export function SourceSwatch({ source, className }: { source: SourceKey; classNa
   )
 }
 
-/** Swatch + the source's name ("● ComicVine"); `short` uses the abbreviation ("● CV"). Inherits the text style. */
+/** The source's glyph (shape; the dot is its colour). Decorative: the name is always written beside it. */
+export function SourceGlyph({ source }: { source: SourceKey }): ReactElement {
+  return <Icon icon={SOURCE_GLYPH[source]} size="sm" className="opacity-80" />
+}
+
+/** Dot + glyph + the source's name ("● ▯ ComicVine"); `short` uses the abbreviation. Inherits the text style. */
 export function SourceName({ source, short = false }: { source: SourceKey; short?: boolean }): ReactElement {
   return (
     <span className="inline-flex min-w-0 items-center gap-1.5">
       <SourceSwatch source={source} />
+      <span data-glyph={source} className="inline-flex shrink-0">
+        <SourceGlyph source={source} />
+      </span>
       <span className="truncate">{short ? SOURCE_SHORT[source] : SOURCE_LABELS[source]}</span>
     </span>
   )

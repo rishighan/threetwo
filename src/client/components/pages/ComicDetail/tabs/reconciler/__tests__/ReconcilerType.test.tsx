@@ -141,10 +141,10 @@ describe.each(["side-by-side", "merged"] as const)("selected state (%s)", (view)
     const other = within(row).getByRole("button", { name: "Metron: IDW Publishing" });
     expect(picked).toHaveAttribute("aria-pressed", "true");
     expect(picked.className).toContain(OPTION_SELECTED);
-    expect(picked.querySelector("i")!.className).toContain("check-circle");
+    expect(picked.querySelector("i[class*=\"check-circle\"]")).not.toBeNull();
     expect(other).toHaveAttribute("aria-pressed", "false");
     expect(other.className).not.toContain("ring-slate-700");
-    expect(other.querySelector("i")).toBeNull();
+    expect(other.querySelector("i[class*=\"check-circle\"]")).toBeNull();
   });
 
   it("an unresolved conflict presses nothing and says so", () => {
@@ -152,7 +152,7 @@ describe.each(["side-by-side", "merged"] as const)("selected state (%s)", (view)
     const row = screen.getByRole("group", { name: "Issue Number" });
     for (const b of within(row).getAllByRole("button")) {
       expect(b).toHaveAttribute("aria-pressed", "false");
-      expect(b.querySelector("i")).toBeNull();
+      expect(b.querySelector("i[class*=\"check-circle\"]")).toBeNull();
     }
     if (view === "side-by-side") {
       expect(within(row).getByTestId("reconciler-pick-hint")).toHaveTextContent("Pick one");

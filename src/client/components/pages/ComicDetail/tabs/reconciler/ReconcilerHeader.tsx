@@ -3,7 +3,7 @@ import { SourceKey, SOURCE_LABELS } from "./useReconciler"
 import { Button, IconButton, SectionHeading, eyebrowClass } from "../../../../ui/primitives"
 import { ChoiceChip } from "../../../../ui/forms"
 import { border, text, type } from "../../../../ui/foundations"
-import { FilterMode, ReconcilerSummary, ReconcilerView, SourceSwatch, reconcilerType, summaryLine } from "./reconciler.utils"
+import { FilterMode, ReconcilerSummary, ReconcilerView, SourceName, reconcilerType, summaryLine } from "./reconciler.utils"
 
 interface ReconcilerHeaderProps {
   /** The comic as it will be saved ("Series #Issue") */
@@ -139,8 +139,7 @@ export function ReconcilerHeader({
                   aria-label={`Use all from ${SOURCE_LABELS[src]}`}
                   onClick={() => onSetBaseSource(src)}
                 >
-                  <SourceSwatch source={src} />
-                  {SOURCE_LABELS[src]}
+                  <SourceName source={src} />
                 </Button>
               ))}
             </div>

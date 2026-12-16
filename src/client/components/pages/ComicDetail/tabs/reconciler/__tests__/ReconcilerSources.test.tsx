@@ -3,8 +3,8 @@ import { render, screen, within } from "@testing-library/react";
 import { ReconcilerBody } from "../ReconcilerBody";
 import { ReconcilerHeader } from "../ReconcilerHeader";
 import { SOURCE_LABELS } from "../useReconciler";
-import { SOURCE_MARK, SOURCE_ORDER, SOURCE_SHORT } from "../reconciler.utils";
-import { sourceMark } from "../../../../../ui/foundations";
+import { SOURCE_GLYPH, SOURCE_MARK, SOURCE_ORDER, SOURCE_SHORT } from "../reconciler.utils";
+import { sourceGlyph, sourceMark } from "../../../../../ui/foundations";
 
 const scalar = (values: Array<[string, string]>, selectedSource: string | null = null) => ({
   kind: "scalar",
@@ -122,5 +122,46 @@ describe("source identity in the drawer", () => {
     expect(header).toHaveTextContent("ComicVine");
     expect(header).toHaveTextContent("Local File");
     expectNamedSwatches(document.body);
+  });
+});
+
+describe("source glyphs", () => {
+  it("every source id has a distinct Solar bold-duotone glyph that exists, plus a dot and a written name", () => {
+    // eslint-disable-next-line @typescript-eslint/no-var-requires
+    const solar = require("@iconify-json/solar/icons.json").icons as Record<string, unknown>;
+    const glyphs = SOURCE_ORDER.map((s) => SOURCE_GLYPH[s]);
+    expect(new Set(glyphs).size).toBe(SOURCE_ORDER.length);
+    for (const s of SOURCE_ORDER) {
+      const m = SOURCE_GLYPH[s].match(/^icon-\[solar--([a-z0-9-]+-bold-duotone)\]$/);
+      expect(m).not.toBeNull();
+      expect(solar[m![1]]).toBeDefined();
+      expect(Object.values(sourceGlyph)).toContain(SOURCE_GLYPH[s]);
+      expect(Object.values(sourceMark)).toContain(SOURCE_MARK[s]);
+      expect(SOURCE_LABELS[s]).toBeTruthy();
+      expect(SOURCE_SHORT[s]).toBeTruthy();
+    }
+  });
+
+  it("every named source shows dot, glyph and name together (legend buttons, column header, cards, 'from X', mixed lists)", () => {
+    const { container } = render(
+      <>
+        <ReconcilerHeader identity="Batman #12" summary={{ differ: 1, conflicts: 0, selected: 1 }} filter="all" onFilterChange={jest.fn()} onReset={jest.fn()} onClose={jest.fn()} activeSources={all} onSetBaseSource={jest.fn()} />
+        <ReconcilerBody state={state} filter="all" view="side-by-side" activeSources={all} onSelectScalar={jest.fn()} onToggleItem={jest.fn()} />
+      </>,
+    );
+    const names = Array.from(container.querySelectorAll<HTMLElement>("[data-glyph]"));
+    expect(names.length).toBeGreaterThan(0);
+    for (const g of names) {
+      const src = g.getAttribute("data-glyph") as keyof typeof SOURCE_LABELS;
+      const row = g.parentElement!;
+      expect(row.querySelector(`[data-swatch="${src}"]`)).not.toBeNull();
+      expect(g.querySelector("i")!.className).toContain(SOURCE_GLYPH[src]);
+      expect(g.querySelector("i")).toHaveAttribute("aria-hidden", "true");
+      expect(row.textContent!.includes(SOURCE_LABELS[src]) || row.textContent!.includes(SOURCE_SHORT[src])).toBe(true);
+    }
+    for (const s of SOURCE_ORDER) {
+      expect(screen.getByRole("button", { name: `Use all from ${SOURCE_LABELS[s]}` }).querySelector(`[data-glyph="${s}"]`)).not.toBeNull();
+      expect(screen.getByTestId("reconciler-source-columns").querySelector(`[data-glyph="${s}"]`)).not.toBeNull();
+    }
   });
 });
