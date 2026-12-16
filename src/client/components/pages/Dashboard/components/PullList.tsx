@@ -9,7 +9,7 @@ import axios from "axios";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import useEmblaCarousel from "embla-carousel-react";
 import { LIBRARY_SERVICE_BASE_URI } from "../../../../constants/endpoints";
-import DatePickerDialog from "../../../ui/inputs/DatePicker";
+import { DatePickerField, Field } from "../../../ui/forms";
 import { format } from "date-fns";
 import { LocgMetadata, useGetWeeklyPullListQuery } from "../../../../graphql/generated";
 import type { PullListProps } from "../../../../types";
@@ -17,11 +17,19 @@ import type { PullListProps } from "../../../../types";
 export const PullList = (): ReactElement => {
   const queryClient = useQueryClient();
   
-  // datepicker
+  // datepicker. `startDate` is what the query sends: the string format the old dialog produced ("yyyy/MM/dd" when a day is
+  // picked; the initial value keeps its original "yyyy/M/dd"). It only ever holds a valid date.
   const date = new Date();
   const [inputValue, setInputValue] = useState<string>(
     format(date, "yyyy/M/dd"),
   );
+  const [pickedDate, setPickedDate] = useState<Date>(date);
+  // A cleared or invalid field keeps the last valid date and does not refetch.
+  const handleDateChange = (d: Date | undefined) => {
+    if (!d) return;
+    setPickedDate(d);
+    setInputValue(format(d, "yyyy/MM/dd"));
+  };
 
   // embla carousel
   const [emblaRef, emblaApi] = useEmblaCarousel({
@@ -112,7 +120,9 @@ export const PullList = (): ReactElement => {
           {/* select week */}
           <div className="flex flex-row gap-4 my-3">
             <div role="group" aria-label="Pull list week" className="flex flex-col gap-2">
-              <DatePickerDialog inputValue={inputValue} setter={setInputValue} />
+              <Field label="Week of">
+                {(c) => <DatePickerField {...c} value={pickedDate} onChange={handleDateChange} />}
+              </Field>
               {inputValue && (
                 <div className="text-sm">
                   Showing pull list for{" "}
