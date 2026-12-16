@@ -32,7 +32,7 @@ describe("reconciler title zone", () => {
     setup();
     expect(screen.getByRole("heading", { level: 2, name: "Batman #12" })).toBeInTheDocument();
     const status = screen.getByRole("status");
-    expect(status).toHaveTextContent("3 conflicts to resolve · 4 fields differ");
+    expect(status).toHaveTextContent("3 conflicts");
     expect(status).toHaveAttribute("aria-live", "polite");
     expect(screen.getAllByRole("status")).toHaveLength(1);
     // secondary text trimmed: no "K selected" count
@@ -77,10 +77,11 @@ describe("reconciler title zone", () => {
 
 describe("summary helpers", () => {
   it("builds the status line with singulars and plurals", () => {
-    expect(summaryLine({ differ: 1, conflicts: 1 })).toBe("1 conflict to resolve · 1 field differs");
-    expect(summaryLine({ differ: 5, conflicts: 3 })).toBe("3 conflicts to resolve · 5 fields differ");
-    expect(summaryLine({ differ: 5, conflicts: 0 })).toBe("Ready to save · 5 fields differ");
+    expect(summaryLine({ differ: 1, conflicts: 1 })).toBe("1 conflict");
+    expect(summaryLine({ differ: 5, conflicts: 3 })).toBe("3 conflicts");
+    expect(summaryLine({ differ: 5, conflicts: 0 })).toBe("Ready to save");
     expect(summaryLine({ differ: 0, conflicts: 0 })).toBe("Ready to save");
+    expect(summaryLine({ differ: 9, conflicts: 2 })).not.toMatch(/differ|resolve|·/);
   });
 
   it("counts fields that differ and conflicts", () => {
@@ -118,7 +119,7 @@ describe("reconciler pinned action bar", () => {
     expect(right.contains(buttons[0])).toBe(false);
     expect(right.contains(buttons[2])).toBe(true);
     expect(screen.queryByRole("status")).not.toBeInTheDocument();
-    expect(screen.queryByText(/to resolve|Ready to save|Resolve \d+/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/conflicts?$|Ready to save|Resolve \d+/)).not.toBeInTheDocument();
     expect(buttons[1]).toHaveAttribute("aria-describedby", RECONCILER_SUMMARY_ID);
     expect(buttons[1]).toBeDisabled();
     await userEvent.click(buttons[2]);

@@ -154,14 +154,11 @@ export function summarize(state: ReconcilerState, unresolvedCount: number): Reco
 const plural = (n: number, one: string, many: string): string => `${n} ${n === 1 ? one : many}`
 
 /**
- * The drawer's one status line (header; the live region). With conflicts: "3 conflicts to resolve · 5 fields differ".
- * Otherwise: "Ready to save · 5 fields differ", or just "Ready to save" when nothing differs. The count of differing fields
- * is dropped when it is 0 (it would add nothing).
+ * The drawer's one status line (header; the live region): just the conflict count, "3 conflicts" ("1 conflict"), or "Ready to save"
+ * when none remain. The number of differing fields is not shown.
  */
-export function summaryLine({ differ, conflicts }: ReconcilerSummary): string {
-  const differs = differ > 0 ? `${plural(differ, "field", "fields")} ${differ === 1 ? "differs" : "differ"}` : ""
-  const lead = conflicts > 0 ? `${plural(conflicts, "conflict", "conflicts")} to resolve` : "Ready to save"
-  return [lead, differs].filter(Boolean).join(" · ")
+export function summaryLine({ conflicts }: ReconcilerSummary): string {
+  return conflicts > 0 ? plural(conflicts, "conflict", "conflicts") : "Ready to save"
 }
 
 /**

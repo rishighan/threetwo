@@ -52,7 +52,7 @@ export function orderGroupFields(state: ReconcilerState, group: FieldGroup): Fie
 
 /**
  * Scrollable body of the ReconcilerDrawer: one section per meaning group (Identity, Publication, Credits, Story,
- * Identifiers & links), each with a plain heading (the status line already says how many fields differ), one hairline
+ * Identifiers & links), each with a plain heading (the status line says only the conflict count), one hairline
  * between groups and no rules between rows. Every field is always shown
  * listed and expanded (nothing filters, hides or collapses a field); fields whose sources agree sort last in their group
  * and are drawn quieter (`data-matching`) but stay fully selectable. There is ONE sticky source column header for the whole list (it

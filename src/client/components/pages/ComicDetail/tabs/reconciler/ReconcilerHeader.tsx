@@ -18,7 +18,7 @@ export const RECONCILER_SUMMARY_ID = "reconciler-summary"
  * Title zone of the ReconcilerDrawer, in reading order:
  *   eyebrow "Reconcile metadata"
  *   the comic's name (h2), with Close (IconButton) at the far right of the same row
- *   one status line (live region, also what Save is described by): "M conflicts to resolve · N fields differ" or "Ready to save · N fields differ"
+ *   one status line (live region, also what Save is described by): "M conflicts" ("1 conflict") or "Ready to save"
  *   (no control row: "Use all" lives beside each source column header in the body; there is no filter, every field is always listed)
  * Reset is not here: it is "Reset to saved" on the left of the pinned footer.
  */
