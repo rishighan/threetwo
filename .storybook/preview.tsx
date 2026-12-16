@@ -93,6 +93,7 @@ const preview: Preview = {
             "DatePickerField",
             "Badge",
             "Pill",
+            "Alert",
             "Badge vs Pill",
             "Icon",
             "Publisher logo",

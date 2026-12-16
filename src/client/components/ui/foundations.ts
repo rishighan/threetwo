@@ -64,14 +64,13 @@ export const status = {
 
 /**
  * Dismiss button colours on a tinted banner (pass as `IconButton` `colorClassName`, size md): the banner's own title text
- * colour (red / amber / blue / green 800 on the light tint, 300 on the dark tint, both above 4.5:1), a one-step darker
- * tint on hover and a ring in the tone's hue on keyboard focus.
+ * colour (red / amber / blue / green 800 on the light tint, 300 on the dark tint, both above 4.5:1), a 10% current-colour wash on hover (visible on both the 50 and the 100 tints) and a ring in the tone's hue on keyboard focus.
  */
 export const bannerDismiss = {
-  danger: "text-red-800 hover:bg-red-100 focus-visible:ring-red-700 dark:text-red-300 dark:hover:bg-red-900/40 dark:focus-visible:ring-red-300",
-  warning: "text-amber-800 hover:bg-amber-100 focus-visible:ring-amber-700 dark:text-amber-300 dark:hover:bg-amber-900/40 dark:focus-visible:ring-amber-300",
-  info: "text-blue-800 hover:bg-blue-100 focus-visible:ring-blue-700 dark:text-blue-300 dark:hover:bg-blue-900/40 dark:focus-visible:ring-blue-300",
-  success: "text-green-800 hover:bg-green-100 focus-visible:ring-green-700 dark:text-green-300 dark:hover:bg-green-900/40 dark:focus-visible:ring-green-300",
+  danger: "text-red-800 hover:bg-current/10 focus-visible:ring-red-700 dark:text-red-300 dark:focus-visible:ring-red-300",
+  warning: "text-amber-800 hover:bg-current/10 focus-visible:ring-amber-700 dark:text-amber-300 dark:focus-visible:ring-amber-300",
+  info: "text-blue-800 hover:bg-current/10 focus-visible:ring-blue-700 dark:text-blue-300 dark:focus-visible:ring-blue-300",
+  success: "text-green-800 hover:bg-current/10 focus-visible:ring-green-700 dark:text-green-300 dark:focus-visible:ring-green-300",
 } as const;
 
 /**

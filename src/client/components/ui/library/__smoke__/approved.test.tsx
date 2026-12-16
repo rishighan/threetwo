@@ -2,11 +2,10 @@
 import React, { useState } from "react";
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { SourceMark, Badge, Button, Icon, IconButton, OverlayFooter, OverlayHeader, PageHeader, Pill, SectionHeading, Skeleton, Spinner } from "../../primitives";
+import { Alert, SourceMark, Badge, Button, Icon, IconButton, OverlayFooter, OverlayHeader, PageHeader, Pill, SectionHeading, Skeleton, Spinner } from "../../primitives";
 import { Checkbox, ChoiceChip, DatePickerField, Field, Input, MultiSelect, Select, SourceBadge, TextArea, Toggle, textAreaClassName } from "../../forms";
 import { StatsCard } from "../../feedback/StatsCard";
 import { AlertCard } from "../../feedback/AlertCard";
-import { Alert } from "../proposed/Alert";
 import * as foundations from "../../foundations";
 
 describe("approved primitives", () => {
@@ -460,11 +459,11 @@ describe("banner dismiss (owner 2026-12-16: bigger)", () => {
     render(<IconButton icon="icon-[solar--close-circle-bold-duotone]" label="Dismiss" colorClassName={foundations.bannerDismiss.danger} />);
     const b = screen.getByRole("button", { name: "Dismiss" });
     expect(b.className).toContain("text-red-800");
-    expect(b.className).toContain("hover:bg-red-100");
+    expect(b.className).toContain("hover:bg-current/10");
     expect(b.className).not.toContain("text-slate-400");
   });
 
-  it("AlertCard and the proposed Alert dismiss with a large IconButton named Dismiss", () => {
+  it("AlertCard and the Alert dismiss with a large IconButton named Dismiss", () => {
     const onDismiss = jest.fn();
     render(
       <>
@@ -490,5 +489,30 @@ describe("type scale: stat number", () => {
     expect(foundations.type.stat).toBe("text-4xl font-semibold tabular-nums");
     render(<StatsCard value={42} label="imported" />);
     expect(screen.getByText("42").className).toContain(foundations.type.stat);
+  });
+});
+
+describe("approved Alert", () => {
+  it("uses foundations.status per tone, role alert for danger/warning and status for info/success", () => {
+    const { rerender } = render(<Alert tone="danger" title="Failed">Could not load</Alert>);
+    const el = screen.getByRole("alert");
+    expect(el.className).toContain(foundations.status.danger);
+    expect(el).toHaveTextContent("FailedCould not load");
+    rerender(<Alert tone="warning">w</Alert>);
+    expect(screen.getByRole("alert").className).toContain(foundations.status.warning);
+    rerender(<Alert tone="info">i</Alert>);
+    expect(screen.getByRole("status").className).toContain(foundations.status.info);
+    rerender(<Alert tone="success">s</Alert>);
+    expect(screen.getByRole("status").className).toContain(foundations.status.success);
+  });
+
+  it("shows an action and a Dismiss button only when given", () => {
+    const onDismiss = jest.fn();
+    const { rerender } = render(<Alert tone="info">x</Alert>);
+    expect(screen.queryByRole("button")).toBeNull();
+    rerender(<Alert tone="danger" action={<Button>Retry</Button>} onDismiss={onDismiss}>x</Alert>);
+    expect(screen.getByRole("button", { name: "Retry" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Dismiss" }));
+    expect(onDismiss).toHaveBeenCalledTimes(1);
   });
 });

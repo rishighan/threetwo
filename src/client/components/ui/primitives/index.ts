@@ -9,6 +9,8 @@ export type { SectionHeadingProps } from "./SectionHeading";
 export { cx } from "./cx";
 export { Badge } from "./Badge";
 export type { BadgeEmphasis, BadgeProps, BadgeSize, BadgeTone, IconOnlyBadgeProps, TextBadgeProps } from "./Badge";
+export { Alert } from "./Alert";
+export type { AlertProps, AlertTone } from "./Alert";
 export { Pill } from "./Pill";
 export type { PillProps, PillTone } from "./Pill";
 export { Icon } from "./Icon";
