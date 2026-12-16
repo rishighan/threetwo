@@ -5,6 +5,7 @@ import { useQuery, useMutation } from "@tanstack/react-query";
 import PotentialLibraryMatches from "./components/PotentialLibraryMatches";
 import { Card } from "../../ui/data-display/Carda";
 import { ThemedSlidingPane } from "../../ui/layout/ThemedSlidingPane";
+import { SlidingPaneFrame } from "../../ui/layout/SlidingPaneFrame";
 import { convert } from "html-to-text";
 import ellipsize from "ellipsize";
 import {
@@ -392,11 +393,14 @@ const VolumeDetails = (_props: VolumeDetailsProps): ReactElement => {
           <ThemedSlidingPane
             isOpen={visible}
             onRequestClose={() => setVisible(false)}
-            title={"Potential Matches in Library"}
+            hideHeader
+            bare
             width={"600px"}
           >
-            {slidingPanelContentId !== "" &&
-              (contentForSlidingPanel as ContentForSlidingPanel)[slidingPanelContentId]?.content()}
+            <SlidingPaneFrame eyebrow="Volume" title="Potential Matches in Library" onClose={() => setVisible(false)}>
+              {slidingPanelContentId !== "" &&
+                (contentForSlidingPanel as ContentForSlidingPanel)[slidingPanelContentId]?.content()}
+            </SlidingPaneFrame>
           </ThemedSlidingPane>
         </div>
       </>
