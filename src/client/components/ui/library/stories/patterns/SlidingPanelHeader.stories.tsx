@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react";
 import React, { ReactNode } from "react";
 // The same stylesheet the app loads (ComicDetail imports it); it defines the `.slide-pane*` classes reproduced below.
 import "react-sliding-pane/dist/react-sliding-pane.css";
-import { Alert, Badge, Button, OverlayFooter, OverlayHeader, SectionHeading, SourceMark, Spinner } from "../../../primitives";
+import { Alert, Badge, Button, OverlayHeader, SectionHeading, SourceMark, Spinner } from "../../../primitives";
 import { CollapsibleSearchForm } from "../../../../pages/ComicDetail/MatchPanel/CollapsibleSearchForm";
 import { Field, Input } from "../../../forms";
 import { border, slidingPaneSurface, surface, text, type } from "../../../foundations";
@@ -13,13 +13,13 @@ const meta: Meta = {
   tags: ["patterns", "autodocs"],
   ...patternMeta({
     intro:
-      "A decision aid, not an app change. The three `react-sliding-pane` panels (ComicDetail side panel: ComicVine / Metron / GCD matches and Edit Metadata; Image Analysis in Archive Operations; Potential Matches in Volume detail) draw the library's own header today. Each story shows BEFORE (the library header as the app draws it) beside AFTER (the approved OverlayHeader, with an OverlayFooter where the panel has actions) with placeholder bodies. Applied (2026-12-16, owner: \"drawer for matches needs some clean up and consistency\"): the ComicDetail ComicVine / Metron / GCD match drawers now use the AFTER anatomy (`MatchPanel/MatchDrawer.tsx`, eyebrow \"Match metadata on [logo]\", title = the issue); Edit Metadata, Image Analysis and Potential Matches are unchanged.",
+      "A decision aid, not an app change. The three `react-sliding-pane` panels (ComicDetail side panel: ComicVine / Metron / GCD matches and Edit Metadata; Image Analysis in Archive Operations; Potential Matches in Volume detail) draw the library's own header today. Each story shows BEFORE (the library header as the app draws it) beside AFTER (the approved OverlayHeader, with an OverlayFooter where the panel has actions) with placeholder bodies. Applied (2026-12-16, owner: \"drawer for matches needs some clean up and consistency\"): the ComicDetail ComicVine / Metron / GCD match drawers now use the AFTER anatomy (`MatchPanel/MatchDrawer.tsx`, eyebrow \"Match metadata on [logo]\", title = the issue); Also applied (2026-12-16, owner: \"keep the bands, sliding panels will be consistent throughout\"): Edit Metadata (eyebrow = the comic's title), Image Analysis (eyebrow \"Archive operations\") and Potential Matches in Library (eyebrow \"Volume\") use the same anatomy through `ui/layout/SlidingPaneFrame`; every AFTER below is what the app draws. None of the four has a Save/Cancel action today, so none has a footer; the guard test `slidingPaneHeader.test.ts` fails if a pane lacks an OverlayHeader.",
     useWhen: [
-      "Compare the two headers at the real 600px panel width before deciding whether to move the panels onto `OverlayHeader`.",
+      "Compare the two headers at the real 600px panel width; all panels now use the AFTER anatomy.",
       "BEFORE is the library's real markup and CSS classes (`slide-pane__header`, `__close`, `__title-wrapper`, `__title`, `__content`), not a re-drawing: the Close control is an unnamed chevron on the LEFT, the title is 18px regular weight on a grey `#ebebeb` bar.",
     ],
     dont: [
-      "Don't treat AFTER as applied for Edit Metadata, Image Analysis or Potential Matches: only the three match drawers use OverlayHeader.",
+      "Don't add a footer to a panel with no Save/Cancel action: the Edit Metadata form's submit is a no-op today, so AFTER has no footer until it gains real actions.",
       "Don't read the BEFORE header as the library's grey: since 2026-12-16 every pane goes through `ui/layout/ThemedSlidingPane`, so BEFORE and AFTER share one surface (`foundations.slidingPaneSurface`: page surface, slate-200 / slate-700 border, `text.primary`) and follow the Theme toolbar in the canvas. The pane colour used to follow the OS (`prefers-color-scheme`), which made a light page carry a dark pane.",
     ],
   }),
@@ -164,21 +164,15 @@ export const ComicDetailMatches: Story = {
 };
 
 export const ComicDetailEditMetadata: Story = {
-  name: "ComicDetail side panel: Edit Metadata (with a footer)",
+  name: "ComicDetail side panel: Edit Metadata",
   render: () => (
     <Pair
-      note="Title today: 'Edit Metadata'. This panel has a form, so AFTER shows the pinned footer (Save, then Cancel); the panel's real form is placeholder fields here."
+      note="Title today: 'Edit Metadata'. Applied in the app: eyebrow = the comic's title ('Batman #12'), title = 'Edit Metadata'. The form has no Save or Cancel action yet (its submit is a no-op), so there is no footer; when it gains one, use OverlayFooter (Save with the diskette glyph, then Cancel). The panel's real form is placeholder fields here."
       before={<Before title="Edit Metadata"><EditBody /></Before>}
       after={
         <After
-          eyebrow="Comic"
+          eyebrow="Batman #12"
           title="Edit Metadata"
-          footer={
-            <OverlayFooter start={<Button variant="ghost">Reset to saved</Button>}>
-              <Button variant="primary">Save</Button>
-              <Button>Cancel</Button>
-            </OverlayFooter>
-          }
         >
           <EditBody />
         </After>
@@ -191,7 +185,7 @@ export const ImageAnalysis: Story = {
   name: "Archive Operations: Image Analysis",
   render: () => (
     <Pair
-      note="Title today: 'Image Analysis' (default white panel). Read-only, so no footer."
+      note="Applied in the app: eyebrow 'Archive operations', title 'Image Analysis'. Read-only, so no footer."
       before={<Before title="Image Analysis"><AnalysisBody /></Before>}
       after={<After eyebrow="Archive operations" title="Image Analysis"><AnalysisBody /></After>}
     />
@@ -202,7 +196,7 @@ export const PotentialMatches: Story = {
   name: "Volume detail: Potential Matches in Library",
   render: () => (
     <Pair
-      note="Title today: 'Potential Matches in Library' (default white panel). Read-only list, so no footer."
+      note="Applied in the app: eyebrow 'Volume', title 'Potential Matches in Library'. Read-only list, so no footer."
       before={<Before title="Potential Matches in Library"><LibraryMatchesBody /></Before>}
       after={<After eyebrow="Volume" title="Potential Matches in Library"><LibraryMatchesBody /></After>}
     />
