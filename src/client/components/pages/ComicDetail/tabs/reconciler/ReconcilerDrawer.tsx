@@ -7,7 +7,7 @@ import {
   RawInferredMetadata,
   CanonicalRecord,
 } from "./useReconciler"
-import { SOURCE_ORDER, comicIdentity, summarize, useReconcilerView } from "./reconciler.utils"
+import { SOURCE_ORDER, comicIdentity, summarize } from "./reconciler.utils"
 import { ReconcilerHeader, RECONCILER_SUMMARY_ID } from "./ReconcilerHeader"
 import { ReconcilerBody } from "./ReconcilerBody"
 import { ReconcilerFooter } from "./ReconcilerFooter"
@@ -33,9 +33,9 @@ export interface ReconcilerDrawerProps {
  *
  * Reading order (most important first):
  * - title zone: the comic's name and one status line ("N fields differ · M conflicts · K selected"),
- *   a quiet control row: view (Side by side / Merged, persisted) and "Use all from <source>"
- * - fields grouped by meaning, conflicts first within each group; each row states the value that will be
- *   saved, then the per-source alternatives; fields whose sources agree are shown quieter
+ *   a quiet control row: "Use all from <source>"
+ * - fields grouped by meaning, conflicts first within each group; each row is one selectable cell per source
+ *   under one sticky column header naming the sources; fields whose sources agree are shown quieter
  * - a pinned action bar: "Reset to saved" on the left; Save (primary), Cancel on the right
  *
  * The reconciler enforces that all conflicts must be resolved before
@@ -64,8 +64,6 @@ export function ReconcilerDrawer({
   inferredMetadata,
   onSave,
 }: ReconcilerDrawerProps): ReactElement {
-  const [view, setView] = useReconcilerView()
-
   // Initialize reconciler hook with all metadata sources
   const { state, unresolvedCount, canonicalRecord, selectScalar, toggleItem, setBaseSource, reset } =
     useReconciler(sourcedMetadata, inferredMetadata)
@@ -110,8 +108,6 @@ export function ReconcilerDrawer({
           <ReconcilerHeader
             identity={identity}
             summary={summary}
-            view={view}
-            onViewChange={setView}
             onClose={() => onOpenChange(false)}
             activeSources={activeSources}
             onSetBaseSource={setBaseSource}
@@ -119,7 +115,6 @@ export function ReconcilerDrawer({
 
           <ReconcilerBody
             state={state}
-            view={view}
             activeSources={activeSources}
             onSelectScalar={selectScalar}
             onToggleItem={toggleItem}

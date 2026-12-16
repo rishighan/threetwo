@@ -1,4 +1,4 @@
-import React, { ReactElement, useCallback, useState } from "react"
+import React, { ReactElement } from "react"
 import { SourceKey, SOURCE_LABELS, ReconcilerState, CanonicalRecord } from "./useReconciler"
 import cvLogo from "../../../../../assets/img/cvlogo.svg"
 import locgLogo from "../../../../../assets/img/locglogo.svg"
@@ -87,43 +87,6 @@ export const SOURCE_ORDER: SourceKey[] = [
   "inferredMetadata",
 ]
 
-/**
- * How the drawer lays out a scalar field. Both views share the same state, selection model and groups, and both always list every field; only the row layout differs.
- * - side-by-side: one column per source (header row names the sources), the selectable values aligned across rows
- * - merged: the chosen value stated plainly, then the per-source alternates
- */
-export type ReconcilerView = "side-by-side" | "merged"
-
-/** localStorage key of the user's preferred view. */
-export const RECONCILER_VIEW_KEY = "reconciler.view"
-
-/** The default view: the owner's original layout. */
-export const DEFAULT_RECONCILER_VIEW: ReconcilerView = "side-by-side"
-
-/** Read the persisted view; anything unknown (or no storage) falls back to the default. */
-export function readReconcilerView(): ReconcilerView {
-  try {
-    const stored = window.localStorage.getItem(RECONCILER_VIEW_KEY)
-    return stored === "merged" || stored === "side-by-side" ? stored : DEFAULT_RECONCILER_VIEW
-  } catch {
-    return DEFAULT_RECONCILER_VIEW
-  }
-}
-
-/** The view preference, persisted to localStorage on every change. */
-export function useReconcilerView(): [ReconcilerView, (view: ReconcilerView) => void] {
-  const [view, setViewState] = useState<ReconcilerView>(readReconcilerView)
-  const setView = useCallback((next: ReconcilerView) => {
-    setViewState(next)
-    try {
-      window.localStorage.setItem(RECONCILER_VIEW_KEY, next)
-    } catch {
-      // storage unavailable (private mode, quota): the choice still applies for this session
-    }
-  }, [])
-  return [view, setView]
-}
-
 type FieldState = ReconcilerState[string]
 
 // ── Field classification (pure, read-only over the hook state) ───────────────
@@ -207,10 +170,10 @@ export function comicIdentity(record: CanonicalRecord): string {
  *   title          SectionHeading level 2           text-xl semibold slate-700 / slate-200
  *   group heading  SectionHeading level 3           text-lg semibold slate-700 / slate-200 (no count)
  *                  (SectionHeading's own classes; text-base is not in the approved type scale, see Decisions)
- *   controls       ChoiceChip size="sm", Button sm  text-xs ("Use all from": meta; "View" is an sr-only legend)
+ *   controls       Button sm                        text-xs ("Use all from": meta)
  *   label          field name                       text-sm medium   slate-700 / slate-300
- *   value          chosen value, side-by-side cell  text-sm regular  slate-900 / white
- *   altValue       merged alternate card value      text-sm regular  muted (selected card: slate-700 / slate-200)
+ *   value          list summary line                text-sm regular  slate-900 / white
+ *   (side-by-side cells are text-sm: slate-700 / 200, selected slate-900 / white; matching rows muted)
  *   meta           source names, "from X", hints    text-xs          slate-500 / slate-400
  *   (the ComicInfo key is never shown, not even as a tooltip)
  * Three levels of weight: title / group heading + labels / values; the Conflict badge is the only emphasis.
@@ -242,29 +205,25 @@ export function rowRuleClass(isUnresolved: boolean): string {
 // ── Class recipes ─────────────────────────────────────────────────────────────
 
 /**
- * Selected look of a value option, the same in both views (side-by-side cell and merged alternate card): a 2px slate
+ * Selected look of a value option (a source cell): a 2px slate
  * edge (border + inset ring), a slate tint and a check glyph in the option; `aria-pressed="true"` carries it for AT.
  */
 export const OPTION_SELECTED = "border-slate-700 ring-1 ring-inset ring-slate-700 bg-slate-100 dark:border-slate-300 dark:ring-slate-300 dark:bg-slate-700"
 
 /**
- * A selectable value from one source (merged alternate card or side-by-side cell). Value text is text-sm. Selected:
- * `OPTION_SELECTED` (+ check glyph, rendered by the option). Unselected: a quiet hairline box with no fill.
+ * A selectable value from one source (a side-by-side cell). Value text is text-sm, value and check glyph on one line.
+ * Selected: `OPTION_SELECTED` (+ check glyph, rendered by the option). Unselected: a quiet hairline box with no fill.
  *
  * @param isSelected - Whether this source's value is the chosen one
  * @param fitContent - Shrink-wrap (image cells) instead of filling the column
- * @param quiet - Merged alternates: the chosen value is stated above, so unselected cards are muted. Side-by-side
- *   cells ARE the values, so they use the value colour.
- * @param inline - Side-by-side cells: value and check glyph on one line (no source line above the value)
- * @param bare - Every source agrees (matching row): unselected options drop their hairline box, so the row reads lighter
+ * @param bare - Every source agrees (matching row): muted text and unselected options drop their hairline box, so the row reads lighter
  */
-export function getOptionClasses(isSelected: boolean, fitContent = false, quiet = true, inline = false, bare = false): string {
-  const layout = inline ? "flex-row items-center justify-between gap-2" : "flex-col gap-0.5"
-  const base = `relative ${fitContent ? "w-fit" : "w-full"} flex min-w-0 ${layout} text-left ${type.body} font-normal px-2 py-1.5 rounded-md border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 dark:focus-visible:ring-slate-300`
+export function getOptionClasses(isSelected: boolean, fitContent = false, bare = false): string {
+  const base = `relative ${fitContent ? "w-fit" : "w-full"} flex min-w-0 flex-row items-center justify-between gap-2 text-left ${type.body} font-normal px-2 py-1.5 rounded-md border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 dark:focus-visible:ring-slate-300`
   if (isSelected) {
-    return `${base} ${OPTION_SELECTED} ${quiet ? text.secondary : text.primary}`
+    return `${base} ${OPTION_SELECTED} ${bare ? text.secondary : text.primary}`
   }
-  return `${base} ${bare ? "border-transparent" : border.base} ${quiet ? text.muted : text.secondary} hover:border-slate-300 dark:hover:border-slate-600 hover:bg-slate-50 dark:hover:bg-slate-700/50`
+  return `${base} ${bare ? "border-transparent" : border.base} ${bare ? text.muted : text.secondary} hover:border-slate-300 dark:hover:border-slate-600 hover:bg-slate-50 dark:hover:bg-slate-700/50`
 }
 
 /**

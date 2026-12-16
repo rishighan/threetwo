@@ -130,7 +130,7 @@ describe("reconciler pinned action bar", () => {
 });
 
 describe("reconciler rows", () => {
-  it("states the chosen value, then quiet alternates that are pressable buttons named by source", async () => {
+  it("one pressable cell per source, each a button named by its source", async () => {
     const onSelect = jest.fn();
     render(
       <div>
@@ -148,8 +148,6 @@ describe("reconciler rows", () => {
         />
       </div>,
     );
-    expect(screen.getByTestId("reconciler-chosen-source")).toHaveTextContent("from");
-    expect(screen.getByTestId("reconciler-chosen-source").querySelector('[data-source-mark="comicvine"]')).toHaveTextContent("ComicVine");
     const a = screen.getByRole("button", { name: "ComicVine: A" });
     const b = screen.getByRole("button", { name: "Metron: B" });
     expect(a).toHaveAttribute("aria-pressed", "true");
@@ -161,7 +159,7 @@ describe("reconciler rows", () => {
     expect(onSelect).toHaveBeenCalledWith("title", "metron");
   });
 
-  it("an unresolved field shows one Conflict badge and asks for a value", () => {
+  it("an unresolved field shows one Conflict badge and asks to pick one", () => {
     render(
       <div>
         <ScalarFieldRow
@@ -179,10 +177,10 @@ describe("reconciler rows", () => {
       </div>,
     );
     expect(screen.getAllByText("Conflict")).toHaveLength(1);
-    expect(screen.getByText("Choose a value")).toBeInTheDocument();
+    expect(screen.getByText("Pick one")).toBeInTheDocument();
   });
 
-  it("a single-source field shows its value without alternates", () => {
+  it("a single-source field is one selectable cell; the other source column is empty", () => {
     render(
       <div>
         <ScalarFieldRow
@@ -196,8 +194,9 @@ describe("reconciler rows", () => {
         />
       </div>,
     );
-    expect(screen.getByText("Only")).toBeInTheDocument();
-    expect(screen.queryByRole("button")).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "ComicVine: Only" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getAllByRole("button")).toHaveLength(1);
+    expect(screen.getByText("No value from Metron")).toBeInTheDocument();
   });
 });
 
@@ -247,9 +246,6 @@ describe("reconciler body hierarchy", () => {
     expect(screen.queryByRole("button", { name: /matching field/ })).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { expanded: false })).not.toBeInTheDocument();
     const series = screen.getByRole("group", { name: "Series" });
-    const agree = within(series).getByTestId("reconciler-chosen-source");
-    expect(agree).toHaveTextContent(/^ComicVineMetronagree$/);
-    expect(Array.from(agree.querySelectorAll("[data-source-mark]")).map((c) => c.getAttribute("data-source-mark"))).toEqual(["comicvine", "metron"]);
     // quiet, but fully visible with its values and source cells; no conflict rule, no hint
     expect(series.className).toContain("border-l-transparent");
     expect(within(series).queryByTestId("reconciler-pick-hint")).not.toBeInTheDocument();

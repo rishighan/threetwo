@@ -39,15 +39,13 @@ const state: any = {
   },
 };
 
-const renderBody = (view: "side-by-side" | "merged") =>
-  render(<ReconcilerBody state={state} view={view} activeSources={all} onSelectScalar={jest.fn()} onToggleItem={jest.fn()} />);
+const renderBody = () =>
+  render(<ReconcilerBody state={state} activeSources={all} onSelectScalar={jest.fn()} onToggleItem={jest.fn()} />);
 
 const header = () => (
   <ReconcilerHeader
     identity="Batman #12"
     summary={{ differ: 1, conflicts: 1 }}
-    view="side-by-side"
-    onViewChange={jest.fn()}
     onClose={jest.fn()}
     activeSources={all}
     onSetBaseSource={jest.fn()}
@@ -138,11 +136,11 @@ describe("source tokens", () => {
 });
 
 describe("no colour dots", () => {
-  it.each(["side-by-side", "merged"] as const)("%s: no swatch / dot anywhere; source colour only on the selected-value accent and column underline", (view) => {
+  it("no swatch / dot anywhere; source colour only on the selected-value accent and column underline", () => {
     const { container } = render(
       <>
         {header()}
-        <ReconcilerBody state={state} view={view} activeSources={all} onSelectScalar={jest.fn()} onToggleItem={jest.fn()} />
+        <ReconcilerBody state={state} activeSources={all} onSelectScalar={jest.fn()} onToggleItem={jest.fn()} />
       </>,
     );
     expect(container.querySelector("[data-swatch]")).toBeNull();
@@ -178,8 +176,8 @@ describe("source identity in the drawer", () => {
     expectNamedMarks(document.body);
   });
 
-  it("side by side: each column header is the source's mark + full name over a 2px underline in its colour", () => {
-    renderBody("side-by-side");
+  it("each column header is the source's mark + full name over a 2px underline in its colour", () => {
+    renderBody();
     const columns = screen.getByTestId("reconciler-source-columns");
     expect(Array.from(columns.querySelectorAll("[data-source-mark]")).map((s) => s.getAttribute("data-source-mark"))).toEqual(SOURCE_ORDER);
     expect(columns).toHaveTextContent("ComicVine");
@@ -192,8 +190,8 @@ describe("source identity in the drawer", () => {
     }
   });
 
-  it.each(["side-by-side", "merged"] as const)("%s: the selected value carries a 2px left accent in its source's colour; unselected values none", (view) => {
-    renderBody(view);
+  it("the selected value carries a 2px left accent in its source's colour; unselected values none", () => {
+    renderBody();
     const publisher = screen.getByRole("group", { name: "Publisher" });
     const picked = within(publisher).getByRole("button", { name: /Grand Comics Database: IDW$/ });
     const accent = picked.querySelector<HTMLElement>("[data-accent]")!;
@@ -208,23 +206,8 @@ describe("source identity in the drawer", () => {
     expect(screen.getByRole("group", { name: "Issue Number" }).querySelector("[data-accent]")).toBeNull();
   });
 
-  it("merged: the chosen value names its source with a chip (logo + name); every alternate card carries its mark", () => {
-    renderBody("merged");
-    const publisher = screen.getByRole("group", { name: "Publisher" });
-    const chosen = within(publisher).getByTestId("reconciler-chosen-source");
-    expect(chosen).toHaveTextContent(/^from GCD$/);
-    expect(chosen.querySelector("img")).not.toBeNull();
-    const cards = within(publisher).getAllByRole("button");
-    expect(cards.map((c) => c.querySelector("[data-source-mark]")?.getAttribute("data-source-mark"))).toEqual(["metron", "gcd"]);
-    const issue = screen.getByRole("group", { name: "Issue Number" });
-    const issueMarks = within(issue).getAllByRole("button").map((c) => c.querySelector("[data-source-mark]")?.getAttribute("data-source-mark"));
-    expect(issueMarks).toEqual(["comicvine", "metron", "comicInfo", "inferredMetadata"]);
-    expect(within(issue).getAllByRole("button")[2]).toHaveTextContent("ComicInfo");
-    expect(expectNamedMarks(document.body)).toBeGreaterThan(10);
-  });
-
   it("mixed-source lists mark each item with its source (chip: logo or glyph + name)", () => {
-    renderBody("merged");
+    renderBody();
     const characters = screen.getByRole("group", { name: "Characters" });
     expect(within(characters).getByRole("checkbox", { name: /Batman.*ComicVine/ })).toBeInTheDocument();
     const creators = screen.getByRole("group", { name: "Credits" });
@@ -234,8 +217,8 @@ describe("source identity in the drawer", () => {
 });
 
 describe("publisher values are plain text", () => {
-  it.each(["side-by-side", "merged"] as const)("%s: publisher and imprint show their text, no publisher logo", (view) => {
-    const { container } = renderBody(view);
+  it("publisher and imprint show their text, no publisher logo", () => {
+    const { container } = renderBody();
     const publisher = screen.getByRole("group", { name: "Publisher" });
     expect(within(publisher).getAllByText("IDW Publishing").length).toBeGreaterThan(0);
     expect(within(publisher).getAllByText("IDW").length).toBeGreaterThan(0);

@@ -2,7 +2,6 @@ import React, { ReactElement } from "react"
 import { SourceKey, ReconcilerState } from "./useReconciler"
 import { FIELD_CONFIG, FIELD_GROUPS, FieldConfig, FieldGroup } from "./reconciler.fieldConfig"
 import {
-  ReconcilerView,
   ROW_INSET,
   fieldTier,
   isFieldUnresolved,
@@ -23,9 +22,7 @@ import { border, surface, text, type } from "../../../../ui/foundations"
 interface ReconcilerBodyProps {
   /** Current reconciler state for all fields */
   state: ReconcilerState
-  /** Row layout: one column per source, or chosen value + alternates (default merged) */
-  view?: ReconcilerView
-  /** Active sources that have contributed data (one alternate column each) */
+  /** Active sources that have contributed data (one column each) */
   activeSources: SourceKey[]
   /** Callback when a scalar value is selected */
   onSelectScalar: (fieldKey: string, source: SourceKey) => void
@@ -56,18 +53,15 @@ export function orderGroupFields(state: ReconcilerState, group: FieldGroup): Fie
  * Identifiers & links), each with a plain heading (the status line already says how many fields differ), one hairline
  * between groups and no rules between rows. Every field is always shown
  * listed and expanded (nothing filters, hides or collapses a field); fields whose sources agree sort last in their group
- * and are drawn quieter (`data-matching`) but stay fully selectable. The side-by-side view has ONE sticky source column header for the whole list (it
- * stays under the control row while scrolling); the merged view keeps each group's heading sticky instead.
+ * and are drawn quieter (`data-matching`) but stay fully selectable. There is ONE sticky source column header for the whole list (it
+ * stays under the control row while scrolling); group headings do not stick.
  */
 export function ReconcilerBody({
   state,
-  view = "merged",
   activeSources,
   onSelectScalar,
   onToggleItem,
 }: ReconcilerBodyProps): ReactElement {
-  const sideBySide = view === "side-by-side"
-
   const renderRow = ([fieldKey, fieldCfg]: FieldEntry): ReactElement | null => {
     const fieldState = state[fieldKey]
     if (!fieldState) return null
@@ -83,10 +77,8 @@ export function ReconcilerBody({
         data-field={fieldKey}
         data-conflict={isUnresolved || undefined}
         data-matching={isMatching || undefined}
-        className={`grid items-start gap-y-2 py-3 ${ROW_INSET} ${rowRuleClass(isUnresolved)} ${
-          sideBySide ? "gap-x-3" : "grid-cols-[12rem_minmax(0,1fr)] gap-x-6 sm:grid-cols-[14rem_minmax(0,1fr)]"
-        }`}
-        style={sideBySide ? { gridTemplateColumns: sideBySideColumns(activeSources.length) } : undefined}
+        className={`grid items-start gap-x-3 gap-y-2 py-3 ${ROW_INSET} ${rowRuleClass(isUnresolved)}`}
+        style={{ gridTemplateColumns: sideBySideColumns(activeSources.length) }}
       >
         {fieldState.kind === "scalar" ? (
           <ScalarFieldRow
@@ -99,7 +91,6 @@ export function ReconcilerBody({
             isUnresolved={isUnresolved}
             matching={isMatching}
             onSelect={onSelectScalar}
-            view={view}
           />
         ) : fieldState.kind === "array" ? (
           <ArrayFieldRow fieldKey={fieldKey} fieldConfig={fieldCfg} items={fieldState.items} onToggle={onToggleItem} />
@@ -130,7 +121,7 @@ export function ReconcilerBody({
 
   return (
     <div className="flex-1 overflow-y-auto">
-      {sideBySide && activeSources.length > 0 && (
+      {activeSources.length > 0 && (
         <div className={`sticky top-0 z-10 ${surface.page}`}>
           <div className="mx-auto w-full max-w-6xl px-6 pt-3">
             <SourceColumnHeaders activeSources={activeSources} />
@@ -147,7 +138,7 @@ export function ReconcilerBody({
             aria-labelledby={headingId}
             className={`mx-auto w-full max-w-6xl border-t first-of-type:border-t-0 ${border.base} pb-3`}
           >
-            <div className={`${surface.page} ${sideBySide ? "" : "sticky top-0 z-10"}`}>
+            <div className={surface.page}>
               <div className="px-6 pt-6">
                 <SectionHeading id={headingId} level={3}>
                   {group}

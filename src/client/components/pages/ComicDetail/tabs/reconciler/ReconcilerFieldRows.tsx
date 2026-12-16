@@ -8,7 +8,6 @@ import {
   getOptionClasses,
   getItemClasses,
   ConflictWarning,
-  ReconcilerView,
   SOURCE_MARK,
   SourceAccent,
   ROW_INSET,
@@ -17,13 +16,10 @@ import {
 import { SourceChip } from "./SourceChip"
 
 /*
- * Two views share these rows (see ReconcilerView):
- *   side-by-side: label | one cell per source, aligned under the source column headers (SourceColumnHeaders)
- *   merged: the row reads left to right in three steps of decreasing weight:
- *   label (strong)  ->  the value that will be saved (prominent, source as a small muted marker)
- *                   ->  the alternatives, one per source (quiet, aligned in source columns, one selected state).
+ * Scalar rows are side by side: label | one cell per source, aligned under the source column headers
+ * (SourceColumnHeaders).
  * The only loud element is the conflict marker (Badge on the label's single line + quiet amber left rule on the row);
- * an unresolved side-by-side row adds a quiet "Pick one" hint under the label. A picked value has OPTION_SELECTED + a check.
+ * an unresolved row adds a quiet "Pick one" hint under the label. A picked value has OPTION_SELECTED + a check.
  * Type roles: see `reconcilerType` (label text-sm medium, value text-sm regular strongest colour, meta text-xs muted).
  */
 
@@ -67,9 +63,9 @@ function RowLabel({
 }
 
 /** Small muted source marker ("from [logo]"): meta text around the source's `SourceChip`. */
-function SourceMarker({ children, testId }: { children: React.ReactNode; testId?: string }): ReactElement {
+function SourceMarker({ children }: { children: React.ReactNode }): ReactElement {
   return (
-    <span data-testid={testId} className={`inline-flex flex-wrap items-center gap-x-1.5 ${reconcilerType.meta}`}>
+    <span className={`inline-flex flex-wrap items-center gap-x-1.5 ${reconcilerType.meta}`}>
       {children}
     </span>
   )
@@ -82,31 +78,24 @@ interface ScalarCandidate {
   readonly value: string
 }
 
-/** One alternate value from one source: a pressable option (aria-pressed marks the chosen one). */
+/** One value from one source: a pressable option (aria-pressed marks the chosen one). */
 function ValueOption({
   candidate,
   isSelected,
   fieldConfig,
   onClick,
-  showSource = true,
-  quiet = true,
   bare = false,
 }: {
   candidate: ScalarCandidate
   isSelected: boolean
   fieldConfig: FieldConfig
   onClick: () => void
-  /** Name the source inside the card (merged view); the side-by-side column header names it instead */
-  showSource?: boolean
-  /** Muted unselected text (merged alternates); false for side-by-side cells, which are the values themselves */
-  quiet?: boolean
-  /** Every source agrees: unselected options drop their box (lighter row) */
+  /** Every source agrees: the row is quieter (muted text, unselected options drop their box) */
   bare?: boolean
 }): ReactElement {
   const isImage = fieldConfig.renderAs === "image"
   const isLongtext = fieldConfig.renderAs === "longtext"
-  // Side-by-side cells: the column header names the source, so the check sits at the end of the value's own line.
-  const inline = !showSource
+  // The column header names the source, so the check sits at the end of the value's own line.
   const check = <Icon icon="icon-[solar--check-circle-bold-duotone]" size="sm" className={`shrink-0 ${text.secondary}`} />
 
   return (
@@ -115,14 +104,8 @@ function ValueOption({
       onClick={onClick}
       aria-pressed={isSelected}
       data-selected={isSelected || undefined}
-      className={getOptionClasses(isSelected, isImage, quiet, inline, bare)}
+      className={getOptionClasses(isSelected, isImage, bare)}
     >
-      {!inline && (showSource || isSelected) && (
-        <span aria-hidden="true" className={`flex items-center gap-1.5 ${reconcilerType.meta}`}>
-          {showSource && <SourceChip source={candidate.source} />}
-          {isSelected && check}
-        </span>
-      )}
       <span className="sr-only">{SOURCE_LABELS[candidate.source]}: </span>
       {isImage ? (
         <img
@@ -136,81 +119,9 @@ function ValueOption({
       ) : (
         <span className={`block min-w-0 ${isLongtext ? "line-clamp-2 whitespace-normal" : "truncate"}`}>{candidate.value}</span>
       )}
-      {inline && isSelected && check}
+      {isSelected && check}
       {isSelected && <SourceAccent source={candidate.source} />}
     </button>
-  )
-}
-
-/** The value that will be saved, stated plainly, with its source as a quiet marker. */
-function ChosenValue({
-  fieldConfig,
-  candidates,
-  selectedSource,
-  userValue,
-  isUnresolved,
-  matching = false,
-}: {
-  matching?: boolean
-  fieldConfig: FieldConfig
-  candidates: readonly ScalarCandidate[]
-  selectedSource: SourceKey | null
-  userValue?: string
-  isUnresolved: boolean
-}): ReactElement {
-  if (isUnresolved) {
-    return <span className={`${type.body} ${text.muted}`}>Choose a value</span>
-  }
-
-  const chosen = candidates.find((c) => c.source === selectedSource)
-  const value = userValue ?? chosen?.value
-  if (value === undefined) return <span className={`${type.body} ${text.muted}`}>No value</span>
-
-  const allAgree = candidates.length > 1 && candidates.every((c) => c.value === candidates[0].value)
-  const marker: React.ReactNode =
-    userValue !== undefined ? (
-      "edited"
-    ) : allAgree ? (
-      <>
-        {candidates.map((c) => (
-          <SourceChip key={c.source} source={c.source} />
-        ))}
-        agree
-      </>
-    ) : chosen ? (
-      <>
-        from <SourceChip source={chosen.source} />
-      </>
-    ) : null
-
-  if (fieldConfig.renderAs === "image") {
-    return (
-      <div className="flex items-end gap-3">
-        <img
-          src={value}
-          alt={chosen ? `${fieldConfig.label} from ${SOURCE_LABELS[chosen.source]}` : `${fieldConfig.label} (edited)`}
-          className={`h-60 w-auto max-w-full object-contain rounded ${surface.subtleStrong}`}
-          onError={(e) => {
-            ;(e.target as HTMLImageElement).style.display = "none"
-          }}
-        />
-        {marker && <SourceMarker testId="reconciler-chosen-source">{marker}</SourceMarker>}
-      </div>
-    )
-  }
-
-  const isLongtext = fieldConfig.renderAs === "longtext"
-  return (
-    <div className={isLongtext ? "flex flex-col gap-1" : "flex min-w-0 items-center gap-2"}>
-      <span
-        className={`${matching ? `${type.body} font-normal ${text.secondary}` : reconcilerType.value} ${
-          isLongtext ? "line-clamp-4 whitespace-normal leading-relaxed" : "truncate"
-        }`}
-      >
-        {value}
-      </span>
-      {marker && <SourceMarker testId="reconciler-chosen-source">{marker}</SourceMarker>}
-    </div>
   )
 }
 
@@ -227,11 +138,9 @@ interface ScalarFieldRowProps {
   /** Every source agrees: the row is drawn quieter, never hidden */
   matching?: boolean
   onSelect: (fieldKey: string, source: SourceKey) => void
-  /** Row layout; defaults to merged */
-  view?: ReconcilerView
 }
 
-/** Placeholder for a source that has no value for this field (side-by-side view). */
+/** Placeholder for a source that has no value for this field. */
 function EmptyCell({ source }: { source: SourceKey }): ReactElement {
   return (
     <span className={`block px-2 py-1.5 ${type.body} ${text.muted}`}>
@@ -242,10 +151,8 @@ function EmptyCell({ source }: { source: SourceKey }): ReactElement {
 }
 
 /**
- * Scalar row.
- * - side-by-side: label, then one selectable cell per active source (an empty cell where a source has no value);
- *   the row's grid (ReconcilerBody) has one column per source so cells line up under the column headers.
- * - merged: label -> chosen value -> alternates. A field with a single source has no alternates to show.
+ * Scalar row: label, then one selectable cell per active source (an empty cell where a source has no value);
+ * the row's grid (ReconcilerBody) has one column per source so cells line up under the column headers.
  */
 export function ScalarFieldRow({
   fieldKey,
@@ -257,81 +164,36 @@ export function ScalarFieldRow({
   isUnresolved,
   matching = false,
   onSelect,
-  view = "merged",
 }: ScalarFieldRowProps): ReactElement {
-  if (view === "side-by-side") {
-    return (
-      <>
-        <RowLabel fieldKey={fieldKey} fieldConfig={fieldConfig} hint={isUnresolved ? "Pick one" : undefined}>
-          {isUnresolved && <ConflictWarning />}
-        </RowLabel>
-        {activeSources.map((src) => {
-          const candidate = candidates.find((c) => c.source === src)
-          return (
-            <div key={src} data-source={src} className="min-w-0">
-              {candidate ? (
-                <ValueOption
-                  candidate={candidate}
-                  isSelected={selectedSource === src}
-                  fieldConfig={fieldConfig}
-                  showSource={false}
-                  quiet={matching}
-                  bare={matching}
-                  onClick={() => onSelect(fieldKey, src)}
-                />
-              ) : (
-                <EmptyCell source={src} />
-              )}
-            </div>
-          )
-        })}
-      </>
-    )
-  }
-
   return (
     <>
-      <RowLabel fieldKey={fieldKey} fieldConfig={fieldConfig}>
+      <RowLabel fieldKey={fieldKey} fieldConfig={fieldConfig} hint={isUnresolved ? "Pick one" : undefined}>
         {isUnresolved && <ConflictWarning />}
       </RowLabel>
-
-      <div className="flex min-w-0 flex-col gap-2" style={SPAN_VALUES}>
-        <ChosenValue
-          fieldConfig={fieldConfig}
-          candidates={candidates}
-          selectedSource={selectedSource}
-          userValue={userValue}
-          isUnresolved={isUnresolved}
-          matching={matching}
-        />
-        {candidates.length > 1 && (
-          <div
-            className="grid gap-2"
-            style={{ gridTemplateColumns: `repeat(${Math.max(activeSources.length, 1)}, minmax(0, 1fr))` }}
-          >
-            {activeSources.map((src) => {
-              const candidate = candidates.find((c) => c.source === src)
-              if (!candidate) return <div key={src} aria-hidden="true" />
-              return (
-                <ValueOption
-                  key={src}
-                  candidate={candidate}
-                  isSelected={selectedSource === src}
-                  fieldConfig={fieldConfig}
-                  bare={matching}
-                  onClick={() => onSelect(fieldKey, src)}
-                />
-              )
-            })}
+      {activeSources.map((src) => {
+        const candidate = candidates.find((c) => c.source === src)
+        return (
+          <div key={src} data-source={src} className="min-w-0">
+            {candidate ? (
+              <ValueOption
+                candidate={candidate}
+                isSelected={selectedSource === src}
+                fieldConfig={fieldConfig}
+                bare={matching}
+                onClick={() => onSelect(fieldKey, src)}
+              />
+            ) : (
+              <EmptyCell source={src} />
+            )}
           </div>
-        )}
-      </div>
+        )
+      })}
     </>
   )
 }
 
 /**
- * Header row of the side-by-side view: an empty label cell, then each source's name above its column. Uses the same
+ * Header row of the source columns: an empty label cell, then each source's name above its column. Uses the same
  * grid template as the rows (`sideBySideColumns`), so names sit exactly above their values.
  */
 export function SourceColumnHeaders({ activeSources }: { activeSources: SourceKey[] }): ReactElement {
@@ -353,11 +215,11 @@ export function SourceColumnHeaders({ activeSources }: { activeSources: SourceKe
   )
 }
 
-/** Grid template of a side-by-side row: label column, then one equal column per source. */
+/** Grid template of a row: label column, then one equal column per source. */
 export const sideBySideColumns = (sourceCount: number): string =>
   `14rem repeat(${Math.max(sourceCount, 1)}, minmax(0, 1fr))`
 
-/** Value content of a list / merged row spans every column after the label (2 columns merged, 1+N side-by-side). */
+/** Value content of a list row spans every column after the label (1 + N source columns). */
 const SPAN_VALUES: React.CSSProperties = { gridColumn: "2 / -1" }
 
 // ── List fields (array, credits) ───────────────────────────────────────────────
@@ -407,7 +269,7 @@ interface ArrayFieldRowProps {
 }
 
 /**
- * List row (genres, characters...): label -> "N of M kept" -> one checkbox chip per merged item. The source shows as a
+ * List row (genres, characters...): label -> "N of M kept" -> one checkbox chip per item. The source shows as a
  * small muted marker only when the list mixes sources.
  */
 export function ArrayFieldRow({ fieldKey, fieldConfig, items, onToggle }: ArrayFieldRowProps): ReactElement {

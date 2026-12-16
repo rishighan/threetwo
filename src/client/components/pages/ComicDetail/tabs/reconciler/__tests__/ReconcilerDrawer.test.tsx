@@ -37,7 +37,7 @@ beforeAll(() => {
 });
 
 describe("ReconcilerDrawer reading order", () => {
-  it("reads (keyboard only, vaul swallows pointer events in jsdom): comic name, status, view switch, groups with conflicts first, then Reset to saved, Save and Cancel", async () => {
+  it("reads (keyboard only, vaul swallows pointer events in jsdom): comic name, status, groups with conflicts first, then Reset to saved, Save and Cancel", async () => {
     const onOpenChange = jest.fn();
     render(<ReconcilerDrawer open onOpenChange={onOpenChange} sourcedMetadata={{} as any} onSave={jest.fn()} />);
 
@@ -47,7 +47,6 @@ describe("ReconcilerDrawer reading order", () => {
     const order = [
       screen.getByRole("heading", { level: 2, name: "Batman" }),
       screen.getByText("1 field differs · 1 conflict"),
-      screen.getByRole("group", { name: "View" }),
       screen.getByRole("heading", { level: 3, name: /Identity/ }),
       screen.getByRole("group", { name: "Issue Number" }),
       screen.getByRole("group", { name: "Series" }),
@@ -78,28 +77,22 @@ describe("ReconcilerDrawer reading order", () => {
   });
 });
 
-describe("ReconcilerDrawer view preference", () => {
-  beforeEach(() => window.localStorage.clear());
-
-  it("opens side by side by default, switches to Merged from the keyboard, and remembers it", async () => {
-    const first = render(<ReconcilerDrawer open onOpenChange={jest.fn()} sourcedMetadata={{} as any} onSave={jest.fn()} />);
-    await screen.findByRole("dialog");
-    expect(screen.getByRole("radio", { name: "Side by side" })).toBeChecked();
-    expect(screen.getAllByTestId("reconciler-source-columns").length).toBeGreaterThan(0);
-
-    screen.getByRole("radio", { name: "Side by side" }).focus();
-    await userEvent.keyboard("{ArrowRight}");
-    expect(screen.getByRole("radio", { name: "Merged" })).toBeChecked();
-    expect(screen.queryByTestId("reconciler-source-columns")).not.toBeInTheDocument();
-    expect(window.localStorage.getItem("reconciler.view")).toBe("merged");
-    // same selection model in both views
-    screen.getByRole("button", { name: "Metron: 012" }).focus();
-    await userEvent.keyboard("{Enter}");
-    expect(selectScalar).toHaveBeenLastCalledWith("issueNumber", "metron");
-    first.unmount();
-
+describe("ReconcilerDrawer has one layout", () => {
+  it("has no view switch and never reads a stored view preference; the source columns are always there", async () => {
+    window.localStorage.setItem("reconciler.view", "anything");
+    const getItem = jest.spyOn(Storage.prototype, "getItem");
     render(<ReconcilerDrawer open onOpenChange={jest.fn()} sourcedMetadata={{} as any} onSave={jest.fn()} />);
     await screen.findByRole("dialog");
-    expect(screen.getByRole("radio", { name: "Merged" })).toBeChecked();
+    expect(screen.getAllByTestId("reconciler-source-columns")).toHaveLength(1);
+    expect(screen.queryByText(/merged/i)).not.toBeInTheDocument();
+    expect(screen.queryByRole("group", { name: "View" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("radio")).not.toBeInTheDocument();
+    expect(screen.queryByRole("radiogroup")).not.toBeInTheDocument();
+    expect(document.querySelector("fieldset, legend")).toBeNull();
+    expect(getItem).not.toHaveBeenCalledWith("reconciler.view");
+    getItem.mockRestore();
+    // the stored value is left alone
+    expect(window.localStorage.getItem("reconciler.view")).toBe("anything");
+    window.localStorage.removeItem("reconciler.view");
   });
 });
