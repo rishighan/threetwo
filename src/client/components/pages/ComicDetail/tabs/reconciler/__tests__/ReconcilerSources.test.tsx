@@ -45,7 +45,7 @@ const renderBody = (view: "side-by-side" | "merged") =>
 const header = () => (
   <ReconcilerHeader
     identity="Batman #12"
-    summary={{ differ: 1, conflicts: 1, selected: 2 }}
+    summary={{ differ: 1, conflicts: 1 }}
     view="side-by-side"
     onViewChange={jest.fn()}
     onReset={jest.fn()}

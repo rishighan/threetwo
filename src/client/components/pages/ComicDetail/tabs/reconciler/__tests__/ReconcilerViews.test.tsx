@@ -63,7 +63,7 @@ describe("side-by-side view", () => {
     }
   });
 
-  it("a group where every field agrees is still fully shown: heading, 'x of y differ' and its rows, no disclosure", () => {
+  it("a group where every field agrees is still fully shown: heading and its rows, no disclosure", () => {
     const agreeing: any = {
       ...state,
       creators: { kind: "credits", items: [{ itemKey: "w", name: "Tom King", role: "Writer", source: "comicvine", selected: true }] },
@@ -73,7 +73,7 @@ describe("side-by-side view", () => {
     );
     const credits = screen.getByRole("region", { name: /^Credits/ });
     expect(credits).not.toHaveAttribute("data-collapsed-group");
-    expect(within(credits).getByRole("heading", { level: 3 })).toHaveTextContent("Credits 0 of 1 differ");
+    expect(within(credits).getByRole("heading", { level: 3 })).toHaveTextContent(/^Credits$/);
     expect(within(credits).queryByRole("button", { name: /matching field/ })).not.toBeInTheDocument();
     const row = within(credits).getByRole("group", { name: "Credits" });
     expect(row).toHaveAttribute("data-matching", "true");
@@ -149,7 +149,7 @@ describe("view control", () => {
     render(
       <ReconcilerHeader
         identity="Batman #12"
-        summary={{ differ: 1, conflicts: 1, selected: 2 }}
+        summary={{ differ: 1, conflicts: 1 }}
         view={view}
         onViewChange={onViewChange}
         onReset={jest.fn()}

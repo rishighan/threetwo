@@ -44,7 +44,7 @@ const renderAll = (view: "side-by-side" | "merged") =>
     <div>
       <ReconcilerHeader
         identity="TMNT #1"
-        summary={{ differ: 3, conflicts: 1, selected: 2 }}
+        summary={{ differ: 3, conflicts: 1 }}
         view={view}
         onViewChange={jest.fn()}
         onReset={jest.fn()}
@@ -119,10 +119,11 @@ describe("merged view value hierarchy", () => {
 });
 
 describe.each(["side-by-side", "merged"] as const)("label line (%s)", (view) => {
-  it("shows no ComicInfo key in the default view; the key lives in the label's title tooltip", () => {
+  it("never shows the ComicInfo key, not even as a tooltip; the label's title is its own full name", () => {
     renderAll(view);
     const label = document.getElementById("reconciler-issueNumber-label")!;
-    expect(label).toHaveAttribute("title", "Issue Number (ComicInfo: number)");
+    expect(label).toHaveAttribute("title", "Issue Number");
+    expect(document.body.innerHTML).not.toContain("ComicInfo: ");
     expect(document.querySelector(".font-hasklig")).toBeNull();
     expect(screen.queryByText("number", { exact: true })).not.toBeInTheDocument();
     // the row's accessible name is still just the label
@@ -182,30 +183,27 @@ describe("control row and type sizes", () => {
     expect(screen.getAllByRole("radio")).toHaveLength(2);
   });
 
-  it("two tidy lines at most: View (text-xs label), then Use all from (right-aligned); no filter", () => {
+  it("one quiet line: the view switch (sr-only legend, no visible 'View' micro-label), then 'Use all from [logos]' right-aligned; no filter", () => {
     renderAll("side-by-side");
     const controls = screen.getByTestId("reconciler-controls");
-    const [line1, useAll] = Array.from(controls.children) as HTMLElement[];
+    const [viewSwitch, useAll] = Array.from(controls.children) as HTMLElement[];
     expect(controls.children).toHaveLength(2);
-    expect(within(line1).getByRole("group", { name: "View" })).toBeInTheDocument();
+    expect(viewSwitch).toBe(screen.getByRole("group", { name: "View" }));
+    expect(viewSwitch.querySelector("legend")!.className).toContain("sr-only");
+    expect(within(viewSwitch).queryByText("View", { selector: "span" })).not.toBeInTheDocument();
     expect(screen.queryByRole("group", { name: "Show fields" })).not.toBeInTheDocument();
-    for (const word of ["View"]) {
-      const label = within(line1).getByText(word, { selector: "span[aria-hidden]" });
-      expect(label.className).toContain(reconcilerType.meta);
-    }
     expect(useAll).toHaveAttribute("aria-label", "Use all values from one source");
     expect(useAll.className).toContain("ml-auto");
     expect(within(useAll).getByText("Use all from").className).toBe(reconcilerType.meta);
     for (const b of within(useAll).getAllByRole("button")) expect(b.className).toMatch(/\btext-xs\b/);
   });
 
-  it("title : group heading : label : value : meta = xl : lg : sm : sm : xs, the group count is text-xs", () => {
+  it("title : group heading : label : value : meta = xl : lg : sm : sm : xs; group headings carry no count", () => {
     renderAll("side-by-side");
     expect(screen.getByRole("heading", { level: 2 }).className).toMatch(/\btext-xl\b/);
     const h3 = screen.getAllByRole("heading", { level: 3 })[0];
     expect(h3.className).toMatch(/\btext-lg\b/);
-    expect(h3.querySelector("span")!.className).toContain(reconcilerType.meta);
-    expect(h3.querySelector("span")!.className).toMatch(/\btext-xs\b/);
+    expect(h3.querySelector("span")).toBeNull();
     expect(reconcilerType.label).toMatch(/\btext-sm\b/);
     expect(reconcilerType.value).toMatch(/\btext-sm\b/);
     expect(reconcilerType.meta).toMatch(/\btext-xs\b/);

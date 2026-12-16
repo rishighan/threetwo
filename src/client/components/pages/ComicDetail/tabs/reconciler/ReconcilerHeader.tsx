@@ -34,9 +34,9 @@ const VIEW_LABELS: Record<ReconcilerView, string> = {
  * Title zone of the ReconcilerDrawer, in reading order:
  *   eyebrow "Reconcile metadata" (+ Reset, Close)
  *   the comic's name (h2)
- *   one status line: "N fields differ · M conflicts · K selected"
- *   one quiet control row (at most two lines, compact `size="sm"` chips, text-xs group labels): "View" (Side by side /
- *   Merged), then "Use all from <source>". There is no filter: every field is always listed. The "Use all from" buttons are logo-only (local metadata: glyph + short name), each
+ *   one status line: "N fields differ · M conflicts"
+ *   one quiet control row (at most two lines, compact `size="sm"` chips): the view switch (Side by side | Merged,
+ *   self-explanatory, so its "View" legend is sr-only), then "Use all from [logo][logo]...". There is no filter: every field is always listed. The "Use all from" buttons are logo-only (local metadata: glyph + short name), each
  *   with the accessible name "Use all from <source>"; the side-by-side column header and the merged cards name their
  *   sources themselves.
  */
@@ -68,29 +68,24 @@ export function ReconcilerHeader({
           {summaryLine(summary)}
         </p>
 
-        {/* Two tidy lines at most: View on line 1; "Use all from" right-aligned on line 1 when it fits, else line 2. */}
+        {/* One quiet line: the view switch, then "Use all from" right-aligned (wraps to a second line only when narrow). */}
         <div data-testid="reconciler-controls" className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2">
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            {onViewChange && (
-              <fieldset className="flex min-w-0 items-center gap-1.5 border-0 p-0">
-                <legend className="sr-only">View</legend>
-                <span aria-hidden="true" className={`mr-0.5 ${reconcilerType.meta}`}>
-                  View
-                </span>
-                {(Object.keys(VIEW_LABELS) as ReconcilerView[]).map((mode) => (
-                  <ChoiceChip
-                    key={mode}
-                    size="sm"
-                    name="reconciler-view"
-                    value={mode}
-                    checked={view === mode}
-                    onChange={() => onViewChange(mode)}
-                    label={VIEW_LABELS[mode]}
-                  />
-                ))}
-              </fieldset>
-            )}
-          </div>
+          {onViewChange && (
+            <fieldset className="flex min-w-0 items-center gap-1.5 border-0 p-0">
+              <legend className="sr-only">View</legend>
+              {(Object.keys(VIEW_LABELS) as ReconcilerView[]).map((mode) => (
+                <ChoiceChip
+                  key={mode}
+                  size="sm"
+                  name="reconciler-view"
+                  value={mode}
+                  checked={view === mode}
+                  onChange={() => onViewChange(mode)}
+                  label={VIEW_LABELS[mode]}
+                />
+              ))}
+            </fieldset>
+          )}
 
           {activeSources.length > 1 && (
             <div role="group" aria-label="Use all values from one source" className="ml-auto flex flex-wrap items-center gap-1">

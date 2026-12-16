@@ -36,9 +36,9 @@ import { SourceMark } from "./SourceMark"
 export const reconcilerLabelId = (fieldKey: string): string => `reconciler-${fieldKey}-label`
 
 /**
- * Label column. Line 1 is always ONE line: the field name (truncates if it must, full name and ComicInfo key in its
- * `title` tooltip) and the conflict badge (`shrink-0`, never wraps under the name). Line 2 is an optional quiet hint
- * ("Pick one" on an unresolved row). The ComicInfo key is not shown in the default view.
+ * Label column. Line 1 is always ONE line: the field name (truncates if it must, full name in its `title`) and the
+ * conflict badge (`shrink-0`, never wraps under the name). Line 2 is an optional quiet hint ("Pick one" on an
+ * unresolved row). The ComicInfo key is never shown.
  */
 function RowLabel({
   fieldKey,
@@ -52,13 +52,10 @@ function RowLabel({
   hint?: string
   children?: React.ReactNode
 }): ReactElement {
-  const tooltip = fieldConfig.comicInfoKey
-    ? `${fieldConfig.label} (ComicInfo: ${fieldConfig.comicInfoKey})`
-    : fieldConfig.label
   return (
     <div className="flex min-w-0 flex-col items-start gap-1 pr-2">
       <div data-testid="reconciler-label-line" className="flex w-full min-w-0 flex-nowrap items-center gap-x-2">
-        <span id={reconcilerLabelId(fieldKey)} title={tooltip} className={`${reconcilerType.label} min-w-0 truncate`}>
+        <span id={reconcilerLabelId(fieldKey)} title={fieldConfig.label} className={`${reconcilerType.label} min-w-0 truncate`}>
           {fieldConfig.label}
         </span>
         {children}
@@ -98,6 +95,7 @@ function ValueOption({
   quiet = true,
   publisher = false,
   showRaw = false,
+  bare = false,
 }: {
   candidate: ScalarCandidate
   isSelected: boolean
@@ -111,6 +109,8 @@ function ValueOption({
   showSource?: boolean
   /** Muted unselected text (merged alternates); false for side-by-side cells, which are the values themselves */
   quiet?: boolean
+  /** Every source agrees: unselected options drop their box (lighter row) */
+  bare?: boolean
 }): ReactElement {
   const isImage = fieldConfig.renderAs === "image"
   const isLongtext = fieldConfig.renderAs === "longtext"
@@ -124,7 +124,7 @@ function ValueOption({
       onClick={onClick}
       aria-pressed={isSelected}
       data-selected={isSelected || undefined}
-      className={getOptionClasses(isSelected, isImage, quiet, inline)}
+      className={getOptionClasses(isSelected, isImage, quiet, inline, bare)}
     >
       {!inline && (showSource || isSelected) && (
         <span aria-hidden="true" className={`flex items-center gap-1.5 ${reconcilerType.meta}`}>
@@ -305,6 +305,7 @@ export function ScalarFieldRow({
                   fieldConfig={fieldConfig}
                   showSource={false}
                   quiet={matching}
+                  bare={matching}
                   {...pub(candidate)}
                   onClick={() => onSelect(fieldKey, src)}
                 />
@@ -348,6 +349,7 @@ export function ScalarFieldRow({
                   candidate={candidate}
                   isSelected={selectedSource === src}
                   fieldConfig={fieldConfig}
+                  bare={matching}
                   {...pub(candidate)}
                   onClick={() => onSelect(fieldKey, src)}
                 />
@@ -407,29 +409,20 @@ interface CreditItem {
   selected: boolean
 }
 
-/** "3 of 5 kept · from ComicVine" (source only when the whole list comes from one place). */
+/** "3 of 5 kept from [logo]": the source only when the whole list comes from one place (mixed items carry their own). */
 function ListSummary({ items }: { items: Array<{ selected: boolean; source: SourceKey }> }): ReactElement {
   const kept = items.filter((i) => i.selected).length
   const sources = Array.from(new Set(items.map((i) => i.source)))
   return (
-    <div className="flex items-baseline gap-2">
+    <div className="flex items-center gap-2">
       <span className={reconcilerType.value}>
         {kept} of {items.length} kept
       </span>
-      <SourceMarker>
-        {sources.length === 1 ? (
-          <>
-            from <SourceMark source={sources[0]} />
-          </>
-        ) : (
-          <>
-            from{" "}
-            {sources.map((src) => (
-              <SourceMark key={src} source={src} />
-            ))}
-          </>
-        )}
-      </SourceMarker>
+      {sources.length === 1 && (
+        <SourceMarker>
+          from <SourceMark source={sources[0]} />
+        </SourceMarker>
+      )}
     </div>
   )
 }

@@ -86,10 +86,7 @@ export function ReconcilerDrawer({
     return SOURCE_ORDER.filter((s) => seen.has(s))
   }, [state])
 
-  const summary = useMemo(
-    () => summarize(state, unresolvedCount, canonicalRecord),
-    [state, unresolvedCount, canonicalRecord],
-  )
+  const summary = useMemo(() => summarize(state, unresolvedCount), [state, unresolvedCount])
   const identity = comicIdentity(canonicalRecord)
 
   /**

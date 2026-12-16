@@ -20,7 +20,7 @@ describe("reconciler title zone", () => {
   const setup = (over: Record<string, unknown> = {}) => {
     const props = {
       identity: "Batman #12",
-      summary: { differ: 4, conflicts: 3, selected: 20 },
+      summary: { differ: 4, conflicts: 3 },
       onReset: jest.fn(),
       onClose: jest.fn(),
       activeSources: ["comicvine", "metron"] as any,
@@ -34,7 +34,9 @@ describe("reconciler title zone", () => {
   it("names the comic as the heading, then one status line", () => {
     setup();
     expect(screen.getByRole("heading", { level: 2, name: "Batman #12" })).toBeInTheDocument();
-    expect(screen.getByText("4 fields differ · 3 conflicts · 20 selected")).toBeInTheDocument();
+    expect(screen.getByText("4 fields differ · 3 conflicts")).toBeInTheDocument();
+    // secondary text trimmed: no "K selected" count
+    expect(screen.queryByText(/selected/)).not.toBeInTheDocument();
   });
 
   it("has no filter: no All / Conflicts / Changed radios", () => {
@@ -63,21 +65,17 @@ describe("reconciler title zone", () => {
 
 describe("summary helpers", () => {
   it("builds the status line with singulars and plurals", () => {
-    expect(summaryLine({ differ: 1, conflicts: 1, selected: 1 })).toBe("1 field differs · 1 conflict · 1 selected");
-    expect(summaryLine({ differ: 0, conflicts: 0, selected: 7 })).toBe("0 fields differ · 0 conflicts · 7 selected");
+    expect(summaryLine({ differ: 1, conflicts: 1 })).toBe("1 field differs · 1 conflict");
+    expect(summaryLine({ differ: 0, conflicts: 0 })).toBe("0 fields differ · 0 conflicts");
   });
 
-  it("counts fields that differ, conflicts and selected fields", () => {
+  it("counts fields that differ and conflicts", () => {
     const state: any = {
       title: scalar([["comicvine", "A"], ["metron", "B"]]),
       series: scalar([["comicvine", "X"], ["metron", "X"]], "comicvine"),
       genres: { kind: "array", items: [{ itemKey: "a", source: "comicvine", selected: true }, { itemKey: "b", source: "metron", selected: true }] },
     };
-    expect(summarize(state, 1, { series: { value: "X", source: "comicvine" }, genres: { value: [], source: "comicvine" } } as any)).toEqual({
-      differ: 2,
-      conflicts: 1,
-      selected: 2,
-    });
+    expect(summarize(state, 1)).toEqual({ differ: 2, conflicts: 1 });
   });
 
   it("names the comic from the record", () => {
@@ -210,14 +208,15 @@ describe("reconciler body hierarchy", () => {
       />,
     );
 
-  it("groups fields by meaning, each heading counting the fields that differ", () => {
+  it("groups fields by meaning under plain headings (no per-group 'x of y differ': the status line has the count)", () => {
     renderBody();
     const headings = screen.getAllByRole("heading", { level: 3 }).map((h) => h.textContent);
-    expect(headings).toEqual(["Identity 2 of 4 differ", "Publication 1 of 1 differ", "Story 1 of 1 differ"]);
+    expect(headings).toEqual(["Identity", "Publication", "Story"]);
+    expect(screen.queryByText(/of \d+ differ/)).not.toBeInTheDocument();
     expect(screen.getByRole("region", { name: /Identity/ })).toBeInTheDocument();
   });
 
-  it("orders differing fields first and shows every field expanded, the agreeing ones quieter", () => {
+  it("orders differing fields first and shows every field expanded, the agreeing ones lighter", () => {
     renderBody();
     const identity = screen.getByRole("region", { name: /Identity/ });
     const rows = within(identity).getAllByRole("group");
@@ -233,6 +232,24 @@ describe("reconciler body hierarchy", () => {
     expect(series.className).toContain("border-l-transparent");
     expect(within(series).queryByTestId("reconciler-pick-hint")).not.toBeInTheDocument();
     expect(within(series).getAllByRole("button").length).toBeGreaterThan(0);
+    // lighter: the unselected options of an agreeing row have no box; the selected one keeps its look
+    const [picked, other] = within(series).getAllByRole("button");
+    expect(picked).toHaveAttribute("aria-pressed", "true");
+    expect(other.className).toContain("border-transparent");
+    expect(within(screen.getByRole("group", { name: "Title" })).getByRole("button", { name: "ComicVine: I Am Bane" }).className).not.toContain(
+      "border-transparent",
+    );
+  });
+
+  it("fewer rules: no rule between rows or under headings, one hairline between groups", () => {
+    const { container } = renderBody();
+    for (const row of screen.getAllByRole("group")) expect(row.className).not.toMatch(/\bborder-b\b/);
+    const sections = Array.from(container.querySelectorAll("section"));
+    expect(sections[0].className).toContain("first-of-type:border-t-0");
+    for (const s of sections) {
+      expect(s.className).toMatch(/\bborder-t\b/);
+      expect(s.querySelector(".border-b")).toBeNull();
+    }
   });
 
   it("rows are labelled groups; only unresolved rows carry a Conflict badge", () => {

@@ -169,31 +169,20 @@ export interface ReconcilerSummary {
   differ: number
   /** Fields that still need a value (they block Save) */
   conflicts: number
-  /** Fields that will be written to the canonical record */
-  selected: number
 }
 
-export function summarize(
-  state: ReconcilerState,
-  unresolvedCount: number,
-  canonicalRecord: CanonicalRecord,
-): ReconcilerSummary {
+export function summarize(state: ReconcilerState, unresolvedCount: number): ReconcilerSummary {
   return {
     differ: Object.values(state).filter(fieldDiffers).length,
     conflicts: unresolvedCount,
-    selected: Object.keys(canonicalRecord).length,
   }
 }
 
 const plural = (n: number, one: string, many: string): string => `${n} ${n === 1 ? one : many}`
 
-/** "12 fields differ · 3 conflicts · 28 selected" */
-export function summaryLine({ differ, conflicts, selected }: ReconcilerSummary): string {
-  return [
-    `${plural(differ, "field", "fields")} ${differ === 1 ? "differs" : "differ"}`,
-    plural(conflicts, "conflict", "conflicts"),
-    `${selected} selected`,
-  ].join(" · ")
+/** "12 fields differ · 3 conflicts" (the drawer's only count: groups repeat no "x of y differ"). */
+export function summaryLine({ differ, conflicts }: ReconcilerSummary): string {
+  return [`${plural(differ, "field", "fields")} ${differ === 1 ? "differs" : "differ"}`, plural(conflicts, "conflict", "conflicts")].join(" · ")
 }
 
 /**
@@ -216,14 +205,15 @@ export function comicIdentity(record: CanonicalRecord): string {
  * The drawer's type scale, one recipe per role (foundations `type` / `text`). The VALUE is the most prominent text in
  * its row: same size as the label, regular weight, but the strongest colour; the label is a step quieter in colour.
  *   title          SectionHeading level 2           text-xl semibold slate-700 / slate-200
- *   group heading  SectionHeading level 3           text-lg semibold slate-700 / slate-200 (count: text-xs muted)
+ *   group heading  SectionHeading level 3           text-lg semibold slate-700 / slate-200 (no count)
  *                  (SectionHeading's own classes; text-base is not in the approved type scale, see Decisions)
- *   controls       ChoiceChip size="sm", Button sm  text-xs (group labels "View" / "Use all from": meta)
+ *   controls       ChoiceChip size="sm", Button sm  text-xs ("Use all from": meta; "View" is an sr-only legend)
  *   label          field name                       text-sm medium   slate-700 / slate-300
  *   value          chosen value, side-by-side cell  text-sm regular  slate-900 / white
  *   altValue       merged alternate card value      text-sm regular  muted (selected card: slate-700 / slate-200)
- *   meta           source names, "from X", counts   text-xs          slate-500 / slate-400
- *   (the ComicInfo key is not shown; it is the label's `title` tooltip)
+ *   meta           source names, "from X", hints    text-xs          slate-500 / slate-400
+ *   (the ComicInfo key is never shown, not even as a tooltip)
+ * Three levels of weight: title / group heading + labels / values; the Conflict badge is the only emphasis.
  * No other sizes in the reconciler (enforced by a test).
  */
 export const reconcilerType = {
@@ -263,14 +253,15 @@ export const OPTION_SELECTED = "border-slate-700 ring-1 ring-inset ring-slate-70
  * @param quiet - Merged alternates: the chosen value is stated above, so unselected cards are muted. Side-by-side
  *   cells ARE the values, so they use the value colour.
  * @param inline - Side-by-side cells: value and check glyph on one line (no source line above the value)
+ * @param bare - Every source agrees (matching row): unselected options drop their hairline box, so the row reads lighter
  */
-export function getOptionClasses(isSelected: boolean, fitContent = false, quiet = true, inline = false): string {
+export function getOptionClasses(isSelected: boolean, fitContent = false, quiet = true, inline = false, bare = false): string {
   const layout = inline ? "flex-row items-center justify-between gap-2" : "flex-col gap-0.5"
   const base = `relative ${fitContent ? "w-fit" : "w-full"} flex min-w-0 ${layout} text-left ${type.body} font-normal px-2 py-1.5 rounded-md border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 dark:focus-visible:ring-slate-300`
   if (isSelected) {
     return `${base} ${OPTION_SELECTED} ${quiet ? text.secondary : text.primary}`
   }
-  return `${base} ${border.base} ${quiet ? text.muted : text.secondary} hover:border-slate-300 dark:hover:border-slate-600 hover:bg-slate-50 dark:hover:bg-slate-700/50`
+  return `${base} ${bare ? "border-transparent" : border.base} ${quiet ? text.muted : text.secondary} hover:border-slate-300 dark:hover:border-slate-600 hover:bg-slate-50 dark:hover:bg-slate-700/50`
 }
 
 /**
