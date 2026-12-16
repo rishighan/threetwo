@@ -38,6 +38,7 @@ function RowLabel({
   fieldConfig,
   hint,
   note,
+  quiet = false,
   children,
 }: {
   fieldKey: string
@@ -46,12 +47,14 @@ function RowLabel({
   hint?: string
   /** Quiet plain-words explanation of a conflict (text-xs muted), under the label */
   note?: string
+  /** Empty row (no data in any source): lighter label colour */
+  quiet?: boolean
   children?: React.ReactNode
 }): ReactElement {
   return (
     <div className="flex min-w-0 flex-col items-start gap-1 pr-2">
       <div data-testid="reconciler-label-line" className="flex w-full min-w-0 flex-nowrap items-center gap-x-2">
-        <span id={reconcilerLabelId(fieldKey)} title={fieldConfig.label} className={`${reconcilerType.label} min-w-0 truncate`}>
+        <span id={reconcilerLabelId(fieldKey)} title={fieldConfig.label} className={`${quiet ? reconcilerType.emptyLabel : reconcilerType.label} min-w-0 truncate`}>
           {fieldConfig.label}
         </span>
         {children}
@@ -325,7 +328,7 @@ function ListSummary({ items }: { items: Array<{ selected: boolean; source: Sour
 }
 
 function NoData(): ReactElement {
-  return <span className={`${type.body} ${text.muted}`}>No data</span>
+  return <span data-testid="reconciler-no-data" className={reconcilerType.emptyValue}>No data</span>
 }
 
 interface ArrayFieldRowProps {
@@ -343,7 +346,7 @@ export function ArrayFieldRow({ fieldKey, fieldConfig, items, onToggle }: ArrayF
   const mixed = new Set(items.map((i) => i.source)).size > 1
   return (
     <>
-      <RowLabel fieldKey={fieldKey} fieldConfig={fieldConfig} />
+      <RowLabel fieldKey={fieldKey} fieldConfig={fieldConfig} quiet={items.length === 0} />
 
       <div className="flex min-w-0 flex-col gap-2" style={SPAN_VALUES}>
         {items.length === 0 ? (
@@ -394,7 +397,7 @@ export function CreditsFieldRow({ fieldKey, fieldConfig, items, onToggle }: Cred
   const mixed = new Set(items.map((i) => i.source)).size > 1
   return (
     <>
-      <RowLabel fieldKey={fieldKey} fieldConfig={fieldConfig} />
+      <RowLabel fieldKey={fieldKey} fieldConfig={fieldConfig} quiet={items.length === 0} />
 
       <div className="flex min-w-0 flex-col gap-2" style={SPAN_VALUES}>
         {items.length === 0 ? (

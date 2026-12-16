@@ -129,6 +129,14 @@ export function isFieldUnresolved(fieldState: FieldState): boolean {
 }
 
 /**
+ * True when no source has anything for the field: a list / credits row with no items ("No data"). Such rows are drawn
+ * lighter and thinner (`reconcilerType.emptyLabel` / `emptyValue`, `EMPTY_ROW_PADDING`) but stay visible.
+ */
+export function isFieldEmpty(fieldState: FieldState): boolean {
+  return (fieldState.kind === "array" || fieldState.kind === "credits") && fieldState.items.length === 0
+}
+
+/**
  * Ordering tier inside a group: 0 = scalar values differ (a decision), 1 = list differs, 2 = identical.
  */
 export function fieldTier(fieldState: FieldState): 0 | 1 | 2 {
@@ -198,7 +206,18 @@ export const reconcilerType = {
   meta: `${type.label} ${text.muted}`,
   /** A source's short name (column header): one size, weight and colour everywhere. */
   sourceWord: `${type.label} ${type.weightLabel} ${text.secondary}`,
+  /**
+   * A row with no data in any source: same roles (label text-sm medium, "No data" text-xs) in a lighter
+   * colour, slate-500 in both themes: 4.25:1 on the light page (#f1f2f3) and 3.24:1 on the dark page (#20252d), both
+   * above the 3:1 floor for non-essential text. (slate-400 on light is 2.29:1 and slate-600 on dark 2.03:1: too faint.)
+   */
+  emptyLabel: `${type.body} ${type.weightLabel} text-slate-500 dark:text-slate-500`,
+  emptyValue: `${type.label} text-slate-500 dark:text-slate-500`,
 } as const
+
+/** Vertical padding of a normal row (`py-3`) and of an empty row (about half). */
+export const ROW_PADDING = "py-3"
+export const EMPTY_ROW_PADDING = "py-1.5"
 
 /**
  * Inset shared by every field row and the side-by-side column headers: room for the conflict rule on the left, kept

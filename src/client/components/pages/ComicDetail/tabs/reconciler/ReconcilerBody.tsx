@@ -4,7 +4,10 @@ import { FIELD_CONFIG, FIELD_GROUPS, FieldConfig, FieldGroup } from "./reconcile
 import {
   ROW_INSET,
   fieldTier,
+  isFieldEmpty,
   isFieldUnresolved,
+  ROW_PADDING,
+  EMPTY_ROW_PADDING,
   rowRuleClass,
 } from "./reconciler.utils"
 import {
@@ -71,6 +74,8 @@ export function ReconcilerBody({
     const isUnresolved = isFieldUnresolved(fieldState)
     // Identical in every source: still shown in full and selectable, only quieter (no rule, no hint).
     const isMatching = fieldTier(fieldState) === 2
+    // No source has anything: still shown, but thin (half padding) and light.
+    const isEmpty = isFieldEmpty(fieldState)
 
     return (
       <div
@@ -80,7 +85,8 @@ export function ReconcilerBody({
         data-field={fieldKey}
         data-conflict={isUnresolved || undefined}
         data-matching={isMatching || undefined}
-        className={`grid items-start gap-x-3 gap-y-2 py-3 ${ROW_INSET} ${rowRuleClass(isUnresolved)}`}
+        data-empty={isEmpty || undefined}
+        className={`grid items-start gap-x-3 gap-y-2 ${isEmpty ? EMPTY_ROW_PADDING : ROW_PADDING} ${ROW_INSET} ${rowRuleClass(isUnresolved)}`}
         style={{ gridTemplateColumns: sideBySideColumns(activeSources.length, fieldState.kind !== "scalar" || fieldCfg.renderAs === "longtext") }}
       >
         {fieldState.kind === "scalar" ? (

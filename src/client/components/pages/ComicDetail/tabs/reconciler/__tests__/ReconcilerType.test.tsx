@@ -285,3 +285,48 @@ describe("cover conflict wording", () => {
     for (const e of sizes) expect(e.className).toBe(reconcilerType.meta);
   });
 });
+
+describe("empty ('No data') rows are lighter and thinner", () => {
+  const emptyState: any = {
+    genres: { kind: "array", items: [] },
+    characters: { kind: "array", items: [{ itemKey: "a", displayValue: "Bane", source: "comicvine", selected: true }] },
+    issueNumber: state.issueNumber,
+  };
+  const renderEmpty = () =>
+    render(
+      <ReconcilerBody state={emptyState} activeSources={["comicvine", "metron"] as any} onSelectScalar={jest.fn()} onToggleItem={jest.fn()} />,
+    );
+
+  it("an all-empty row has half the padding, a lighter label and text-xs 'No data', no box, and stays visible", () => {
+    const { container } = renderEmpty();
+    const empty = container.querySelector('[data-field="genres"]') as HTMLElement;
+    const full = container.querySelector('[data-field="characters"]') as HTMLElement;
+    expect(empty).toHaveAttribute("data-empty");
+    expect(empty.className).toMatch(/\bpy-1\.5\b/);
+    expect(empty.className).not.toMatch(/\bpy-3\b/);
+    expect(full).not.toHaveAttribute("data-empty");
+    expect(full.className).toMatch(/\bpy-3\b/);
+    const label = document.getElementById(empty.getAttribute("aria-labelledby")!)!;
+    expect(label.className).toContain(reconcilerType.emptyLabel);
+    expect(label.className).toMatch(/\btext-sm\b.*\bfont-medium\b/);
+    const nodata = within(empty).getByTestId("reconciler-no-data");
+    expect(nodata).toBeVisible();
+    expect(nodata.className).toBe(reconcilerType.emptyValue);
+    expect(nodata.className).toMatch(/\btext-xs\b/);
+    expect(empty.className).not.toMatch(/\bborder-(t|b|[xy])\b|\bbg-|\bring-/);
+    expect(nodata.className).not.toMatch(/\bborder|\bbg-/);
+    // a populated row keeps the normal label colour
+    expect(document.getElementById(full.getAttribute("aria-labelledby")!)!.className).toContain(reconcilerType.label);
+  });
+
+  it("the lighter colour keeps at least 3:1 against the page in both themes (slate-500 on #f1f2f3 and #20252d)", () => {
+    const lum = (hex: string) => {
+      const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((x) => (x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4));
+      return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+    };
+    const ratio = (a: string, b: string) => (Math.max(lum(a), lum(b)) + 0.05) / (Math.min(lum(a), lum(b)) + 0.05);
+    expect(reconcilerType.emptyLabel).toContain("text-slate-500 dark:text-slate-500");
+    expect(ratio("#64748b", "#f1f2f3")).toBeGreaterThanOrEqual(3);
+    expect(ratio("#64748b", "#20252d")).toBeGreaterThanOrEqual(3);
+  });
+});
