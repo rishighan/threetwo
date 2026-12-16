@@ -127,8 +127,8 @@ function ValueOption({
       {isImage ? (
         <img
           src={candidate.value}
-          alt={`cover from ${SOURCE_LABELS[candidate.source]}`}
-          className={`h-28 w-auto object-contain rounded ${surface.subtleStrong}`}
+          alt={`${fieldConfig.label} from ${SOURCE_LABELS[candidate.source]}`}
+          className={`h-42 w-auto max-w-full object-contain rounded ${surface.subtleStrong}`}
           onError={(e) => {
             ;(e.target as HTMLImageElement).style.display = "none"
           }}
@@ -188,8 +188,8 @@ function ChosenValue({
       <div className="flex items-end gap-3">
         <img
           src={value}
-          alt="chosen cover"
-          className={`h-40 w-auto object-contain rounded ${surface.subtleStrong}`}
+          alt={chosen ? `${fieldConfig.label} from ${SOURCE_LABELS[chosen.source]}` : `${fieldConfig.label} (edited)`}
+          className={`h-60 w-auto max-w-full object-contain rounded ${surface.subtleStrong}`}
           onError={(e) => {
             ;(e.target as HTMLImageElement).style.display = "none"
           }}

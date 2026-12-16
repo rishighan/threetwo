@@ -84,6 +84,23 @@ describe.each(["side-by-side", "merged"] as const)("reconciler type roles (%s)",
     }
   });
 
+  it("cover thumbnails are larger (cells h-42, merged chosen h-60), contained, rounded, alt = field + source", () => {
+    const { container } = renderAll(view);
+    const row = container.querySelector('[data-field="coverImage"]') as HTMLElement;
+    const imgs = Array.from(row.querySelectorAll("img")).filter((i) => !i.hasAttribute("data-source-mark") && i.getAttribute("alt") !== "");
+    expect(imgs.length).toBeGreaterThanOrEqual(2);
+    for (const img of imgs) {
+      expect(img.className).toMatch(/\bh-(42|60)\b/);
+      expect(img.className).not.toMatch(/\bh-(28|40)\b/);
+      expect(img.className).toContain("object-contain");
+      expect(img.className).toContain("max-w-full");
+      expect(img.className).toContain("rounded");
+      expect(img.getAttribute("alt")).toMatch(/^Cover Image from (Metron|Local File)$/);
+    }
+    for (const b of Array.from(row.querySelectorAll("button"))) expect(b.querySelector('img:not([alt=""])')!.className).toContain("h-42");
+    if (view === "merged") expect(imgs.some((i) => i.className.includes("h-60"))).toBe(true);
+  });
+
   it("only conflict rows carry the faint amber gradient (same amber as the rule), no other row is tinted", () => {
     const { container } = renderAll(view);
     const rows = Array.from(container.querySelectorAll<HTMLElement>("[data-field]"));
