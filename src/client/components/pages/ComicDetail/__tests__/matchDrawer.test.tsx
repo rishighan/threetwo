@@ -38,19 +38,27 @@ const panels = [
 ] as const;
 
 describe("match drawer header (OverlayHeader)", () => {
-  it.each(panels)("%s: eyebrow, title '{source} · {comic}' with the source logo, Close at the right; the pane is named by the title", (name, source, make) => {
+  it.each(panels)("%s: eyebrow is the comic, title 'Match metadata on [logo]', Close at the right; the pane is named by the title", (name, source, make) => {
     const onClose = jest.fn();
     inPane(make(onClose));
-    const dialog = screen.getByRole("dialog", { name: `${name} · Batman #12` });
-    const h2 = within(dialog).getByRole("heading", { level: 2, name: `${name} · Batman #12` });
+    const dialog = screen.getByRole("dialog", { name: `Match metadata on ${name}` });
+    const h2 = within(dialog).getByRole("heading", { level: 2, name: `Match metadata on ${name}` });
     expect(dialog.getAttribute("aria-labelledby")).toBe(h2.id);
-    expect(dialog).toHaveAccessibleDescription("Match metadata");
+    expect(dialog).toHaveAccessibleDescription("Batman #12");
     expect(h2.className).toContain("text-xl");
-    // logo next to the title (SourceMark, not a badge), decorative because the title names the source
-    const mark = h2.querySelector(`[data-source-mark="${source}"]`)!;
+    expect(h2).toHaveTextContent(/^Match metadata on$/);
+    expect(h2).not.toHaveTextContent("Batman");
+    // the comic is the eyebrow, not repeated in the title
+    expect(within(dialog).getByText("Batman #12").tagName).toBe("P");
+    // the logo (SourceMark sm, 20px) follows the sentence inline and names the source
+    const mark = h2.querySelector<HTMLElement>(`[data-source-mark="${source}"]`)!;
     expect(mark).not.toBeNull();
-    expect(mark.closest('[aria-hidden="true"]')).not.toBeNull();
-    expect(mark.getAttribute("data-mark-size")).toBe("md");
+    expect(mark).toHaveAttribute("role", "img");
+    expect(mark).toHaveAttribute("aria-label", name);
+    expect(mark.closest('[aria-hidden="true"]')).toBeNull();
+    expect(mark.getAttribute("data-mark-size")).toBe("sm");
+    expect(mark.style.height).toBe("20px");
+    expect(mark.parentElement!.className).toContain("items-center");
     // Close is a named IconButton at the far right of the title row
     const close = within(dialog).getByRole("button", { name: "Close" });
     expect(h2.parentElement!.lastElementChild!.contains(close)).toBe(true);
@@ -68,9 +76,10 @@ describe("match drawer header (OverlayHeader)", () => {
     expect(sticky.parentElement!.className).toContain("overflow-y-auto");
   });
 
-  it("falls back to the source name alone with no inferred comic name", () => {
+  it("with no inferred comic name there is no eyebrow and the title is unchanged", () => {
     inPane(<CVMatchesPanel {...common} inferredMetadata={{} as any} comicVineMatches={[]} onClose={jest.fn()} />);
-    expect(screen.getByRole("heading", { level: 2, name: "ComicVine" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: "Match metadata on ComicVine" })).toBeInTheDocument();
+    expect(screen.getByRole("dialog")).not.toHaveAttribute("aria-describedby");
   });
 
   it("removes its aria-labelledby from the pane on unmount (the Edit Metadata panel shares the pane)", () => {

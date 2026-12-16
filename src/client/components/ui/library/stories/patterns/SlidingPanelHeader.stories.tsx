@@ -12,7 +12,7 @@ const meta: Meta = {
   tags: ["patterns", "autodocs"],
   ...patternMeta({
     intro:
-      "A decision aid, not an app change. The three `react-sliding-pane` panels (ComicDetail side panel: ComicVine / Metron / GCD matches and Edit Metadata; Image Analysis in Archive Operations; Potential Matches in Volume detail) draw the library's own header today. Each story shows BEFORE (the library header as the app draws it) beside AFTER (the approved OverlayHeader, with an OverlayFooter where the panel has actions) with placeholder bodies. Applied (2026-12-16, owner: \"drawer for matches needs some clean up and consistency\"): the ComicDetail ComicVine / Metron / GCD match drawers now use the AFTER anatomy (`MatchPanel/MatchDrawer.tsx`, title \"[logo] ComicVine · Batman #12\"); Edit Metadata, Image Analysis and Potential Matches are unchanged.",
+      "A decision aid, not an app change. The three `react-sliding-pane` panels (ComicDetail side panel: ComicVine / Metron / GCD matches and Edit Metadata; Image Analysis in Archive Operations; Potential Matches in Volume detail) draw the library's own header today. Each story shows BEFORE (the library header as the app draws it) beside AFTER (the approved OverlayHeader, with an OverlayFooter where the panel has actions) with placeholder bodies. Applied (2026-12-16, owner: \"drawer for matches needs some clean up and consistency\"): the ComicDetail ComicVine / Metron / GCD match drawers now use the AFTER anatomy (`MatchPanel/MatchDrawer.tsx`, eyebrow \"Batman #12\", title \"Match metadata on [logo]\"); Edit Metadata, Image Analysis and Potential Matches are unchanged.",
     useWhen: [
       "Compare the two headers at the real 600px panel width before deciding whether to move the panels onto `OverlayHeader`.",
       "BEFORE is the library's real markup and CSS classes (`slide-pane__header`, `__close`, `__title-wrapper`, `__title`, `__content`), not a re-drawing: the Close control is an unnamed chevron on the LEFT, the title is 18px regular weight on a grey `#ebebeb` bar.",
@@ -148,9 +148,9 @@ export const ComicDetailMatches: Story = {
   name: "ComicDetail side panel: ComicVine, Metron, GCD matches",
   render: () => (
     <Pair
-      note="Titles before: 'Comic Vine Search Matches', 'Metron Search Matches', 'Grand Comics Database Matches'. Applied in the app: eyebrow 'Match metadata', title = the source's logo + '{source} · {comic}'. The apply action lives on each result card, so there is no footer."
+      note="Titles before: 'Comic Vine Search Matches', 'Metron Search Matches', 'Grand Comics Database Matches'. Applied in the app: eyebrow = the comic ('Batman #12'), title = 'Match metadata on' + the source's logo (sm, 20px). The apply action lives on each result card, so there is no footer."
       before={<Before themed title="Comic Vine Search Matches"><MatchBody /></Before>}
-      after={<After eyebrow="Match metadata" title="ComicVine · Batman #12"><MatchBody /></After>}
+      after={<After eyebrow="Batman #12" title="Match metadata on ComicVine"><MatchBody /></After>}
     />
   ),
 };

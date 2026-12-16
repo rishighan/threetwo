@@ -3,7 +3,7 @@
  *
  * The one layout of the ComicDetail match drawer (ComicVine, Metron, GCD), inside the react-sliding-pane whose own header is
  * hidden (`hideHeader`):
- * - the approved `OverlayHeader`: eyebrow "Match metadata", title = the source's logo (`SourceMark`) + "{source} · {comic}",
+ * - the approved `OverlayHeader`: eyebrow = the comic ("Batman #12"), title = the sentence "Match metadata on" + the source's logo (`SourceMark` sm, 20px: no taller than the text-xl line; its `aria-label` is the source name, so the dialog's name is "Match metadata on ComicVine"),
  *   Close (IconButton named "Close") at the far right of the title row;
  * - a scrolling body whose search form is pinned (`sticky top-0`) above the results.
  * No `OverlayFooter`: the panel has no panel-level action (Apply is on each result card).
@@ -16,19 +16,12 @@ import React, { ReactNode, useEffect, useId, useRef } from "react";
 import { OverlayHeader, SourceMark } from "../../../ui/primitives";
 import { surface } from "../../../ui/foundations";
 import type { MetadataSource } from "./types";
-import { getSourceConfig } from "./hooks";
 
 /** "Batman #12" from the inferred issue (name and number); undefined when there is no name. */
 export const comicLabel = (issue?: { name?: string | null; number?: string | number | null } | null): string | undefined => {
   const name = issue?.name?.trim();
   if (!name) return undefined;
   return issue?.number != null && String(issue.number).trim() !== "" ? `${name} #${issue.number}` : name;
-};
-
-/** The drawer title text: "ComicVine · Batman #12", or the source's name alone when the comic has no inferred name. */
-export const matchDrawerTitle = (source: MetadataSource, comicName?: string): string => {
-  const { displayName } = getSourceConfig(source);
-  return comicName ? `${displayName} · ${comicName}` : displayName;
 };
 
 export interface MatchDrawerProps {
@@ -45,6 +38,7 @@ export interface MatchDrawerProps {
 export const MatchDrawer: React.FC<MatchDrawerProps> = ({ source, comicName, onClose, search, children }) => {
   const titleId = useId();
   const eyebrowId = useId();
+  const hasEyebrow = !!comicName;
   const root = useRef<HTMLDivElement>(null);
 
   // react-sliding-pane does not forward aria props to its react-modal dialog: point the dialog's aria-labelledby at the visible
@@ -53,26 +47,24 @@ export const MatchDrawer: React.FC<MatchDrawerProps> = ({ source, comicName, onC
     const dialog = root.current?.closest<HTMLElement>('[role="dialog"]');
     if (!dialog) return;
     dialog.setAttribute("aria-labelledby", titleId);
-    dialog.setAttribute("aria-describedby", eyebrowId);
+    if (hasEyebrow) dialog.setAttribute("aria-describedby", eyebrowId);
     return () => {
       if (dialog.getAttribute("aria-labelledby") === titleId) dialog.removeAttribute("aria-labelledby");
       if (dialog.getAttribute("aria-describedby") === eyebrowId) dialog.removeAttribute("aria-describedby");
     };
-  }, [titleId, eyebrowId]);
+  }, [titleId, eyebrowId, hasEyebrow]);
 
   return (
     <div ref={root} className="flex h-full min-h-0 flex-col" data-match-drawer={source}>
       <OverlayHeader
         titleId={titleId}
         eyebrowId={eyebrowId}
-        eyebrow="Match metadata"
+        eyebrow={comicName}
         title={
           <span className="inline-flex items-center gap-2">
-            {/* decorative here: the visible title already names the source */}
-            <span aria-hidden="true" className="inline-flex">
-              <SourceMark source={source} size="md" />
-            </span>
-            <span>{matchDrawerTitle(source, comicName)}</span>
+            <span>Match metadata on</span>
+            {/* the logo names the source (aria-label), so the title's accessible name is "Match metadata on ComicVine" */}
+            <SourceMark source={source} size="sm" />
           </span>
         }
         onClose={onClose}
