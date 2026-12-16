@@ -17,7 +17,7 @@ Neutrals are slate only. Accents:
 - the source colours `sourceMark` (`comicvine`, `metron`, `locg`, `gcd`, plus one neutral slate for local metadata `comicinfo` / `local`) for ONE job only: the 2px accent of the selected value and the side-by-side column underline in the reconciler (never dots, fills or general UI)
 - reconciler width: with a single source the value column is bounded (28rem; long text and lists 42rem; short numbers `max-w-48`), two or more sources stay equal columns
 - `conflictShade`: the faint amber left-to-right gradient behind a conflicting reconciler row (7% light / 10% dark at the left, a whisper at the middle, transparent only at the right edge); only conflict rows
-- `sourceLogoSurface` (`bg-slate-800`): the one small tile every provider logo sits on, in both themes (Metron's logo is white on transparent); a source is shown by its logo alone, no logo means document glyph + short word
+- Source logos (ComicVine, Metron, GCD, LoCG) are transparent single-colour marks (`assets/sources/*.svg`, CSS mask over `bg-current`), no tile, plate or background; a source is shown by its logo alone, no logo means document glyph + short word
 - the source glyphs `sourceGlyph` (same keys as `sourceMark`): Solar bold-duotone; providers use their logo where one exists (the glyph is the fallback and the Match panel's tab glyph: library, planet, database, calendar-mark), local metadata uses `document-text` beside its written name
 
 | Use | Light | Dark |

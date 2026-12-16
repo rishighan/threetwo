@@ -1,30 +1,37 @@
 import React, { ReactElement } from "react"
 import { SourceKey, SOURCE_LABELS } from "./useReconciler"
 import { cx } from "../../../../ui/primitives"
-import { sourceLogoSurface } from "../../../../ui/foundations"
-import { SOURCE_GLYPH, SOURCE_LOGO, SOURCE_WORD } from "./reconciler.utils"
+import { SOURCE_GLYPH, SOURCE_LOGO, SOURCE_LOGO_ASPECT, SOURCE_WORD } from "./reconciler.utils"
 
 export interface SourceMarkProps {
   source: SourceKey
-  /** sm: inside cards, "from X", "agree", lists (20px logo). md: column headers and "Use all from" (24px logo). */
+  /** sm: inside cards, "from X", "agree", lists (20px high). md: column headers and "Use all from" (24px high). */
   size?: "sm" | "md"
   className?: string
+  /** Replaces the default colour classes (not merged); only for a surface that needs another colour (e.g. the pale yellow wanted card). */
+  colorClassName?: string
 }
+
+const HEIGHT = { sm: 20, md: 24 } as const
+/** Default colour of a source logo, the same pair the publisher logos use. */
+const DEFAULT_COLOUR = "text-slate-900 dark:text-slate-100"
 
 /**
  * How the reconciler names a metadata source: a source is shown by its logo alone; no logo, document glyph + short word.
- * - Providers (ComicVine, Metron, GCD, LoCG): the real logo, no chip and no visible name, on `foundations.sourceLogoSurface`
- *   (dark tile with small padding, because Metron's logo is white on transparent). The tile is `role="img"` with the
- *   source's full name as `aria-label` and `title` (tooltip); the `<img>` itself is decorative (`alt=""`).
- *   Heights: sm 20px (`h-5` tile), md 24px (`h-6` tile); the logo is the tile minus its padding; max width `max-w-28`.
+ * - Providers (ComicVine, Metron, GCD, LoCG): a transparent single-colour mark, no tile, no padding, no background and no visible
+ *   name. Like the publisher logos it is a CSS mask over `bg-current` (the SVGs are in `assets/sources`, `fill="currentColor"`), so it
+ *   takes the text colour: `text-slate-900 dark:text-slate-100` unless `colorClassName` replaces it. The span is `role="img"` with the
+ *   source's full name as `aria-label` and `title` (tooltip). Heights: sm 20px, md 24px; width from the mark's aspect, `max-w-28`.
  * - Local metadata (ComicInfo.xml, Local File): the Solar document glyph + a short plain word (text-xs, no badge).
  * The source's colour is not used here: it marks only the selected value and the column-header underline.
  * Non-interactive (a span). A clickable mark is wrapped in a real <button> (see `ReconcilerHeader`).
  */
-export function SourceMark({ source, size = "sm", className }: SourceMarkProps): ReactElement {
+export function SourceMark({ source, size = "sm", className, colorClassName = DEFAULT_COLOUR }: SourceMarkProps): ReactElement {
   const logo = SOURCE_LOGO[source]
   const name = SOURCE_LABELS[source]
   if (logo) {
+    const height = HEIGHT[size]
+    const mask = `url("${logo}") center / contain no-repeat`
     return (
       <span
         role="img"
@@ -32,15 +39,9 @@ export function SourceMark({ source, size = "sm", className }: SourceMarkProps):
         title={name}
         data-source-mark={source}
         data-mark-size={size}
-        className={cx(
-          "inline-flex max-w-28 shrink-0 items-center rounded px-1",
-          size === "md" ? "h-6 py-0.5" : "h-5 py-0.5",
-          sourceLogoSurface,
-          className,
-        )}
-      >
-        <img src={logo} alt="" className="h-full w-auto max-w-full object-contain" />
-      </span>
+        className={cx("inline-block max-w-28 shrink-0 bg-current align-middle", colorClassName, className)}
+        style={{ height, width: Math.round(height * (SOURCE_LOGO_ASPECT[source] ?? 1)), WebkitMask: mask, mask }}
+      />
     )
   }
   return (

@@ -8,6 +8,7 @@ import { determineCoverFile } from "../../../../shared/utils/metadata.utils";
 import Header from "../../../ui/layout/Header";
 import useEmblaCarousel from "embla-carousel-react";
 import { GetWantedComicsQuery } from "../../../../graphql/generated";
+import { SourceMark } from "../../ComicDetail/tabs/reconciler/SourceMark";
 import { Badge, PublisherLogo } from "../../../ui/primitives";
 
 type WantedComicsListProps = {
@@ -110,17 +111,10 @@ export const WantedComicsList = ({
                             </div>
                             {/* comicVine metadata presence */}
                             {isComicBookMetadataAvailable && (
-                              <img
-                                src="/src/client/assets/img/cvlogo.svg"
-                                alt={"ComicVine metadata detected."}
-                                className="inline-block w-6 h-6 md:w-7 md:h-7 flex-shrink-0 object-contain"
-                              />
+                              <SourceMark source="comicvine" size="md" colorClassName="text-slate-900" />
                             )}
                             {!isEmpty(locg) && (
-                              <img
-                                src="/src/client/assets/img/locglogo.svg"
-                                className="w-7 h-7"
-                              />
+                              <SourceMark source="locg" size="md" colorClassName="text-slate-900" />
                             )}
                           </div>
                         </Card>

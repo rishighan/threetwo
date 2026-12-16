@@ -85,12 +85,6 @@ export const sourceMark = {
 } as const;
 
 /**
- * The surface every provider logo sits on (reconciler `SourceMark`, logo alone), the same for all four logos in both themes:
- * Metron's logo is white on transparent and disappears on the light page without it.
- */
-export const sourceLogoSurface = "bg-slate-800";
-
-/**
  * One Solar bold-duotone glyph per metadata source, keyed like `sourceMark`. Providers use their logo where one exists
  * (the glyph is the fallback, and the Match panel's source tabs use it); local metadata (ComicInfo.xml, the local file)
  * uses the document glyph, always beside its written name. Literal classes so the Tailwind Iconify plugin sees them;

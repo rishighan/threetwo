@@ -1,11 +1,13 @@
 import React from "react";
+import fs from "fs";
+import path from "path";
 import { render, screen, within } from "@testing-library/react";
 import { ReconcilerBody } from "../ReconcilerBody";
 import { ReconcilerHeader } from "../ReconcilerHeader";
 import { SourceMark } from "../SourceMark";
 import { SOURCE_LABELS } from "../useReconciler";
-import { OPTION_SELECTED, SOURCE_GLYPH, SOURCE_LOGO, SOURCE_MARK, SOURCE_ORDER, SOURCE_WORD } from "../reconciler.utils";
-import { sourceGlyph, sourceLogoSurface, sourceMark } from "../../../../../ui/foundations";
+import { OPTION_SELECTED, SOURCE_GLYPH, SOURCE_LOGO, SOURCE_LOGO_ASPECT, SOURCE_MARK, SOURCE_ORDER, SOURCE_WORD } from "../reconciler.utils";
+import { sourceGlyph, sourceMark } from "../../../../../ui/foundations";
 
 const scalar = (values: Array<[string, string]>, selectedSource: string | null = null) => ({
   kind: "scalar",
@@ -63,13 +65,17 @@ const expectMarks = (root: HTMLElement): number => {
     if (SOURCE_LOGO[src]) {
       expect(m).toHaveAttribute("role", "img");
       expect(m).toHaveAttribute("aria-label", SOURCE_LABELS[src]);
-      expect(m.className).toContain(sourceLogoSurface);
+      // A transparent single-colour mark: a CSS mask over `bg-current`, no tile, padding, border or other background.
+      expect(m.className).toContain("bg-current");
       expect(m.className).toContain("max-w-28");
-      expect(m.className).toContain(size === "md" ? "h-6" : "h-5");
+      expect(m.className).toContain("text-slate-900");
+      expect(m.className).toContain("dark:text-slate-100");
+      expect(m.className).not.toMatch(/(^|\s)(bg-(?!current)|rounded|p[xy]?-|border|ring)/);
+      expect(m.style.height).toBe(size === "md" ? "24px" : "20px");
+      expect(parseInt(m.style.width, 10)).toBeGreaterThan(0);
+      expect(m.getAttribute("style")).toContain(SOURCE_LOGO[src]);
       expect(m.textContent).toBe("");
-      const img = m.querySelector("img")!;
-      expect(img).toHaveAttribute("src", SOURCE_LOGO[src]);
-      expect(img).toHaveAttribute("alt", "");
+      expect(m.querySelector("img")).toBeNull();
       expect(m.querySelector("i")).toBeNull();
     } else {
       expect(m.querySelector("img")).toBeNull();
@@ -83,13 +89,12 @@ const expectMarks = (root: HTMLElement): number => {
 };
 
 describe("SourceMark", () => {
-  it("providers: the logo alone on the shared logo surface, named by role=img + aria-label + title, no visible name", () => {
+  it("providers: a transparent mask logo alone (no tile), named by role=img + aria-label + title, no visible name", () => {
     for (const src of PROVIDERS) {
       for (const size of ["sm", "md"] as const) {
         const { container, unmount } = render(<SourceMark source={src} size={size} />);
         expect(screen.getByRole("img", { name: SOURCE_LABELS[src] })).toBe(container.firstElementChild);
         expect(container.textContent).toBe("");
-        expect(container.querySelector("[data-source-mark] > img")).toHaveAttribute("src", SOURCE_LOGO[src]);
         expectMarks(container);
         unmount();
       }
@@ -112,10 +117,28 @@ describe("SourceMark", () => {
 
   it("md logos are taller than sm logos", () => {
     const md = render(<SourceMark source="gcd" size="md" />);
-    expect(md.container.firstElementChild!.className).toContain("h-6");
+    expect((md.container.firstElementChild as HTMLElement).style.height).toBe("24px");
     md.unmount();
     const sm = render(<SourceMark source="gcd" size="sm" />);
-    expect(sm.container.firstElementChild!.className).toContain("h-5");
+    expect((sm.container.firstElementChild as HTMLElement).style.height).toBe("20px");
+  });
+});
+
+describe("source logo assets", () => {
+  const files: Record<string, string> = { comicvine: "cv", metron: "metron", gcd: "gcd", locg: "locg" };
+  it.each(Object.entries(files))("%s: one currentColor path, no colours, images or text", (_src, id) => {
+    const svg = fs.readFileSync(path.resolve(__dirname, `../../../../../../assets/sources/${id}.svg`), "utf8");
+    expect(svg.match(/<path\b/g)).toHaveLength(1);
+    expect(svg).toContain('fill="currentColor"');
+    expect(svg).not.toMatch(/#[0-9a-fA-F]{3,8}\b|rgb\(|stroke|<image|<text|<rect|<g\b|gradient|style=|opacity/);
+    expect(svg.match(/fill="[^"]*"/g)).toEqual(['fill="currentColor"']);
+    expect(svg).toMatch(/viewBox="[\d. ]+"/);
+  });
+  it("every provider has a mask asset and an aspect", () => {
+    for (const s of PROVIDERS) {
+      expect(SOURCE_LOGO[s]).toBeTruthy();
+      expect(SOURCE_LOGO_ASPECT[s]).toBeGreaterThan(0);
+    }
   });
 });
 

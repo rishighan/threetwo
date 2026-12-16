@@ -4,6 +4,10 @@ import cvLogo from "../../../../../assets/img/cvlogo.svg"
 import locgLogo from "../../../../../assets/img/locglogo.svg"
 import gcdLogo from "../../../../../assets/img/gcd_logo.png"
 import metronLogo from "../../../../../assets/img/metron_logo.png"
+import cvMark from "../../../../../assets/sources/cv.svg"
+import locgMark from "../../../../../assets/sources/locg.svg"
+import gcdMark from "../../../../../assets/sources/gcd.svg"
+import metronMark from "../../../../../assets/sources/metron.svg"
 import { Badge, cx } from "../../../../ui/primitives"
 import { border, conflictShade, sourceGlyph, sourceMark, surface, text, type } from "../../../../ui/foundations"
 
@@ -38,10 +42,22 @@ export const SOURCE_GLYPH: Record<SourceKey, string> = {
 
 /** The provider logos (reconciler `SourceMark`); local metadata has none and uses its document glyph. */
 export const SOURCE_LOGO: Partial<Record<SourceKey, string>> = {
-  comicvine: cvLogo,
-  metron: metronLogo,
-  gcd: gcdLogo,
-  locg: locgLogo,
+  comicvine: cvMark,
+  metron: metronMark,
+  gcd: gcdMark,
+  locg: locgMark,
+}
+
+/**
+ * The provider logos are monochrome single-path SVGs (`assets/sources/<id>.svg`, `fill="currentColor"`) drawn through a CSS mask,
+ * like the publisher logos: transparent, in the surrounding text colour. Width / height of each file's viewBox, so the mark can
+ * reserve its width.
+ */
+export const SOURCE_LOGO_ASPECT: Partial<Record<SourceKey, number>> = {
+  comicvine: 450.8 / 381.8,
+  metron: 569 / 617,
+  gcd: 763 / 536,
+  locg: 1038 / 587,
 }
 
 /**
