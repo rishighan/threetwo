@@ -29,26 +29,21 @@ export type RenderType =
 
 export type FieldGroup =
   | "Identity"
-  | "Series"
   | "Publication"
-  | "Content"
   | "Credits"
-  | "Classification"
-  | "Physical"
-  | "Commercial"
-  | "External"
+  | "Story"
+  | "Identifiers & links"
 
-/** Ordered list of groups — controls section order in the reconciler table. */
+/**
+ * Ordered list of groups: controls section order in the reconciler drawer. Groups are by meaning (what the comic is,
+ * when and how it was published, who made it, what it is about, how to find it elsewhere).
+ */
 export const FIELD_GROUPS: FieldGroup[] = [
   "Identity",
-  "Series",
   "Publication",
-  "Content",
   "Credits",
-  "Classification",
-  "Physical",
-  "Commercial",
-  "External",
+  "Story",
+  "Identifiers & links",
 ]
 
 export interface FieldConfig {
@@ -68,17 +63,17 @@ export interface FieldConfig {
  */
 export const FIELD_CONFIG: Record<string, FieldConfig> = {
   // ── Identity ──────────────────────────────────────────────────────────────
-  title: {
-    label: "Title",
-    group: "Identity",
-    renderAs: "scalar",
-    comicInfoKey: null,
-  },
   series: {
     label: "Series",
     group: "Identity",
     renderAs: "scalar",
     comicInfoKey: "series",
+  },
+  volume: {
+    label: "Volume",
+    group: "Identity",
+    renderAs: "scalar",
+    comicInfoKey: null,
   },
   issueNumber: {
     label: "Issue Number",
@@ -86,8 +81,8 @@ export const FIELD_CONFIG: Record<string, FieldConfig> = {
     renderAs: "scalar",
     comicInfoKey: "number",
   },
-  volume: {
-    label: "Volume",
+  title: {
+    label: "Title",
     group: "Identity",
     renderAs: "scalar",
     comicInfoKey: null,
@@ -98,11 +93,9 @@ export const FIELD_CONFIG: Record<string, FieldConfig> = {
     renderAs: "scalar",
     comicInfoKey: null,
   },
-
-  // ── Series ────────────────────────────────────────────────────────────────
   seriesInfo: {
     label: "Series Info",
-    group: "Series",
+    group: "Identity",
     renderAs: "seriesInfo",
     comicInfoKey: null,
   },
@@ -144,60 +137,34 @@ export const FIELD_CONFIG: Record<string, FieldConfig> = {
     renderAs: "scalar",
     comicInfoKey: "languageiso",
   },
-
-  // ── Content ───────────────────────────────────────────────────────────────
-  description: {
-    label: "Description",
-    group: "Content",
-    renderAs: "longtext",
-    comicInfoKey: "summary",
-  },
-  notes: {
-    label: "Notes",
-    group: "Content",
-    renderAs: "longtext",
-    comicInfoKey: "notes",
-  },
-  stories: {
-    label: "Stories",
-    group: "Content",
-    renderAs: "array",
+  format: {
+    label: "Format",
+    group: "Publication",
+    renderAs: "scalar",
     comicInfoKey: null,
   },
-  storyArcs: {
-    label: "Story Arcs",
-    group: "Content",
-    renderAs: "arcs",
+  pageCount: {
+    label: "Page Count",
+    group: "Publication",
+    renderAs: "scalar",
+    comicInfoKey: "pagecount",
+  },
+  ageRating: {
+    label: "Age Rating",
+    group: "Publication",
+    renderAs: "scalar",
     comicInfoKey: null,
   },
-  characters: {
-    label: "Characters",
-    group: "Content",
-    renderAs: "array",
+  prices: {
+    label: "Prices",
+    group: "Publication",
+    renderAs: "prices",
     comicInfoKey: null,
   },
-  teams: {
-    label: "Teams",
-    group: "Content",
-    renderAs: "array",
-    comicInfoKey: null,
-  },
-  locations: {
-    label: "Locations",
-    group: "Content",
-    renderAs: "array",
-    comicInfoKey: null,
-  },
-  universes: {
-    label: "Universes",
-    group: "Content",
-    renderAs: "universes",
-    comicInfoKey: null,
-  },
-  coverImage: {
-    label: "Cover Image",
-    group: "Content",
-    renderAs: "image",
+  communityRating: {
+    label: "Community Rating",
+    group: "Publication",
+    renderAs: "scalar",
     comicInfoKey: null,
   },
 
@@ -209,76 +176,96 @@ export const FIELD_CONFIG: Record<string, FieldConfig> = {
     comicInfoKey: null,
   },
 
-  // ── Classification ────────────────────────────────────────────────────────
+  // ── Story ─────────────────────────────────────────────────────────────────
+  description: {
+    label: "Description",
+    group: "Story",
+    renderAs: "longtext",
+    comicInfoKey: "summary",
+  },
+  notes: {
+    label: "Notes",
+    group: "Story",
+    renderAs: "longtext",
+    comicInfoKey: "notes",
+  },
+  storyArcs: {
+    label: "Story Arcs",
+    group: "Story",
+    renderAs: "arcs",
+    comicInfoKey: null,
+  },
+  stories: {
+    label: "Stories",
+    group: "Story",
+    renderAs: "array",
+    comicInfoKey: null,
+  },
+  characters: {
+    label: "Characters",
+    group: "Story",
+    renderAs: "array",
+    comicInfoKey: null,
+  },
+  teams: {
+    label: "Teams",
+    group: "Story",
+    renderAs: "array",
+    comicInfoKey: null,
+  },
+  locations: {
+    label: "Locations",
+    group: "Story",
+    renderAs: "array",
+    comicInfoKey: null,
+  },
+  universes: {
+    label: "Universes",
+    group: "Story",
+    renderAs: "universes",
+    comicInfoKey: null,
+  },
   genres: {
     label: "Genres",
-    group: "Classification",
+    group: "Story",
     renderAs: "array",
     comicInfoKey: "genre",
   },
   tags: {
     label: "Tags",
-    group: "Classification",
+    group: "Story",
     renderAs: "array",
-    comicInfoKey: null,
-  },
-  ageRating: {
-    label: "Age Rating",
-    group: "Classification",
-    renderAs: "scalar",
-    comicInfoKey: null,
-  },
-
-  // ── Physical ──────────────────────────────────────────────────────────────
-  pageCount: {
-    label: "Page Count",
-    group: "Physical",
-    renderAs: "scalar",
-    comicInfoKey: "pagecount",
-  },
-  format: {
-    label: "Format",
-    group: "Physical",
-    renderAs: "scalar",
-    comicInfoKey: null,
-  },
-
-  // ── Commercial ────────────────────────────────────────────────────────────
-  prices: {
-    label: "Prices",
-    group: "Commercial",
-    renderAs: "prices",
-    comicInfoKey: null,
-  },
-  gtin: {
-    label: "ISBN / UPC",
-    group: "Commercial",
-    renderAs: "gtin",
     comicInfoKey: null,
   },
   reprints: {
     label: "Reprints",
-    group: "Commercial",
+    group: "Story",
     renderAs: "reprints",
     comicInfoKey: null,
   },
-  communityRating: {
-    label: "Community Rating",
-    group: "Commercial",
-    renderAs: "scalar",
+  coverImage: {
+    label: "Cover Image",
+    group: "Story",
+    renderAs: "image",
     comicInfoKey: null,
   },
 
-  // ── External ──────────────────────────────────────────────────────────────
+  // ── Identifiers & links ───────────────────────────────────────────────────
+  gtin: {
+    label: "ISBN / UPC",
+    group: "Identifiers & links",
+    renderAs: "gtin",
+    comicInfoKey: null,
+  },
   externalIDs: {
     label: "Source IDs",
-    group: "External",
+    group: "Identifiers & links",
     renderAs: "externalIDs",
     comicInfoKey: null,
   },
   urls: {
     label: "URLs",
-    group: "External",
+    group: "Identifiers & links",
     renderAs: "urls",
     comicInfoKey: "web",
   },

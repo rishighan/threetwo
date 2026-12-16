@@ -7,8 +7,8 @@ import {
   RawInferredMetadata,
   CanonicalRecord,
 } from "./useReconciler"
-import { SOURCE_ORDER, FilterMode } from "./reconciler.utils"
-import { ReconcilerHeader } from "./ReconcilerHeader"
+import { SOURCE_ORDER, FilterMode, comicIdentity, summarize } from "./reconciler.utils"
+import { ReconcilerHeader, RECONCILER_SUMMARY_ID } from "./ReconcilerHeader"
 import { ReconcilerBody } from "./ReconcilerBody"
 import { ReconcilerFooter } from "./ReconcilerFooter"
 
@@ -31,12 +31,12 @@ export interface ReconcilerDrawerProps {
 /**
  * A full-screen drawer for reconciling metadata from multiple sources.
  *
- * This component presents all available metadata sources side-by-side,
- * allowing users to:
- * - Select the preferred value for each field when conflicts exist
- * - Merge array values (genres, tags) from multiple sources
- * - Filter view to show all fields, only conflicts, or only unresolved
- * - Bulk-select all values from a single source
+ * Reading order (most important first):
+ * - title zone: the comic's name and one status line ("N fields differ · M conflicts · K selected"),
+ *   a quiet filter (All / Conflicts / Changed) and "Use all from <source>"
+ * - fields grouped by meaning, conflicts first within each group; each row states the value that will be
+ *   saved, then the per-source alternatives; fields whose sources agree are collapsed
+ * - a pinned action bar: Save (primary), Cancel
  *
  * The reconciler enforces that all conflicts must be resolved before
  * the canonical record can be saved.
@@ -86,10 +86,11 @@ export function ReconcilerDrawer({
     return SOURCE_ORDER.filter((s) => seen.has(s))
   }, [state])
 
-  /**
-   * Grid layout: 180px label column + equal columns for each active source.
-   */
-  const gridCols = `180px repeat(${Math.max(activeSources.length, 1)}, minmax(0, 1fr))`
+  const summary = useMemo(
+    () => summarize(state, unresolvedCount, canonicalRecord),
+    [state, unresolvedCount, canonicalRecord],
+  )
+  const identity = comicIdentity(canonicalRecord)
 
   /**
    * Handle save: pass canonical record to parent and close drawer.
@@ -104,19 +105,19 @@ export function ReconcilerDrawer({
       <Drawer.Portal>
         <Drawer.Overlay className="fixed inset-0 bg-black/50 z-40" />
         <Drawer.Content
-          aria-describedby={undefined}
+          aria-describedby={RECONCILER_SUMMARY_ID}
           className="fixed inset-0 z-50 flex flex-col bg-theme-light-bg dark:bg-theme-dark-bg outline-none"
         >
           <Drawer.Title className="sr-only">Reconcile metadata sources</Drawer.Title>
 
           <ReconcilerHeader
-            unresolvedCount={unresolvedCount}
+            identity={identity}
+            summary={summary}
             filter={filter}
             onFilterChange={setFilter}
             onReset={reset}
             onClose={() => onOpenChange(false)}
             activeSources={activeSources}
-            gridCols={gridCols}
             onSetBaseSource={setBaseSource}
           />
 
@@ -124,7 +125,6 @@ export function ReconcilerDrawer({
             state={state}
             filter={filter}
             activeSources={activeSources}
-            gridCols={gridCols}
             onSelectScalar={selectScalar}
             onToggleItem={toggleItem}
           />

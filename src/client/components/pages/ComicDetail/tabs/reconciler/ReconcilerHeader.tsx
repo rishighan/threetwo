@@ -1,126 +1,110 @@
 import React, { ReactElement } from "react"
-import { SourceKey } from "./useReconciler"
-import { Badge, Button, IconButton, SectionHeading } from "../../../../ui/primitives"
+import { SourceKey, SOURCE_LABELS } from "./useReconciler"
+import { Button, IconButton, SectionHeading, eyebrowClass } from "../../../../ui/primitives"
 import { ChoiceChip } from "../../../../ui/forms"
-import {
-  FilterMode,
-  SourceBadge,
-} from "./reconciler.utils"
-import { Icon } from "../../../../ui/primitives";
+import { border, text, type } from "../../../../ui/foundations"
+import { FilterMode, ReconcilerSummary, summaryLine } from "./reconciler.utils"
 
-/**
- * Props for the ReconcilerHeader component.
- */
 interface ReconcilerHeaderProps {
-  /** Number of unresolved conflicts */
-  unresolvedCount: number
+  /** The comic as it will be saved ("Series #Issue") */
+  identity: string
+  /** Counts for the status line */
+  summary: ReconcilerSummary
   /** Current filter mode */
   filter: FilterMode
-  /** Callback when filter changes */
   onFilterChange: (mode: FilterMode) => void
-  /** Callback when reset is clicked */
   onReset: () => void
-  /** Callback when close is clicked */
   onClose: () => void
-  /** Active sources that have contributed data */
+  /** Sources that contributed data (one "Use all" action each) */
   activeSources: SourceKey[]
-  /** Grid column template for layout */
-  gridCols: string
-  /** Callback when "Use all" is clicked for a source */
+  /** Bulk-select every value from one source */
   onSetBaseSource: (source: SourceKey) => void
 }
 
+/** Id of the status line (the drawer's description). */
+export const RECONCILER_SUMMARY_ID = "reconciler-summary"
+
+const FILTER_LABELS: Record<FilterMode, string> = {
+  all: "All",
+  conflicts: "Conflicts",
+  changed: "Changed",
+}
+
 /**
- * Header section of the ReconcilerDrawer containing:
- * - Title and unresolved conflict badge
- * - Filter controls (all/conflicts/unresolved)
- * - Reset and close buttons
- * - Source column headers with "Use all" actions
- *
- * @example
- * ```tsx
- * <ReconcilerHeader
- *   unresolvedCount={3}
- *   filter="conflicts"
- *   onFilterChange={setFilter}
- *   onReset={reset}
- *   onClose={() => setOpen(false)}
- *   activeSources={["comicvine", "metron"]}
- *   gridCols="180px repeat(2, minmax(0, 1fr))"
- *   onSetBaseSource={setBaseSource}
- * />
- * ```
+ * Title zone of the ReconcilerDrawer, in reading order:
+ *   eyebrow "Reconcile metadata" (+ Reset, Close)
+ *   the comic's name (h2)
+ *   one status line: "N fields differ · M conflicts · K selected"
+ *   one quiet control row: filter (All / Conflicts / Changed) and "Use all from <source>".
  */
 export function ReconcilerHeader({
-  unresolvedCount,
+  identity,
+  summary,
   filter,
   onFilterChange,
   onReset,
   onClose,
   activeSources,
-  gridCols,
   onSetBaseSource,
 }: ReconcilerHeaderProps): ReactElement {
-  const filterModes: FilterMode[] = ["all", "conflicts", "unresolved"]
-  const filterModeIcons: Record<FilterMode, string> = {
-    all: "icon-[solar--list-bold-duotone]",
-    conflicts: "icon-[solar--danger-triangle-bold-duotone]",
-    unresolved: "icon-[solar--danger-circle-bold-duotone]",
-  }
+  const filterModes: FilterMode[] = ["all", "conflicts", "changed"]
 
   return (
-    <div className="flex-none border-b border-slate-200 dark:border-slate-700 px-4 pt-3 pb-3">
-      {/* Title + controls */}
-      <SectionHeading
-        actions={
-          <>
-            <fieldset className="flex min-w-0 items-center gap-2 border-0 p-0">
-              <legend className="sr-only">Show fields</legend>
-              {filterModes.map((mode) => (
-                <ChoiceChip
-                  key={mode}
-                  name="reconciler-filter"
-                  value={mode}
-                  checked={filter === mode}
-                  onChange={() => onFilterChange(mode)}
-                  className="capitalize"
-                  label={
-                    <span className="inline-flex items-center gap-1.5">
-                      <Icon icon={filterModeIcons[mode]} size="sm" className="block" />
-                      {mode}
-                      {mode === "unresolved" && unresolvedCount > 0 && (
-                        <Badge size="sm" tone="warning" emphasis="solid">
-                          {unresolvedCount}
-                        </Badge>
-                      )}
-                    </span>
-                  }
-                />
-              ))}
-            </fieldset>
-
-            <Button onClick={onReset} title="Reset all selections">
+    <div className={`flex-none border-b ${border.base}`}>
+      <div className="mx-auto w-full max-w-6xl px-6 pt-4 pb-3">
+        <div className="flex items-center gap-2">
+          <span className={eyebrowClass}>Reconcile metadata</span>
+          <div className="ml-auto flex items-center gap-1">
+            <Button variant="ghost" size="sm" onClick={onReset} title="Reset all selections">
               Reset
             </Button>
-
             <IconButton icon="icon-[solar--close-square-bold-duotone]" label="Close" onClick={onClose} />
-          </>
-        }
-      >
-        Reconcile Metadata
-      </SectionHeading>
-
-      {/* Source column headers */}
-      <div className="grid gap-2" style={{ gridTemplateColumns: gridCols }}>
-        <div aria-hidden="true" />
-        {activeSources.map((src) => (
-          <div key={src} className="flex flex-col gap-1.5">
-            <SourceBadge source={src} />
-            <Button variant="ghost" size="sm" className="self-start" onClick={() => onSetBaseSource(src)}>
-              Use all ↓
-            </Button>
           </div>
-        ))}
+        </div>
+
+        <SectionHeading>{identity}</SectionHeading>
+        <p id={RECONCILER_SUMMARY_ID} aria-live="polite" className={`-mt-2 ${type.body} ${text.muted}`}>
+          {summaryLine(summary)}
+        </p>
+
+        <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2">
+          <fieldset className="flex min-w-0 items-center gap-2 border-0 p-0">
+            <legend className="sr-only">Show fields</legend>
+            {filterModes.map((mode) => (
+              <ChoiceChip
+                key={mode}
+                name="reconciler-filter"
+                value={mode}
+                checked={filter === mode}
+                onChange={() => onFilterChange(mode)}
+                label={
+                  mode === "conflicts" && summary.conflicts > 0
+                    ? `${FILTER_LABELS[mode]} ${summary.conflicts}`
+                    : FILTER_LABELS[mode]
+                }
+              />
+            ))}
+          </fieldset>
+
+          {activeSources.length > 1 && (
+            <div role="group" aria-label="Use all values from one source" className="flex flex-wrap items-center gap-1">
+              <span aria-hidden="true" className={`${type.label} ${text.muted}`}>
+                Use all from
+              </span>
+              {activeSources.map((src) => (
+                <Button
+                  key={src}
+                  variant="ghost"
+                  size="sm"
+                  aria-label={`Use all from ${SOURCE_LABELS[src]}`}
+                  onClick={() => onSetBaseSource(src)}
+                >
+                  {SOURCE_LABELS[src]}
+                </Button>
+              ))}
+            </div>
+          )}
+        </div>
       </div>
     </div>
   )

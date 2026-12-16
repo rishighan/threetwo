@@ -1,14 +1,14 @@
 import React, { ReactElement } from "react"
-import { SourceKey, SOURCE_LABELS } from "./useReconciler"
+import { SourceKey, ReconcilerState, CanonicalRecord } from "./useReconciler"
 import cvLogo from "../../../../../assets/img/cvlogo.svg"
 import locgLogo from "../../../../../assets/img/locglogo.svg"
 import gcdLogo from "../../../../../assets/img/gcd_logo.png"
 import metronLogo from "../../../../../assets/img/metron_logo.png"
-import { Badge, Pill, Icon, cx } from "../../../../ui/primitives";
-import { border, surface, text } from "../../../../ui/foundations";
+import { Badge } from "../../../../ui/primitives"
+import { border, surface, text } from "../../../../ui/foundations"
 
 /**
- * Abbreviated source names for compact badge display.
+ * Abbreviated source names for the quiet source markers next to values.
  */
 export const SOURCE_SHORT: Record<SourceKey, string> = {
   comicvine: "CV",
@@ -20,9 +20,8 @@ export const SOURCE_SHORT: Record<SourceKey, string> = {
 }
 
 /**
- * Icon/logo shown in a SourceBadge for each source.
- * Values starting with "icon-[" are Iconify classes; everything else is an
- * imported logo image, matching the treatment in VolumeInformation.tsx.
+ * Icon/logo for each source. Values starting with "icon-[" are Iconify classes; everything else is an imported logo
+ * image. Used by the source chips in VolumeInformation.tsx.
  */
 export const SOURCE_ICONS: Record<SourceKey, string> = {
   comicvine: cvLogo,
@@ -34,7 +33,7 @@ export const SOURCE_ICONS: Record<SourceKey, string> = {
 }
 
 /**
- * Background color for a SourceBadge, matching VolumeInformation.tsx.
+ * Background colour for the source chips in VolumeInformation.tsx (not used inside the drawer).
  */
 export const SOURCE_BG_COLORS: Record<SourceKey, string> = {
   comicvine: "bg-[#f0faf5] dark:bg-[#1a3d2e]",
@@ -59,162 +58,141 @@ export const SOURCE_ORDER: SourceKey[] = [
 
 /**
  * Filter modes for the reconciler view.
+ * - all: every field (identical fields collapsed per group)
+ * - conflicts: scalar fields whose sources disagree and that have no chosen value yet (they block Save)
+ * - changed: fields whose sources disagree (resolved or not)
  */
-export type FilterMode = "all" | "conflicts" | "unresolved"
+export type FilterMode = "all" | "conflicts" | "changed"
 
-// ── Utility Functions ──────────────────────────────────────────────────────────
+type FieldState = ReconcilerState[string]
+
+// ── Field classification (pure, read-only over the hook state) ───────────────
 
 /**
- * Generates Tailwind classes for a field cell based on selection state.
- *
- * @param isSelected - Whether this cell's value is currently selected
- * @param source - The source key for source-specific styling
- * @param fitContent - When true, the cell shrink-wraps its content instead of
- *   stretching to fill the grid column (used for image cells)
- * @returns Combined className string
+ * True when the sources disagree on this field: a scalar with more than one distinct value, or an array / credits
+ * field whose merged items come from more than one source. Static for a given drawer session (it does not depend on
+ * what the user picked), so rows never reorder while the user works.
  */
-export function getFieldCellClasses(
-  isSelected: boolean,
-  _source: SourceKey,
-  fitContent = false,
-): string {
-  const baseClasses = `${fitContent ? "w-fit" : "w-full"} text-left text-sm px-2 py-1.5 rounded-md border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 dark:focus-visible:ring-slate-300`
-
-  if (isSelected) {
-    return `${baseClasses} border-slate-700 bg-slate-50 dark:border-slate-300 dark:bg-slate-700/40`
+export function fieldDiffers(fieldState: FieldState): boolean {
+  if (fieldState.kind === "scalar") {
+    return new Set(fieldState.candidates.map((c) => c.value)).size > 1
   }
-
-  return `${baseClasses} ${border.base} hover:border-slate-300 dark:hover:border-slate-600 ${surface.base} hover:bg-slate-50 dark:hover:bg-slate-700`
+  if (fieldState.kind === "array" || fieldState.kind === "credits") {
+    return new Set(fieldState.items.map((i) => i.source)).size > 1
+  }
+  return false
 }
 
 /**
- * Generates Tailwind classes for array/credit item checkboxes.
+ * True when a scalar field has competing candidates and nothing chosen (same rule as the hook's `unresolvedCount`).
+ */
+export function isFieldUnresolved(fieldState: FieldState): boolean {
+  return (
+    fieldState.kind === "scalar" &&
+    fieldState.candidates.length > 1 &&
+    fieldState.selectedSource === null &&
+    fieldState.userValue === undefined
+  )
+}
+
+/**
+ * Ordering tier inside a group: 0 = scalar values differ (a decision), 1 = list differs, 2 = identical.
+ */
+export function fieldTier(fieldState: FieldState): 0 | 1 | 2 {
+  if (!fieldDiffers(fieldState)) return 2
+  return fieldState.kind === "scalar" ? 0 : 1
+}
+
+/**
+ * Whether a field is shown under the current filter.
+ */
+export function shouldShowField(fieldState: FieldState, filter: FilterMode): boolean {
+  if (filter === "all") return true
+  if (filter === "conflicts") return isFieldUnresolved(fieldState)
+  return fieldDiffers(fieldState)
+}
+
+/** Counts for the one-line status under the drawer title. */
+export interface ReconcilerSummary {
+  /** Fields whose sources disagree */
+  differ: number
+  /** Fields that still need a value (they block Save) */
+  conflicts: number
+  /** Fields that will be written to the canonical record */
+  selected: number
+}
+
+export function summarize(
+  state: ReconcilerState,
+  unresolvedCount: number,
+  canonicalRecord: CanonicalRecord,
+): ReconcilerSummary {
+  return {
+    differ: Object.values(state).filter(fieldDiffers).length,
+    conflicts: unresolvedCount,
+    selected: Object.keys(canonicalRecord).length,
+  }
+}
+
+const plural = (n: number, one: string, many: string): string => `${n} ${n === 1 ? one : many}`
+
+/** "12 fields differ · 3 conflicts · 28 selected" */
+export function summaryLine({ differ, conflicts, selected }: ReconcilerSummary): string {
+  return [
+    `${plural(differ, "field", "fields")} ${differ === 1 ? "differs" : "differ"}`,
+    plural(conflicts, "conflict", "conflicts"),
+    `${selected} selected`,
+  ].join(" · ")
+}
+
+/**
+ * The comic's name as it will be saved: "Series #Issue", else the title, else a neutral fallback.
+ */
+export function comicIdentity(record: CanonicalRecord): string {
+  const str = (key: string): string => {
+    const v = record[key]?.value
+    return typeof v === "string" || typeof v === "number" ? String(v).trim() : ""
+  }
+  const series = str("series")
+  const issue = str("issueNumber")
+  if (series) return issue ? `${series} #${issue}` : series
+  return str("title") || "Untitled comic"
+}
+
+// ── Class recipes ─────────────────────────────────────────────────────────────
+
+/**
+ * A selectable alternate value (one per source). Quiet by default; the selected one gets a slate ring.
  *
- * @param selected - Whether the item is selected
- * @returns Combined className string
+ * @param isSelected - Whether this source's value is the chosen one
+ * @param fitContent - Shrink-wrap (image cells) instead of filling the column
+ */
+export function getOptionClasses(isSelected: boolean, fitContent = false): string {
+  const base = `${fitContent ? "w-fit" : "w-full"} flex min-w-0 flex-col gap-0.5 text-left text-xs px-2 py-1.5 rounded-md border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 dark:focus-visible:ring-slate-300`
+  if (isSelected) {
+    return `${base} border-slate-700 dark:border-slate-300 ${surface.base} ${text.secondary}`
+  }
+  return `${base} ${border.base} ${text.muted} hover:border-slate-300 dark:hover:border-slate-600 hover:bg-slate-50 dark:hover:bg-slate-700`
+}
+
+/**
+ * A kept / dropped list item (array chip or credit line).
  */
 export function getItemClasses(selected: boolean): string {
-  const baseClasses =
-    "inline-flex items-center gap-1.5 px-2 py-1 rounded-md border cursor-pointer transition-colors text-sm select-none"
-
-  if (selected) {
-    return `${baseClasses} border-slate-200 dark:border-slate-600 ${surface.base}`
-  }
-
-  return `${baseClasses} border-dashed ${border.base} opacity-40`
+  const base = "inline-flex items-center rounded-md border px-2 py-1 text-sm transition-colors select-none"
+  if (selected) return `${base} ${border.base} ${surface.base}`
+  return `${base} border-dashed ${border.base} ${text.muted}`
 }
 
-/**
- * Generates Tailwind classes for credit item rows.
- *
- * @param selected - Whether the credit is selected
- * @returns Combined className string
- */
-export function getCreditItemClasses(selected: boolean): string {
-  const baseClasses =
-    "inline-flex items-center gap-2 px-2 py-1.5 rounded-md border cursor-pointer transition-colors text-sm select-none"
-
-  if (selected) {
-    return `${baseClasses} border-slate-200 dark:border-slate-600 ${surface.base}`
-  }
-
-  return `${baseClasses} border-dashed ${border.base} opacity-40`
-}
-
-// ── Reusable Components ────────────────────────────────────────────────────────
+// ── Reusable bits ─────────────────────────────────────────────────────────────
 
 /**
- * Props for the SourceBadge component.
- */
-interface SourceBadgeProps {
-  /** The source key to display */
-  source: SourceKey
-  /** Whether to show abbreviated name (default: false) */
-  short?: boolean
-}
-
-/**
- * Displays a colored badge for a metadata source.
- *
- * @example
- * ```tsx
- * <SourceBadge source="comicvine" />
- * <SourceBadge source="metron" short />
- * ```
- */
-export function SourceBadge({ source, short = false }: SourceBadgeProps): ReactElement {
-  const label = short ? SOURCE_SHORT[source] : SOURCE_LABELS[source]
-  const iconValue = SOURCE_ICONS[source]
-  const isIconClass = iconValue.startsWith("icon-[")
-
-  return (
-    <span
-      className={`inline-flex items-center w-fit ${surface.subtleStrong} ${text.secondary} text-xs font-medium px-2 py-1 gap-1 rounded-md`}
-    >
-      <span className="inline-flex shrink-0 items-center">
-        {isIconClass ? (
-          <Icon icon={iconValue} size="sm" />
-        ) : (
-          <img src={iconValue} alt={label} className="w-5 h-5 object-contain" />
-        )}
-      </span>
-      <span>{label}</span>
-    </span>
-  )
-}
-
-/**
- * Displays a placeholder for empty/missing field values.
- */
-export function EmptyCell(): ReactElement {
-  return (
-    <span className="text-slate-400 dark:text-slate-500 text-sm px-2 pt-1.5 block">—</span>
-  )
-}
-
-/**
- * Props for the CheckIcon component.
- */
-interface CheckIconProps {
-  /** Additional CSS classes */
-  className?: string
-}
-
-/**
- * Displays a checkmark icon indicating selection.
- */
-export function CheckIcon({ className = "" }: CheckIconProps): ReactElement {
-  return (
-    <Icon icon="icon-[solar--check-circle-bold-duotone]" size="sm" className={cx("text-green-500 mt-0.5 block", className)} />
-  )
-}
-
-/**
- * Props for the ConflictBadge component.
- */
-interface ConflictBadgeProps {
-  /** Number of unresolved conflicts */
-  count: number
-}
-
-/**
- * Displays a badge showing the number of unresolved conflicts.
- */
-export function ConflictBadge({ count }: ConflictBadgeProps): ReactElement {
-  return (
-    <Pill tone="warning" dot={false}>
-      {count} unresolved
-    </Pill>
-  )
-}
-
-/**
- * Displays a warning icon with "conflict" label for unresolved fields.
+ * The one loud element on a row: the field has competing values and none is chosen yet.
  */
 export function ConflictWarning(): ReactElement {
   return (
     <Badge size="sm" tone="warning" icon="icon-[solar--danger-triangle-bold-duotone]" className="w-fit">
-      conflict
+      Conflict
     </Badge>
   )
 }

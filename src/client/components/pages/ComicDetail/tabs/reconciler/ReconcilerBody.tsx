@@ -1,7 +1,7 @@
-import React, { ReactElement } from "react"
+import React, { ReactElement, useState } from "react"
 import { SourceKey, ReconcilerState } from "./useReconciler"
-import { FIELD_CONFIG, FIELD_GROUPS } from "./reconciler.fieldConfig"
-import { FilterMode } from "./reconciler.utils"
+import { FIELD_CONFIG, FIELD_GROUPS, FieldConfig, FieldGroup } from "./reconciler.fieldConfig"
+import { FilterMode, fieldDiffers, fieldTier, isFieldUnresolved, shouldShowField } from "./reconciler.utils"
 import {
   ScalarFieldRow,
   ArrayFieldRow,
@@ -9,195 +9,156 @@ import {
   UnsupportedFieldRow,
   reconcilerLabelId,
 } from "./ReconcilerFieldRows"
-import { Icon, SectionHeading } from "../../../../ui/primitives";
-import { border, text } from "../../../../ui/foundations";
+import { Button, SectionHeading } from "../../../../ui/primitives"
+import { border, surface, text, type } from "../../../../ui/foundations"
 
-
-/**
- * Props for the ReconcilerBody component.
- */
 interface ReconcilerBodyProps {
   /** Current reconciler state for all fields */
   state: ReconcilerState
   /** Active filter mode */
   filter: FilterMode
-  /** Active sources that have contributed data */
+  /** Active sources that have contributed data (one alternate column each) */
   activeSources: SourceKey[]
-  /** Grid column template for layout */
-  gridCols: string
   /** Callback when a scalar value is selected */
   onSelectScalar: (fieldKey: string, source: SourceKey) => void
   /** Callback when an array/credit item is toggled */
   onToggleItem: (fieldKey: string, itemKey: string, selected: boolean) => void
 }
 
+type FieldEntry = [string, FieldConfig]
+
+/** Id of a group's heading (the group section is labelled by it). */
+export const reconcilerGroupId = (group: FieldGroup): string =>
+  `reconciler-group-${group.toLowerCase().replace(/[^a-z]+/g, "-")}`
+
 /**
- * Determines whether a field should be displayed based on the current filter.
- *
- * @param fieldState - The state of the field
- * @param filter - Current filter mode
- * @returns True if the field should be shown
+ * Field rows of one group, ordered by tier (scalar values that differ, then lists that differ, then identical), and
+ * by config order within a tier. The tier is static, so a row never moves when the user picks a value.
  */
-function shouldShowField(
-  fieldState: ReconcilerState[string],
-  filter: FilterMode,
-): boolean {
-  if (filter === "all") return true
-
-  if (filter === "conflicts") {
-    if (fieldState.kind === "scalar") {
-      return fieldState.candidates.length > 1
-    }
-    if (fieldState.kind === "array" || fieldState.kind === "credits") {
-      const sources = new Set(fieldState.items.map((i) => i.source))
-      return sources.size > 1
-    }
-    return false
-  }
-
-  // unresolved: only scalar fields with conflicts and no selection
-  return (
-    fieldState.kind === "scalar" &&
-    fieldState.candidates.length > 1 &&
-    fieldState.selectedSource === null &&
-    fieldState.userValue === undefined
-  )
+export function orderGroupFields(state: ReconcilerState, group: FieldGroup): FieldEntry[] {
+  return Object.entries(FIELD_CONFIG)
+    .filter(([key, cfg]) => cfg.group === group && state[key])
+    .map((entry, index) => ({ entry, index, tier: fieldTier(state[entry[0]]) }))
+    .sort((a, b) => a.tier - b.tier || a.index - b.index)
+    .map(({ entry }) => entry)
 }
 
 /**
- * Checks if a scalar field is unresolved (has conflict but no selection).
- *
- * @param fieldState - The state of the field
- * @returns True if unresolved
- */
-function isFieldUnresolved(fieldState: ReconcilerState[string]): boolean {
-  return (
-    fieldState.kind === "scalar" &&
-    fieldState.candidates.length > 1 &&
-    fieldState.selectedSource === null &&
-    fieldState.userValue === undefined
-  )
-}
-
-/**
- * Scrollable body section of the ReconcilerDrawer.
- * Renders field groups with their respective field rows based on type.
- * Handles filtering and empty states.
- *
- * @example
- * ```tsx
- * <ReconcilerBody
- *   state={reconcilerState}
- *   filter="conflicts"
- *   activeSources={["comicvine", "metron"]}
- *   gridCols="180px repeat(2, minmax(0, 1fr))"
- *   onSelectScalar={selectScalar}
- *   onToggleItem={toggleItem}
- * />
- * ```
+ * Scrollable body of the ReconcilerDrawer: one section per meaning group (Identity, Publication, Credits, Story,
+ * Identifiers & links), each with a heading that says how many of its fields differ. Fields whose sources agree are
+ * collapsed behind one quiet toggle per group under the "All" filter.
  */
 export function ReconcilerBody({
   state,
   filter,
   activeSources,
-  gridCols,
   onSelectScalar,
   onToggleItem,
 }: ReconcilerBodyProps): ReactElement {
-  // Check if all fields are filtered out
-  const hasVisibleFields = FIELD_GROUPS.some((group) =>
-    Object.entries(FIELD_CONFIG)
-      .filter(([, cfg]) => cfg.group === group)
-      .some(([key]) => {
-        const fieldState = state[key]
-        return fieldState && shouldShowField(fieldState, filter)
-      }),
-  )
+  const [expanded, setExpanded] = useState<Partial<Record<FieldGroup, boolean>>>({})
 
-  if (!hasVisibleFields) {
+  const renderRow = ([fieldKey, fieldCfg]: FieldEntry): ReactElement | null => {
+    const fieldState = state[fieldKey]
+    if (!fieldState) return null
+    const isUnresolved = isFieldUnresolved(fieldState)
+
+    return (
+      <div
+        key={fieldKey}
+        role="group"
+        aria-labelledby={reconcilerLabelId(fieldKey)}
+        data-field={fieldKey}
+        className={`grid grid-cols-[10rem_minmax(0,1fr)] items-start gap-x-6 gap-y-2 py-4 border-b last:border-b-0 ${border.base} sm:grid-cols-[12rem_minmax(0,1fr)]`}
+      >
+        {fieldState.kind === "scalar" ? (
+          <ScalarFieldRow
+            fieldKey={fieldKey}
+            fieldConfig={fieldCfg}
+            candidates={fieldState.candidates}
+            selectedSource={fieldState.selectedSource}
+            userValue={fieldState.userValue}
+            activeSources={activeSources}
+            isUnresolved={isUnresolved}
+            onSelect={onSelectScalar}
+          />
+        ) : fieldState.kind === "array" ? (
+          <ArrayFieldRow fieldKey={fieldKey} fieldConfig={fieldCfg} items={fieldState.items} onToggle={onToggleItem} />
+        ) : fieldState.kind === "credits" ? (
+          <CreditsFieldRow fieldKey={fieldKey} fieldConfig={fieldCfg} items={fieldState.items} onToggle={onToggleItem} />
+        ) : (
+          <UnsupportedFieldRow fieldKey={fieldKey} fieldConfig={fieldCfg} />
+        )}
+      </div>
+    )
+  }
+
+  const sections = FIELD_GROUPS.map((group) => {
+    const fields = orderGroupFields(state, group)
+    const differCount = fields.filter(([key]) => fieldDiffers(state[key])).length
+    const visible = fields.filter(([key]) => shouldShowField(state[key], filter))
+    const primary = filter === "all" ? visible.filter(([key]) => fieldTier(state[key]) < 2) : visible
+    const matching = filter === "all" ? visible.filter(([key]) => fieldTier(state[key]) === 2) : []
+    return { group, fields, differCount, primary, matching }
+  }).filter((s) => s.primary.length + s.matching.length > 0)
+
+  if (sections.length === 0) {
     return (
       <div className="flex-1 overflow-y-auto">
-        <div className={`flex flex-col items-center justify-center py-24 gap-3 ${text.muted}`}>
-          <Icon icon="icon-[solar--check-circle-bold-duotone]" size="lg" className="text-green-400" />
-          <span className="text-sm">
-            {filter === "unresolved"
-              ? "No unresolved conflicts"
-              : "No fields match the current filter"}
-          </span>
-        </div>
+        <p className={`mx-auto w-full max-w-6xl px-6 py-16 ${type.body} ${text.muted}`}>
+          {filter === "conflicts"
+            ? "No conflicts left: every field has a value."
+            : filter === "changed"
+              ? "All sources agree on every field."
+              : "No metadata to reconcile."}
+        </p>
       </div>
     )
   }
 
   return (
     <div className="flex-1 overflow-y-auto">
-      {FIELD_GROUPS.map((group) => {
-        const fieldsInGroup = Object.entries(FIELD_CONFIG)
-          .filter(([, cfg]) => cfg.group === group)
-          .filter(([key]) => {
-            const fieldState = state[key]
-            return fieldState && shouldShowField(fieldState, filter)
-          })
-
-        if (fieldsInGroup.length === 0) return null
+      {sections.map(({ group, fields, differCount, primary, matching }) => {
+        const headingId = reconcilerGroupId(group)
+        const listId = `${headingId}-matching`
+        const isOpen = !!expanded[group]
 
         return (
-          <div key={group}>
-            {/* Group sticky header */}
-            <div className={`sticky top-0 z-10 px-4 pt-3 bg-slate-50 dark:bg-slate-800/90 backdrop-blur-sm border-b ${border.base}`}>
-              <SectionHeading level={3} variant="eyebrow">
-                {group}
-              </SectionHeading>
+          <section key={group} aria-labelledby={headingId} className="pb-2">
+            <div className={`sticky top-0 z-10 border-b ${border.base} ${surface.page}`}>
+              <div className="mx-auto w-full max-w-6xl px-6 pt-5">
+                <SectionHeading id={headingId} level={3}>
+                  {group}{" "}
+                  <span className={`ml-1 ${type.body} font-normal ${text.muted}`}>
+                    {differCount} of {fields.length} differ
+                  </span>
+                </SectionHeading>
+              </div>
             </div>
 
-            {/* Field rows */}
-            {fieldsInGroup.map(([fieldKey, fieldCfg]) => {
-              const fieldState = state[fieldKey]
-              if (!fieldState) return null
+            <div className="mx-auto w-full max-w-6xl px-6">
+              {primary.map(renderRow)}
 
-              const isUnresolved = isFieldUnresolved(fieldState)
-
-              return (
-                <div
-                  key={fieldKey}
-                  role="group"
-                  aria-labelledby={reconcilerLabelId(fieldKey)}
-                  className={`grid items-start gap-2 px-4 py-3 border-b border-slate-100 dark:border-slate-800/60 transition-colors ${
-                    isUnresolved ? "bg-amber-50/50 dark:bg-amber-950/20" : ""
-                  }`}
-                  style={{ gridTemplateColumns: gridCols }}
-                >
-                  {fieldState.kind === "scalar" ? (
-                    <ScalarFieldRow
-                      fieldKey={fieldKey}
-                      fieldConfig={fieldCfg}
-                      candidates={fieldState.candidates}
-                      selectedSource={fieldState.selectedSource}
-                      activeSources={activeSources}
-                      isUnresolved={isUnresolved}
-                      onSelect={onSelectScalar}
-                    />
-                  ) : fieldState.kind === "array" ? (
-                    <ArrayFieldRow
-                      fieldKey={fieldKey}
-                      fieldConfig={fieldCfg}
-                      items={fieldState.items}
-                      onToggle={onToggleItem}
-                    />
-                  ) : fieldState.kind === "credits" ? (
-                    <CreditsFieldRow
-                      fieldKey={fieldKey}
-                      fieldConfig={fieldCfg}
-                      items={fieldState.items}
-                      onToggle={onToggleItem}
-                    />
-                  ) : (
-                    <UnsupportedFieldRow fieldKey={fieldKey} fieldConfig={fieldCfg} />
-                  )}
+              {matching.length > 0 && (
+                <div className="py-3">
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    aria-expanded={isOpen}
+                    aria-controls={listId}
+                    icon={isOpen ? "icon-[solar--alt-arrow-up-bold-duotone]" : "icon-[solar--alt-arrow-down-bold-duotone]"}
+                    onClick={() => setExpanded((prev) => ({ ...prev, [group]: !prev[group] }))}
+                  >
+                    {isOpen
+                      ? `Hide ${matching.length} matching field${matching.length === 1 ? "" : "s"}`
+                      : `Show ${matching.length} matching field${matching.length === 1 ? "" : "s"}`}
+                  </Button>
+                  <div id={listId} hidden={!isOpen}>
+                    {isOpen && matching.map(renderRow)}
+                  </div>
                 </div>
-              )
-            })}
-          </div>
+              )}
+            </div>
+          </section>
         )
       })}
     </div>
