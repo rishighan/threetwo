@@ -29,7 +29,19 @@ const StyledSlidingPanel = styled(SlidingPane)`
   @media (prefers-color-scheme: dark) {
     background: #20252d;
   }
+
+  /* Match drawers draw their own OverlayHeader and scroll their own body (MatchDrawer), so the library's content box is a bare
+     column with no padding or scroll of its own. */
+  &.match-drawer .slide-pane__content {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 0;
+  }
 `;
+
+/** Side-panel contents that are match drawers (OverlayHeader instead of the library's header). */
+const MATCH_PANEL_IDS = new Set(["CVMatches", "MetronMatches", "GCDMatches"]);
 
 /**
  * Displays full comic detail view: cover image, file info, action menu, and tabbed panels
@@ -331,6 +343,7 @@ export const ComicDetail = (data: ComicDetailProps): ReactElement => {
             onManualSearch={(formValues) =>
               prepareAndFetchMatches(rawFileDetails, comicvine, formValues)
             }
+            onClose={() => setVisible(false)}
           />
         );
       case "MetronMatches":
@@ -348,6 +361,7 @@ export const ComicDetail = (data: ComicDetailProps): ReactElement => {
             onManualSearch={(formValues) =>
               prepareAndFetchMetronMatches(rawFileDetails, metron, formValues)
             }
+            onClose={() => setVisible(false)}
           />
         );
       case "GCDMatches":
@@ -365,6 +379,7 @@ export const ComicDetail = (data: ComicDetailProps): ReactElement => {
             onManualSearch={(formValues) =>
               prepareAndFetchGCDMatches(rawFileDetails, gcd, formValues)
             }
+            onClose={() => setVisible(false)}
             isLoading={gcdLoading}
             error={gcdError}
           />
@@ -448,6 +463,8 @@ export const ComicDetail = (data: ComicDetailProps): ReactElement => {
               isOpen={visible}
               onRequestClose={() => setVisible(false)}
               title={getSlidingPanelTitle()}
+              hideHeader={MATCH_PANEL_IDS.has(slidingPanelContentId)}
+              className={MATCH_PANEL_IDS.has(slidingPanelContentId) ? "match-drawer" : undefined}
               width={"600px"}
             >
               {renderSlidingPanelContent()}

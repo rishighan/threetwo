@@ -1,0 +1,87 @@
+import React from "react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
+
+const storeState = {
+  comicvine: { scrapingStatus: "" },
+  metron: { scrapingStatus: "" },
+  gcd: { scrapingStatus: "" },
+  getSocket: jest.fn(),
+};
+jest.mock("../../../../store", () => ({
+  useStore: (sel: (s: typeof storeState) => unknown) => sel(storeState),
+}));
+jest.mock("../MatchPanel/MatchResultCard", () => ({
+  MatchResultCard: ({ match, isBestMatch }: { match: { id: string; series: { name: string } }; isBestMatch: boolean }) => (
+    <div data-testid="match-card" data-best={isBestMatch || undefined}>
+      {match.series.name}
+    </div>
+  ),
+}));
+
+import { CVMatchesPanel, GCDMatchesPanel, MetronMatchesPanel } from "../components/SlidingPanelContent";
+
+const common = {
+  inferredMetadata: { issue: { name: "Batman", number: 12 } } as any,
+  comicObjectId: "c1",
+  queryClient: {} as any,
+  onMatchApplied: jest.fn(),
+  onManualSearch: jest.fn(),
+};
+
+/** The react-modal content react-sliding-pane renders: a dialog with the library's generic aria-label. */
+const inPane = (ui: React.ReactElement) => render(<div role="dialog" aria-label='Modal "x"'>{ui}</div>);
+
+const panels = [
+  ["ComicVine", "comicvine", (onClose: () => void) => <CVMatchesPanel {...common} comicVineMatches={[]} onClose={onClose} />],
+  ["Metron", "metron", (onClose: () => void) => <MetronMatchesPanel {...common} metronMatches={[]} onClose={onClose} />],
+  ["Grand Comics Database", "gcd", (onClose: () => void) => <GCDMatchesPanel {...common} gcdMatches={[]} onClose={onClose} />],
+] as const;
+
+describe("match drawer header (OverlayHeader)", () => {
+  it.each(panels)("%s: eyebrow, title '{source} · {comic}' with the source logo, Close at the right; the pane is named by the title", (name, source, make) => {
+    const onClose = jest.fn();
+    inPane(make(onClose));
+    const dialog = screen.getByRole("dialog", { name: `${name} · Batman #12` });
+    const h2 = within(dialog).getByRole("heading", { level: 2, name: `${name} · Batman #12` });
+    expect(dialog.getAttribute("aria-labelledby")).toBe(h2.id);
+    expect(dialog).toHaveAccessibleDescription("Match metadata");
+    expect(h2.className).toContain("text-xl");
+    // logo next to the title (SourceMark, not a badge), decorative because the title names the source
+    const mark = h2.querySelector(`[data-source-mark="${source}"]`)!;
+    expect(mark).not.toBeNull();
+    expect(mark.closest('[aria-hidden="true"]')).not.toBeNull();
+    expect(mark.getAttribute("data-mark-size")).toBe("md");
+    // Close is a named IconButton at the far right of the title row
+    const close = within(dialog).getByRole("button", { name: "Close" });
+    expect(h2.parentElement!.lastElementChild!.contains(close)).toBe(true);
+    fireEvent.click(close);
+    expect(onClose).toHaveBeenCalledTimes(1);
+    // the old "Searching for:" box is gone (the title carries the comic)
+    expect(screen.queryByText("Searching for:")).toBeNull();
+  });
+
+  it("the search form is pinned at the top of the scrolling body", () => {
+    inPane(panels[0][2](jest.fn()));
+    const toggle = screen.getByRole("button", { name: /Manual Search/ });
+    const sticky = toggle.closest(".sticky")!;
+    expect(sticky.className).toContain("top-0");
+    expect(sticky.parentElement!.className).toContain("overflow-y-auto");
+  });
+
+  it("falls back to the source name alone with no inferred comic name", () => {
+    inPane(<CVMatchesPanel {...common} inferredMetadata={{} as any} comicVineMatches={[]} onClose={jest.fn()} />);
+    expect(screen.getByRole("heading", { level: 2, name: "ComicVine" })).toBeInTheDocument();
+  });
+
+  it("removes its aria-labelledby from the pane on unmount (the Edit Metadata panel shares the pane)", () => {
+    const { rerender } = render(
+      <div role="dialog" aria-label='Modal "x"'>
+        {panels[0][2](jest.fn())}
+      </div>,
+    );
+    act(() => {
+      rerender(<div role="dialog" aria-label='Modal "x"' />);
+    });
+    expect(screen.getByRole("dialog")).not.toHaveAttribute("aria-labelledby");
+  });
+});
