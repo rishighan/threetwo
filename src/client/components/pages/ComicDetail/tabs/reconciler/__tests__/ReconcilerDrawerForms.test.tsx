@@ -149,7 +149,7 @@ describe("reconciler rows", () => {
       </div>,
     );
     expect(screen.getByTestId("reconciler-chosen-source")).toHaveTextContent("from");
-    expect(screen.getByRole("img", { name: "ComicVine" })).toBeInTheDocument();
+    expect(screen.getByTestId("reconciler-chosen-source").querySelector('[data-source-mark="comicvine"]')).toHaveTextContent("ComicVine");
     const a = screen.getByRole("button", { name: "ComicVine: A" });
     const b = screen.getByRole("button", { name: "Metron: B" });
     expect(a).toHaveAttribute("aria-pressed", "true");
@@ -248,8 +248,8 @@ describe("reconciler body hierarchy", () => {
     expect(screen.queryByRole("button", { expanded: false })).not.toBeInTheDocument();
     const series = screen.getByRole("group", { name: "Series" });
     const agree = within(series).getByTestId("reconciler-chosen-source");
-    expect(agree).toHaveTextContent(/^agree$/);
-    expect(within(agree).getAllByRole("img").map((i) => i.getAttribute("alt"))).toEqual(["ComicVine", "Metron"]);
+    expect(agree).toHaveTextContent(/^ComicVineMetronagree$/);
+    expect(Array.from(agree.querySelectorAll("[data-source-mark]")).map((c) => c.getAttribute("data-source-mark"))).toEqual(["comicvine", "metron"]);
     // quiet, but fully visible with its values and source cells; no conflict rule, no hint
     expect(series.className).toContain("border-l-transparent");
     expect(within(series).queryByTestId("reconciler-pick-hint")).not.toBeInTheDocument();

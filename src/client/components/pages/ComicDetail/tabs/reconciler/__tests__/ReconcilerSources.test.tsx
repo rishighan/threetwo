@@ -2,7 +2,7 @@ import React from "react";
 import { render, screen, within } from "@testing-library/react";
 import { ReconcilerBody } from "../ReconcilerBody";
 import { ReconcilerHeader } from "../ReconcilerHeader";
-import { SourceMark } from "../SourceMark";
+import { SourceChip } from "../SourceChip";
 import { SOURCE_LABELS } from "../useReconciler";
 import { OPTION_SELECTED, SOURCE_GLYPH, SOURCE_LOGO, SOURCE_MARK, SOURCE_ORDER, SOURCE_SHORT } from "../reconciler.utils";
 import { sourceGlyph, sourceLogoSurface, sourceMark } from "../../../../../ui/foundations";
@@ -54,38 +54,49 @@ const header = () => (
   />
 );
 
-/** Every source mark on screen: a provider logo with its name as alt (or a written name), or a glyph + written name. */
+/** The chip's written name: short in sm chips, the full label in md chips. */
+const chipName = (src: keyof typeof SOURCE_LABELS, size: string | null) => (size === "md" ? SOURCE_LABELS[src] : SOURCE_SHORT[src]);
+
+/** Every source chip on screen: logo (decorative, name written) on the logo surface, or document glyph; always the name; Badge shape. */
 const expectNamedMarks = (root: HTMLElement): number => {
   const marks = Array.from(root.querySelectorAll<HTMLElement>("[data-source-mark]"));
   for (const m of marks) {
     const src = m.getAttribute("data-source-mark") as keyof typeof SOURCE_LABELS;
+    expect(m.textContent).toBe(chipName(src, m.getAttribute("data-chip-size")));
+    const badge = m.firstElementChild as HTMLElement;
+    expect(badge.className).toContain("rounded-md");
+    expect(badge.className).toContain("text-xs");
     const img = m.querySelector("img");
     if (img) {
-      // the alt names the provider, unless the full name is written beside it (then the logo is decorative)
-      expect(img.getAttribute("alt") === SOURCE_LABELS[src] || (img.getAttribute("alt") === "" && m.textContent === SOURCE_LABELS[src])).toBe(true);
+      expect(SOURCE_LOGO[src]).toBeTruthy();
+      expect(img).toHaveAttribute("alt", "");
       expect(img.parentElement!.className).toContain(sourceLogoSurface);
+      expect(m.querySelector("i")).toBeNull();
     } else {
       expect(m.querySelector("i")!.className).toContain(SOURCE_GLYPH[src]);
       expect(m.querySelector("i")).toHaveAttribute("aria-hidden", "true");
-      expect(m.textContent === SOURCE_SHORT[src] || m.textContent === SOURCE_LABELS[src]).toBe(true);
     }
   }
   return marks.length;
 };
 
-describe("SourceMark", () => {
-  it("providers render their logo (alt = provider name) on the shared logo surface; local metadata a document glyph + name", () => {
+describe("SourceChip", () => {
+  it("providers: logo on the shared logo surface + the written name, in the Badge shape", () => {
     for (const src of PROVIDERS) {
-      const { container, unmount } = render(<SourceMark source={src} />);
-      const img = screen.getByRole("img", { name: SOURCE_LABELS[src] });
+      const { container, unmount } = render(<SourceChip source={src} />);
+      const img = container.querySelector("img")!;
       expect(img).toHaveAttribute("src", SOURCE_LOGO[src]);
-      expect(img.className).toContain("h-4");
       expect(img.parentElement!.className).toContain(sourceLogoSurface);
       expect(container.querySelector("i")).toBeNull();
+      expect(container).toHaveTextContent(SOURCE_SHORT[src]);
+      expect((container.querySelector("[data-source-mark]")!.firstElementChild as HTMLElement).className).toContain("rounded-md");
       unmount();
     }
+  });
+
+  it("local metadata: document glyph + name in the same chip shape", () => {
     for (const src of LOCAL) {
-      const { container, unmount } = render(<SourceMark source={src} />);
+      const { container, unmount } = render(<SourceChip source={src} />);
       expect(container.querySelector("img")).toBeNull();
       expect(container.querySelector("i")!.className).toContain("icon-[solar--document-text-bold-duotone]");
       expect(container).toHaveTextContent(SOURCE_SHORT[src]);
@@ -93,10 +104,14 @@ describe("SourceMark", () => {
     }
   });
 
-  it('name="full" writes the full name and makes the logo decorative', () => {
-    const { container } = render(<SourceMark source="gcd" name="full" />);
-    expect(container).toHaveTextContent("Grand Comics Database");
-    expect(container.querySelector("img")).toHaveAttribute("alt", "");
+  it("md writes the full name and uses the roomier Badge padding; sm the short name", () => {
+    const md = render(<SourceChip source="gcd" size="md" />);
+    expect(md.container).toHaveTextContent("Grand Comics Database");
+    expect((md.container.firstElementChild!.firstElementChild as HTMLElement).className).toContain("py-1");
+    md.unmount();
+    const sm = render(<SourceChip source="gcd" size="sm" />);
+    expect(sm.container).toHaveTextContent(/^GCD$/);
+    expect((sm.container.firstElementChild!.firstElementChild as HTMLElement).className).toContain("py-0.5");
   });
 });
 
@@ -149,14 +164,15 @@ describe("no colour dots", () => {
 });
 
 describe("source identity in the drawer", () => {
-  it("Use all from: one logo-only button per provider (accessible name 'Use all from X'), glyph + short name for local metadata", () => {
+  it("Use all from: one real <button> per source with a md chip (logo or glyph + full name), focus ring, accessible name 'Use all from X'", () => {
     render(header());
     const useAll = within(screen.getByRole("group", { name: "Use all values from one source" })).getAllByRole("button");
     expect(useAll.map((b) => b.getAttribute("aria-label"))).toEqual(SOURCE_ORDER.map((s) => `Use all from ${SOURCE_LABELS[s]}`));
     for (const [i, s] of SOURCE_ORDER.entries()) {
       expect(useAll[i].querySelector(`[data-source-mark="${s}"]`)).not.toBeNull();
-      if (SOURCE_LOGO[s]) expect(useAll[i].textContent).toBe("");
-      else expect(useAll[i]).toHaveTextContent(SOURCE_SHORT[s]);
+      expect(useAll[i].tagName).toBe("BUTTON");
+      expect(useAll[i].className).toContain("focus-visible:ring-2");
+      expect(useAll[i]).toHaveTextContent(SOURCE_LABELS[s]);
     }
     expect(screen.queryByTestId("reconciler-source-legend")).not.toBeInTheDocument();
     expectNamedMarks(document.body);
@@ -192,12 +208,12 @@ describe("source identity in the drawer", () => {
     expect(screen.getByRole("group", { name: "Issue Number" }).querySelector("[data-accent]")).toBeNull();
   });
 
-  it("merged: the chosen value names its source with the logo; every alternate card carries its mark", () => {
+  it("merged: the chosen value names its source with a chip (logo + name); every alternate card carries its mark", () => {
     renderBody("merged");
     const publisher = screen.getByRole("group", { name: "Publisher" });
     const chosen = within(publisher).getByTestId("reconciler-chosen-source");
-    expect(chosen).toHaveTextContent(/^from$/);
-    expect(within(chosen).getByRole("img", { name: "Grand Comics Database" })).toBeInTheDocument();
+    expect(chosen).toHaveTextContent(/^from GCD$/);
+    expect(chosen.querySelector("img")).not.toBeNull();
     const cards = within(publisher).getAllByRole("button");
     expect(cards.map((c) => c.querySelector("[data-source-mark]")?.getAttribute("data-source-mark"))).toEqual(["metron", "gcd"]);
     const issue = screen.getByRole("group", { name: "Issue Number" });
@@ -207,7 +223,7 @@ describe("source identity in the drawer", () => {
     expect(expectNamedMarks(document.body)).toBeGreaterThan(10);
   });
 
-  it("mixed-source lists mark each item with its source (logo alt or glyph + name)", () => {
+  it("mixed-source lists mark each item with its source (chip: logo or glyph + name)", () => {
     renderBody("merged");
     const characters = screen.getByRole("group", { name: "Characters" });
     expect(within(characters).getByRole("checkbox", { name: /Batman.*ComicVine/ })).toBeInTheDocument();

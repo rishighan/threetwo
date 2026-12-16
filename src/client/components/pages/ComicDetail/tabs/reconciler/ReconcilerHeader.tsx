@@ -1,10 +1,10 @@
 import React, { ReactElement } from "react"
 import { SourceKey, SOURCE_LABELS } from "./useReconciler"
-import { Button, IconButton, SectionHeading, eyebrowClass } from "../../../../ui/primitives"
+import { IconButton, SectionHeading, eyebrowClass } from "../../../../ui/primitives"
 import { ChoiceChip } from "../../../../ui/forms"
 import { border, text, type } from "../../../../ui/foundations"
 import { ReconcilerSummary, ReconcilerView, reconcilerType, summaryLine } from "./reconciler.utils"
-import { SourceMark } from "./SourceMark"
+import { SourceChip } from "./SourceChip"
 
 interface ReconcilerHeaderProps {
   /** The comic as it will be saved ("Series #Issue") */
@@ -85,15 +85,15 @@ export function ReconcilerHeader({
                 Use all from
               </span>
               {activeSources.map((src) => (
-                <Button
+                <button
                   key={src}
-                  variant="ghost"
-                  size="sm"
+                  type="button"
                   aria-label={`Use all from ${SOURCE_LABELS[src]}`}
                   onClick={() => onSetBaseSource(src)}
+                  className="inline-flex max-w-full rounded-md transition-opacity hover:opacity-80 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-offset-2 dark:focus-visible:ring-slate-300 dark:focus-visible:ring-offset-slate-900"
                 >
-                  <SourceMark source={src} />
-                </Button>
+                  <SourceChip source={src} size="md" />
+                </button>
               ))}
             </div>
           )}

@@ -136,7 +136,7 @@ describe("merged view", () => {
     const firstDc = within(publisher).getAllByText("DC")[0];
     expect(firstDc.closest("button")).toBeNull();
     const marker = within(publisher).getByTestId("reconciler-chosen-source");
-    expect(within(marker).getByRole("img", { name: "Grand Comics Database" })).toBeInTheDocument();
+    expect(marker.querySelector('[data-source-mark="gcd"]')).toHaveTextContent("GCD");
     expect(marker.querySelector("[data-swatch]")).toBeNull();
     expect(within(publisher).getByRole("button", { name: "Grand Comics Database: DC" })).toHaveAttribute("aria-pressed", "true");
     expect(fieldOrder()).toEqual(["issueNumber", "series", "title", "publisher", "characters"]);

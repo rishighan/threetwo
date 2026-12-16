@@ -8,10 +8,10 @@ import { Badge, PublisherLogo, cx, resolvePublisher } from "../../../../ui/primi
 import { border, sourceGlyph, sourceMark, surface, text, type } from "../../../../ui/foundations"
 
 /**
- * Short written names; only sources without a logo (local metadata) write one next to a bare mark.
+ * Short chip names (sm chips); md chips write the full SOURCE_LABELS name.
  */
 export const SOURCE_SHORT: Record<SourceKey, string> = {
-  comicvine: "CV",
+  comicvine: "ComicVine",
   metron: "Metron",
   gcd: "GCD",
   locg: "LoCG",
