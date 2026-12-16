@@ -1,7 +1,7 @@
 import React from "react";
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { ReconcilerHeader } from "../ReconcilerHeader";
+import { ReconcilerHeader, RECONCILER_SUMMARY_ID } from "../ReconcilerHeader";
 import { ReconcilerFooter } from "../ReconcilerFooter";
 import { ReconcilerBody } from "../ReconcilerBody";
 import { ScalarFieldRow } from "../ReconcilerFieldRows";
@@ -33,7 +33,10 @@ describe("reconciler title zone", () => {
   it("names the comic as the heading, then one status line", () => {
     setup();
     expect(screen.getByRole("heading", { level: 2, name: "Batman #12" })).toBeInTheDocument();
-    expect(screen.getByText("4 fields differ · 3 conflicts")).toBeInTheDocument();
+    const status = screen.getByRole("status");
+    expect(status).toHaveTextContent("3 conflicts to resolve · 4 fields differ");
+    expect(status).toHaveAttribute("aria-live", "polite");
+    expect(screen.getAllByRole("status")).toHaveLength(1);
     // secondary text trimmed: no "K selected" count
     expect(screen.queryByText(/selected/)).not.toBeInTheDocument();
   });
@@ -77,8 +80,10 @@ describe("reconciler title zone", () => {
 
 describe("summary helpers", () => {
   it("builds the status line with singulars and plurals", () => {
-    expect(summaryLine({ differ: 1, conflicts: 1 })).toBe("1 field differs · 1 conflict");
-    expect(summaryLine({ differ: 0, conflicts: 0 })).toBe("0 fields differ · 0 conflicts");
+    expect(summaryLine({ differ: 1, conflicts: 1 })).toBe("1 conflict to resolve · 1 field differs");
+    expect(summaryLine({ differ: 5, conflicts: 3 })).toBe("3 conflicts to resolve · 5 fields differ");
+    expect(summaryLine({ differ: 5, conflicts: 0 })).toBe("Ready to save · 5 fields differ");
+    expect(summaryLine({ differ: 0, conflicts: 0 })).toBe("Ready to save");
   });
 
   it("counts fields that differ and conflicts", () => {
@@ -115,7 +120,9 @@ describe("reconciler pinned action bar", () => {
     expect(right.className).toContain("ml-auto");
     expect(right.contains(buttons[0])).toBe(false);
     expect(right.contains(buttons[2])).toBe(true);
-    expect(within(right).getByText("Resolve 2 conflicts to save")).toBeInTheDocument();
+    expect(screen.queryByRole("status")).not.toBeInTheDocument();
+    expect(screen.queryByText(/to resolve|Ready to save|Resolve \d+/)).not.toBeInTheDocument();
+    expect(buttons[1]).toHaveAttribute("aria-describedby", RECONCILER_SUMMARY_ID);
     expect(buttons[1]).toBeDisabled();
     await userEvent.click(buttons[2]);
     expect(onCancel).toHaveBeenCalled();
@@ -123,7 +130,7 @@ describe("reconciler pinned action bar", () => {
     await userEvent.keyboard("{Enter}");
     expect(onReset).toHaveBeenCalledTimes(1);
     rerender(<ReconcilerFooter unresolvedCount={0} canonicalRecord={record} onCancel={onCancel} onSave={onSave} onReset={onReset} />);
-    expect(screen.getByText("Ready to save")).toBeInTheDocument();
+    expect(screen.queryByText("Ready to save")).not.toBeInTheDocument();
     await userEvent.click(screen.getByRole("button", { name: "Save Canonical Record" }));
     expect(onSave).toHaveBeenCalledWith(record);
   });

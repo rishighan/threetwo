@@ -1,7 +1,8 @@
 import React, { ReactElement } from "react"
 import { CanonicalRecord } from "./useReconciler"
 import { Button } from "../../../../ui/primitives"
-import { border, surface, text, type } from "../../../../ui/foundations"
+import { RECONCILER_SUMMARY_ID } from "./ReconcilerHeader"
+import { border, surface } from "../../../../ui/foundations"
 
 interface ReconcilerFooterProps {
   /** Number of unresolved conflicts remaining */
@@ -15,9 +16,8 @@ interface ReconcilerFooterProps {
 }
 
 /**
- * Pinned action bar of the ReconcilerDrawer. Left: "Reset to saved" (tertiary, ghost). Right: one quiet sentence saying
- * what stands between the user and Save, then Save (primary, disabled until every conflict has a value) and Cancel, in
- * the project's Save-then-Cancel order. It sits outside the scrolling body and is sticky, so it is always visible.
+ * Pinned action bar of the ReconcilerDrawer. Left: "Reset to saved" (tertiary, ghost). Right: Save (primary, disabled until every
+ * conflict has a value; described by the header's status line, the only status text) and Cancel, in the Save-then-Cancel order. It sits outside the scrolling body and is sticky, so it is always visible.
  */
 export function ReconcilerFooter({ unresolvedCount, canonicalRecord, onCancel, onSave, onReset }: ReconcilerFooterProps): ReactElement {
   const allResolved = unresolvedCount === 0
@@ -29,12 +29,7 @@ export function ReconcilerFooter({ unresolvedCount, canonicalRecord, onCancel, o
           Reset to saved
         </Button>
         <div className="ml-auto flex flex-wrap items-center justify-end gap-3">
-          <span aria-live="polite" className={`${type.body} ${text.muted}`}>
-            {allResolved
-              ? "Ready to save"
-              : `Resolve ${unresolvedCount} conflict${unresolvedCount !== 1 ? "s" : ""} to save`}
-          </span>
-          <Button variant="primary" onClick={() => onSave(canonicalRecord)} disabled={!allResolved}>
+          <Button variant="primary" aria-describedby={RECONCILER_SUMMARY_ID} onClick={() => onSave(canonicalRecord)} disabled={!allResolved}>
             Save Canonical Record
           </Button>
           <Button onClick={onCancel}>Cancel</Button>

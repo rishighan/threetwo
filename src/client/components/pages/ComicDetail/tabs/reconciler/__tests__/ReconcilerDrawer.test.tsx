@@ -42,11 +42,13 @@ describe("ReconcilerDrawer reading order", () => {
     render(<ReconcilerDrawer open onOpenChange={onOpenChange} sourcedMetadata={{} as any} onSave={jest.fn()} />);
 
     const dialog = await screen.findByRole("dialog");
-    expect(dialog).toHaveAccessibleDescription("1 field differs · 1 conflict");
+    expect(dialog).toHaveAccessibleDescription("1 conflict to resolve · 1 field differs");
+    expect(screen.getByRole("button", { name: "Save Canonical Record" })).toHaveAccessibleDescription("1 conflict to resolve · 1 field differs");
+    expect(screen.getAllByRole("status")).toHaveLength(1);
 
     const order = [
       screen.getByRole("heading", { level: 2, name: "Batman" }),
-      screen.getByText("1 field differs · 1 conflict"),
+      screen.getByText("1 conflict to resolve · 1 field differs"),
       screen.getByRole("heading", { level: 3, name: /Identity/ }),
       screen.getByRole("group", { name: "Issue Number" }),
       screen.getByRole("group", { name: "Series" }),
