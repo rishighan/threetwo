@@ -9,10 +9,11 @@ const meta = {
   tags: ["approved", "autodocs"],
   ...approvedMeta(
     usage({
-      intro: "Solar **bold-duotone** is the house icon style (`icon-[solar--<name>-bold-duotone]`), EXCEPT arrows and chevrons: arrows are linear (`icon-[solar--alt-arrow-down-linear]`). Sizes `sm`/`md`/`lg` = 16/20/24px, plus `inline` (18px, baseline-aligned) for a glyph inside a line of text. Decorative (`aria-hidden`) unless given a `label`.",
+      intro: "Solar **bold-duotone** is the house icon style (`icon-[solar--<name>-bold-duotone]`), EXCEPT arrows and chevrons: arrows are linear (`icon-[solar--alt-arrow-down-linear]`). Sizes `sm`/`md`/`lg` = 16/20/24px, plus `inline` (18px, baseline-aligned) for a glyph inside a line of text and `xl` (40px) for placeholder glyphs. Decorative (`aria-hidden`) unless given a `label`.",
       useWhen: [
         "Any glyph: pass the FULL literal Iconify class so Tailwind generates it.",
         "`size=\"inline\"` inside a line of text (the link arrow).",
+        "`size=\"xl\"` for a placeholder glyph standing in for missing content (the Carda missing-file overlay).",
         "`label` only when the icon alone carries the meaning.",
       ],
       dont: [
@@ -20,11 +21,11 @@ const meta = {
         "Don't use a bold-duotone, outline or filled-triangle arrow or chevron: arrows are linear (the guard test checks the name pattern `arrow` / `chevron` / `sort`, no per-glyph allow-list).",
         "Don't build the class from a name (`icon-[solar--${name}]`): Tailwind will not see it.",
         "Don't wrap an Icon in a sized `<span>`; size it with `size`.",
-        "Don't use an `xl` size; there is none.",
+        "Don't use `xl` for ordinary glyphs in buttons, rows or badges; it is for placeholders only.",
       ],
     }),
   ),
-  argTypes: { size: { control: "inline-radio", options: ["sm", "md", "lg", "inline"] }, icon: { control: "text" }, label: { control: "text" } },
+  argTypes: { size: { control: "inline-radio", options: ["sm", "md", "lg", "inline", "xl"] }, icon: { control: "text" }, label: { control: "text" } },
   args: { icon: "icon-[solar--settings-bold-duotone]", size: "md" },
 } satisfies Meta<typeof Icon>;
 export default meta;
@@ -38,6 +39,8 @@ export const Sizes: Story = {
       <Icon icon="icon-[solar--settings-bold-duotone]" size="sm" />
       <Icon icon="icon-[solar--settings-bold-duotone]" size="md" />
       <Icon icon="icon-[solar--settings-bold-duotone]" size="lg" />
+      <Icon icon="icon-[solar--settings-bold-duotone]" size="inline" />
+      <Icon icon="icon-[solar--settings-bold-duotone]" size="xl" />
     </div>
   ),
 };

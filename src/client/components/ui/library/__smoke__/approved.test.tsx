@@ -211,6 +211,18 @@ describe("approved Icon", () => {
     rerender(<Icon icon="icon-[solar--check-circle-bold-duotone]" label="Matched" />);
     expect(screen.getByRole("img", { name: "Matched" })).toBeInTheDocument();
   });
+
+  it("sizes are sm 16, md 20, lg 24, inline 18 and xl 40 (placeholder glyphs)", () => {
+    const cls = (size: any) => {
+      const { container } = render(<Icon icon="icon-[solar--settings-bold-duotone]" size={size} />);
+      return (container.querySelector("i") as HTMLElement).className;
+    };
+    expect(cls("sm")).toContain("h-4 w-4");
+    expect(cls("md")).toContain("h-5 w-5");
+    expect(cls("lg")).toContain("h-6 w-6");
+    expect(cls("inline")).toContain("h-[18px]");
+    expect(cls("xl")).toContain("h-10 w-10");
+  });
 });
 
 describe("foundations icon style", () => {

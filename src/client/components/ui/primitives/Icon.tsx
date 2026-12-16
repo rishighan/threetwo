@@ -12,8 +12,9 @@
 import React from "react";
 import { cx } from "./cx";
 
-export type IconSize = "sm" | "md" | "lg" | "inline";
+export type IconSize = "sm" | "md" | "lg" | "inline" | "xl";
 /**
+ * `xl` (40px) is for placeholder glyphs that stand in for missing content (a missing file over a card).
  * `inline` (18px) is for glyphs that sit in a line of text, such as the external-link arrow: a smidge bigger than `sm`,
  * and dropped by 0.15em so the glyph's visual bottom lands on the text baseline (the glyph has internal padding).
  */
@@ -22,6 +23,7 @@ const sizes: Record<IconSize, string> = {
   md: "h-5 w-5",
   lg: "h-6 w-6",
   inline: "h-[18px] w-[18px] align-[-0.15em]",
+  xl: "h-10 w-10",
 };
 
 export interface IconProps {

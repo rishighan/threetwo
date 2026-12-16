@@ -70,7 +70,7 @@ The approved set itself is in `src/client/components/ui/APPROVED.md`.
 
 - **Solar bold-duotone is the house style** (`solar--*-bold-duotone`) for every glyph EXCEPT arrows and chevrons, which are `-linear`; a guard test fails the build for anything else and for classes built dynamically.
 - **Arrows are linear (2026-12-16, owner: "use linear everywhere"; supersedes the two allow-listed exceptions and the pending disclosure-chevron note):** every arrow or chevron glyph (`arrow-*`, `alt-arrow-*`, `double-alt-arrow-*`, `round-alt-arrow-*`, `arrow-to-*`, `chevron`, `sort`) uses the Solar `-linear` style: the Select chevron (`alt-arrow-down-linear`), react-select's dropdown chevron (`multiSelectComponents`, same glyph), the Match panel toggle, date-picker month arrows, the reconciler "Use all" arrow, table pager, the external-link arrow (`arrow-right-up-linear`, was `-outline`) and the torrent direction badges (`arrow-to-down-left-linear` / `arrow-to-top-left-linear`). The guard test replaced its per-glyph allow-list with this name-pattern rule (`iconGuard.ts`: `isArrowGlyph`, `requiredStyle`, `styleViolations`) and its exception list is empty. Not seen rendered (no browser).
-- **Sizes:** `sm`/`md`/`lg` = 16/20/24px, plus `inline` (18px, baseline-aligned) for a glyph inside text, such as the link arrow.
+- **Sizes:** `sm`/`md`/`lg` = 16/20/24px, plus `inline` (18px, baseline-aligned) for a glyph inside text, such as the link arrow, and `xl` (40px) for placeholder glyphs (2026-12-16, owner approved `xl`; the Carda missing-file overlay uses it, was 24px, originally 64px).
 - **Icons are decorative (`aria-hidden`) unless they carry a `label`.**
 
 ## Publisher logos

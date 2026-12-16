@@ -136,6 +136,6 @@ export const type = {
  * Icon style rule (approved 2026-12-15, arrows amended 2026-12-16): Solar **bold-duotone** is the house icon style, i.e.
  * every Iconify class matches `solar--*-bold-duotone` (e.g. `icon-[solar--settings-bold-duotone]`), EXCEPT arrows and
  * chevrons (names with `arrow`, `chevron`, `sort`), which must be `-linear` ("arrows are linear", owner: "use linear
- * everywhere"). Do not mix in -outline, -bold or -broken variants. Pass the full literal class so Tailwind sees it. Sizes: sm/md/lg = 16/20/24px via `Icon`.
+ * everywhere"). Do not mix in -outline, -bold or -broken variants. Pass the full literal class so Tailwind sees it. Sizes: sm/md/lg = 16/20/24px, inline 18px, xl 40px (placeholder glyphs) via `Icon`.
  */
 export const iconStyle = "solar--*-bold-duotone" as const;

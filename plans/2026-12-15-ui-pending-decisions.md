@@ -4,7 +4,7 @@ Not decided. Do not build on a guess; ask.
 
 | # | Question | Current state |
 | --- | --- | --- |
-| 1 | `xl` icon size (40px / 64px) | Not added; no `xl` exists. |
+| 1 | ~~`xl` icon size (40px / 64px)~~ | Resolved 2026-12-16: `xl` = 40px added to Icon; used for the Carda missing-file overlay. |
 | 2 | Logo source chips (publisher / metadata source logos) | Not approved; SVG, monochrome preferred. |
 | 3 | `<span className="tag">` chips (about 25 left) | Unstyled; follow-up after Badge. |
 | 4 | ComicVine glyph: `library` | Used as a stand-in; needs confirmation. |
