@@ -700,4 +700,9 @@ describe("react-select menu colours stay quiet", () => {
     expect(focused).toContain("dark:bg-slate-700");
     expect(cn.multiValue!({} as never)).not.toMatch(/dark:bg-slate-(300|400)/);
   });
+
+  it("the empty (placeholder) state is muted but readable: slate-500 on light, slate-400 on dark", () => {
+    const placeholder = multiSelectClassNames<unknown>(false, { compact: true }).placeholder!({} as never);
+    expect(placeholder).toBe("text-slate-500 dark:text-slate-400");
+  });
 });

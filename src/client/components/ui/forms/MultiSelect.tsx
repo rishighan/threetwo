@@ -32,7 +32,7 @@ export const multiSelectClassNames = <O, M extends boolean = boolean, G extends 
       s.isFocused ? "border-slate-500 ring-2 ring-slate-400/40 dark:border-slate-400" : invalid ? bad : boxIdle,
     ),
   valueContainer: () => cx("gap-1 py-0.5", compact ? "pl-2 pr-1" : "px-2"),
-  placeholder: () => "text-slate-400 dark:text-slate-500",
+  placeholder: () => "text-slate-500 dark:text-slate-400",
   input: () => "text-slate-900 dark:text-white",
   singleValue: () => "text-slate-900 dark:text-white",
   multiValue: () => "rounded-md bg-slate-100 text-slate-800 dark:bg-slate-600 dark:text-white",
