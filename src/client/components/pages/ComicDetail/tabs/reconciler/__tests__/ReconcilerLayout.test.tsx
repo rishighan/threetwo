@@ -119,4 +119,36 @@ describe("reconciler layout", () => {
     await userEvent.click(screen.getByRole("checkbox", { name: /Bane/ }));
     expect(onToggleItem).toHaveBeenCalledWith("characters", "bane", true);
   });
+
+  describe("value width by source count", () => {
+    const one: any = {
+      volume: scalar([["local", "2012"]], "local"),
+      title: scalar([["local", "Teenage Mutant Ninja Turtles"]], "local"),
+      description: scalar([["local", "A long summary"]], "local"),
+      characters: { kind: "array", items: [{ itemKey: "a", displayValue: "A", source: "local", selected: true }] },
+    };
+    const renderWith = (st: any, srcs: any) =>
+      render(<ReconcilerBody state={st} activeSources={srcs} onSelectScalar={jest.fn()} onToggleItem={jest.fn()} />);
+    const cell = (c: HTMLElement, field: string) => c.querySelector(`[data-field="${field}"] [data-source]`) as HTMLElement;
+    const template = (el: Element) => (el as HTMLElement).style.gridTemplateColumns;
+
+    it("one source: bounded value cells, short numbers narrower, header and rows use a bounded column", () => {
+      const { container } = renderWith(one, ["local"]);
+      expect(cell(container, "title").className).toContain("max-w-md");
+      expect(cell(container, "volume").className).toContain("max-w-48");
+      expect(template(screen.getByTestId("reconciler-source-columns"))).toBe("14rem minmax(0, 28rem)");
+      expect(template(container.querySelector('[data-field="title"]')!)).toBe("14rem minmax(0, 28rem)");
+      // long text and list rows get the wider (max-w-2xl) column
+      expect(template(container.querySelector('[data-field="description"]')!)).toBe("14rem minmax(0, 42rem)");
+      expect(template(container.querySelector('[data-field="characters"]')!)).toBe("14rem minmax(0, 42rem)");
+    });
+
+    it("two sources: equal columns, no max-w on cells", () => {
+      const two = { title: scalar([["local", "A"], ["comicvine", "B"]], "local") } as any;
+      const { container } = renderWith(two, ["local", "comicvine"]);
+      expect(cell(container, "title").className).not.toContain("max-w");
+      expect(template(screen.getByTestId("reconciler-source-columns"))).toBe("14rem repeat(2, minmax(0, 1fr))");
+      expect(template(container.querySelector('[data-field="title"]')!)).toBe("14rem repeat(2, minmax(0, 1fr))");
+    });
+  });
 });

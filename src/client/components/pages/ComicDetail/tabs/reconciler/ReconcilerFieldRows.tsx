@@ -173,7 +173,17 @@ export function ScalarFieldRow({
       {activeSources.map((src) => {
         const candidate = candidates.find((c) => c.source === src)
         return (
-          <div key={src} data-source={src} className="min-w-0">
+          <div
+            key={src}
+            data-source={src}
+            className={cx(
+              "min-w-0",
+              activeSources.length === 1 &&
+                fieldConfig.renderAs !== "image" &&
+                fieldConfig.renderAs !== "longtext" &&
+                (candidate && isShortNumber(candidate.value) ? "max-w-48" : "max-w-md"),
+            )}
+          >
             {candidate ? (
               <ValueOption
                 candidate={candidate}
@@ -215,9 +225,18 @@ export function SourceColumnHeaders({ activeSources }: { activeSources: SourceKe
   )
 }
 
-/** Grid template of a row: label column, then one equal column per source. */
-export const sideBySideColumns = (sourceCount: number): string =>
-  `14rem repeat(${Math.max(sourceCount, 1)}, minmax(0, 1fr))`
+/**
+ * Grid template of a row: label column, then one equal column per source. With exactly ONE source the value column
+ * is bounded instead of spanning the drawer: 28rem (`max-w-md`) for short values and the column header, 42rem
+ * (`max-w-2xl`) for long text and list rows (`wide`). Two or more sources keep equal 1fr columns.
+ */
+export const sideBySideColumns = (sourceCount: number, wide = false): string =>
+  sourceCount === 1
+    ? `14rem minmax(0, ${wide ? "42rem" : "28rem"})`
+    : `14rem repeat(${Math.max(sourceCount, 1)}, minmax(0, 1fr))`
+
+/** Short numeric values (Volume, Issue Number) stay compact in a lone bounded column. */
+const isShortNumber = (value: string): boolean => /^[\d.,#/-]{1,10}$/.test(value.trim())
 
 /** Value content of a list row spans every column after the label (1 + N source columns). */
 const SPAN_VALUES: React.CSSProperties = { gridColumn: "2 / -1" }

@@ -78,7 +78,7 @@ export function ReconcilerBody({
         data-conflict={isUnresolved || undefined}
         data-matching={isMatching || undefined}
         className={`grid items-start gap-x-3 gap-y-2 py-3 ${ROW_INSET} ${rowRuleClass(isUnresolved)}`}
-        style={{ gridTemplateColumns: sideBySideColumns(activeSources.length) }}
+        style={{ gridTemplateColumns: sideBySideColumns(activeSources.length, fieldState.kind !== "scalar" || fieldCfg.renderAs === "longtext") }}
       >
         {fieldState.kind === "scalar" ? (
           <ScalarFieldRow
