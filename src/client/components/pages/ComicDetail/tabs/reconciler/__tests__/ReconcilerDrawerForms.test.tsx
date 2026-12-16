@@ -123,6 +123,12 @@ describe("reconciler pinned action bar", () => {
     expect((container.firstChild as HTMLElement).className).toContain("sticky");
     const buttons = screen.getAllByRole("button");
     expect(buttons.map((b) => b.textContent)).toEqual(["Reset to saved", "Save Canonical Record", "Cancel"]);
+    // Save carries the Solar bold-duotone diskette glyph (20px, decorative); its name is still the label alone
+    const saveIcon = buttons[1].querySelector("i")!;
+    expect(saveIcon.className).toContain("solar--diskette-bold-duotone");
+    expect(saveIcon.className).toContain("h-5 w-5");
+    expect(saveIcon).toHaveAttribute("aria-hidden", "true");
+    expect(buttons[1]).toHaveAccessibleName("Save Canonical Record");
     // Reset is the quiet ghost button, alone on the left; Save and Cancel are grouped on the right
     expect(buttons[0].className).not.toMatch(/\bborder\b/);
     const right = buttons[1].parentElement!;
