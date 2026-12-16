@@ -4,7 +4,7 @@ import cvLogo from "../../../../../assets/img/cvlogo.svg"
 import locgLogo from "../../../../../assets/img/locglogo.svg"
 import gcdLogo from "../../../../../assets/img/gcd_logo.png"
 import metronLogo from "../../../../../assets/img/metron_logo.png"
-import { Badge, PublisherLogo, cx, resolvePublisher } from "../../../../ui/primitives"
+import { Badge, cx } from "../../../../ui/primitives"
 import { border, conflictShade, sourceGlyph, sourceMark, surface, text, type } from "../../../../ui/foundations"
 
 /**
@@ -302,51 +302,5 @@ export function SourceAccent({ source }: { source: SourceKey }): ReactElement {
       data-accent={source}
       className={cx("pointer-events-none absolute inset-y-0 left-0 w-0.5 rounded-l-md", SOURCE_MARK[source])}
     />
-  )
-}
-
-// ── Publisher values ──────────────────────────────────────────────────────────
-
-/**
- * Whether a field's values are publisher names that get a logo: `publisher` always; `imprint` only when the value is
- * a publisher the logo map knows (an imprint such as "Black Label" stays plain text).
- */
-export function isPublisherValue(fieldKey: string, value: string | undefined): boolean {
-  if (!value) return false
-  if (fieldKey === "publisher") return true
-  return fieldKey === "imprint" && resolvePublisher(value) !== null
-}
-
-/**
- * Raw values that need their text written under the logo: they differ textually from another value in the same row
- * yet resolve to the same publisher ("IDW Publishing" vs "IDW"), so the logo alone could not tell them apart.
- */
-export function publisherCollisions(values: readonly string[]): Set<string> {
-  const out = new Set<string>()
-  for (const a of values) {
-    const idA = resolvePublisher(a)?.id
-    if (!idA) continue
-    if (values.some((b) => b !== a && resolvePublisher(b)?.id === idA)) out.add(a)
-  }
-  return out
-}
-
-/**
- * A publisher value as its logo alone (md, transparent, name fallback). The logo is hidden from assistive tech and the
- * wrapper carries the exact raw text as its `title`; the caller keeps the raw value in an sr-only name. When `showRaw`
- * is set (two spellings resolve to one logo) the raw text sits under the logo in a small muted line.
- */
-export function PublisherValue({ value, showRaw = false }: { value: string; showRaw?: boolean }): ReactElement {
-  return (
-    <span title={value} data-publisher-value="true" className="flex min-w-0 flex-col items-start gap-0.5">
-      <span aria-hidden="true" className="max-w-full">
-        <PublisherLogo name={value} size="md" />
-      </span>
-      {showRaw && (
-        <span aria-hidden="true" data-testid="publisher-raw" className={`max-w-full truncate ${reconcilerType.meta}`}>
-          {value}
-        </span>
-      )}
-    </span>
   )
 }

@@ -12,9 +12,6 @@ import {
   SOURCE_MARK,
   SourceAccent,
   ROW_INSET,
-  PublisherValue,
-  isPublisherValue,
-  publisherCollisions,
   reconcilerType,
 } from "./reconciler.utils"
 import { SourceChip } from "./SourceChip"
@@ -93,18 +90,12 @@ function ValueOption({
   onClick,
   showSource = true,
   quiet = true,
-  publisher = false,
-  showRaw = false,
   bare = false,
 }: {
   candidate: ScalarCandidate
   isSelected: boolean
   fieldConfig: FieldConfig
   onClick: () => void
-  /** The value is a publisher name: shown as its logo (the raw text stays in the accessible name) */
-  publisher?: boolean
-  /** Write the raw text under the logo (two spellings in this row resolve to the same logo) */
-  showRaw?: boolean
   /** Name the source inside the card (merged view); the side-by-side column header names it instead */
   showSource?: boolean
   /** Muted unselected text (merged alternates); false for side-by-side cells, which are the values themselves */
@@ -142,11 +133,6 @@ function ValueOption({
             ;(e.target as HTMLImageElement).style.display = "none"
           }}
         />
-      ) : publisher ? (
-        <>
-          <span className="sr-only">{candidate.value}</span>
-          <PublisherValue value={candidate.value} showRaw={showRaw} />
-        </>
       ) : (
         <span className={`block min-w-0 ${isLongtext ? "line-clamp-2 whitespace-normal" : "truncate"}`}>{candidate.value}</span>
       )}
@@ -158,7 +144,6 @@ function ValueOption({
 
 /** The value that will be saved, stated plainly, with its source as a quiet marker. */
 function ChosenValue({
-  fieldKey,
   fieldConfig,
   candidates,
   selectedSource,
@@ -167,7 +152,6 @@ function ChosenValue({
   matching = false,
 }: {
   matching?: boolean
-  fieldKey: string
   fieldConfig: FieldConfig
   candidates: readonly ScalarCandidate[]
   selectedSource: SourceKey | null
@@ -210,16 +194,6 @@ function ChosenValue({
             ;(e.target as HTMLImageElement).style.display = "none"
           }}
         />
-        {marker && <SourceMarker testId="reconciler-chosen-source">{marker}</SourceMarker>}
-      </div>
-    )
-  }
-
-  if (isPublisherValue(fieldKey, value)) {
-    return (
-      <div className="flex min-w-0 items-center gap-2">
-        <span className="sr-only">{value}</span>
-        <PublisherValue value={value} showRaw={publisherCollisions([value, ...candidates.map((c) => c.value)]).has(value)} />
         {marker && <SourceMarker testId="reconciler-chosen-source">{marker}</SourceMarker>}
       </div>
     )
@@ -285,9 +259,6 @@ export function ScalarFieldRow({
   onSelect,
   view = "merged",
 }: ScalarFieldRowProps): ReactElement {
-  // Publisher (and publisher-valued imprint) cells show the logo; two spellings of one publisher also show their text.
-  const collisions = publisherCollisions(candidates.map((c) => c.value))
-  const pub = (c: ScalarCandidate) => ({ publisher: isPublisherValue(fieldKey, c.value), showRaw: collisions.has(c.value) })
   if (view === "side-by-side") {
     return (
       <>
@@ -306,7 +277,6 @@ export function ScalarFieldRow({
                   showSource={false}
                   quiet={matching}
                   bare={matching}
-                  {...pub(candidate)}
                   onClick={() => onSelect(fieldKey, src)}
                 />
               ) : (
@@ -327,7 +297,6 @@ export function ScalarFieldRow({
 
       <div className="flex min-w-0 flex-col gap-2" style={SPAN_VALUES}>
         <ChosenValue
-          fieldKey={fieldKey}
           fieldConfig={fieldConfig}
           candidates={candidates}
           selectedSource={selectedSource}
@@ -350,7 +319,6 @@ export function ScalarFieldRow({
                   isSelected={selectedSource === src}
                   fieldConfig={fieldConfig}
                   bare={matching}
-                  {...pub(candidate)}
                   onClick={() => onSelect(fieldKey, src)}
                 />
               )

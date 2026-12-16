@@ -232,3 +232,23 @@ describe("source identity in the drawer", () => {
     expectNamedMarks(document.body);
   });
 });
+
+describe("publisher values are plain text", () => {
+  it.each(["side-by-side", "merged"] as const)("%s: publisher and imprint show their text, no publisher logo", (view) => {
+    const { container } = renderBody(view);
+    const publisher = screen.getByRole("group", { name: "Publisher" });
+    expect(within(publisher).getAllByText("IDW Publishing").length).toBeGreaterThan(0);
+    expect(within(publisher).getAllByText("IDW").length).toBeGreaterThan(0);
+    expect(container.querySelector("[data-publisher], [data-publisher-value]")).toBeNull();
+    expect(within(screen.getByRole("group", { name: "Imprint" })).getAllByText("Black Label").length).toBeGreaterThan(0);
+  });
+
+  it("no reconciler source file uses PublisherLogo or the publisher map", () => {
+    // eslint-disable-next-line @typescript-eslint/no-var-requires
+    const fs = require("fs"), path = require("path");
+    const dir = path.join(__dirname, "..");
+    for (const f of fs.readdirSync(dir).filter((n: string) => /\.tsx?$/.test(n))) {
+      expect(fs.readFileSync(path.join(dir, f), "utf8")).not.toMatch(/PublisherLogo|resolvePublisher|PublisherValue/);
+    }
+  });
+});
