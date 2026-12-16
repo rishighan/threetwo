@@ -5,6 +5,7 @@ import { ReconcilerHeader, RECONCILER_SUMMARY_ID } from "../ReconcilerHeader";
 import { ReconcilerFooter } from "../ReconcilerFooter";
 import { ReconcilerBody } from "../ReconcilerBody";
 import { ScalarFieldRow } from "../ReconcilerFieldRows";
+import { conflictText, text } from "../../../../../ui/foundations";
 import { comicIdentity, summarize, summaryLine } from "../reconciler.utils";
 
 const cfg = { label: "Title", comicInfoKey: "Title", renderAs: "scalar" } as any;
@@ -33,6 +34,8 @@ describe("reconciler title zone", () => {
     expect(screen.getByRole("heading", { level: 2, name: "Batman #12" })).toBeInTheDocument();
     const status = screen.getByRole("status");
     expect(status).toHaveTextContent("3 conflicts");
+    expect(status.className).toContain(conflictText);
+    expect(status.className).not.toContain(text.muted);
     expect(status).toHaveAttribute("aria-live", "polite");
     expect(screen.getAllByRole("status")).toHaveLength(1);
     // secondary text trimmed: no "K selected" count
@@ -60,6 +63,14 @@ describe("reconciler title zone", () => {
     expect(screen.queryByRole("button", { name: /Reset/ })).not.toBeInTheDocument();
     await userEvent.click(close);
     expect(p.onClose).toHaveBeenCalled();
+  });
+
+  it("'Ready to save' keeps the muted status colour", () => {
+    setup({ summary: { differ: 4, conflicts: 0 } });
+    const status = screen.getByRole("status");
+    expect(status).toHaveTextContent("Ready to save");
+    expect(status.className).toContain(text.muted);
+    expect(status.className).not.toContain(conflictText);
   });
 
   it("has no 'Use all from' row in the title zone", () => {

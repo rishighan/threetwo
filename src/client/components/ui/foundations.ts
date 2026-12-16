@@ -27,6 +27,13 @@ export const surface = {
  */
 export const conflictShade = "bg-linear-to-r from-amber-500/[0.07] via-amber-500/[0.03] to-transparent dark:from-amber-500/10 dark:via-amber-500/[0.04]";
 
+/**
+ * Plain text in the conflict colour (the reconciler's "N conflicts" status): the same amber hue as the Conflict badge fill
+ * (`Badge` warning: amber-700 light / amber-400 dark), used as text colour. amber-700 is darker than the row rule's amber-600
+ * because amber-600 text is only about 3.2:1 on the light page; amber-700 is about 5:1, and amber-400 on the dark page is far above 4.5:1.
+ */
+export const conflictText = "text-amber-700 dark:text-amber-400";
+
 /** Borders (`control` is for form controls). */
 export const border = {
   base: "border-slate-200 dark:border-slate-700",

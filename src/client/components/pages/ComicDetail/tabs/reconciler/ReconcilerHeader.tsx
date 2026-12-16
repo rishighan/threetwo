@@ -1,6 +1,6 @@
 import React, { ReactElement } from "react"
 import { IconButton, SectionHeading, eyebrowClass } from "../../../../ui/primitives"
-import { border, text, type } from "../../../../ui/foundations"
+import { border, conflictText, text, type } from "../../../../ui/foundations"
 import { ReconcilerSummary, summaryLine } from "./reconciler.utils"
 
 interface ReconcilerHeaderProps {
@@ -35,7 +35,7 @@ export function ReconcilerHeader({
         <SectionHeading actions={<IconButton icon="icon-[solar--close-square-bold-duotone]" label="Close" onClick={onClose} />}>
           {identity}
         </SectionHeading>
-        <p id={RECONCILER_SUMMARY_ID} role="status" aria-live="polite" className={`-mt-2 ${type.body} ${text.muted}`}>
+        <p id={RECONCILER_SUMMARY_ID} role="status" aria-live="polite" className={`-mt-2 ${type.body} ${summary.conflicts > 0 ? conflictText : text.muted}`}>
           {summaryLine(summary)}
         </p>
       </div>
