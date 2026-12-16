@@ -26,6 +26,7 @@ import type { RawComicVineMatch } from "../MatchPanel/adapters/comicvineAdapter"
 import type { ScoredGCDMatch } from "../../../../graphql/gcd.types";
 import type { MetronMatch } from "../../../../types";
 import { MatchDrawer, drawerTitle } from "../MatchPanel/MatchDrawer";
+import { SlidingPaneFrame } from "../../../ui/layout/SlidingPaneFrame";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // ComicVine Panel
@@ -202,11 +203,24 @@ export const GCDMatchesPanel: React.FC<GCDMatchesPanelProps> = ({
 
 type EditMetadataPanelWrapperProps = {
   rawFileDetails?: RawFileDetails;
+  inferredMetadata?: { issue?: { name?: string | null; number?: string | number | null } | null } | null;
+  onClose: () => void;
 };
 
 /**
- * Wrapper for the EditMetadataPanel component.
+ * Wrapper for the EditMetadataPanel component: the OverlayHeader (eyebrow = the comic's title, title = "Edit Metadata", Close at the far right).
+ * No OverlayFooter: the form has no Save or Cancel action yet (its submit is a no-op), so there is nothing to pin.
  */
 export const EditMetadataPanelWrapper: React.FC<EditMetadataPanelWrapperProps> = ({
   rawFileDetails,
-}) => <EditMetadataPanel data={rawFileDetails ?? {}} />;
+  inferredMetadata,
+  onClose,
+}) => (
+  <SlidingPaneFrame
+    eyebrow={drawerTitle(inferredMetadata?.issue, rawFileDetails?.name)}
+    title="Edit Metadata"
+    onClose={onClose}
+  >
+    <EditMetadataPanel data={rawFileDetails ?? {}} />
+  </SlidingPaneFrame>
+);

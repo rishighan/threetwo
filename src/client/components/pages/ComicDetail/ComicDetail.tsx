@@ -17,9 +17,6 @@ import { createTabConfig } from "./tabConfig";
 import { actionOptions, ActionOption } from "./action-menu/actionMenuConfig";
 import { CVMatchesPanel, MetronMatchesPanel, GCDMatchesPanel, EditMetadataPanelWrapper } from "./components/SlidingPanelContent";
 
-/** Side-panel contents that are match drawers (OverlayHeader instead of the library's header). */
-const MATCH_PANEL_IDS = new Set(["CVMatches", "MetronMatches", "GCDMatches"]);
-
 /**
  * Displays full comic detail view: cover image, file info, action menu, and tabbed panels
  * for metadata, archive operations, and acquisition.
@@ -373,29 +370,9 @@ export const ComicDetail = (data: ComicDetailProps): ReactElement => {
           />
         );
       case "editComicBookMetadata":
-        return <EditMetadataPanelWrapper rawFileDetails={rawFileDetails} />;
+        return <EditMetadataPanelWrapper rawFileDetails={rawFileDetails} inferredMetadata={inferredMetadata} onClose={() => setVisible(false)} />;
       default:
         return null;
-    }
-  };
-
-  /**
-   * Returns the appropriate title for the sliding panel based on the current content ID.
-   *
-   * @returns {string} The panel title string corresponding to the current sliding panel content
-   */
-  const getSlidingPanelTitle = (): string => {
-    switch (slidingPanelContentId) {
-      case "CVMatches":
-        return "Comic Vine Search Matches";
-      case "MetronMatches":
-        return "Metron Search Matches";
-      case "GCDMatches":
-        return "Grand Comics Database Matches";
-      case "editComicBookMetadata":
-        return "Edit Metadata";
-      default:
-        return "Panel";
     }
   };
 
@@ -449,9 +426,8 @@ export const ComicDetail = (data: ComicDetailProps): ReactElement => {
             <ThemedSlidingPane
               isOpen={visible}
               onRequestClose={() => setVisible(false)}
-              title={getSlidingPanelTitle()}
-              hideHeader={MATCH_PANEL_IDS.has(slidingPanelContentId)}
-              bare={MATCH_PANEL_IDS.has(slidingPanelContentId)}
+              hideHeader
+              bare
               width={"600px"}
             >
               {renderSlidingPanelContent()}

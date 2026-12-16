@@ -18,7 +18,7 @@ jest.mock("../MatchPanel/MatchResultCard", () => ({
   ),
 }));
 
-import { CVMatchesPanel, GCDMatchesPanel, MetronMatchesPanel } from "../components/SlidingPanelContent";
+import { CVMatchesPanel, EditMetadataPanelWrapper, GCDMatchesPanel, MetronMatchesPanel } from "../components/SlidingPanelContent";
 
 const common = {
   inferredMetadata: { issue: { name: "Batman", number: 12 } } as any,
@@ -168,5 +168,17 @@ describe("match drawer states: the same wording and components for every source"
     const cards = screen.getAllByTestId("match-card");
     expect(cards).toHaveLength(2);
     expect(cards[0]).toHaveAttribute("data-best");
+  });
+});
+
+describe("EditMetadataPanelWrapper", () => {
+  it("draws the OverlayHeader (eyebrow = the comic, title = Edit Metadata), Close calls onClose, no footer actions", () => {
+    const onClose = jest.fn();
+    render(<EditMetadataPanelWrapper rawFileDetails={{ name: "Batman 012.cbz" }} inferredMetadata={{ issue: { name: "Batman", number: "12" } }} onClose={onClose} />);
+    expect(screen.getByRole("heading", { name: "Edit Metadata" })).toBeInTheDocument();
+    expect(screen.getByText("Batman #12")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Close" }));
+    expect(onClose).toHaveBeenCalled();
+    expect(screen.queryByRole("button", { name: "Save" })).toBeNull();
   });
 });
