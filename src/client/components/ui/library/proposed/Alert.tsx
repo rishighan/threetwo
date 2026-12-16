@@ -4,7 +4,8 @@
  * except success = emerald vs green and warning border amber-500 vs amber-300).
  */
 import React, { ReactNode } from "react";
-import { cx } from "../../primitives/cx";
+import { cx, IconButton } from "../../primitives";
+import { bannerDismiss } from "../../foundations";
 
 export type AlertTone = "error" | "warning" | "info" | "success";
 
@@ -14,28 +15,28 @@ const tones: Record<AlertTone, { box: string; title: string; text: string; icon:
     title: "text-red-800 dark:text-red-300",
     text: "text-red-700 dark:text-red-400",
     icon: "text-red-600 dark:text-red-400",
-    iconClass: "icon-[solar--danger-circle-bold]",
+    iconClass: "icon-[solar--danger-circle-bold-duotone]",
   },
   warning: {
     box: "border-amber-500 bg-amber-50 dark:bg-amber-900/20",
     title: "text-amber-800 dark:text-amber-300",
     text: "text-amber-700 dark:text-amber-400",
     icon: "text-amber-600 dark:text-amber-400",
-    iconClass: "icon-[solar--danger-triangle-bold]",
+    iconClass: "icon-[solar--danger-triangle-bold-duotone]",
   },
   info: {
     box: "border-blue-500 bg-blue-50 dark:bg-blue-900/20",
     title: "text-blue-800 dark:text-blue-300",
     text: "text-blue-700 dark:text-blue-400",
     icon: "text-blue-600 dark:text-blue-400",
-    iconClass: "icon-[solar--info-circle-bold]",
+    iconClass: "icon-[solar--info-circle-bold-duotone]",
   },
   success: {
     box: "border-green-500 bg-green-50 dark:bg-green-900/20",
     title: "text-green-800 dark:text-green-300",
     text: "text-green-700 dark:text-green-400",
     icon: "text-green-600 dark:text-green-400",
-    iconClass: "icon-[solar--check-circle-bold]",
+    iconClass: "icon-[solar--check-circle-bold-duotone]",
   },
 };
 
@@ -63,14 +64,14 @@ export const Alert = ({ tone, title, children, onDismiss, className }: AlertProp
           <div className={cx("text-sm", t.text, title ? "mt-1" : undefined)}>{children}</div>
         </div>
         {onDismiss && (
-          <button
-            type="button"
+          <IconButton
+            icon="icon-[solar--close-circle-bold-duotone]"
+            label="Dismiss"
             onClick={onDismiss}
-            aria-label="Dismiss"
-            className={cx(t.icon, "rounded hover:opacity-70 focus:outline-none focus-visible:ring-2 focus-visible:ring-current")}
-          >
-            <i aria-hidden="true" className="icon-[solar--close-circle-bold] h-5 w-5" />
-          </button>
+            size="md"
+            colorClassName={bannerDismiss[tone === "error" ? "danger" : tone]}
+            className="-my-1 -mr-1 shrink-0"
+          />
         )}
       </div>
     </div>

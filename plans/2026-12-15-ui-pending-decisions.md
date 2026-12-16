@@ -9,7 +9,7 @@ Not decided. Do not build on a guess; ask.
 | 3 | ~~`<span className="tag">` chips (about 25 left)~~ | Resolved 2026-12-16 (owner: "convert"): label/value pairs use `foundations.labelValue`, chips are Badge, ids are plain text; guarded by `no-tag-spans.test.ts`. |
 | 4 | ~~ComicVine glyph: `library`~~ | Resolved 2026-12-16 (owner: "use real logo then"): ComicVine is shown by its real logo (`SourceMark`, now in `ui/primitives`); `library` removed from `sourceGlyph`. |
 | 5 | Force Re-Import colour | Danger red now; alternative is `secondary`. |
-| 6 | Alert dismiss button contrast | Slate on a tinted background; visual check. |
+| 6 | ~~Alert dismiss button contrast~~ | Resolved 2026-12-16 (owner: "i hate it, and it needs to be bigger"): `IconButton` md (36px target), banner-tone text colour, focus ring. |
 | 7 | ~~Search box size~~ | Resolved 2026-12-15: all search boxes use the Input default `text-sm` (matches Button md height); see Decisions. |
 | 8 | Page header: band vs bandless | PageHeader is bandless; six pages keep a band. |
 | 9 | StatsCard value size and weight | Off the type scale (`text-4xl`); went from bold to semibold. |

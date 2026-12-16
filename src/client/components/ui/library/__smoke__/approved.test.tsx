@@ -4,6 +4,8 @@ import { act, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { SourceMark, Badge, Button, Icon, IconButton, OverlayFooter, OverlayHeader, PageHeader, Pill, SectionHeading, Skeleton, Spinner } from "../../primitives";
 import { Checkbox, ChoiceChip, DatePickerField, Field, Input, MultiSelect, Select, SourceBadge, TextArea, Toggle, textAreaClassName } from "../../forms";
+import { AlertCard } from "../../feedback/AlertCard";
+import { Alert } from "../proposed/Alert";
 import * as foundations from "../../foundations";
 
 describe("approved primitives", () => {
@@ -437,5 +439,47 @@ describe("SourceMark (shared)", () => {
     expect(el).toHaveAttribute("role", "img");
     expect(el).toHaveAttribute("aria-label", "ComicVine");
     expect(el.querySelector("i")).toBeNull();
+  });
+});
+
+describe("banner dismiss (owner 2026-12-16: bigger)", () => {
+  it("IconButton md is a 24px glyph in a 36px target with a focus ring; sm is unchanged", () => {
+    const { rerender } = render(<IconButton icon="icon-[solar--close-circle-bold-duotone]" label="Dismiss" size="md" />);
+    const md = screen.getByRole("button", { name: "Dismiss" });
+    expect(md.className).toContain("p-1.5");
+    expect(md.querySelector("i")!.className).toContain("h-6 w-6");
+    expect(md.className).toContain("focus-visible:ring-2");
+    rerender(<IconButton icon="icon-[solar--close-circle-bold-duotone]" label="Dismiss" />);
+    const sm = screen.getByRole("button", { name: "Dismiss" });
+    expect(sm.querySelector("i")!.className).toContain("h-5 w-5");
+    expect(sm.className).toContain("text-slate-400");
+  });
+
+  it("colorClassName replaces the default colours", () => {
+    render(<IconButton icon="icon-[solar--close-circle-bold-duotone]" label="Dismiss" colorClassName={foundations.bannerDismiss.danger} />);
+    const b = screen.getByRole("button", { name: "Dismiss" });
+    expect(b.className).toContain("text-red-800");
+    expect(b.className).toContain("hover:bg-red-100");
+    expect(b.className).not.toContain("text-slate-400");
+  });
+
+  it("AlertCard and the proposed Alert dismiss with a large IconButton named Dismiss", () => {
+    const onDismiss = jest.fn();
+    render(
+      <>
+        <AlertCard variant="error" title="Import Error" onDismiss={onDismiss}>x</AlertCard>
+        <Alert tone="warning" onDismiss={onDismiss}>y</Alert>
+      </>,
+    );
+    const buttons = screen.getAllByRole("button", { name: "Dismiss" });
+    expect(buttons).toHaveLength(2);
+    for (const b of buttons) {
+      expect(b.querySelector("i")!.className).toContain("h-6 w-6");
+      expect(b.querySelector("i")!.className).toContain("close-circle-bold-duotone");
+    }
+    expect(buttons[0].className).toContain("text-red-800");
+    expect(buttons[1].className).toContain("text-amber-800");
+    buttons[0].click();
+    expect(onDismiss).toHaveBeenCalled();
   });
 });

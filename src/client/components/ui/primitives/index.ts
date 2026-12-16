@@ -1,5 +1,5 @@
 export { Button, IconButton } from "./Button";
-export type { ButtonProps, ButtonSize, ButtonVariant, IconButtonProps } from "./Button";
+export type { ButtonProps, ButtonSize, ButtonVariant, IconButtonProps, IconButtonSize } from "./Button";
 export { Skeleton, Spinner } from "./Spinner";
 export type { SkeletonProps, SpinnerProps } from "./Spinner";
 export { PageHeader } from "./PageHeader";

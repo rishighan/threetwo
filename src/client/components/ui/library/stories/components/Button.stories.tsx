@@ -77,6 +77,7 @@ export const IconOnly: Story = {
       <IconButton icon="icon-[solar--close-circle-bold-duotone]" label="Close" />
       <IconButton icon="icon-[solar--trash-bin-trash-bold-duotone]" label="Delete" />
       <IconButton icon="icon-[solar--alt-arrow-down-linear]" label="Expand" />
+      <IconButton icon="icon-[solar--close-circle-bold-duotone]" label="Dismiss" size="md" />
     </div>
   ),
 };

@@ -74,25 +74,47 @@ export const Button = ({
   </button>
 );
 
+export type IconButtonSize = "sm" | "md";
+
 export interface IconButtonProps extends ComponentPropsWithRef<"button"> {
   /** Full Iconify class. */
   icon: string;
   /** Required: icon-only buttons need an accessible name. */
   label: string;
+  /**
+   * sm (default): 20px glyph in a 32px target. md: 24px glyph in a 36px target (banner dismiss, drawer and modal close),
+   * the larger touch target (owner 2026-12-16: "it needs to be bigger").
+   */
+  size?: IconButtonSize;
+  /**
+   * Replaces the default colours (slate text, slate hover tint, slate focus ring; not merged). Pass the text colour, a hover
+   * background and a `focus-visible:ring-*` colour together, e.g. `bannerDismiss.danger` from foundations for a tinted banner.
+   */
+  colorClassName?: string;
 }
 
+const iconButtonSizes: Record<IconButtonSize, { box: string; glyph: string }> = {
+  sm: { box: "p-1.5", glyph: "h-5 w-5" },
+  md: { box: "p-1.5", glyph: "h-6 w-6" },
+};
+
+const iconButtonColours =
+  "text-slate-400 hover:bg-slate-100 hover:text-slate-600 focus-visible:ring-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-300";
+
 /** Icon-only button (audit: `p-1.5 rounded-md text-slate-400 hover:text-slate-600 hover:bg-slate-100`). */
-export const IconButton = ({ icon, label, type = "button", className, ...rest }: IconButtonProps) => (
+export const IconButton = ({ icon, label, type = "button", size = "sm", colorClassName = iconButtonColours, className, ...rest }: IconButtonProps) => (
   <button
     type={type}
     aria-label={label}
     title={label}
     className={cx(
-      "inline-flex items-center justify-center rounded-md p-1.5 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 disabled:opacity-50 dark:hover:bg-slate-800 dark:hover:text-slate-300",
+      "inline-flex items-center justify-center rounded-md transition-colors focus:outline-none focus-visible:ring-2 disabled:opacity-50",
+      iconButtonSizes[size].box,
+      colorClassName,
       className,
     )}
     {...rest}
   >
-    <i aria-hidden="true" className={cx(icon, "h-5 w-5")} />
+    <i aria-hidden="true" className={cx(icon, iconButtonSizes[size].glyph)} />
   </button>
 );

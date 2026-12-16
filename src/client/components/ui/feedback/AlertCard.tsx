@@ -5,9 +5,10 @@
  * @module components/shared/AlertCard
  */
 
-import { ReactElement, ReactNode } from "react";
+import React, { ReactElement, ReactNode } from "react";
 import type { AlertVariant, AlertCardProps } from "../../types";
 import { Icon, IconButton } from "../primitives";
+import { bannerDismiss } from "../foundations";
 
 const variantStyles: Record<AlertVariant, {
   container: string;
@@ -91,7 +92,9 @@ export function AlertCard({
             icon="icon-[solar--close-circle-bold-duotone]"
             label="Dismiss"
             onClick={onDismiss}
-            className="shrink-0"
+            size="md"
+            colorClassName={bannerDismiss[(variant === "error" ? "danger" : variant) as keyof typeof bannerDismiss]}
+            className="-my-1 -mr-1 shrink-0"
           />
         )}
       </div>

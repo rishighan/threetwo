@@ -5,6 +5,7 @@
 
 import { ReactElement, ReactNode } from "react";
 import { Icon, IconButton } from "../primitives";
+import { bannerDismiss } from "../foundations";
 
 /**
  * Alert severity levels that determine styling.
@@ -114,9 +115,11 @@ export const AlertBanner = ({
         {onClose && (
           <IconButton
             icon="icon-[solar--close-circle-bold-duotone]"
-            label="Close alert"
+            label="Dismiss"
             onClick={onClose}
-            className="shrink-0"
+            size="md"
+            colorClassName={bannerDismiss[severity === "error" ? "danger" : severity]}
+            className="-my-1 -mr-1 shrink-0"
           />
         )}
       </div>

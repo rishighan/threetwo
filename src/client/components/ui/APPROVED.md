@@ -6,7 +6,7 @@ If a story's title or tag disagrees with this file, this file wins.
 
 | Component | Role | Date approved | Notes |
 | --- | --- | --- | --- |
-| Button (+ IconButton) | button | 2026-12-15 | Primary green, secondary, danger, ghost; sm/md; leading glyph 18px (sm) or 20px (md); loading. `ui/primitives/Button.tsx` |
+| Button (+ IconButton) | button | 2026-12-15 | Primary green, secondary, danger, ghost; sm/md; `IconButton` `size` sm (20px glyph, 32px target, default) or md (24px glyph, 36px target; banner dismiss, 2026-12-16) with an optional `colorClassName` (e.g. `foundations.bannerDismiss.<tone>`); leading glyph 18px (sm) or 20px (md); loading. `ui/primitives/Button.tsx` |
 | Spinner (+ Skeleton) | skeleton-spinner | 2026-12-15 | Spinner has `role="status"`; Skeleton has no current uses, approved as proposed. `ui/primitives/Spinner.tsx` |
 | PageHeader | page-header | 2026-12-15 | h1 with subtitle and actions. `ui/primitives/PageHeader.tsx` |
 | SectionHeading | section-heading | 2026-12-15 | h2/h3 title or eyebrow, optional rule and actions; `size="sm"` is the compact 16px (`text-base` semibold) heading used for the reconciler group headings (2026-12-16, owner: "add it to the scale"). `ui/primitives/SectionHeading.tsx` |
