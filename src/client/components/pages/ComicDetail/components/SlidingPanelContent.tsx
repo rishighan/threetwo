@@ -42,6 +42,8 @@ interface CVMatchesPanelProps {
   onManualSearch: (formValues: SearchFormValues) => void;
   /** Closes the drawer (the header\'s Close). */
   onClose: () => void;
+  isLoading?: boolean;
+  error?: string | null;
 }
 
 /**
@@ -60,6 +62,8 @@ export const CVMatchesPanel: React.FC<CVMatchesPanelProps> = ({
   onMatchApplied,
   onManualSearch,
   onClose,
+  isLoading,
+  error,
 }) => (
   <MatchDrawer
     source="comicvine"
@@ -73,6 +77,8 @@ export const CVMatchesPanel: React.FC<CVMatchesPanelProps> = ({
       comicObjectId={comicObjectId}
       queryClient={queryClient}
       onMatchApplied={onMatchApplied}
+      isLoading={isLoading}
+      error={error}
     />
   </MatchDrawer>
 );
@@ -91,6 +97,8 @@ interface MetronMatchesPanelProps {
   onManualSearch: (formValues: SearchFormValues) => void;
   /** Closes the drawer (the header\'s Close). */
   onClose: () => void;
+  isLoading?: boolean;
+  error?: string | null;
 }
 
 /**
@@ -109,6 +117,8 @@ export const MetronMatchesPanel: React.FC<MetronMatchesPanelProps> = ({
   onMatchApplied,
   onManualSearch,
   onClose,
+  isLoading,
+  error,
 }) => (
   <MatchDrawer
     source="metron"
@@ -122,6 +132,8 @@ export const MetronMatchesPanel: React.FC<MetronMatchesPanelProps> = ({
       comicObjectId={comicObjectId}
       queryClient={queryClient}
       onMatchApplied={onMatchApplied}
+      isLoading={isLoading}
+      error={error}
     />
   </MatchDrawer>
 );

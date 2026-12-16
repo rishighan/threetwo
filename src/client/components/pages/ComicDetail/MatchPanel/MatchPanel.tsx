@@ -2,17 +2,18 @@
  * @fileoverview MatchPanel Component
  *
  * Unified shell component for displaying match results from any metadata source.
- * Handles loading, error, and empty states, then renders MatchResultCards for each match.
+ * Handles loading, error, and empty states (one wording for every source, `matchStateText`), then renders MatchResultCards.
  * Integrates with the Zustand store for socket-based scraping status updates.
  *
  * @module components/ComicDetail/MatchPanel/MatchPanel
  */
 
-import { Spinner, Icon, SourceMark } from "../../../ui/primitives";
-import React, { useEffect } from "react";
+import { Alert, SectionHeading, Spinner } from "../../../ui/primitives";
+import { text, type } from "../../../ui/foundations";
+import React, { useEffect, useId } from "react";
 import { isEmpty } from "lodash";
 import { useShallow } from "zustand/react/shallow";
-import type { MatchPanelProps, MetadataSource } from "./types";
+import type { MatchPanelProps } from "./types";
 import { useMatchSource } from "./hooks";
 import { MatchResultCard } from "./MatchResultCard";
 import { useStore } from "../../../../store";
@@ -20,98 +21,48 @@ import { useStore } from "../../../../store";
 // ─────────────────────────────────────────────────────────────────────────────
 // State Components
 // ─────────────────────────────────────────────────────────────────────────────
+//
+// One wording style for every source (ComicVine, Metron, GCD), see `matchStateText`:
+//   loading  "Searching ComicVine…" (or the live scraping status from the socket)
+//   error    Alert danger, title "Couldn't search ComicVine", the message as body
+//   empty    "No matches found on ComicVine." + a hint to use the manual search
+//   results  "3 matches" (the drawer title already names the source) + MatchResultCards
+
+/** The state wording, the same sentence shapes for every source. */
+export const matchStateText = (displayName: string) => ({
+  loading: `Searching ${displayName}…`,
+  errorTitle: `Couldn't search ${displayName}`,
+  empty: `No matches found on ${displayName}.`,
+  emptyHint: "Try the manual search above with a different name, issue number or year.",
+  results: (n: number) => `${n} ${n === 1 ? "match" : "matches"}`,
+});
 
 /**
- * Loading state with spinner and source-specific message.
- * Shows scraping status from socket events when available.
+ * Loading: the approved Spinner (it is the `role="status"` and carries the text as its label) beside one muted line.
+ * Shows the socket's scraping status when there is one.
  */
-const LoadingState: React.FC<{ source: MetadataSource; scrapingStatus?: string }> = ({
-  source,
-  scrapingStatus
-}) => {
-  const config = useMatchSource(source);
-
-  return (
-    <div className="flex items-center justify-center py-8">
-      <div className="flex flex-col items-center gap-3">
-        <Spinner size="lg" label={scrapingStatus || `Searching ${config.displayName}...`} />
-        <span aria-hidden="true" className="text-sm text-theme-light-heading dark:text-theme-dark-heading">
-          {scrapingStatus || `Searching ${config.displayName}...`}
-        </span>
-      </div>
-    </div>
-  );
-};
-
-/**
- * Scraping status display for showing real-time progress from socket events.
- */
-const ScrapingStatusBanner: React.FC<{ status: string }> = ({ status }) => (
-  <div className="my-5 text-theme-light-heading dark:text-theme-dark-heading bg-theme-light-accent dark:bg-theme-dark-accent rounded-lg p-3">
-    <div className="flex items-center gap-2">
-      <Spinner size="sm" label={status} />
-      <span aria-hidden="true">{status}</span>
-    </div>
+const LoadingState: React.FC<{ label: string }> = ({ label }) => (
+  <div className="flex items-center gap-3 py-6" data-match-state="loading">
+    <Spinner size="md" label={label} />
+    <span aria-hidden="true" className={`${type.body} ${text.muted}`}>
+      {label}
+    </span>
   </div>
 );
 
-/**
- * Error state with alert styling.
- */
-const ErrorState: React.FC<{ error: string }> = ({ error }) => (
-  <article
-    role="alert"
-    className="mt-4 rounded-lg max-w-screen-md border-s-4 border-red-500 bg-red-50 p-4 dark:border-s-4 dark:border-red-600 dark:bg-red-900 dark:text-slate-200 text-sm"
-  >
-    <div className="flex items-center gap-2">
-      <Icon icon="icon-[solar--danger-triangle-bold-duotone]" className="text-red-500" />
-      <span className="font-medium">Error</span>
-    </div>
-    <p className="mt-2">{error}</p>
-  </article>
+/** Error: the approved Alert (danger). No Retry: the panels have no retry; the manual search above searches again. */
+const ErrorState: React.FC<{ title: string; error: string }> = ({ title, error }) => (
+  <Alert tone="danger" title={title} className="mt-2" data-testid="match-error">
+    {error}
+  </Alert>
 );
 
-/**
- * Empty state shown when no matches are found.
- * Displays source-specific help message.
- */
-const EmptyState: React.FC<{ source: MetadataSource }> = ({ source }) => {
-  const config = useMatchSource(source);
-  
-  return (
-    <article
-      role="alert"
-      className="mt-4 rounded-lg max-w-screen-md border-s-4 border-yellow-500 bg-yellow-50 p-4 dark:border-s-4 dark:border-yellow-600 dark:bg-yellow-300 dark:text-slate-600 text-sm"
-    >
-      <div className="flex items-center gap-2 mb-2">
-        {config.iconClass ? (
-          <Icon icon={config.iconClass} className="text-yellow-600" />
-        ) : (
-          <SourceMark source={source} size="sm" colorClassName="text-yellow-600" />
-        )}
-        <span className="font-medium">{config.displayName}</span>
-      </div>
-      <div>
-        <p>{config.emptyMessage}</p>
-        <p className="mt-2 text-slate-500">
-          If you see no results or poor quality ones, you can override the search query
-          parameters to get better matches.
-        </p>
-      </div>
-    </article>
-  );
-};
-
-/**
- * Section header with horizontal line.
- */
-const SectionHeader: React.FC<{ title: string }> = ({ title }) => (
-  <span className="flex items-center mt-6">
-    <span className="text-theme-light-heading dark:text-theme-dark-heading pr-5">
-      {title}
-    </span>
-    <span className="h-px flex-1 bg-theme-light-accent dark:bg-theme-dark-accent" />
-  </span>
+/** Empty: quiet text and a hint (not an alert: finding nothing is not an error). */
+const EmptyState: React.FC<{ message: string; hint: string }> = ({ message, hint }) => (
+  <div className="py-6" data-match-state="empty">
+    <p className={`${type.body} font-medium ${text.secondary}`}>{message}</p>
+    <p className={`mt-1 ${type.body} ${text.muted}`}>{hint}</p>
+  </div>
 );
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -163,7 +114,8 @@ export const MatchPanel: React.FC<MatchPanelProps> = ({
   error = null,
 }) => {
   const config = useMatchSource(source);
-  
+  const headingId = useId();
+
   // Subscribe to source-specific scraping status from Zustand store
   const { scrapingStatus, getSocket } = useStore(
     useShallow((state) => ({
@@ -182,29 +134,27 @@ export const MatchPanel: React.FC<MatchPanelProps> = ({
     getSocket();
   }, [getSocket]);
   
-  // Loading state - show scraping status from socket if available
-  if (isLoading) {
-    return <LoadingState source={source} scrapingStatus={scrapingStatus} />;
+  const words = matchStateText(config.displayName);
+
+  // Loading: the hook's own flag, or (results not in yet) a live scraping status from the socket.
+  if (isLoading || (isEmpty(matches) && !error && scrapingStatus)) {
+    return <LoadingState label={scrapingStatus || words.loading} />;
   }
-  
-  // Error state
+
   if (error) {
-    return <ErrorState error={error} />;
+    return <ErrorState title={words.errorTitle} error={error} />;
   }
 
-  // Empty state - but first check if we're still receiving scraping updates
   if (isEmpty(matches)) {
-    // If there's an active scraping status, show it instead of empty state
-    if (scrapingStatus) {
-      return <ScrapingStatusBanner status={scrapingStatus} />;
-    }
-    return <EmptyState source={source} />;
+    return <EmptyState message={words.empty} hint={words.emptyHint} />;
   }
 
-  // Populated state - render match cards (scraping status hidden once results arrive)
+  // Results (scraping status hidden once results arrive), best match first.
   return (
-    <div>
-      <SectionHeader title={`${config.displayName} Matches`} />
+    <section aria-labelledby={headingId} className="pt-2" data-match-state="results">
+      <SectionHeading id={headingId} level={3} size="sm" rule>
+        {words.results(matches.length)}
+      </SectionHeading>
 
       {matches.map((match, idx) => (
         <MatchResultCard
@@ -216,7 +166,7 @@ export const MatchPanel: React.FC<MatchPanelProps> = ({
           onMatchApplied={onMatchApplied}
         />
       ))}
-    </div>
+    </section>
   );
 };
 

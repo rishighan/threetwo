@@ -106,6 +106,9 @@ const METRON_VOLUME_SEARCH_QUERY = `
  */
 export const useMetronMatching = () => {
   const [metronMatches, setMetronMatches] = useState<MetronMatch[]>([]);
+  // Same loading / error shape as the GCD hook, so the match drawer shows the same states for every source.
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const { metron } = useStore();
 
   /**
@@ -138,6 +141,8 @@ export const useMetronMatching = () => {
     searchPayload: RawFileDetailsType | undefined,
     issueSearchQuery: MetronSearchQuery
   ) => {
+    setIsLoading(true);
+    setError(null);
     try {
       const response = await fetch(`${LIBRARY_SERVICE_HOST}/graphql`, {
         method: "POST",
@@ -169,6 +174,7 @@ export const useMetronMatching = () => {
       if (json.errors) {
         console.error("GraphQL errors:", json.errors);
         setMetronMatches([]);
+        setError(json.errors[0]?.message || "Error fetching Metron matches");
         metron.clearScrapingStatus();
         return;
       }
@@ -183,7 +189,10 @@ export const useMetronMatching = () => {
     } catch (err) {
       console.error("Error fetching Metron matches:", err);
       setMetronMatches([]);
+      setError(err instanceof Error ? err.message : "Unknown error");
       metron.clearScrapingStatus();
+    } finally {
+      setIsLoading(false);
     }
   };
 
@@ -257,6 +266,8 @@ export const useMetronMatching = () => {
 
   return {
     metronMatches,
+    isLoading,
+    error,
     prepareAndFetchMatches,
   };
 };

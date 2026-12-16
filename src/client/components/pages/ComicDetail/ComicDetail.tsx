@@ -103,9 +103,16 @@ export const ComicDetail = (data: ComicDetailProps): ReactElement => {
   const [slidingPanelContentId, setSlidingPanelContentId] = useState("");
 
   const { comicObjectId } = useParams<{ comicObjectId: string }>();
-  const { comicVineMatches, prepareAndFetchMatches } = useComicVineMatching();
+  const {
+    comicVineMatches,
+    isLoading: comicVineLoading,
+    error: comicVineError,
+    prepareAndFetchMatches,
+  } = useComicVineMatching();
   const {
     metronMatches,
+    isLoading: metronLoading,
+    error: metronError,
     prepareAndFetchMatches: prepareAndFetchMetronMatches,
   } = useMetronMatching();
   const {
@@ -344,6 +351,8 @@ export const ComicDetail = (data: ComicDetailProps): ReactElement => {
               prepareAndFetchMatches(rawFileDetails, comicvine, formValues)
             }
             onClose={() => setVisible(false)}
+            isLoading={comicVineLoading}
+            error={comicVineError}
           />
         );
       case "MetronMatches":
@@ -362,6 +371,8 @@ export const ComicDetail = (data: ComicDetailProps): ReactElement => {
               prepareAndFetchMetronMatches(rawFileDetails, metron, formValues)
             }
             onClose={() => setVisible(false)}
+            isLoading={metronLoading}
+            error={metronError}
           />
         );
       case "GCDMatches":

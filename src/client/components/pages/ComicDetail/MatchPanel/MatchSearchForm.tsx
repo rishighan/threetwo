@@ -34,8 +34,7 @@ const getFormLabels = (source: MetadataSource) => {
       return {
         nameLabel: "Series Name",
         namePlaceholder: "Type the series name",
-        buttonText: "Search GCD",
-        buttonIcon: "icon-[solar--database-bold-duotone]",
+        buttonText: "Search",
       };
     case "metron":
       return {
@@ -131,7 +130,7 @@ export const MatchSearchForm: React.FC<MatchSearchFormProps> = ({
 
             {/* Search button */}
             <div>
-              <Button variant="primary" type="submit" icon={labels.buttonIcon || undefined}>
+              <Button variant="primary" type="submit" icon="icon-[solar--magnifer-bold-duotone]">
                 {labels.buttonText}
               </Button>
             </div>

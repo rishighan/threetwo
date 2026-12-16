@@ -75,6 +75,9 @@ type ComicVineMetadata = {
  */
 export const useComicVineMatching = () => {
   const [comicVineMatches, setComicVineMatches] = useState<ComicVineMatch[]>([]);
+  // Same loading / error shape as the GCD hook, so the match drawer shows the same states for every source.
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const { comicvine } = useStore();
 
   /**
@@ -106,6 +109,8 @@ export const useComicVineMatching = () => {
     searchPayload: any,
     issueSearchQuery: ComicVineSearchQuery,
   ) => {
+    setIsLoading(true);
+    setError(null);
     try {
       const response = await axios({
         url: `${COMICVINE_SERVICE_URI}/volumeBasedSearch`,
@@ -139,9 +144,12 @@ export const useComicVineMatching = () => {
       setComicVineMatches(scoredMatches);
       comicvine.clearScrapingStatus();
     } catch (err) {
-      // Error handling could be added here if needed
       setComicVineMatches([]);
+      // The message only (never the request config, which holds the service URL).
+      setError(err instanceof Error && err.message ? err.message : "Unknown error");
       comicvine.clearScrapingStatus();
+    } finally {
+      setIsLoading(false);
     }
   };
 
@@ -211,6 +219,8 @@ export const useComicVineMatching = () => {
 
   return {
     comicVineMatches,
+    isLoading,
+    error,
     prepareAndFetchMatches,
   };
 };

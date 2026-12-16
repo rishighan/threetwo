@@ -85,3 +85,57 @@ describe("match drawer header (OverlayHeader)", () => {
     expect(screen.getByRole("dialog")).not.toHaveAttribute("aria-labelledby");
   });
 });
+
+describe("match drawer states: the same wording and components for every source", () => {
+  afterEach(() => {
+    storeState.comicvine.scrapingStatus = "";
+  });
+
+  const make = {
+    comicvine: (p: object) => <CVMatchesPanel {...common} comicVineMatches={[]} onClose={jest.fn()} {...p} />,
+    metron: (p: object) => <MetronMatchesPanel {...common} metronMatches={[]} onClose={jest.fn()} {...p} />,
+    gcd: (p: object) => <GCDMatchesPanel {...common} gcdMatches={[]} onClose={jest.fn()} {...p} />,
+  };
+  const names = { comicvine: "ComicVine", metron: "Metron", gcd: "Grand Comics Database" } as const;
+  const sources = ["comicvine", "metron", "gcd"] as const;
+
+  it.each(sources)("%s loading: the approved Spinner (status) and 'Searching {source}…'", (source) => {
+    inPane(make[source]({ isLoading: true }));
+    expect(screen.getByRole("status")).toHaveTextContent(`Searching ${names[source]}…`);
+    expect(screen.queryByText(/No matches found/)).toBeNull();
+  });
+
+  it("a live scraping status shows as the loading line while results are not in", () => {
+    storeState.comicvine.scrapingStatus = "Scoring 12 volumes";
+    inPane(make.comicvine({}));
+    expect(screen.getByRole("status")).toHaveTextContent("Scoring 12 volumes");
+  });
+
+  it.each(sources)("%s error: the approved danger Alert titled 'Couldn't search {source}', the message as its body", (source) => {
+    inPane(make[source]({ error: "Request failed with status code 502" }));
+    const alert = screen.getByRole("alert");
+    expect(alert).toHaveAttribute("data-testid", "match-error");
+    expect(alert).toHaveTextContent(`Couldn't search ${names[source]}`);
+    expect(alert).toHaveTextContent("Request failed with status code 502");
+    expect(alert.className).toContain("bg-red-100"); // foundations.status.danger
+  });
+
+  it.each(sources)("%s empty: quiet text with a hint, not an alert", (source) => {
+    inPane(make[source]({}));
+    expect(screen.queryByRole("alert")).toBeNull();
+    expect(screen.getByText(`No matches found on ${names[source]}.`)).toBeInTheDocument();
+    expect(screen.getByText("Try the manual search above with a different name, issue number or year.")).toBeInTheDocument();
+  });
+
+  it("results: an 'N matches' h3 then one MatchResultCard per match, best first", () => {
+    const raw = [
+      { id: 1, score: 90, name: "Batman", start_year: "2011", count_of_issues: 52, publisher: { name: "DC" }, image: {} },
+      { id: 2, score: 70, name: "Batman Inc", start_year: "2012", count_of_issues: 13, publisher: { name: "DC" }, image: {} },
+    ];
+    inPane(make.comicvine({ comicVineMatches: raw }));
+    expect(screen.getByRole("heading", { level: 3, name: "2 matches" })).toBeInTheDocument();
+    const cards = screen.getAllByTestId("match-card");
+    expect(cards).toHaveLength(2);
+    expect(cards[0]).toHaveAttribute("data-best");
+  });
+});
