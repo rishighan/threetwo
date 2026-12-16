@@ -241,6 +241,15 @@ describe("reconciler body hierarchy", () => {
     expect(screen.getByText("2 sources agree")).toBeInTheDocument();
   });
 
+  it("the matching-fields toggle uses the slim linear chevron, never the filled-triangle glyph", async () => {
+    renderBody();
+    const toggle = within(screen.getByRole("region", { name: /Identity/ })).getByRole("button", { name: /matching field/ });
+    expect(toggle.querySelector("i")!.className).toContain("icon-[solar--alt-arrow-down-linear]");
+    await userEvent.click(toggle);
+    expect(toggle.querySelector("i")!.className).toContain("icon-[solar--alt-arrow-up-linear]");
+    expect(document.body.innerHTML).not.toMatch(/alt-arrow-[a-z]+-bold/);
+  });
+
   it("rows are labelled groups; only unresolved rows carry a Conflict badge", () => {
     renderBody();
     expect(screen.getByRole("group", { name: "Issue Number" })).toBeInTheDocument();

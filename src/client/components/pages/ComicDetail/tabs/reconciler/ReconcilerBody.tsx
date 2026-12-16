@@ -145,7 +145,7 @@ export function ReconcilerBody({
                     size="sm"
                     aria-expanded={isOpen}
                     aria-controls={listId}
-                    icon={isOpen ? "icon-[solar--alt-arrow-up-bold-duotone]" : "icon-[solar--alt-arrow-down-bold-duotone]"}
+                    icon={isOpen ? "icon-[solar--alt-arrow-up-linear]" : "icon-[solar--alt-arrow-down-linear]"}
                     onClick={() => setExpanded((prev) => ({ ...prev, [group]: !prev[group] }))}
                   >
                     {isOpen

@@ -50,7 +50,7 @@ export const CollapsibleSearchForm: React.FC<CollapsibleSearchFormProps> = ({
       >
         <span className="flex items-center gap-2 text-slate-700 dark:text-slate-200 font-medium">
           <Icon
-            icon="icon-[solar--alt-arrow-right-bold-duotone]"
+            icon="icon-[solar--alt-arrow-right-linear]"
             size="sm"
             className={`transition-transform ${isExpanded ? "rotate-90" : ""}`}
           />

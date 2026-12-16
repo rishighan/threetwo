@@ -68,6 +68,7 @@ The approved set itself is in `src/client/components/ui/APPROVED.md`.
 
 - **Solar bold-duotone is the single house style** (`solar--*-bold-duotone`); a guard test fails the build for anything else and for classes built dynamically.
 - **Two allow-listed exceptions:** the external-link arrow `arrow-right-up-outline` (the duotone arrow reads as a filled triangle) and the table pager arrows `arrow-left-linear` / `arrow-right-linear` (the original slim arrows were restored).
+- **Disclosure chevrons are slim linear (2026-12-16, pending owner confirmation):** `alt-arrow-down-linear` / `alt-arrow-up-linear` (reconciler "Show N matching fields") and `alt-arrow-right-linear` (Match panel "Manual Search"). The bold-duotone `alt-arrow-*` glyph renders as a filled triangle fragment at 16-18px, which the owner rejected. A guard test fails on any `alt-arrow-*-bold(-duotone)` outside the approved Select (its chevron awaits an owner decision).
 - **Sizes:** `sm`/`md`/`lg` = 16/20/24px, plus `inline` (18px, baseline-aligned) for a glyph inside text, such as the link arrow.
 - **Icons are decorative (`aria-hidden`) unless they carry a `label`.**
 

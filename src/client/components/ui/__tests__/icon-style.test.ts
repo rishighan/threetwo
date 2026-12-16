@@ -18,7 +18,19 @@ const ALLOWED_NON_DUOTONE: Record<string, string> = {
     "Owner decision: the external-link arrow stays the slim outline glyph; the duotone arrow reads as a filled triangle.",
   "icon-[solar--arrow-left-linear]": "Owner decision: table pager keeps the original slim linear arrows.",
   "icon-[solar--arrow-right-linear]": "Owner decision: table pager keeps the original slim linear arrows.",
+  "icon-[solar--alt-arrow-down-linear]":
+    "Disclosure chevron (reconciler 'Show N matching fields'): the bold-duotone alt-arrow renders as a filled triangle fragment the owner rejected; slim linear like the pager arrows.",
+  "icon-[solar--alt-arrow-up-linear]": "Disclosure chevron, open state of the reconciler 'Hide N matching fields' toggle (see alt-arrow-down-linear).",
+  "icon-[solar--alt-arrow-right-linear]":
+    "Disclosure chevron of the Match panel 'Manual Search' toggle (rotates 90deg when open); replaces the filled-triangle bold-duotone alt-arrow.",
 };
+
+/**
+ * Disclosure / expand toggles must not use the filled-triangle `alt-arrow-*-bold(-duotone)` glyphs.
+ * Only the approved Select keeps its chevron until the owner decides (see taskV-report.md).
+ */
+const FILLED_TRIANGLE = /^alt-arrow-(up|down|left|right)-bold(-duotone)?$/;
+const FILLED_TRIANGLE_ALLOWED_FILES = new Set(["components/ui/forms/Select.tsx"]);
 
 /** Documented exceptions to the Solar-only rule. Add a full class and say why; keep this empty if possible. */
 const ALLOWED_NON_SOLAR: Record<string, string> = {};
@@ -72,6 +84,13 @@ describe("Solar icon style", () => {
 
   it("builds no icon class dynamically", () => {
     expect(dynamic).toEqual([]);
+  });
+
+  it("uses no filled-triangle alt-arrow glyph for a disclosure (slim linear chevrons instead)", () => {
+    const bad = solar.filter((f) => FILLED_TRIANGLE.test(f.name) && !FILLED_TRIANGLE_ALLOWED_FILES.has(f.file));
+    expect(bad.map((f) => `${f.file}: ${f.cls}`)).toEqual([]);
+    expect(FILLED_TRIANGLE.test("alt-arrow-down-bold-duotone")).toBe(true);
+    expect(FILLED_TRIANGLE.test("alt-arrow-down-linear")).toBe(false);
   });
 
   it("documents every allow-listed exception with a reason", () => {
