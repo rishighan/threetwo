@@ -38,34 +38,48 @@ const panels = [
 ] as const;
 
 describe("match drawer header (OverlayHeader)", () => {
-  it.each(panels)("%s: eyebrow is the comic, title 'Match metadata on [logo]', Close at the right; the pane is named by the title", (name, source, make) => {
+  it.each(panels)("%s: eyebrow 'Match metadata on [logo]', title = the issue, Close at the right; the pane is named by the title", (name, source, make) => {
     const onClose = jest.fn();
     inPane(make(onClose));
-    const dialog = screen.getByRole("dialog", { name: `Match metadata on ${name}` });
-    const h2 = within(dialog).getByRole("heading", { level: 2, name: `Match metadata on ${name}` });
+    const dialog = screen.getByRole("dialog", { name: "Batman #12" });
+    const h2 = within(dialog).getByRole("heading", { level: 2, name: "Batman #12" });
     expect(dialog.getAttribute("aria-labelledby")).toBe(h2.id);
-    expect(dialog).toHaveAccessibleDescription("Batman #12");
+    // the eyebrow describes the dialog; the logo's aria-label makes the source part of the readable text
+    // (jsdom's description computation drops the logo's aria-label; browsers read "Match metadata on ComicVine": the logo is a named img inside the eyebrow)
+    expect(dialog).toHaveAccessibleDescription(/^Match metadata on/);
     expect(h2.className).toContain("text-xl");
-    expect(h2).toHaveTextContent(/^Match metadata on$/);
-    expect(h2).not.toHaveTextContent("Batman");
-    // the comic is the eyebrow, not repeated in the title
-    expect(within(dialog).getByText("Batman #12").tagName).toBe("P");
-    // the logo (SourceMark sm, 20px) follows the sentence inline and names the source
-    const mark = h2.querySelector<HTMLElement>(`[data-source-mark="${source}"]`)!;
+    expect(h2.className).toContain("font-semibold");
+    expect(h2.className).not.toMatch(/uppercase/);
+    expect(h2).toHaveTextContent(/^Batman #12$/);
+    const eyebrow = document.getElementById(dialog.getAttribute("aria-describedby")!)!;
+    expect(eyebrow.tagName).toBe("P");
+    expect(eyebrow.className).toContain("text-xs");
+    expect(eyebrow.className).toContain("uppercase");
+    expect(eyebrow.className).toContain("tracking-wide");
+    expect(eyebrow).toHaveTextContent(/^Match metadata on$/);
+    // the logo (SourceMark xs, 16px) follows the sentence inline, centred on the line, and names the source
+    const mark = eyebrow.querySelector<HTMLElement>(`[data-source-mark="${source}"]`)!;
     expect(mark).not.toBeNull();
     expect(mark).toHaveAttribute("role", "img");
     expect(mark).toHaveAttribute("aria-label", name);
+    expect(within(eyebrow).getByRole("img", { name })).toBe(mark);
     expect(mark.closest('[aria-hidden="true"]')).toBeNull();
-    expect(mark.getAttribute("data-mark-size")).toBe("sm");
-    expect(mark.style.height).toBe("20px");
+    expect(mark.getAttribute("data-mark-size")).toBe("xs");
+    expect(mark.style.height).toBe("16px");
     expect(mark.parentElement!.className).toContain("items-center");
     // Close is a named IconButton at the far right of the title row
     const close = within(dialog).getByRole("button", { name: "Close" });
     expect(h2.parentElement!.lastElementChild!.contains(close)).toBe(true);
     fireEvent.click(close);
     expect(onClose).toHaveBeenCalledTimes(1);
-    // the old "Searching for:" box is gone (the title carries the comic)
     expect(screen.queryByText("Searching for:")).toBeNull();
+  });
+
+  it("a long issue title wraps in normal case", () => {
+    const long = "Teenage Mutant Ninja Turtles New Animated Adventures Free Comic Book Day #2013";
+    inPane(<CVMatchesPanel {...common} inferredMetadata={{ issue: { name: "Teenage Mutant Ninja Turtles New Animated Adventures Free Comic Book Day", number: 2013 } } as any} comicVineMatches={[]} onClose={jest.fn()} />);
+    const h2 = screen.getByRole("heading", { level: 2, name: long });
+    expect(h2.className).not.toMatch(/truncate|whitespace-nowrap|uppercase/);
   });
 
   it("the search form is pinned at the top of the scrolling body", () => {
@@ -76,10 +90,17 @@ describe("match drawer header (OverlayHeader)", () => {
     expect(sticky.parentElement!.className).toContain("overflow-y-auto");
   });
 
-  it("with no inferred comic name there is no eyebrow and the title is unchanged", () => {
+  it("with no inferred issue title the title is the file name, then 'Untitled issue'; the eyebrow stays", () => {
+    const { unmount } = render(
+      <div role="dialog" aria-label='Modal "x"'>
+        <CVMatchesPanel {...common} inferredMetadata={{} as any} rawFileDetails={{ name: "Batman 012 (2012)" } as any} comicVineMatches={[]} onClose={jest.fn()} />
+      </div>,
+    );
+    expect(screen.getByRole("heading", { level: 2, name: "Batman 012 (2012)" })).toBeInTheDocument();
+    expect(screen.getByRole("dialog")).toHaveAccessibleDescription(/^Match metadata on/);
+    unmount();
     inPane(<CVMatchesPanel {...common} inferredMetadata={{} as any} comicVineMatches={[]} onClose={jest.fn()} />);
-    expect(screen.getByRole("heading", { level: 2, name: "Match metadata on ComicVine" })).toBeInTheDocument();
-    expect(screen.getByRole("dialog")).not.toHaveAttribute("aria-describedby");
+    expect(screen.getByRole("dialog", { name: "Untitled issue" })).toHaveAccessibleDescription(/^Match metadata on/);
   });
 
   it("removes its aria-labelledby from the pane on unmount (the Edit Metadata panel shares the pane)", () => {
@@ -92,6 +113,7 @@ describe("match drawer header (OverlayHeader)", () => {
       rerender(<div role="dialog" aria-label='Modal "x"' />);
     });
     expect(screen.getByRole("dialog")).not.toHaveAttribute("aria-labelledby");
+    expect(screen.getByRole("dialog")).not.toHaveAttribute("aria-describedby");
   });
 });
 

@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react";
 import React, { ReactNode } from "react";
 // The same stylesheet the app loads (ComicDetail imports it); it defines the `.slide-pane*` classes reproduced below.
 import "react-sliding-pane/dist/react-sliding-pane.css";
-import { Alert, Badge, Button, OverlayFooter, OverlayHeader, SectionHeading, Spinner } from "../../../primitives";
+import { Alert, Badge, Button, OverlayFooter, OverlayHeader, SectionHeading, SourceMark, Spinner } from "../../../primitives";
 import { CollapsibleSearchForm } from "../../../../pages/ComicDetail/MatchPanel/CollapsibleSearchForm";
 import { Field, Input } from "../../../forms";
 import { border, slidingPaneSurface, surface, text, type } from "../../../foundations";
@@ -83,6 +83,14 @@ const Pair = ({ before, after, note }: { before: ReactNode; after: ReactNode; no
   </div>
 );
 
+/** The match drawer's eyebrow: the sentence plus the source's logo (xs, 16px) in the eyebrow's own muted colour. */
+const MatchEyebrow = () => (
+  <span className="inline-flex items-center gap-1.5">
+    <span>Match metadata on</span>
+    <SourceMark source="comicvine" size="xs" colorClassName="text-slate-500 dark:text-slate-400" />
+  </span>
+);
+
 const card = `flex gap-3 rounded-lg border p-3 ${border.base}`;
 const Cover = () => <div aria-hidden="true" className="h-20 w-14 flex-none rounded bg-slate-200 dark:bg-slate-700" />;
 
@@ -148,9 +156,9 @@ export const ComicDetailMatches: Story = {
   name: "ComicDetail side panel: ComicVine, Metron, GCD matches",
   render: () => (
     <Pair
-      note="Titles before: 'Comic Vine Search Matches', 'Metron Search Matches', 'Grand Comics Database Matches'. Applied in the app: eyebrow = the comic ('Batman #12'), title = 'Match metadata on' + the source's logo (sm, 20px). The apply action lives on each result card, so there is no footer."
+      note="Titles before: 'Comic Vine Search Matches', 'Metron Search Matches', 'Grand Comics Database Matches'. Applied in the app: eyebrow = 'Match metadata on' + the source's logo (xs, 16px), title = the issue ('Batman #12'). The apply action lives on each result card, so there is no footer."
       before={<Before title="Comic Vine Search Matches"><MatchBody /></Before>}
-      after={<After eyebrow="Batman #12" title="Match metadata on ComicVine"><MatchBody /></After>}
+      after={<After eyebrow={<MatchEyebrow />} title="Batman #12"><MatchBody /></After>}
     />
   ),
 };
@@ -216,7 +224,7 @@ export const MatchDrawerThemed: Story = {
       <div className="flex flex-wrap items-start gap-8">
         <figure className="m-0">
           <figcaption className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Results</figcaption>
-          <After eyebrow="Teenage Mutant Ninja Turtles New Animated Adventures Free Comic Book Day #2013" title="Match metadata on ComicVine">
+          <After eyebrow={<MatchEyebrow />} title="Teenage Mutant Ninja Turtles New Animated Adventures Free Comic Book Day #2013">
             <div className={`sticky top-0 z-10 -mx-6 -mt-4 px-6 pt-4 pb-3 ${surface.page}`}>
               <CollapsibleSearchForm source="comicvine" onSearch={() => undefined} />
             </div>
@@ -226,7 +234,7 @@ export const MatchDrawerThemed: Story = {
         </figure>
         <figure className="m-0">
           <figcaption className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Loading and error</figcaption>
-          <After eyebrow="Batman #12" title="Match metadata on ComicVine">
+          <After eyebrow={<MatchEyebrow />} title="Batman #12">
             <div className={`sticky top-0 z-10 -mx-6 -mt-4 px-6 pt-4 pb-3 ${surface.page}`}>
               <CollapsibleSearchForm source="comicvine" onSearch={() => undefined} />
             </div>

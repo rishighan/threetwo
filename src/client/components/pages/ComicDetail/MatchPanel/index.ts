@@ -50,7 +50,7 @@ export { MatchPanel } from "./MatchPanel";
 export { MatchResultCard } from "./MatchResultCard";
 export { MatchSearchForm } from "./MatchSearchForm";
 export { CollapsibleSearchForm } from "./CollapsibleSearchForm";
-export { MatchDrawer, comicLabel } from "./MatchDrawer";
+export { MatchDrawer, comicLabel, drawerTitle, UNTITLED_ISSUE } from "./MatchDrawer";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Adapters

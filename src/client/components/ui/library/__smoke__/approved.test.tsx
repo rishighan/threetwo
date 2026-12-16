@@ -470,6 +470,28 @@ describe("approved OverlayHeader and OverlayFooter", () => {
     expect(onClose).toHaveBeenCalledTimes(1);
   });
 
+  it("header: the eyebrow accepts a node (text plus a SourceMark logo) and is announced by aria-describedby", () => {
+    render(
+      <div role="dialog" aria-labelledby="t" aria-describedby="e">
+        <OverlayHeader
+          titleId="t"
+          eyebrowId="e"
+          eyebrow={<span className="inline-flex items-center gap-1.5"><span>Match metadata on</span><SourceMark source="comicvine" size="xs" /></span>}
+          title="Batman #12"
+          onClose={() => {}}
+        />
+      </div>,
+    );
+    const dialog = screen.getByRole("dialog", { name: "Batman #12" });
+    // (jsdom's accessible-description computation skips the logo's aria-label; browsers and screen readers include it, so check the pieces)
+    expect(dialog).toHaveAccessibleDescription(/^Match metadata on/);
+    const eyebrow = document.getElementById("e")!;
+    expect(within(eyebrow).getByRole("img", { name: "ComicVine" })).toBeInTheDocument();
+    expect(eyebrow.tagName).toBe("P");
+    expect(eyebrow.className).toContain("uppercase");
+    expect(eyebrow.querySelector('[data-source-mark="comicvine"]')).toHaveAttribute("aria-label", "ComicVine");
+  });
+
   it("header: status colour override, static status, generated title id, custom close name", () => {
     const { rerender } = render(<OverlayHeader title="T" status="2 conflicts" statusColorClassName={foundations.conflictText} onClose={() => {}} />);
     expect(screen.getByRole("status").className).toContain(foundations.conflictText);

@@ -18,7 +18,10 @@ export interface OverlayHeaderProps {
   onClose: () => void;
   /** Accessible name of the Close button. */
   closeLabel?: string;
-  /** Small uppercase label above the title (what kind of overlay this is). */
+  /**
+   * Small uppercase label above the title (what kind of overlay this is). A string or any inline node, e.g. text plus a `SourceMark` xs logo
+   * ("Match metadata on [logo]"); give a logo an accessible name (`SourceMark` does) so `aria-describedby={eyebrowId}` reads it.
+   */
   eyebrow?: ReactNode;
   /** One status line under the title (text-sm). */
   status?: ReactNode;

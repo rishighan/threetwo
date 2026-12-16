@@ -25,7 +25,7 @@ import {
 import type { RawComicVineMatch } from "../MatchPanel/adapters/comicvineAdapter";
 import type { ScoredGCDMatch } from "../../../../graphql/gcd.types";
 import type { MetronMatch } from "../../../../types";
-import { MatchDrawer, comicLabel } from "../MatchPanel/MatchDrawer";
+import { MatchDrawer, drawerTitle } from "../MatchPanel/MatchDrawer";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // ComicVine Panel
@@ -49,12 +49,13 @@ interface CVMatchesPanelProps {
 /**
  * Sliding panel content for ComicVine match search.
  *
- * Renders the match drawer: the OverlayHeader (source logo + "{source} · {comic}"), the pinned search form and a list of ComicVine match candidates the user can apply to the comic.
+ * Renders the match drawer: the OverlayHeader (eyebrow "Match metadata on [source logo]", title = the issue), the pinned search form and a list of ComicVine match candidates the user can apply to the comic.
  *
  * @param props.onMatchApplied - Called after the user selects and applies a match,
  *   allowing the parent to close the panel and refresh state.
  */
 export const CVMatchesPanel: React.FC<CVMatchesPanelProps> = ({
+  rawFileDetails,
   inferredMetadata,
   comicVineMatches,
   comicObjectId,
@@ -67,7 +68,7 @@ export const CVMatchesPanel: React.FC<CVMatchesPanelProps> = ({
 }) => (
   <MatchDrawer
     source="comicvine"
-    comicName={comicLabel(inferredMetadata?.issue)}
+    comicName={drawerTitle(inferredMetadata?.issue, rawFileDetails?.name)}
     onClose={onClose}
     search={<CollapsibleSearchForm source="comicvine" onSearch={onManualSearch} />}
   >
@@ -104,12 +105,13 @@ interface MetronMatchesPanelProps {
 /**
  * Sliding panel content for Metron match search.
  *
- * Renders the match drawer: the OverlayHeader (source logo + "{source} · {comic}"), the pinned search form and a list of Metron match candidates the user can apply to the comic.
+ * Renders the match drawer: the OverlayHeader (eyebrow "Match metadata on [source logo]", title = the issue), the pinned search form and a list of Metron match candidates the user can apply to the comic.
  *
  * @param props.onMatchApplied - Called after the user selects and applies a match,
  *   allowing the parent to close the panel and refresh state.
  */
 export const MetronMatchesPanel: React.FC<MetronMatchesPanelProps> = ({
+  rawFileDetails,
   inferredMetadata,
   metronMatches,
   comicObjectId,
@@ -122,7 +124,7 @@ export const MetronMatchesPanel: React.FC<MetronMatchesPanelProps> = ({
 }) => (
   <MatchDrawer
     source="metron"
-    comicName={comicLabel(inferredMetadata?.issue)}
+    comicName={drawerTitle(inferredMetadata?.issue, rawFileDetails?.name)}
     onClose={onClose}
     search={<CollapsibleSearchForm source="metron" onSearch={onManualSearch} />}
   >
@@ -159,12 +161,13 @@ interface GCDMatchesPanelProps {
 /**
  * Sliding panel content for GCD (Grand Comics Database) match search.
  *
- * Renders the match drawer: the OverlayHeader (source logo + "{source} · {comic}"), the pinned search form and a list of GCD match candidates the user can apply to the comic.
+ * Renders the match drawer: the OverlayHeader (eyebrow "Match metadata on [source logo]", title = the issue), the pinned search form and a list of GCD match candidates the user can apply to the comic.
  *
  * @param props.onMatchApplied - Called after the user selects and applies a match,
  *   allowing the parent to close the panel and refresh state.
  */
 export const GCDMatchesPanel: React.FC<GCDMatchesPanelProps> = ({
+  rawFileDetails,
   inferredMetadata,
   gcdMatches,
   comicObjectId,
@@ -177,7 +180,7 @@ export const GCDMatchesPanel: React.FC<GCDMatchesPanelProps> = ({
 }) => (
   <MatchDrawer
     source="gcd"
-    comicName={comicLabel(inferredMetadata?.issue)}
+    comicName={drawerTitle(inferredMetadata?.issue, rawFileDetails?.name)}
     onClose={onClose}
     search={<CollapsibleSearchForm source="gcd" onSearch={onManualSearch} />}
   >
