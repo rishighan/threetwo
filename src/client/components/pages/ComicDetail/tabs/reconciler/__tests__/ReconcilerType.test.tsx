@@ -35,6 +35,7 @@ const scalar = (values: Array<[string, string]>, selectedSource: string | null =
 const state: any = {
   issueNumber: scalar([["comicvine", "12"], ["metron", "012"]]),
   publisher: scalar([["metron", "IDW Publishing"], ["gcd", "IDW"]], "gcd"),
+  title: scalar([["comicvine", "I Am Bane"], ["metron", "Bane"]], "comicvine"),
   coverImage: scalar([["metron", "a.jpg"], ["inferredMetadata", "b.jpg"]], "inferredMetadata"),
 };
 
@@ -109,12 +110,12 @@ describe.each(["side-by-side", "merged"] as const)("reconciler type roles (%s)",
 describe("merged view value hierarchy", () => {
   it("the chosen value is text-sm regular in the strongest colour; its source marker and alternate source names are text-xs muted", () => {
     renderAll("merged");
-    const row = screen.getByRole("group", { name: "Publisher" });
-    const value = within(row).getAllByText("IDW")[0];
+    const row = screen.getByRole("group", { name: "Title" });
+    const value = within(row).getAllByText("I Am Bane")[0];
     expect(value.className).toContain(reconcilerType.value);
     expect(value.className).not.toMatch(/font-(medium|semibold|bold)/);
     expect(within(row).getByTestId("reconciler-chosen-source").className).toContain(reconcilerType.meta);
-    const card = within(row).getByRole("button", { name: "Metron: IDW Publishing" });
+    const card = within(row).getByRole("button", { name: "Metron: Bane" });
     expect(card.className).toMatch(/\btext-sm\b/);
     expect(card.querySelector('[aria-hidden="true"]')!.className).toContain(reconcilerType.meta);
   });
