@@ -82,6 +82,7 @@ const expectMarks = (root: HTMLElement): number => {
       expect(m.className).toContain("text-xs");
       expect(m.textContent).toBe(SOURCE_WORD[src]![size]);
       expect(m.querySelector("i")!.className).toContain(SOURCE_GLYPH[src]);
+      expect(m.querySelector("i")!.className).toContain("h-5 w-5");
       expect(m.querySelector("i")).toHaveAttribute("aria-hidden", "true");
     }
   }

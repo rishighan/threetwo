@@ -22,7 +22,7 @@ const DEFAULT_COLOUR = "text-slate-900 dark:text-slate-100"
  *   name. Like the publisher logos it is a CSS mask over `bg-current` (the SVGs are in `assets/sources`, `fill="currentColor"`), so it
  *   takes the text colour: `text-slate-900 dark:text-slate-100` unless `colorClassName` replaces it. The span is `role="img"` with the
  *   source's full name as `aria-label` and `title` (tooltip). Heights: sm 20px, md 24px; width from the mark's aspect, `max-w-28`.
- * - Local metadata (ComicInfo.xml, Local File): the Solar document glyph + a short plain word (text-xs, no badge).
+ * - Local metadata (ComicInfo.xml, Local File): the Solar document glyph (20px, h-5 w-5) + a short plain word (text-xs, no badge).
  * The source's colour is not used here: it marks only the selected value and the column-header underline.
  * Non-interactive (a span). A clickable mark is wrapped in a real <button> (see `ReconcilerHeader`).
  */
@@ -51,7 +51,7 @@ export function SourceMark({ source, size = "sm", className, colorClassName = DE
       data-mark-size={size}
       className={cx("inline-flex min-w-0 max-w-full items-center gap-1 text-xs", className)}
     >
-      <i aria-hidden="true" className={cx(SOURCE_GLYPH[source], "h-4 w-4 shrink-0")} />
+      <i aria-hidden="true" className={cx(SOURCE_GLYPH[source], "h-5 w-5 shrink-0")} />
       <span className="truncate">{SOURCE_WORD[source]?.[size] ?? name}</span>
     </span>
   )
