@@ -1,0 +1,202 @@
+import type { Meta, StoryObj } from "@storybook/react";
+import React, { ReactNode } from "react";
+// The same stylesheet the app loads (ComicDetail imports it); it defines the `.slide-pane*` classes reproduced below.
+import "react-sliding-pane/dist/react-sliding-pane.css";
+import { Badge, Button, OverlayFooter, OverlayHeader } from "../../../primitives";
+import { Field, Input } from "../../../forms";
+import { border } from "../../../foundations";
+import { patternMeta } from "./patternMeta";
+
+const meta: Meta = {
+  title: "Patterns/Sliding panel with OverlayHeader",
+  tags: ["patterns", "autodocs"],
+  ...patternMeta({
+    intro:
+      "A decision aid, not an app change. The three `react-sliding-pane` panels (ComicDetail side panel: ComicVine / Metron / GCD matches and Edit Metadata; Image Analysis in Archive Operations; Potential Matches in Volume detail) draw the library's own header today. Each story shows BEFORE (the library header as the app draws it) beside AFTER (the approved OverlayHeader, with an OverlayFooter where the panel has actions) with placeholder bodies. The app panels are unchanged until the owner decides.",
+    useWhen: [
+      "Compare the two headers at the real 600px panel width before deciding whether to move the panels onto `OverlayHeader`.",
+      "BEFORE is the library's real markup and CSS classes (`slide-pane__header`, `__close`, `__title-wrapper`, `__title`, `__content`), not a re-drawing: the Close control is an unnamed chevron on the LEFT, the title is 18px regular weight on a grey `#ebebeb` bar.",
+    ],
+    dont: [
+      "Don't treat AFTER as applied: no app panel uses OverlayHeader yet.",
+      "Don't read the BEFORE dark colours as exact: the library draws its header grey in both themes, and the ComicDetail panel background follows `prefers-color-scheme`, not the Storybook theme.",
+    ],
+  }),
+};
+export default meta;
+type Story = StoryObj;
+
+/** The library's own close icon (react-sliding-pane `IconClose`): a left-pointing chevron, no accessible name. */
+const LibraryClose = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 13 22">
+    <path fill="currentColor" fillRule="evenodd" d="M4 11l8 8c.6.5.6 1.5 0 2-.5.6-1.5.6-2 0l-9-9c-.6-.5-.6-1.5 0-2l9-9c.5-.6 1.5-.6 2 0 .6.5.6 1.5 0 2l-8 8z" />
+  </svg>
+);
+
+/**
+ * BEFORE: the markup `react-sliding-pane` 7.3 renders inside its modal (class names from its source), at the call sites'
+ * `width="600px"`. `themed` is ComicDetail's StyledSlidingPanel background (#f1f2f3, dark #20252d); the other two panels keep the
+ * library's default white.
+ */
+const Before = ({ title, themed, children }: { title: string; themed?: boolean; children: ReactNode }) => (
+  <div className="flex h-[34rem] w-[600px] max-w-full flex-col overflow-hidden">
+    <div
+      className={`slide-pane slide-pane_from_right content-after-open h-full! w-full ${themed ? "bg-theme-light-bg! dark:bg-theme-dark-bg!" : ""} text-slate-900 ${themed ? "dark:text-white" : ""}`}
+      style={{ transform: "none", margin: 0 }}
+    >
+      <div className="slide-pane__header">
+        <div className="slide-pane__close" role="button" tabIndex={0}>
+          <LibraryClose />
+        </div>
+        <div className="slide-pane__title-wrapper">
+          <h2 className="slide-pane__title">{title}</h2>
+          <div className="slide-pane__subtitle" />
+        </div>
+      </div>
+      <div className="slide-pane__content">{children}</div>
+    </div>
+  </div>
+);
+
+/** AFTER: OverlayHeader (eyebrow, title, Close at the far right) and, where the panel has actions, a pinned OverlayFooter. */
+const After = ({ eyebrow, title, footer, children }: { eyebrow: string; title: string; footer?: ReactNode; children: ReactNode }) => (
+  <div className="flex h-[34rem] w-[600px] max-w-full flex-col overflow-hidden bg-theme-light-bg shadow-lg dark:bg-theme-dark-bg">
+    <OverlayHeader eyebrow={eyebrow} title={title} onClose={() => undefined} />
+    <div className="min-h-0 flex-1 overflow-y-auto px-6 py-4">{children}</div>
+    {footer}
+  </div>
+);
+
+const Pair = ({ before, after, note }: { before: ReactNode; after: ReactNode; note: string }) => (
+  <div className="space-y-3">
+    <p className="max-w-3xl text-sm text-slate-600 dark:text-slate-300">{note}</p>
+    <div className="flex flex-wrap items-start gap-8">
+      <figure className="m-0">
+        <figcaption className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Before: react-sliding-pane header (as the app draws it today)</figcaption>
+        {before}
+      </figure>
+      <figure className="m-0">
+        <figcaption className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">After: OverlayHeader (eyebrow, title, Close at the far right)</figcaption>
+        {after}
+      </figure>
+    </div>
+  </div>
+);
+
+const card = `flex gap-3 rounded-lg border p-3 ${border.base}`;
+const Cover = () => <div aria-hidden="true" className="h-20 w-14 flex-none rounded bg-slate-200 dark:bg-slate-700" />;
+
+const MatchBody = () => (
+  <div className="space-y-3 text-sm">
+    {[
+      ["Batman #12 (2012)", "DC Comics", "98"],
+      ["Batman #12 (2016)", "DC Comics", "74"],
+      ["Batman: Detective Comics #12", "DC Comics", "61"],
+    ].map(([name, publisher, score]) => (
+      <div key={name} className={card}>
+        <Cover />
+        <div className="min-w-0 flex-1">
+          <p className="font-medium text-slate-800 dark:text-slate-100">{name}</p>
+          <p className="text-slate-600 dark:text-slate-300">{publisher}</p>
+          <div className="mt-2 flex items-center gap-2">
+            <Badge size="sm" tone="success">{score}% match</Badge>
+            <Button size="sm" variant="primary">Use this match</Button>
+          </div>
+        </div>
+      </div>
+    ))}
+  </div>
+);
+
+const EditBody = () => (
+  <div className="space-y-4">
+    <Field label="Series">{(c) => <Input {...c} defaultValue="Teenage Mutant Ninja Turtles" />}</Field>
+    <Field label="Issue number">{(c) => <Input {...c} defaultValue="14" />}</Field>
+    <Field label="Publisher">{(c) => <Input {...c} defaultValue="IDW Publishing" />}</Field>
+    <Field label="Cover date">{(c) => <Input {...c} defaultValue="2012-04-01" />}</Field>
+  </div>
+);
+
+const AnalysisBody = () => (
+  <div className="text-sm">
+    <pre className="text-sm">/comics/Batman/Batman 012 (2012)/page-003.jpg</pre>
+    <div aria-hidden="true" className="mt-3 h-48 rounded bg-slate-200 dark:bg-slate-700" />
+    <pre className="mt-3 font-hasklig text-sm">{`{
+  "width": 1988,
+  "height": 3056,
+  "colorSpace": "sRGB",
+  "dominantColors": ["#1b2a49", "#d9a441"]
+}`}</pre>
+  </div>
+);
+
+const LibraryMatchesBody = () => (
+  <div className="space-y-3 text-sm">
+    {["Batman #12", "Batman #13", "Batman #14"].map((n) => (
+      <div key={n} className={card}>
+        <Cover />
+        <div className="min-w-0 flex-1">
+          <p className="font-medium text-slate-800 dark:text-slate-100">{n}</p>
+          <p className="text-slate-600 dark:text-slate-300">In your library, not yet matched to this volume</p>
+        </div>
+      </div>
+    ))}
+  </div>
+);
+
+export const ComicDetailMatches: Story = {
+  name: "ComicDetail side panel: ComicVine, Metron, GCD matches",
+  render: () => (
+    <Pair
+      note="Titles today: 'Comic Vine Search Matches', 'Metron Search Matches', 'Grand Comics Database Matches'. The apply action lives on each result card, so there is no footer."
+      before={<Before themed title="Comic Vine Search Matches"><MatchBody /></Before>}
+      after={<After eyebrow="Match metadata" title="Comic Vine Search Matches"><MatchBody /></After>}
+    />
+  ),
+};
+
+export const ComicDetailEditMetadata: Story = {
+  name: "ComicDetail side panel: Edit Metadata (with a footer)",
+  render: () => (
+    <Pair
+      note="Title today: 'Edit Metadata'. This panel has a form, so AFTER shows the pinned footer (Save, then Cancel); the panel's real form is placeholder fields here."
+      before={<Before themed title="Edit Metadata"><EditBody /></Before>}
+      after={
+        <After
+          eyebrow="Comic"
+          title="Edit Metadata"
+          footer={
+            <OverlayFooter start={<Button variant="ghost">Reset to saved</Button>}>
+              <Button variant="primary">Save</Button>
+              <Button>Cancel</Button>
+            </OverlayFooter>
+          }
+        >
+          <EditBody />
+        </After>
+      }
+    />
+  ),
+};
+
+export const ImageAnalysis: Story = {
+  name: "Archive Operations: Image Analysis",
+  render: () => (
+    <Pair
+      note="Title today: 'Image Analysis' (default white panel). Read-only, so no footer."
+      before={<Before title="Image Analysis"><AnalysisBody /></Before>}
+      after={<After eyebrow="Archive operations" title="Image Analysis"><AnalysisBody /></After>}
+    />
+  ),
+};
+
+export const PotentialMatches: Story = {
+  name: "Volume detail: Potential Matches in Library",
+  render: () => (
+    <Pair
+      note="Title today: 'Potential Matches in Library' (default white panel). Read-only list, so no footer."
+      before={<Before title="Potential Matches in Library"><LibraryMatchesBody /></Before>}
+      after={<After eyebrow="Volume" title="Potential Matches in Library"><LibraryMatchesBody /></After>}
+    />
+  ),
+};
