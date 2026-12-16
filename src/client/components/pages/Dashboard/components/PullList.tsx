@@ -1,5 +1,5 @@
-import React, { ReactElement, useState } from "react";
-import { Badge, Button, Spinner, Icon, PublisherLogo } from "../../../ui/primitives";
+import React, { ReactElement, useId, useState } from "react";
+import { Button, Spinner, Icon, PublisherLogo } from "../../../ui/primitives";
 import { map } from "lodash";
 import Card from "../../../ui/data-display/Carda";
 import Header from "../../../ui/layout/Header";
@@ -9,7 +9,7 @@ import axios from "axios";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import useEmblaCarousel from "embla-carousel-react";
 import { LIBRARY_SERVICE_BASE_URI } from "../../../../constants/endpoints";
-import { DatePickerField, Field } from "../../../ui/forms";
+import { DatePickerField } from "../../../ui/forms";
 import { format } from "date-fns";
 import { LocgMetadata, useGetWeeklyPullListQuery } from "../../../../graphql/generated";
 import type { PullListProps } from "../../../../types";
@@ -20,6 +20,7 @@ export const PullList = (): ReactElement => {
   // datepicker. `startDate` is what the query sends: the string format the old dialog produced ("yyyy/MM/dd" when a day is
   // picked; the initial value keeps its original "yyyy/M/dd"). It only ever holds a valid date.
   const date = new Date();
+  const weekId = useId();
   const [inputValue, setInputValue] = useState<string>(
     format(date, "yyyy/M/dd"),
   );
@@ -116,21 +117,12 @@ export const PullList = (): ReactElement => {
           iconClassNames="mr-2"
           link="/pull-list/all/"
         />
-        <div className="flex flex-row gap-5 mb-3">
-          {/* select week */}
-          <div className="flex flex-row gap-4 my-3">
-            <div role="group" aria-label="Pull list week" className="flex flex-col gap-2">
-              <Field label="Week of">
-                {(c) => <DatePickerField {...c} variant="picker" value={pickedDate} onChange={handleDateChange} />}
-              </Field>
-              {inputValue && (
-                <div className="text-sm">
-                  Showing pull list for{" "}
-                  <Badge icon="icon-[solar--calendar-bold-duotone]" className="mb-2">{inputValue}</Badge>
-                </div>
-              )}
-            </div>
-          </div>
+        {/* heading: "Releases for the week of [date]", one baseline-aligned line that wraps on narrow screens */}
+        <div role="group" aria-label="Pull list week" className="my-3 mb-3 flex flex-wrap items-baseline gap-2">
+          <label id={`${weekId}-label`} htmlFor={weekId} className="text-base font-medium text-slate-700 dark:text-slate-200">
+            Releases for the week of
+          </label>
+          <DatePickerField id={weekId} variant="picker" value={pickedDate} onChange={handleDateChange} />
         </div>
       <div className="mr-[calc(-1*(1rem+max(0px,(100vw-80rem)/2)))] sm:mr-[calc(-1*(1.5rem+max(0px,(100vw-80rem)/2)))] lg:mr-[calc(-1*(2rem+max(0px,(100vw-80rem)/2)))]">
         {isSuccess && !isLoading && (
