@@ -297,3 +297,15 @@ export function SourceAccent({ source }: { source: SourceKey }): ReactElement {
     />
   )
 }
+
+/**
+ * What a Volume value is, so a ComicVine volume id is not mistaken for a start year: a 4-digit number from 1900 to 2100 is a
+ * "year"; any other whole number from ComicVine or Metron is a "volume id"; anything else (other sources, text) gets no label.
+ * Display only; it never changes which values conflict.
+ */
+export function describeVolumeValue(value: string | null | undefined, source: SourceKey): "year" | "volume id" | null {
+  const v = (value ?? "").trim()
+  if (!/^\d+$/.test(v)) return null
+  if (v.length === 4 && Number(v) >= 1900 && Number(v) <= 2100) return "year"
+  return source === "comicvine" || source === "metron" ? "volume id" : null
+}

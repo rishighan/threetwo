@@ -7,6 +7,7 @@ import type { FieldConfig } from "./reconciler.fieldConfig"
 import {
   getOptionClasses,
   getItemClasses,
+  describeVolumeValue,
   ConflictWarning,
   SOURCE_MARK,
   SourceAccent,
@@ -96,6 +97,7 @@ function ValueOption({
   fieldConfig,
   onClick,
   bare = false,
+  kind = null,
 }: {
   candidate: ScalarCandidate
   isSelected: boolean
@@ -103,6 +105,8 @@ function ValueOption({
   onClick: () => void
   /** Every source agrees: the row is quieter (muted text, unselected options drop their box) */
   bare?: boolean
+  /** Small muted line under the value saying what it is ("volume id" / "year"); Volume field only */
+  kind?: string | null
 }): ReactElement {
   const isImage = fieldConfig.renderAs === "image"
   // Natural pixel size of the loaded cover (already fetched for display: no extra request), so covers can be compared by quality.
@@ -140,7 +144,14 @@ function ValueOption({
           )}
         </span>
       ) : (
-        <span className="block min-w-0 flex-1 whitespace-normal break-words">{candidate.value}</span>
+        <span className="block min-w-0 flex-1 whitespace-normal break-words">
+          {candidate.value}
+          {kind && (
+            <span data-testid="reconciler-value-kind" className={`block ${reconcilerType.meta}`}>
+              {kind}
+            </span>
+          )}
+        </span>
       )}
       {isSelected && check}
       {isSelected && <SourceAccent source={candidate.source} />}
@@ -219,6 +230,7 @@ export function ScalarFieldRow({
                 isSelected={selectedSource === src}
                 fieldConfig={fieldConfig}
                 bare={matching}
+                kind={fieldKey === "volume" ? describeVolumeValue(candidate.value, src) : null}
                 onClick={() => onSelect(fieldKey, src)}
               />
             ) : (
