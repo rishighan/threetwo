@@ -15,4 +15,11 @@ describe("Library SearchBar", () => {
     await waitFor(() => expect(handler).toHaveBeenCalled());
     expect(handler.mock.calls[0][0]).toEqual({ search: "Hulk" });
   });
+
+  it("uses the approved Input text size (no text-base override)", () => {
+    render(<SearchBar searchHandler={jest.fn()} />);
+    const cls = screen.getByLabelText("Search library").className;
+    expect(cls).toContain("text-sm");
+    expect(cls).not.toMatch(/text-base/);
+  });
 });

@@ -10,7 +10,7 @@ Not decided. Do not build on a guess; ask.
 | 4 | ComicVine glyph: `library` | Used as a stand-in; needs confirmation. |
 | 5 | Force Re-Import colour | Danger red now; alternative is `secondary`. |
 | 6 | Alert dismiss button contrast | Slate on a tinted background; visual check. |
-| 7 | Search box size | `text-base!` on two boxes vs a size prop on all four vs `text-sm`. |
+| 7 | ~~Search box size~~ | Resolved 2026-12-15: all search boxes use the Input default `text-sm` (matches Button md height); see Decisions. |
 | 8 | Page header: band vs bandless | PageHeader is bandless; six pages keep a band. |
 | 9 | StatsCard value size and weight | Off the type scale (`text-4xl`); went from bold to semibold. |
 | 10 | Secret display (set/not set plus a lock vs dots) | Masked value; recommendation was set/not set. |

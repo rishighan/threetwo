@@ -196,7 +196,7 @@ export const AcquisitionPanel = (
                             <Input
                               {...input}
                               aria-label="Search DC++"
-                              className="rounded-r-none pl-10 text-base!"
+                              className="rounded-r-none pl-10"
                               placeholder="Type an issue/volume name"
                             />
                           </div>

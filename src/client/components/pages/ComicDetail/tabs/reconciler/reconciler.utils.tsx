@@ -5,7 +5,7 @@ import locgLogo from "../../../../../assets/img/locglogo.svg"
 import gcdLogo from "../../../../../assets/img/gcd_logo.png"
 import metronLogo from "../../../../../assets/img/metron_logo.png"
 import { Badge, Pill, Icon, cx } from "../../../../ui/primitives";
-import { surface, text } from "../../../../ui/foundations";
+import { border, surface, text } from "../../../../ui/foundations";
 
 /**
  * Abbreviated source names for compact badge display.
@@ -84,7 +84,7 @@ export function getFieldCellClasses(
     return `${baseClasses} border-slate-700 bg-slate-50 dark:border-slate-300 dark:bg-slate-700/40`
   }
 
-  return `${baseClasses} border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 ${surface.base} hover:bg-slate-50 dark:hover:bg-slate-700`
+  return `${baseClasses} ${border.base} hover:border-slate-300 dark:hover:border-slate-600 ${surface.base} hover:bg-slate-50 dark:hover:bg-slate-700`
 }
 
 /**
@@ -98,10 +98,10 @@ export function getItemClasses(selected: boolean): string {
     "inline-flex items-center gap-1.5 px-2 py-1 rounded-md border cursor-pointer transition-colors text-sm select-none"
 
   if (selected) {
-    return `${baseClasses} border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-800`
+    return `${baseClasses} border-slate-200 dark:border-slate-600 ${surface.base}`
   }
 
-  return `${baseClasses} border-dashed border-slate-200 dark:border-slate-700 opacity-40`
+  return `${baseClasses} border-dashed ${border.base} opacity-40`
 }
 
 /**
@@ -115,10 +115,10 @@ export function getCreditItemClasses(selected: boolean): string {
     "inline-flex items-center gap-2 px-2 py-1.5 rounded-md border cursor-pointer transition-colors text-sm select-none"
 
   if (selected) {
-    return `${baseClasses} border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-800`
+    return `${baseClasses} border-slate-200 dark:border-slate-600 ${surface.base}`
   }
 
-  return `${baseClasses} border-dashed border-slate-200 dark:border-slate-700 opacity-40`
+  return `${baseClasses} border-dashed ${border.base} opacity-40`
 }
 
 // ── Reusable Components ────────────────────────────────────────────────────────
