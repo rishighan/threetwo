@@ -139,7 +139,7 @@ describe("reconciler rows", () => {
         />
       </div>,
     );
-    expect(screen.getByText("from ComicVine")).toBeInTheDocument();
+    expect(screen.getByTestId("reconciler-chosen-source")).toHaveTextContent("from ComicVine");
     const a = screen.getByRole("button", { name: "ComicVine: A" });
     const b = screen.getByRole("button", { name: "Metron: B" });
     expect(a).toHaveAttribute("aria-pressed", "true");
@@ -238,7 +238,7 @@ describe("reconciler body hierarchy", () => {
     await userEvent.click(toggle);
     expect(within(identity).getByRole("button", { name: "Hide 2 matching fields" })).toHaveAttribute("aria-expanded", "true");
     expect(rows()).toEqual(["issueNumber", "title", "series", "volume"]);
-    expect(screen.getByText("2 sources agree")).toBeInTheDocument();
+    expect(within(screen.getByRole("group", { name: "Series" })).getByTestId("reconciler-chosen-source")).toHaveTextContent("CV Metron agree");
   });
 
   it("the matching-fields toggle uses the slim linear chevron, never the filled-triangle glyph", async () => {

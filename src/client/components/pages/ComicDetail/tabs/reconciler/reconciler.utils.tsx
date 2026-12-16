@@ -1,11 +1,11 @@
 import React, { ReactElement, useCallback, useState } from "react"
-import { SourceKey, ReconcilerState, CanonicalRecord } from "./useReconciler"
+import { SourceKey, SOURCE_LABELS, ReconcilerState, CanonicalRecord } from "./useReconciler"
 import cvLogo from "../../../../../assets/img/cvlogo.svg"
 import locgLogo from "../../../../../assets/img/locglogo.svg"
 import gcdLogo from "../../../../../assets/img/gcd_logo.png"
 import metronLogo from "../../../../../assets/img/metron_logo.png"
-import { Badge } from "../../../../ui/primitives"
-import { border, surface, text } from "../../../../ui/foundations"
+import { Badge, cx } from "../../../../ui/primitives"
+import { border, sourceMark, surface, text } from "../../../../ui/foundations"
 
 /**
  * Abbreviated source names for the quiet source markers next to values.
@@ -17,6 +17,19 @@ export const SOURCE_SHORT: Record<SourceKey, string> = {
   locg: "LoCG",
   comicInfo: "XML",
   inferredMetadata: "Local",
+}
+
+/**
+ * Source colour mark for each source (foundations.sourceMark): the brand colour for ComicVine / Metron / GCD / LoCG,
+ * neutral marks for ComicInfo.xml (filled) and the local file (hollow).
+ */
+export const SOURCE_MARK: Record<SourceKey, string> = {
+  comicvine: sourceMark.comicvine,
+  metron: sourceMark.metron,
+  gcd: sourceMark.gcd,
+  locg: sourceMark.locg,
+  comicInfo: sourceMark.comicinfo,
+  inferredMetadata: sourceMark.local,
 }
 
 /**
@@ -232,5 +245,32 @@ export function ConflictWarning(): ReactElement {
     <Badge size="sm" tone="warning" icon="icon-[solar--danger-triangle-bold-duotone]" className="w-fit">
       Conflict
     </Badge>
+  )
+}
+
+/**
+ * Outline every swatch carries: slate-500 / dark slate-300 keeps the mark's edge at >= 3:1 against the light and dark
+ * surfaces even where the brand colour does not (ComicVine and GCD on light, Metron on dark).
+ */
+const SWATCH_EDGE = "ring-1 ring-inset ring-slate-500 dark:ring-slate-300"
+
+/** The source's colour mark: a small decorative dot (10px). Always placed next to the written source name. */
+export function SourceSwatch({ source, className }: { source: SourceKey; className?: string }): ReactElement {
+  return (
+    <span
+      aria-hidden="true"
+      data-swatch={source}
+      className={cx("inline-block h-2.5 w-2.5 shrink-0 rounded-full", SOURCE_MARK[source], SWATCH_EDGE, className)}
+    />
+  )
+}
+
+/** Swatch + the source's name ("● ComicVine"); `short` uses the abbreviation ("● CV"). Inherits the text style. */
+export function SourceName({ source, short = false }: { source: SourceKey; short?: boolean }): ReactElement {
+  return (
+    <span className="inline-flex min-w-0 items-center gap-1.5">
+      <SourceSwatch source={source} />
+      <span className="truncate">{short ? SOURCE_SHORT[source] : SOURCE_LABELS[source]}</span>
+    </span>
   )
 }

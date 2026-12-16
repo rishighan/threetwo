@@ -1,0 +1,125 @@
+import React from "react";
+import { render, screen, within } from "@testing-library/react";
+import { ReconcilerBody } from "../ReconcilerBody";
+import { ReconcilerHeader } from "../ReconcilerHeader";
+import { SOURCE_LABELS } from "../useReconciler";
+import { SOURCE_MARK, SOURCE_ORDER, SOURCE_SHORT } from "../reconciler.utils";
+import { sourceMark } from "../../../../../ui/foundations";
+
+const scalar = (values: Array<[string, string]>, selectedSource: string | null = null) => ({
+  kind: "scalar",
+  candidates: values.map(([source, value]) => ({ source, value })),
+  selectedSource,
+  userValue: undefined,
+});
+
+const all = SOURCE_ORDER as any;
+const state: any = {
+  series: scalar([["comicvine", "Batman"], ["metron", "Batman"]], "comicvine"),
+  issueNumber: scalar([["comicvine", "12"], ["metron", "012"], ["comicInfo", "12"], ["inferredMetadata", "12"]]),
+  publisher: scalar([["metron", "IDW Publishing"], ["gcd", "IDW"]], "gcd"),
+  imprint: scalar([["locg", "Black Label"]], "locg"),
+  characters: {
+    kind: "array",
+    items: [
+      { itemKey: "bat", displayValue: "Batman", source: "comicvine", selected: true },
+      { itemKey: "bane", displayValue: "Bane", source: "metron", selected: false },
+    ],
+  },
+  creators: {
+    kind: "credits",
+    items: [
+      { itemKey: "a", name: "Tom King", role: "Writer", source: "gcd", selected: true },
+      { itemKey: "b", name: "David Finch", role: "Artist", source: "comicInfo", selected: true },
+    ],
+  },
+};
+
+/** Every swatch sits beside its written source name (colour is never the only carrier) and is decorative. */
+const expectNamedSwatches = (root: HTMLElement): number => {
+  const swatches = Array.from(root.querySelectorAll<HTMLElement>("[data-swatch]"));
+  for (const sw of swatches) {
+    const src = sw.getAttribute("data-swatch") as keyof typeof SOURCE_LABELS;
+    expect(sw).toHaveAttribute("aria-hidden", "true");
+    expect(sw.className).toContain(SOURCE_MARK[src]);
+    const written = sw.parentElement!.textContent!;
+    expect(written.includes(SOURCE_LABELS[src]) || written.includes(SOURCE_SHORT[src])).toBe(true);
+  }
+  return swatches.length;
+};
+
+const renderBody = (view: "side-by-side" | "merged") =>
+  render(
+    <ReconcilerBody state={state} filter="all" view={view} activeSources={all} onSelectScalar={jest.fn()} onToggleItem={jest.fn()} />,
+  );
+
+describe("source colour tokens", () => {
+  it("every source has a distinct mark from foundations.sourceMark (brand colours plus neutral ComicInfo / Local)", () => {
+    const marks = SOURCE_ORDER.map((s) => SOURCE_MARK[s]);
+    expect(new Set(marks).size).toBe(SOURCE_ORDER.length);
+    for (const m of marks) expect(Object.values(sourceMark)).toContain(m);
+    expect(SOURCE_MARK.comicvine).toBe("bg-comicvine");
+    expect(SOURCE_MARK.inferredMetadata).toContain("ring-");
+  });
+});
+
+describe("source identity in the drawer", () => {
+  it("the control row has a legend (swatch + name per source) and swatches on Use all", () => {
+    render(
+      <ReconcilerHeader
+        identity="Batman #12"
+        summary={{ differ: 1, conflicts: 1, selected: 2 }}
+        filter="all"
+        onFilterChange={jest.fn()}
+        view="side-by-side"
+        onViewChange={jest.fn()}
+        onReset={jest.fn()}
+        onClose={jest.fn()}
+        activeSources={all}
+        onSetBaseSource={jest.fn()}
+      />,
+    );
+    const legend = screen.getByRole("list", { name: "Sources" });
+    expect(within(legend).getAllByRole("listitem").map((li) => li.textContent)).toEqual(SOURCE_ORDER.map((s) => SOURCE_LABELS[s]));
+    expect(legend.querySelectorAll("[data-swatch]")).toHaveLength(SOURCE_ORDER.length);
+    const useAll = within(screen.getByRole("group", { name: "Use all values from one source" })).getAllByRole("button");
+    for (const b of useAll) expect(b.querySelector("[data-swatch]")).not.toBeNull();
+    expect(useAll[0]).toHaveAccessibleName("Use all from ComicVine");
+    expectNamedSwatches(document.body);
+  });
+
+  it("merged: the chosen value names its source with a swatch; every alternate card carries swatch + name", () => {
+    renderBody("merged");
+    const publisher = screen.getByRole("group", { name: "Publisher" });
+    const chosen = within(publisher).getByTestId("reconciler-chosen-source");
+    expect(chosen).toHaveTextContent("from Grand Comics Database");
+    expect(chosen.querySelector("[data-swatch]")).toHaveAttribute("data-swatch", "gcd");
+    const cards = within(publisher).getAllByRole("button");
+    expect(cards.map((c) => c.querySelector("[data-swatch]")?.getAttribute("data-swatch"))).toEqual(["metron", "gcd"]);
+    expect(cards[0]).toHaveTextContent("Metron");
+    expect(cards[1]).toHaveTextContent("GCD");
+    // ComicInfo and Local File alternates get their neutral marks too
+    const issue = screen.getByRole("group", { name: "Issue Number" });
+    const issueMarks = within(issue).getAllByRole("button").map((c) => c.querySelector("[data-swatch]")?.getAttribute("data-swatch"));
+    expect(issueMarks).toEqual(["comicvine", "metron", "comicInfo", "inferredMetadata"]);
+    expect(expectNamedSwatches(document.body)).toBeGreaterThan(10);
+  });
+
+  it("mixed-source lists mark each item with its source", () => {
+    renderBody("merged");
+    const characters = screen.getByRole("group", { name: "Characters" });
+    expect(within(characters).getByRole("checkbox", { name: /Batman.*CV/ })).toBeInTheDocument();
+    const creators = screen.getByRole("group", { name: "Credits" });
+    expect(creators.querySelector('[data-swatch="comicInfo"]')).not.toBeNull();
+    expectNamedSwatches(document.body);
+  });
+
+  it("side by side: each column header is swatch + source name", () => {
+    renderBody("side-by-side");
+    const header = screen.getAllByTestId("reconciler-source-columns")[0];
+    expect(Array.from(header.querySelectorAll("[data-swatch]")).map((s) => s.getAttribute("data-swatch"))).toEqual(SOURCE_ORDER);
+    expect(header).toHaveTextContent("ComicVine");
+    expect(header).toHaveTextContent("Local File");
+    expectNamedSwatches(document.body);
+  });
+});

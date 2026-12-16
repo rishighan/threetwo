@@ -107,7 +107,9 @@ describe("merged view", () => {
     // first "DC" in the row is the chosen value, ahead of the alternate cards
     const firstDc = within(publisher).getAllByText("DC")[0];
     expect(firstDc.closest("button")).toBeNull();
-    expect(within(publisher).getByText(/from Grand Comics Database/)).toBeInTheDocument();
+    const marker = within(publisher).getByTestId("reconciler-chosen-source");
+    expect(marker).toHaveTextContent("from Grand Comics Database");
+    expect(marker.querySelector('[data-swatch="gcd"]')).toHaveClass("bg-gcd");
     expect(within(publisher).getByRole("button", { name: "Grand Comics Database: DC" })).toHaveAttribute("aria-pressed", "true");
     expect(fieldOrder()).toEqual(["issueNumber", "publisher", "characters"]);
     expect(screen.getAllByText("Conflict")).toHaveLength(1);

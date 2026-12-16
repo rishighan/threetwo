@@ -60,12 +60,19 @@ export const card = {
   info: "bg-card-info",
 } as const;
 
-/** Metadata source brand colours: for source marks only (never for general UI). */
+/**
+ * Metadata source brand colours: for source marks only (never for general UI).
+ * `comicinfo` (the archive's ComicInfo.xml) and `local` (values inferred from the file) have no brand, so they get
+ * neutral marks: a filled slate dot and a hollow slate ring, told apart by shape as well as shade. A mark is always
+ * written next to the source's name; colour is never the only carrier.
+ */
 export const sourceMark = {
   comicvine: "bg-comicvine",
   metron: "bg-metron",
   locg: "bg-locg",
   gcd: "bg-gcd",
+  comicinfo: "bg-slate-500 dark:bg-slate-300",
+  local: "bg-transparent ring-1 ring-inset ring-slate-500 dark:ring-slate-300",
 } as const;
 
 /** Theme heading/accent tokens. */

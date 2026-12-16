@@ -52,7 +52,7 @@ The approved set itself is in `src/client/components/ui/APPROVED.md`.
 
 - **Slate neutrals only; no `gray-*`.** Slate already outnumbered gray almost 3 to 1.
 - **Status colours are red / amber / blue / green.** Banners use `foundations.status`; chips (Badge and Pill) use `foundations.statusSoft`.
-- **`card-*` tokens for comic states, `theme-*` tokens for page and overlay backgrounds**, and the source colours (`comicvine`, `metron`, `locg`, `gcd`) for source marks only. No new tokens.
+- **`card-*` tokens for comic states, `theme-*` tokens for page and overlay backgrounds**, and the source colours (`comicvine`, `metron`, `locg`, `gcd`) for source marks only. No new tokens, except two neutral source marks added 2026-12-16 (see Reconciler drawer).
 - **Status banners use the `foundations.status` recipe**.
 
 ## Badges and pills
@@ -95,3 +95,4 @@ The approved set itself is in `src/client/components/ui/APPROVED.md`.
 ## Reconciler drawer
 
 - **Two views, the user's choice (2026-12-16):** "View: Side by side | Merged" (two `ChoiceChip` radios in a `fieldset`) in the drawer's control row, persisted in `localStorage` under `reconciler.view`; default **Side by side** (the owner's original layout: one column per source with a header row naming the sources, values aligned across rows). Merged states the chosen value, then the per-source alternates. Both share the selection model, groups, summary line, filter, matching-fields collapse and pinned footer.
+- **Source identity on every value (2026-12-16):** each source is a 10px dot in its `foundations.sourceMark` colour, always written next to the source's name (colour is never the only carrier): the control-row legend, "Use all from" buttons, side-by-side column headers, merged "from ● Source" marker, every alternate card, "● CV ● Metron agree", and mixed-source list items. Brand marks for ComicVine / Metron / GCD / LoCG; new neutral tokens `sourceMark.comicinfo` (filled slate dot) and `sourceMark.local` (hollow slate ring) for ComicInfo.xml and the local file. Every dot has a 1px slate-500 / dark slate-300 inset edge so its outline is >= 3:1 on both themes (ComicVine 2.09:1 and GCD 2.33:1 on white, Metron 2.99:1 on the dark page would fail on their own).

@@ -4,7 +4,7 @@ import { Checkbox } from "../../../../ui/forms"
 import { Icon } from "../../../../ui/primitives"
 import { surface, text, type } from "../../../../ui/foundations"
 import type { FieldConfig } from "./reconciler.fieldConfig"
-import { getOptionClasses, getItemClasses, ConflictWarning, SOURCE_SHORT, ReconcilerView } from "./reconciler.utils"
+import { getOptionClasses, getItemClasses, ConflictWarning, ReconcilerView, SourceName } from "./reconciler.utils"
 
 /*
  * Two views share these rows (see ReconcilerView):
@@ -43,9 +43,13 @@ function RowLabel({
   )
 }
 
-/** Small muted source marker ("from ComicVine"). */
-function SourceMarker({ children }: { children: React.ReactNode }): ReactElement {
-  return <span className={`${type.label} ${text.muted}`}>{children}</span>
+/** Small muted source marker ("from ● ComicVine"): meta text, the source's colour swatch beside its written name. */
+function SourceMarker({ children, testId }: { children: React.ReactNode; testId?: string }): ReactElement {
+  return (
+    <span data-testid={testId} className={`inline-flex flex-wrap items-center gap-x-1.5 ${type.label} ${text.muted}`}>
+      {children}
+    </span>
+  )
 }
 
 // ── Scalar fields ──────────────────────────────────────────────────────────────
@@ -77,7 +81,7 @@ function ValueOption({
     <button type="button" onClick={onClick} aria-pressed={isSelected} className={getOptionClasses(isSelected, isImage)}>
       {(showSource || isSelected) && (
         <span aria-hidden="true" className={`flex items-center gap-1 ${type.weightLabel} ${text.muted}`}>
-          {showSource && SOURCE_SHORT[candidate.source]}
+          {showSource && <SourceName source={candidate.source} short />}
           {isSelected && <Icon icon="icon-[solar--check-circle-bold-duotone]" size="sm" className={text.secondary} />}
         </span>
       )}
@@ -121,14 +125,23 @@ function ChosenValue({
   if (value === undefined) return <span className={`${type.body} ${text.muted}`}>No value</span>
 
   const allAgree = candidates.length > 1 && candidates.every((c) => c.value === candidates[0].value)
-  const marker =
-    userValue !== undefined
-      ? "edited"
-      : allAgree
-        ? `${candidates.length} sources agree`
-        : chosen
-          ? `from ${SOURCE_LABELS[chosen.source]}`
-          : null
+  const marker: React.ReactNode =
+    userValue !== undefined ? (
+      "edited"
+    ) : allAgree ? (
+      <>
+        {candidates.map((c) => (
+          <React.Fragment key={c.source}>
+            <SourceName source={c.source} short />{" "}
+          </React.Fragment>
+        ))}
+        agree
+      </>
+    ) : chosen ? (
+      <>
+        from <SourceName source={chosen.source} />
+      </>
+    ) : null
 
   if (fieldConfig.renderAs === "image") {
     return (
@@ -141,7 +154,7 @@ function ChosenValue({
             ;(e.target as HTMLImageElement).style.display = "none"
           }}
         />
-        {marker && <SourceMarker>{marker}</SourceMarker>}
+        {marker && <SourceMarker testId="reconciler-chosen-source">{marker}</SourceMarker>}
       </div>
     )
   }
@@ -156,7 +169,7 @@ function ChosenValue({
       >
         {value}
       </span>
-      {marker && <SourceMarker>{marker}</SourceMarker>}
+      {marker && <SourceMarker testId="reconciler-chosen-source">{marker}</SourceMarker>}
     </div>
   )
 }
@@ -283,8 +296,8 @@ export function SourceColumnHeaders({ activeSources }: { activeSources: SourceKe
     >
       <span aria-hidden="true" />
       {activeSources.map((src) => (
-        <span key={src} className={`truncate pb-2 ${type.label} ${type.weightLabel} ${text.secondary}`}>
-          {SOURCE_LABELS[src]}
+        <span key={src} className={`min-w-0 pb-2 ${type.label} ${type.weightLabel} ${text.secondary}`}>
+          <SourceName source={src} />
         </span>
       ))}
     </div>
@@ -324,7 +337,22 @@ function ListSummary({ items }: { items: Array<{ selected: boolean; source: Sour
       <span className={`${type.body} ${type.weightLabel} ${text.primary}`}>
         {kept} of {items.length} kept
       </span>
-      <SourceMarker>{sources.length === 1 ? `from ${SOURCE_LABELS[sources[0]]}` : `from ${sources.length} sources`}</SourceMarker>
+      <SourceMarker>
+        {sources.length === 1 ? (
+          <>
+            from <SourceName source={sources[0]} />
+          </>
+        ) : (
+          <>
+            from{" "}
+            {sources.map((src) => (
+              <React.Fragment key={src}>
+                <SourceName source={src} short />{" "}
+              </React.Fragment>
+            ))}
+          </>
+        )}
+      </SourceMarker>
     </div>
   )
 }
@@ -366,7 +394,11 @@ export function ArrayFieldRow({ fieldKey, fieldConfig, items, onToggle }: ArrayF
                     label={
                       <span className="flex items-baseline gap-1.5">
                         <span className={item.selected ? text.secondary : text.muted}>{item.displayValue}</span>
-                        {mixed && <SourceMarker>{SOURCE_SHORT[item.source]}</SourceMarker>}
+                        {mixed && (
+                          <SourceMarker>
+                            <SourceName source={item.source} short />
+                          </SourceMarker>
+                        )}
                       </span>
                     }
                   />
@@ -416,7 +448,9 @@ export function CreditsFieldRow({ fieldKey, fieldConfig, items, onToggle }: Cred
                         <span className={`${type.label} ${text.muted}`}>{item.role}</span>
                         {mixed && (
                           <span className="ml-auto flex-none">
-                            <SourceMarker>{SOURCE_SHORT[item.source]}</SourceMarker>
+                            <SourceMarker>
+                              <SourceName source={item.source} short />
+                            </SourceMarker>
                           </span>
                         )}
                       </span>
