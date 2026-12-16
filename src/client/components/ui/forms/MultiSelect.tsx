@@ -63,7 +63,7 @@ const DropdownIndicator = <O, M extends boolean, G extends GroupBase<O>>(props: 
 };
 
 /**
- * An option that names itself with a leading mark: a metadata source's logo (`source`, the shared `SourceMark`, sm, with the source
+ * An option that names itself with a leading mark: a metadata source's logo (`source`, the shared `SourceMark`, xs (16px), with the source
  * name as its accessible name) or else a Solar glyph (`icon`, 20px). The text `label` always stays visible beside the mark (a menu of
  * actions: "[logo] Match on ComicVine"); a string label also keeps react-select's announcements readable.
  */
@@ -75,11 +75,11 @@ export interface MarkedOption {
   icon?: string;
 }
 
-/** Leading mark of a MarkedOption, in a 28px slot so every label starts at the same x (the widest mark, GCD, is 28px). */
+/** Leading mark of a MarkedOption, in a 24px slot (w-6) so every label starts at the same x (the widest mark, GCD at 16px high, is 23px; glyphs are 20px). */
 export const OptionMark = ({ source, icon }: Pick<MarkedOption, "source" | "icon">): ReactNode =>
   source || icon ? (
-    <span className="inline-flex w-7 shrink-0 items-center justify-center" data-option-mark={source ?? "icon"}>
-      {source ? <SourceMark source={source} size="sm" colorClassName="text-current" /> : <Icon icon={icon!} size="md" />}
+    <span className="inline-flex w-6 shrink-0 items-center justify-center" data-option-mark={source ?? "icon"}>
+      {source ? <SourceMark source={source} size="xs" colorClassName="text-current" /> : <Icon icon={icon!} size="md" />}
     </span>
   ) : null;
 

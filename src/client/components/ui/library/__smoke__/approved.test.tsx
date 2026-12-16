@@ -506,6 +506,16 @@ describe("SourceMark (shared)", () => {
     expect(el).toHaveAttribute("aria-label", "ComicVine");
     expect(el.querySelector("i")).toBeNull();
   });
+
+  it("sizes: xs is 16px high, sm 20px, md 24px (width follows the mark's aspect)", () => {
+    for (const [size, h] of [["xs", 16], ["sm", 20], ["md", 24]] as const) {
+      const { container, unmount } = render(<SourceMark source="comicvine" size={size} />);
+      const el = container.firstElementChild as HTMLElement;
+      expect(el.style.height).toBe(`${h}px`);
+      expect(el).toHaveAttribute("data-mark-size", size);
+      unmount();
+    }
+  });
 });
 
 describe("banner dismiss (owner 2026-12-16: bigger)", () => {

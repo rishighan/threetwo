@@ -82,7 +82,7 @@ describe("action Menu (approved react-select styling)", () => {
     ] as const) {
       const mark = within(row(text)).getByRole("img", { name });
       expect(mark).toHaveAttribute("data-source-mark", source);
-      expect(mark).toHaveAttribute("data-mark-size", "sm");
+      expect(mark).toHaveAttribute("data-mark-size", "xs");
       expect(row(text)).toHaveTextContent(text);
     }
     expect(within(row("Edit Metadata")).queryByRole("img")).toBeNull();

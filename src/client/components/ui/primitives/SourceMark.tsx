@@ -6,7 +6,7 @@
  * - Providers (ComicVine, Metron, GCD, LoCG): a transparent single-colour mark, no tile, no padding, no background and no visible
  *   name. Like the publisher logos it is a CSS mask over `bg-current` (the SVGs are in `assets/sources`, `fill="currentColor"`), so it
  *   takes the text colour: `text-slate-900 dark:text-slate-100` unless `colorClassName` replaces it. The span is `role="img"` with the
- *   source's full name as `aria-label` and `title` (tooltip). Heights: sm 20px, md 24px; width from the mark's aspect, `max-w-28`.
+ *   source's full name as `aria-label` and `title` (tooltip). Heights: xs 16px (inside compact selects and menus), sm 20px, md 24px; width from the mark's aspect, `max-w-28`.
  * - Local metadata (ComicInfo.xml, Local File): the Solar document glyph (20px, h-5 w-5) + a short plain word (text-xs, no badge).
  * The source's colour is not used here: it marks only the selected value and the column-header underline (reconciler).
  * Non-interactive (a span). Where only a glyph fits (a tiny inline text position) use `foundations.sourceGlyph` instead.
@@ -71,14 +71,14 @@ export const SOURCE_LOGO_ASPECT: Partial<Record<SourceMarkKey, number>> = {
 
 export interface SourceMarkProps {
   source: SourceMarkKey;
-  /** sm: inside cards, "from X", "agree", lists (20px high). md: column headers and "Use all from" (24px high). */
-  size?: "sm" | "md";
+  /** xs: compact select / menu rows (16px high; text-only sources use the sm word). sm: inside cards, "from X", "agree", lists (20px high). md: column headers and "Use all from" (24px high). */
+  size?: "xs" | "sm" | "md";
   className?: string;
   /** Replaces the default colour classes (not merged); only for a surface that needs another colour (e.g. the pale yellow wanted card). */
   colorClassName?: string;
 }
 
-const HEIGHT = { sm: 20, md: 24 } as const;
+const HEIGHT = { xs: 16, sm: 20, md: 24 } as const;
 /** Default colour of a source logo, the same pair the publisher logos use. */
 const DEFAULT_COLOUR = "text-slate-900 dark:text-slate-100";
 
@@ -108,7 +108,7 @@ export function SourceMark({ source, size = "sm", className, colorClassName = DE
       className={cx("inline-flex min-w-0 max-w-full items-center gap-1 text-xs", className)}
     >
       <i aria-hidden="true" className={cx(SOURCE_GLYPH[source], "h-5 w-5 shrink-0")} />
-      <span className="truncate">{SOURCE_WORD[source]?.[size] ?? name}</span>
+      <span className="truncate">{SOURCE_WORD[source]?.[size === "xs" ? "sm" : size] ?? name}</span>
     </span>
   );
 }
