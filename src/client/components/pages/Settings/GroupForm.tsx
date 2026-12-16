@@ -15,9 +15,9 @@ import { ToggleField } from "./fields/ToggleField";
 import { SelectField } from "./fields/SelectField";
 import { DurationField } from "./fields/DurationField";
 import { ListField } from "./fields/ListField";
-import { Button, Pill, Icon } from "../../ui/primitives";
+import { Alert, Button, Pill } from "../../ui/primitives";
 import { Field as UIField, Input, SourceBadge, Toggle } from "../../ui/forms";
-import { border, status, surface, text } from "../../ui/foundations";
+import { border, surface, text } from "../../ui/foundations";
 
 /** Read-only rows are shown as a disabled control; this is the tooltip and the screen-reader description. */
 const READ_ONLY_HINT = "Read-only: this setting can't be changed here.";
@@ -165,37 +165,36 @@ export const GroupForm = ({ defs, values, onSave, onTest, onReload, badges, labe
         return (
         <form onSubmit={handleSubmit}>
           {conflict && (
-            <div role="alert" className={`mb-4 flex flex-wrap items-center gap-3 rounded-lg px-4 py-3 text-sm ${status.danger}`}>
-              <Icon icon="icon-[solar--danger-triangle-bold-duotone]" className="shrink-0" />
-              <span className="flex-1">Settings changed elsewhere, reload</span>
-              {onReload && (
-                <Button
-                  size="sm"
-                  icon="icon-[solar--refresh-bold-duotone]"
-                  onClick={() => {
-                    discardPending();
-                    onReload();
-                  }}
-                >
-                  Reload
-                </Button>
-              )}
-            </div>
+            <Alert
+              tone="danger"
+              className="mb-4"
+              action={
+                onReload && (
+                  <Button
+                    size="sm"
+                    icon="icon-[solar--refresh-bold-duotone]"
+                    onClick={() => {
+                      discardPending();
+                      onReload();
+                    }}
+                  >
+                    Reload
+                  </Button>
+                )
+              }
+            >
+              Settings changed elsewhere, reload
+            </Alert>
           )}
           {message && (
-            <div role="alert" className={`mb-4 rounded-lg px-4 py-3 text-sm ${status.danger}`}>
+            <Alert tone="danger" className="mb-4">
               {message}
-            </div>
+            </Alert>
           )}
           {restartNotice && (
-            <p
-              role="note"
-              data-testid="restart-notice"
-              className={`mb-4 flex items-center gap-2 rounded-lg px-4 py-3 text-sm ${status.info}`}
-            >
-              <Icon icon="icon-[solar--info-circle-bold-duotone]" size="sm" className="shrink-0" />
-              <span>{restartNotice}</span>
-            </p>
+            <Alert tone="info" data-testid="restart-notice" className="mb-4">
+              {restartNotice}
+            </Alert>
           )}
           <div className={`divide-y ${divider}`}>
           {rendered.map((def) => {
@@ -314,16 +313,9 @@ export const GroupForm = ({ defs, values, onSave, onTest, onReload, badges, labe
           })}
           </div>
           {panelOwned.map((def) => (
-            <p
-              key={def.key}
-              data-testid={`panel-pointer-${def.key}`}
-              className={`mt-4 flex items-center gap-2 rounded-lg px-4 py-3 text-sm ${status.info}`}
-            >
-              <Icon icon="icon-[solar--info-circle-bold-duotone]" size="sm" className="shrink-0" />
-              <span>
-                {def.label}: edited in the {PANEL_OWNED_KEYS[def.key]} panel.
-              </span>
-            </p>
+            <Alert key={def.key} tone="info" data-testid={`panel-pointer-${def.key}`} className="mt-4">
+              {def.label}: edited in the {PANEL_OWNED_KEYS[def.key]} panel.
+            </Alert>
           ))}
           <div className={`mt-6 flex flex-wrap items-center gap-3 border-t pt-4 ${border.base}`}>
             <Button
@@ -347,16 +339,9 @@ export const GroupForm = ({ defs, values, onSave, onTest, onReload, badges, labe
             )}
           </div>
           {testResult && (
-            <p
-              role="status"
-              className={`mt-4 flex items-center gap-2 rounded-lg px-4 py-3 text-sm ${testResult.ok ? status.success : status.danger}`}
-            >
-              <Icon
-                icon={testResult.ok ? "icon-[solar--check-circle-bold-duotone]" : "icon-[solar--close-circle-bold-duotone]"}
-                size="sm"
-              />
-              <span>{testResult.message}</span>
-            </p>
+            <Alert tone={testResult.ok ? "success" : "danger"} className="mt-4">
+              {testResult.message}
+            </Alert>
           )}
         </form>
         );

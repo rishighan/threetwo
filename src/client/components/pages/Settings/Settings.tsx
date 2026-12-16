@@ -2,9 +2,9 @@ import React, { ReactElement, useEffect, useId, useMemo, useRef, useState } from
 import { useSearchParams } from "react-router-dom";
 import type { ISettingDef } from "threetwo-ui-typings";
 import type { SettingsProps } from "../../../types";
-import { Button, PageHeader, SectionHeading, Spinner, eyebrowClass as eyebrow, Icon } from "../../ui/primitives";
+import { Alert, Button, PageHeader, SectionHeading, Spinner, eyebrowClass as eyebrow, Icon } from "../../ui/primitives";
 import { Input, Toggle } from "../../ui/forms";
-import { border, status, surface, text } from "../../ui/foundations";
+import { border, surface, text } from "../../ui/foundations";
 import { GroupForm } from "./GroupForm";
 import { CUSTOM_PANELS } from "./customPanels";
 import { buildGroupTree, filterDefs, splitPanels, type GroupNode } from "./logic";
@@ -147,9 +147,7 @@ export const Settings = (_props: SettingsProps): ReactElement => {
     );
   else if (registry.isError || valuesQ.isError || !values)
     content = (
-      <div role="alert" className={`rounded-lg px-4 py-3 text-sm ${status.danger}`}>
-        Error loading settings.
-      </div>
+      <Alert tone="danger">Error loading settings.</Alert>
     );
   else if (filtering) {
     const groups = nodes

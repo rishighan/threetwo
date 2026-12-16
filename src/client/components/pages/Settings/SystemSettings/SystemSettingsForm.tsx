@@ -2,7 +2,7 @@ import React, { ReactElement } from "react";
 import { useMutation } from "@tanstack/react-query";
 import axios from "axios";
 import { LIBRARY_SERVICE_BASE_URI } from "../../../../constants/endpoints";
-import { Button, SectionHeading, Icon } from "../../../ui/primitives";
+import { Alert, Button, SectionHeading, Icon } from "../../../ui/primitives";
 import { status, text } from "../../../ui/foundations";
 
 const code = "font-hasklig text-xs";
@@ -43,10 +43,7 @@ export const SystemSettingsForm = (): ReactElement => {
         </ol>
       </article>
 
-      <article className={`flex items-center gap-2 rounded-lg px-4 py-3 text-sm ${status.info}`}>
-        <Icon icon="icon-[solar--info-circle-bold-duotone]" size="sm" className="shrink-0" />
-        Your comic book files are not touched, and your settings will remain intact.
-      </article>
+      <Alert tone="info">Your comic book files are not touched, and your settings will remain intact.</Alert>
 
       <Button variant="danger" icon="icon-[solar--trash-bin-trash-bold-duotone]" loading={isPending} onClick={() => flushDb()}>
         Flush DB & Temporary Folders

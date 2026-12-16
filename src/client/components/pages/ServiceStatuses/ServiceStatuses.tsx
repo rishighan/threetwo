@@ -2,8 +2,8 @@ import React, { ReactElement, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
 import { LIBRARY_SERVICE_BASE_URI } from "../../../constants/endpoints";
-import { Button, Pill, SectionHeading, Spinner } from "../../ui/primitives";
-import { border, status, surface, text, type } from "../../ui/foundations";
+import { Alert, Button, Pill, SectionHeading, Spinner } from "../../ui/primitives";
+import { border, surface, text, type } from "../../ui/foundations";
 
 /** One entry of the Moleculer service list. `settings` can be huge (e.g. the OpenAPI schema); only `port` is read. */
 interface ServiceInfo {
@@ -123,10 +123,9 @@ export const ServiceStatuses = (): ReactElement => {
     body = <Spinner label="Loading service status" />;
   } else if (!summary) {
     body = isError || data ? (
-      <div role="alert" className={`flex flex-wrap items-center gap-3 rounded-lg px-4 py-3 text-sm ${status.danger}`}>
-        <span>Could not load service status.</span>
-        <Button variant="danger" size="sm" onClick={() => refetch()}>Retry</Button>
-      </div>
+      <Alert tone="danger" action={<Button variant="danger" size="sm" onClick={() => refetch()}>Retry</Button>}>
+        Could not load service status.
+      </Alert>
     ) : (
       <p className={`${type.body} ${text.muted}`}>No service information available.</p>
     );
@@ -141,10 +140,9 @@ export const ServiceStatuses = (): ReactElement => {
     body = (
       <div className="space-y-4">
         {stale && (
-          <div role="alert" className={`flex flex-wrap items-center gap-3 rounded-lg px-4 py-3 text-sm ${status.danger}`}>
-            <span>Couldn't refresh service status — showing the last known data from {new Date(dataUpdatedAt).toLocaleTimeString("en-GB")}</span>
-            <Button variant="danger" size="sm" onClick={() => refetch()}>Retry</Button>
-          </div>
+          <Alert tone="danger" action={<Button variant="danger" size="sm" onClick={() => refetch()}>Retry</Button>}>
+            Couldn't refresh service status — showing the last known data from {new Date(dataUpdatedAt).toLocaleTimeString("en-GB")}
+          </Alert>
         )}
         <div className={`space-y-4 ${stale ? "opacity-60" : ""}`} data-stale={stale || undefined}>
           <p className={`flex items-center gap-2 ${type.body} ${text.secondary}`} aria-live="polite">

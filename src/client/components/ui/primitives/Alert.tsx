@@ -31,11 +31,13 @@ export interface AlertProps {
   onDismiss?: () => void;
   className?: string;
   id?: string;
+  "data-testid"?: string;
 }
 
-export const Alert = ({ tone, title, children, action, onDismiss, className, id }: AlertProps) => (
+export const Alert = ({ tone, title, children, action, onDismiss, className, id, "data-testid": testId }: AlertProps) => (
   <div
     id={id}
+    data-testid={testId}
     role={tone === "danger" || tone === "warning" ? "alert" : "status"}
     className={cx("flex items-start gap-3 rounded-lg px-4 py-3 text-sm", status[tone], className)}
   >

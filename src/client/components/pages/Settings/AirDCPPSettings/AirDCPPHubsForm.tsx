@@ -5,9 +5,9 @@ import axios from "axios";
 import { AIRDCPP_SERVICE_BASE_URI } from "../../../../constants/endpoints";
 import { SettingsApiError } from "../api";
 import { usePatchSettings, useSettingsValues } from "../hooks";
-import { Button, SectionHeading, Spinner, Icon } from "../../../ui/primitives";
+import { Alert, Button, SectionHeading, Spinner } from "../../../ui/primitives";
 import { MultiSelect } from "../../../ui/forms";
-import { border, status, surface, text } from "../../../ui/foundations";
+import { border, surface, text } from "../../../ui/foundations";
 
 const HUBS_KEY = "acquisition.airdcpp.hubs";
 
@@ -51,16 +51,13 @@ export const AirDCPPHubsForm = (): ReactElement => {
 
   if (isLoading) return <Spinner size="lg" label="Loading..." />;
   if (isError || !settings)
-    return <div className={`rounded-lg px-4 py-3 text-sm ${status.danger}`}>Error loading settings.</div>;
+    return <Alert tone="danger">Error loading settings.</Alert>;
 
   return (
     <div className="space-y-6">
       <SectionHeading>Configure DC++ Hubs</SectionHeading>
       {hubsError && (
-        <article role="alert" className={`flex items-start gap-2 rounded-lg px-4 py-3 text-sm ${status.danger}`}>
-          <Icon icon="icon-[solar--danger-triangle-bold-duotone]" size="sm" className="mt-0.5 shrink-0" />
-          <span>Could not load hubs from AirDC++. Check the AirDC++ connection settings.</span>
-        </article>
+        <Alert tone="danger">Could not load hubs from AirDC++. Check the AirDC++ connection settings.</Alert>
       )}
       {!isEmpty(hubList) || !isEmpty(storedHubs) ? (
         <form
@@ -86,13 +83,10 @@ export const AirDCPPHubsForm = (): ReactElement => {
             }
           }}
         >
-          <article role="note" className={`flex items-start gap-2 rounded-lg px-4 py-3 text-sm ${status.info}`}>
-            <Icon icon="icon-[solar--info-circle-bold-duotone]" size="sm" className="mt-0.5 shrink-0" />
-            <span>
-              Select the hubs you want to perform searches against. Your selection in the
-              dropdown <strong>will replace</strong> the existing selection.
-            </span>
-          </article>
+          <Alert tone="info">
+            Select the hubs you want to perform searches against. Your selection in the
+            dropdown <strong>will replace</strong> the existing selection.
+          </Alert>
           <div className="space-y-1.5">
             <label htmlFor={selectId} className={`block text-sm font-medium ${text.secondary}`}>
               AirDC++ Hubs
@@ -108,27 +102,29 @@ export const AirDCPPHubsForm = (): ReactElement => {
             />
           </div>
           {conflict && (
-            <div role="alert" className={`flex flex-wrap items-center gap-3 rounded-lg px-4 py-3 text-sm ${status.danger}`}>
-              <span className="flex-1">Settings changed elsewhere, reload</span>
-              <Button
-                size="sm"
-                icon="icon-[solar--refresh-bold-duotone]"
-                onClick={() => {
-                  setConflict(false);
-                  setMessage(null);
-                  setSelection(null);
-                  patch.reset();
-                  refetch();
-                }}
-              >
-                Reload
-              </Button>
-            </div>
+            <Alert
+              tone="danger"
+              action={
+                <Button
+                  size="sm"
+                  icon="icon-[solar--refresh-bold-duotone]"
+                  onClick={() => {
+                    setConflict(false);
+                    setMessage(null);
+                    setSelection(null);
+                    patch.reset();
+                    refetch();
+                  }}
+                >
+                  Reload
+                </Button>
+              }
+            >
+              Settings changed elsewhere, reload
+            </Alert>
           )}
           {message && (
-            <p role="alert" className={`rounded-lg px-4 py-3 text-sm ${status.danger}`}>
-              {message}
-            </p>
+            <Alert tone="danger">{message}</Alert>
           )}
           <div className={`flex items-center gap-3 border-t pt-4 ${border.base}`}>
             <Button
@@ -143,13 +139,10 @@ export const AirDCPPHubsForm = (): ReactElement => {
           </div>
         </form>
       ) : hubsError ? null : (
-        <article role="alert" className={`flex items-start gap-2 rounded-lg px-4 py-3 text-sm ${status.warning}`}>
-          <Icon icon="icon-[solar--danger-triangle-bold-duotone]" size="sm" className="mt-0.5 shrink-0" />
-          <span>
-            No configured hubs detected in AirDC++. <br />
-            Configure a hub in AirDC++ and then select a default hub here.
-          </span>
-        </article>
+        <Alert tone="warning">
+          No configured hubs detected in AirDC++. <br />
+          Configure a hub in AirDC++ and then select a default hub here.
+        </Alert>
       )}
       {!isEmpty(storedHubs) && (
         <div>

@@ -6,9 +6,9 @@ import {
   useUpdateUserPreferencesMutation,
 } from "../../../graphql/generated";
 import type { GetUserPreferencesQuery, UserPreferencesInput } from "../../../graphql/generated";
-import { Button, SectionHeading, Spinner, eyebrowClass as eyebrow } from "../../ui/primitives";
+import { Alert, Button, SectionHeading, Spinner, eyebrowClass as eyebrow } from "../../ui/primitives";
 import { Field, Input, Select, Toggle } from "../../ui/forms";
-import { border, status, text } from "../../ui/foundations";
+import { border, text } from "../../ui/foundations";
 
 
 const USER_ID = "default";
@@ -106,16 +106,12 @@ export const ReconciliationPanel = () => {
   if (query.isLoading) return <Spinner size="lg" label="Loading reconciliation preferences..." />;
   if (query.isError) {
     return (
-      <p role="alert" className={`rounded-lg px-4 py-3 text-sm ${status.danger}`}>
-        Failed to load preferences: {(query.error as Error)?.message}
-      </p>
+      <Alert tone="danger">Failed to load preferences: {(query.error as Error)?.message}</Alert>
     );
   }
   if (!prefs || !draft)
     return (
-      <p role="alert" className={`rounded-lg px-4 py-3 text-sm ${status.warning}`}>
-        No reconciliation preferences are available.
-      </p>
+      <Alert tone="warning">No reconciliation preferences are available.</Alert>
     );
 
   const changes = diff(prefs, draft);
@@ -223,19 +219,13 @@ export const ReconciliationPanel = () => {
         </div>
       </fieldset>
       {error && (
-        <p role="alert" className={`rounded-lg px-4 py-3 text-sm ${status.danger}`}>
-          {error}
-        </p>
+        <Alert tone="danger">{error}</Alert>
       )}
       {mutation.isError && (
-        <p role="alert" className={`rounded-lg px-4 py-3 text-sm ${status.danger}`}>
-          Save failed: {(mutation.error as Error)?.message}
-        </p>
+        <Alert tone="danger">Save failed: {(mutation.error as Error)?.message}</Alert>
       )}
       {mutation.isSuccess && !dirty && (
-        <p role="status" className={`rounded-lg px-4 py-3 text-sm ${status.success}`}>
-          Saved.
-        </p>
+        <Alert tone="success">Saved.</Alert>
       )}
       <div className={`flex items-center gap-3 border-t pt-4 ${border.base}`}>
         <Button
