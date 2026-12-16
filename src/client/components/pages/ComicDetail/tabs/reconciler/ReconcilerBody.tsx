@@ -87,7 +87,7 @@ export function ReconcilerBody({
         data-field={fieldKey}
         data-conflict={isUnresolved || undefined}
         className={`grid items-start gap-y-2 py-4 border-b last:border-b-0 ${border.base} ${ROW_INSET} ${rowRuleClass(isUnresolved)} ${
-          sideBySide ? "gap-x-3" : "grid-cols-[10rem_minmax(0,1fr)] gap-x-6 sm:grid-cols-[12rem_minmax(0,1fr)]"
+          sideBySide ? "gap-x-3" : "grid-cols-[12rem_minmax(0,1fr)] gap-x-6 sm:grid-cols-[14rem_minmax(0,1fr)]"
         }`}
         style={sideBySide ? { gridTemplateColumns: sideBySideColumns(activeSources.length) } : undefined}
       >

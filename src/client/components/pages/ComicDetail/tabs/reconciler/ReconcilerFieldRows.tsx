@@ -20,7 +20,8 @@ import {
  *   merged: the row reads left to right in three steps of decreasing weight:
  *   label (strong)  ->  the value that will be saved (prominent, source as a small muted marker)
  *                   ->  the alternatives, one per source (quiet, aligned in source columns, one selected state).
- * The only loud element is the conflict marker (Badge beside the label + quiet amber left rule on the row).
+ * The only loud element is the conflict marker (Badge on the label's single line + quiet amber left rule on the row);
+ * an unresolved side-by-side row adds a quiet "Pick one" hint under the label. A picked value has OPTION_SELECTED + a check.
  * Type roles: see `reconcilerType` (label text-sm medium, value text-sm regular strongest colour, meta text-xs muted).
  */
 
@@ -29,25 +30,39 @@ import {
 /** Id of a row's label; the row wrapper in ReconcilerBody points `aria-labelledby` at it. */
 export const reconcilerLabelId = (fieldKey: string): string => `reconciler-${fieldKey}-label`
 
-/** Label column: the field name with the conflict badge on the same line (equal 20px heights), then the ComicInfo key. */
+/**
+ * Label column. Line 1 is always ONE line: the field name (truncates if it must, full name and ComicInfo key in its
+ * `title` tooltip) and the conflict badge (`shrink-0`, never wraps under the name). Line 2 is an optional quiet hint
+ * ("Pick one" on an unresolved row). The ComicInfo key is not shown in the default view.
+ */
 function RowLabel({
   fieldKey,
   fieldConfig,
+  hint,
   children,
 }: {
   fieldKey: string
   fieldConfig: FieldConfig
+  /** Quiet second line, e.g. "Pick one" when a conflict has no value yet */
+  hint?: string
   children?: React.ReactNode
 }): ReactElement {
+  const tooltip = fieldConfig.comicInfoKey
+    ? `${fieldConfig.label} (ComicInfo: ${fieldConfig.comicInfoKey})`
+    : fieldConfig.label
   return (
     <div className="flex min-w-0 flex-col items-start gap-1 pr-2">
-      <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-        <span id={reconcilerLabelId(fieldKey)} className={reconcilerType.label}>
+      <div data-testid="reconciler-label-line" className="flex w-full min-w-0 flex-nowrap items-center gap-x-2">
+        <span id={reconcilerLabelId(fieldKey)} title={tooltip} className={`${reconcilerType.label} min-w-0 truncate`}>
           {fieldConfig.label}
         </span>
         {children}
       </div>
-      {fieldConfig.comicInfoKey && <span className={reconcilerType.code}>{fieldConfig.comicInfoKey}</span>}
+      {hint && (
+        <span data-testid="reconciler-pick-hint" className={reconcilerType.meta}>
+          {hint}
+        </span>
+      )}
     </div>
   )
 }
@@ -88,13 +103,22 @@ function ValueOption({
 }): ReactElement {
   const isImage = fieldConfig.renderAs === "image"
   const isLongtext = fieldConfig.renderAs === "longtext"
+  // Side-by-side cells: the column header names the source, so the check sits at the end of the value's own line.
+  const inline = !showSource
+  const check = <Icon icon="icon-[solar--check-circle-bold-duotone]" size="sm" className={`shrink-0 ${text.secondary}`} />
 
   return (
-    <button type="button" onClick={onClick} aria-pressed={isSelected} className={getOptionClasses(isSelected, isImage, quiet)}>
-      {(showSource || isSelected) && (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-pressed={isSelected}
+      data-selected={isSelected || undefined}
+      className={getOptionClasses(isSelected, isImage, quiet, inline)}
+    >
+      {!inline && (showSource || isSelected) && (
         <span aria-hidden="true" className={`flex items-center gap-1.5 ${reconcilerType.meta}`}>
           {showSource && <SourceName source={candidate.source} short />}
-          {isSelected && <Icon icon="icon-[solar--check-circle-bold-duotone]" size="sm" className={text.secondary} />}
+          {isSelected && check}
         </span>
       )}
       <span className="sr-only">{SOURCE_LABELS[candidate.source]}: </span>
@@ -108,8 +132,9 @@ function ValueOption({
           }}
         />
       ) : (
-        <span className={`block ${isLongtext ? "line-clamp-2 whitespace-normal" : "truncate"}`}>{candidate.value}</span>
+        <span className={`block min-w-0 ${isLongtext ? "line-clamp-2 whitespace-normal" : "truncate"}`}>{candidate.value}</span>
       )}
+      {inline && isSelected && check}
     </button>
   )
 }
@@ -231,7 +256,7 @@ export function ScalarFieldRow({
   if (view === "side-by-side") {
     return (
       <>
-        <RowLabel fieldKey={fieldKey} fieldConfig={fieldConfig}>
+        <RowLabel fieldKey={fieldKey} fieldConfig={fieldConfig} hint={isUnresolved ? "Pick one" : undefined}>
           {isUnresolved && <ConflictWarning />}
         </RowLabel>
         {activeSources.map((src) => {
@@ -319,7 +344,7 @@ export function SourceColumnHeaders({ activeSources }: { activeSources: SourceKe
 
 /** Grid template of a side-by-side row: label column, then one equal column per source. */
 export const sideBySideColumns = (sourceCount: number): string =>
-  `12rem repeat(${Math.max(sourceCount, 1)}, minmax(0, 1fr))`
+  `14rem repeat(${Math.max(sourceCount, 1)}, minmax(0, 1fr))`
 
 /** Value content of a list / merged row spans every column after the label (2 columns merged, 1+N side-by-side). */
 const SPAN_VALUES: React.CSSProperties = { gridColumn: "2 / -1" }

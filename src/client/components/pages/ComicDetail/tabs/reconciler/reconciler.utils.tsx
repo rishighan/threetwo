@@ -221,14 +221,13 @@ export function comicIdentity(record: CanonicalRecord): string {
  *   value          chosen value, side-by-side cell  text-sm regular  slate-900 / white
  *   altValue       merged alternate card value      text-sm regular  muted (selected card: slate-700 / slate-200)
  *   meta           source names, "from X", counts   text-xs          slate-500 / slate-400
- *   code           ComicInfo key                    text-xs hasklig  slate-500 / slate-400
+ *   (the ComicInfo key is not shown; it is the label's `title` tooltip)
  * No other sizes in the reconciler (enforced by a test).
  */
 export const reconcilerType = {
   label: `${type.body} ${type.weightLabel} text-slate-700 dark:text-slate-300`,
   value: `${type.body} font-normal ${text.primary}`,
   meta: `${type.label} ${text.muted}`,
-  code: `${type.label} ${type.code} ${text.muted}`,
 } as const
 
 /**
@@ -248,20 +247,28 @@ export function rowRuleClass(isUnresolved: boolean): string {
 // ── Class recipes ─────────────────────────────────────────────────────────────
 
 /**
- * A selectable value from one source (merged alternate card or side-by-side cell). Value text is text-sm; the selected
- * one gets a slate ring.
+ * Selected look of a value option, the same in both views (side-by-side cell and merged alternate card): a 2px slate
+ * edge (border + inset ring), a slate tint and a check glyph in the option; `aria-pressed="true"` carries it for AT.
+ */
+export const OPTION_SELECTED = "border-slate-700 ring-1 ring-inset ring-slate-700 bg-slate-100 dark:border-slate-300 dark:ring-slate-300 dark:bg-slate-700"
+
+/**
+ * A selectable value from one source (merged alternate card or side-by-side cell). Value text is text-sm. Selected:
+ * `OPTION_SELECTED` (+ check glyph, rendered by the option). Unselected: a quiet hairline box with no fill.
  *
  * @param isSelected - Whether this source's value is the chosen one
  * @param fitContent - Shrink-wrap (image cells) instead of filling the column
  * @param quiet - Merged alternates: the chosen value is stated above, so unselected cards are muted. Side-by-side
  *   cells ARE the values, so they use the value colour.
+ * @param inline - Side-by-side cells: value and check glyph on one line (no source line above the value)
  */
-export function getOptionClasses(isSelected: boolean, fitContent = false, quiet = true): string {
-  const base = `${fitContent ? "w-fit" : "w-full"} flex min-w-0 flex-col gap-0.5 text-left ${type.body} font-normal px-2 py-1.5 rounded-md border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 dark:focus-visible:ring-slate-300`
+export function getOptionClasses(isSelected: boolean, fitContent = false, quiet = true, inline = false): string {
+  const layout = inline ? "flex-row items-center justify-between gap-2" : "flex-col gap-0.5"
+  const base = `${fitContent ? "w-fit" : "w-full"} flex min-w-0 ${layout} text-left ${type.body} font-normal px-2 py-1.5 rounded-md border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 dark:focus-visible:ring-slate-300`
   if (isSelected) {
-    return `${base} border-slate-700 dark:border-slate-300 ${surface.base} ${quiet ? text.secondary : text.primary}`
+    return `${base} ${OPTION_SELECTED} ${quiet ? text.secondary : text.primary}`
   }
-  return `${base} ${border.base} ${quiet ? text.muted : text.secondary} hover:border-slate-300 dark:hover:border-slate-600 hover:bg-slate-50 dark:hover:bg-slate-700`
+  return `${base} ${border.base} ${quiet ? text.muted : text.secondary} hover:border-slate-300 dark:hover:border-slate-600 hover:bg-slate-50 dark:hover:bg-slate-700/50`
 }
 
 /**

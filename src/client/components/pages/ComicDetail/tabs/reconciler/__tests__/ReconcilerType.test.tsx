@@ -5,7 +5,7 @@ import { render, screen, within } from "@testing-library/react";
 import { ReconcilerBody } from "../ReconcilerBody";
 import { ReconcilerHeader } from "../ReconcilerHeader";
 import { ReconcilerFooter } from "../ReconcilerFooter";
-import { reconcilerType } from "../reconciler.utils";
+import { OPTION_SELECTED, reconcilerType } from "../reconciler.utils";
 
 const DIR = path.resolve(__dirname, "..");
 const sources = () =>
@@ -81,7 +81,7 @@ describe.each(["side-by-side", "merged"] as const)("reconciler type roles (%s)",
     renderAll(view);
     for (const name of ["Issue Number", "Publisher", "Cover Image"]) {
       const label = document.getElementById(screen.getByRole("group", { name }).getAttribute("aria-labelledby")!)!;
-      expect(label.className).toBe(reconcilerType.label);
+      expect(label.className).toBe(`${reconcilerType.label} min-w-0 truncate`);
       expect(label.className).toMatch(/\btext-sm\b.*\bfont-medium\b.*text-slate-700 dark:text-slate-300/);
     }
   });
@@ -97,6 +97,9 @@ describe.each(["side-by-side", "merged"] as const)("reconciler type roles (%s)",
     expect(badge.querySelector("i")!.className).toContain("danger-triangle");
     // same line as the label
     expect(badge.parentElement).toBe(document.getElementById("reconciler-issueNumber-label")!.parentElement);
+    // one line, deterministically: the line never wraps, the label truncates, the badge never shrinks
+    expect(badge.parentElement!.className).toContain("flex-nowrap");
+    expect(badge.className).toContain("shrink-0");
     const resolved = screen.getByRole("group", { name: "Publisher" });
     expect(resolved.className).toContain("border-l-transparent dark:border-l-transparent");
     expect(within(resolved).queryByText("Conflict")).not.toBeInTheDocument();
@@ -114,5 +117,56 @@ describe("merged view value hierarchy", () => {
     const card = within(row).getByRole("button", { name: "Metron: IDW Publishing" });
     expect(card.className).toMatch(/\btext-sm\b/);
     expect(card.querySelector('[aria-hidden="true"]')!.className).toContain(reconcilerType.meta);
+  });
+});
+
+describe.each(["side-by-side", "merged"] as const)("label line (%s)", (view) => {
+  it("shows no ComicInfo key in the default view; the key lives in the label's title tooltip", () => {
+    renderAll(view);
+    const label = document.getElementById("reconciler-issueNumber-label")!;
+    expect(label).toHaveAttribute("title", "Issue Number (ComicInfo: number)");
+    expect(document.querySelector(".font-hasklig")).toBeNull();
+    expect(screen.queryByText("number", { exact: true })).not.toBeInTheDocument();
+    // the row's accessible name is still just the label
+    expect(screen.getByRole("group", { name: "Issue Number" })).toBeInTheDocument();
+  });
+});
+
+describe.each(["side-by-side", "merged"] as const)("selected state (%s)", (view) => {
+  it("the picked value has the slate selected look, a check glyph and aria-pressed; the others are quiet", () => {
+    renderAll(view);
+    const row = screen.getByRole("group", { name: "Publisher" });
+    const picked = within(row).getByRole("button", { name: "Grand Comics Database: IDW" });
+    const other = within(row).getByRole("button", { name: "Metron: IDW Publishing" });
+    expect(picked).toHaveAttribute("aria-pressed", "true");
+    expect(picked.className).toContain(OPTION_SELECTED);
+    expect(picked.querySelector("i")!.className).toContain("check-circle");
+    expect(other).toHaveAttribute("aria-pressed", "false");
+    expect(other.className).not.toContain("ring-slate-700");
+    expect(other.querySelector("i")).toBeNull();
+  });
+
+  it("an unresolved conflict presses nothing and says so", () => {
+    renderAll(view);
+    const row = screen.getByRole("group", { name: "Issue Number" });
+    for (const b of within(row).getAllByRole("button")) {
+      expect(b).toHaveAttribute("aria-pressed", "false");
+      expect(b.querySelector("i")).toBeNull();
+    }
+    if (view === "side-by-side") {
+      expect(within(row).getByTestId("reconciler-pick-hint")).toHaveTextContent("Pick one");
+      expect(within(row).getByTestId("reconciler-pick-hint").className).toBe(reconcilerType.meta);
+      expect(within(screen.getByRole("group", { name: "Publisher" })).queryByText("Pick one")).not.toBeInTheDocument();
+    } else {
+      expect(within(row).getByText("Choose a value")).toBeInTheDocument();
+    }
+  });
+
+  it("side-by-side cells put the check on the value's own line", () => {
+    if (view !== "side-by-side") return;
+    renderAll(view);
+    const picked = within(screen.getByRole("group", { name: "Publisher" })).getByRole("button", { name: "Grand Comics Database: IDW" });
+    expect(picked.className).toContain("flex-row");
+    expect(picked.lastElementChild!.tagName).toBe("I");
   });
 });
