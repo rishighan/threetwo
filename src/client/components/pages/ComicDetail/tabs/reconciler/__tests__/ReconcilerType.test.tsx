@@ -165,7 +165,9 @@ describe.each(["side-by-side", "merged"] as const)("selected state (%s)", (view)
     renderAll(view);
     const picked = within(screen.getByRole("group", { name: "Publisher" })).getByRole("button", { name: "Grand Comics Database: IDW" });
     expect(picked.className).toContain("flex-row");
-    expect(picked.lastElementChild!.tagName).toBe("I");
+    // the check is the value line's last visible part; only the decorative source accent follows it
+    expect(picked.lastElementChild).toHaveAttribute("data-accent", "gcd");
+    expect(picked.lastElementChild!.previousElementSibling!.tagName).toBe("I");
   });
 });
 

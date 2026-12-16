@@ -1,7 +1,7 @@
 import React, { ReactElement } from "react"
 import { SourceKey, SOURCE_LABELS } from "./useReconciler"
 import { Checkbox } from "../../../../ui/forms"
-import { Icon } from "../../../../ui/primitives"
+import { Icon, cx } from "../../../../ui/primitives"
 import { surface, text, type } from "../../../../ui/foundations"
 import type { FieldConfig } from "./reconciler.fieldConfig"
 import {
@@ -9,13 +9,15 @@ import {
   getItemClasses,
   ConflictWarning,
   ReconcilerView,
-  SourceName,
+  SOURCE_MARK,
+  SourceAccent,
   ROW_INSET,
   PublisherValue,
   isPublisherValue,
   publisherCollisions,
   reconcilerType,
 } from "./reconciler.utils"
+import { SourceMark } from "./SourceMark"
 
 /*
  * Two views share these rows (see ReconcilerView):
@@ -70,7 +72,7 @@ function RowLabel({
   )
 }
 
-/** Small muted source marker ("from ● ComicVine"): meta text, the source's colour swatch beside its written name. */
+/** Small muted source marker ("from [logo]"): meta text around the source's `SourceMark`. */
 function SourceMarker({ children, testId }: { children: React.ReactNode; testId?: string }): ReactElement {
   return (
     <span data-testid={testId} className={`inline-flex flex-wrap items-center gap-x-1.5 ${reconcilerType.meta}`}>
@@ -126,7 +128,7 @@ function ValueOption({
     >
       {!inline && (showSource || isSelected) && (
         <span aria-hidden="true" className={`flex items-center gap-1.5 ${reconcilerType.meta}`}>
-          {showSource && <SourceName source={candidate.source} short />}
+          {showSource && <SourceMark source={candidate.source} />}
           {isSelected && check}
         </span>
       )}
@@ -149,6 +151,7 @@ function ValueOption({
         <span className={`block min-w-0 ${isLongtext ? "line-clamp-2 whitespace-normal" : "truncate"}`}>{candidate.value}</span>
       )}
       {inline && isSelected && check}
+      {isSelected && <SourceAccent source={candidate.source} />}
     </button>
   )
 }
@@ -186,15 +189,13 @@ function ChosenValue({
     ) : allAgree ? (
       <>
         {candidates.map((c) => (
-          <React.Fragment key={c.source}>
-            <SourceName source={c.source} short />{" "}
-          </React.Fragment>
+          <SourceMark key={c.source} source={c.source} />
         ))}
         agree
       </>
     ) : chosen ? (
       <>
-        from <SourceName source={chosen.source} />
+        from <SourceMark source={chosen.source} />
       </>
     ) : null
 
@@ -372,8 +373,10 @@ export function SourceColumnHeaders({ activeSources }: { activeSources: SourceKe
     >
       <span aria-hidden="true" />
       {activeSources.map((src) => (
-        <span key={src} className={`min-w-0 pb-2 ${type.label} ${type.weightLabel} ${text.secondary}`}>
-          <SourceName source={src} />
+        <span key={src} className={`flex min-w-0 flex-col gap-1.5 pb-2 ${type.label} ${type.weightLabel} ${text.secondary}`}>
+          <SourceMark source={src} name="full" />
+          {/* the source's identity colour, once per column (see SOURCE_MARK) */}
+          <span aria-hidden="true" data-accent={src} className={cx("block h-0.5 w-full rounded-full", SOURCE_MARK[src])} />
         </span>
       ))}
     </div>
@@ -416,15 +419,13 @@ function ListSummary({ items }: { items: Array<{ selected: boolean; source: Sour
       <SourceMarker>
         {sources.length === 1 ? (
           <>
-            from <SourceName source={sources[0]} />
+            from <SourceMark source={sources[0]} />
           </>
         ) : (
           <>
             from{" "}
             {sources.map((src) => (
-              <React.Fragment key={src}>
-                <SourceName source={src} short />{" "}
-              </React.Fragment>
+              <SourceMark key={src} source={src} />
             ))}
           </>
         )}
@@ -472,7 +473,7 @@ export function ArrayFieldRow({ fieldKey, fieldConfig, items, onToggle }: ArrayF
                         <span className={item.selected ? text.secondary : text.muted}>{item.displayValue}</span>
                         {mixed && (
                           <SourceMarker>
-                            <SourceName source={item.source} short />
+                            <SourceMark source={item.source} />
                           </SourceMarker>
                         )}
                       </span>
@@ -525,7 +526,7 @@ export function CreditsFieldRow({ fieldKey, fieldConfig, items, onToggle }: Cred
                         {mixed && (
                           <span className="ml-auto flex-none">
                             <SourceMarker>
-                              <SourceName source={item.source} short />
+                              <SourceMark source={item.source} />
                             </SourceMarker>
                           </span>
                         )}

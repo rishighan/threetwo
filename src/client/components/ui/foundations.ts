@@ -61,10 +61,11 @@ export const card = {
 } as const;
 
 /**
- * Metadata source brand colours: for source marks only (never for general UI).
- * `comicinfo` (the archive's ComicInfo.xml) and `local` (values inferred from the file) have no brand, so they get
- * neutral marks: a filled slate dot and a hollow slate ring, told apart by shape as well as shade. A mark is always
- * written next to the source's name; colour is never the only carrier.
+ * Metadata source identity colours, for ONE job only (owner, 2026-12-16: "the colours need to be applied
+ * intelligently"): marking which source supplies a value, as the 2px accent on the SELECTED value in the reconciler
+ * and the underline of its side-by-side column header. Never dots, fills or general UI. Brand colours for the four
+ * providers; ComicInfo.xml and the local file are local metadata and share one neutral slate. Colour is never the only
+ * carrier: the logo / glyph + name, the check glyph and the selected edge say the same thing.
  */
 export const sourceMark = {
   comicvine: "bg-comicvine",
@@ -72,23 +73,30 @@ export const sourceMark = {
   locg: "bg-locg",
   gcd: "bg-gcd",
   comicinfo: "bg-slate-500 dark:bg-slate-300",
-  local: "bg-transparent ring-1 ring-inset ring-slate-500 dark:ring-slate-300",
+  local: "bg-slate-500 dark:bg-slate-300",
 } as const;
 
 /**
- * One Solar bold-duotone glyph per metadata source, keyed like `sourceMark`. The dot carries colour (identity), the glyph
- * carries shape (what kind of source it is), the written name is always beside them. Literal classes so the Tailwind
- * Iconify plugin sees them; render with `Icon` (size `sm` or `inline`).
+ * The surface every provider logo sits on (reconciler `SourceMark`), the same for all four logos in both themes:
+ * Metron's logo is white on transparent and disappears on the light page without it.
+ */
+export const sourceLogoSurface = "bg-slate-800";
+
+/**
+ * One Solar bold-duotone glyph per metadata source, keyed like `sourceMark`. Providers use their logo where one exists
+ * (the glyph is the fallback, and the Match panel's source tabs use it); local metadata (ComicInfo.xml, the local file)
+ * uses the document glyph, always beside its written name. Literal classes so the Tailwind Iconify plugin sees them;
+ * render with `Icon` (size `sm` or `inline`).
  *   comicvine  library          Metron  planet          gcd  database
- *   locg       calendar-mark    comicinfo  code-file    local  folder
+ *   locg       calendar-mark    comicinfo, local  document-text
  */
 export const sourceGlyph = {
   comicvine: "icon-[solar--library-bold-duotone]",
   metron: "icon-[solar--planet-bold-duotone]",
   gcd: "icon-[solar--database-bold-duotone]",
   locg: "icon-[solar--calendar-mark-bold-duotone]",
-  comicinfo: "icon-[solar--code-file-bold-duotone]",
-  local: "icon-[solar--folder-bold-duotone]",
+  comicinfo: "icon-[solar--document-text-bold-duotone]",
+  local: "icon-[solar--document-text-bold-duotone]",
 } as const;
 
 /** Theme heading/accent tokens. */

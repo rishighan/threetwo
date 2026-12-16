@@ -4,24 +4,24 @@ import cvLogo from "../../../../../assets/img/cvlogo.svg"
 import locgLogo from "../../../../../assets/img/locglogo.svg"
 import gcdLogo from "../../../../../assets/img/gcd_logo.png"
 import metronLogo from "../../../../../assets/img/metron_logo.png"
-import { Badge, Icon, PublisherLogo, cx, resolvePublisher } from "../../../../ui/primitives"
+import { Badge, PublisherLogo, cx, resolvePublisher } from "../../../../ui/primitives"
 import { border, sourceGlyph, sourceMark, surface, text, type } from "../../../../ui/foundations"
 
 /**
- * Abbreviated source names for the quiet source markers next to values.
+ * Short written names; only sources without a logo (local metadata) write one next to a bare mark.
  */
 export const SOURCE_SHORT: Record<SourceKey, string> = {
   comicvine: "CV",
   metron: "Metron",
   gcd: "GCD",
   locg: "LoCG",
-  comicInfo: "XML",
+  comicInfo: "ComicInfo",
   inferredMetadata: "Local",
 }
 
 /**
- * Source colour mark for each source (foundations.sourceMark): the brand colour for ComicVine / Metron / GCD / LoCG,
- * neutral marks for ComicInfo.xml (filled) and the local file (hollow).
+ * Identity colour of each source (foundations.sourceMark), used for one job only: the 2px accent on the selected value
+ * and the side-by-side column underline. Brand colours for the providers, one neutral slate for local metadata.
  */
 export const SOURCE_MARK: Record<SourceKey, string> = {
   comicvine: sourceMark.comicvine,
@@ -32,7 +32,7 @@ export const SOURCE_MARK: Record<SourceKey, string> = {
   inferredMetadata: sourceMark.local,
 }
 
-/** Solar bold-duotone glyph for each source (foundations.sourceGlyph): shape beside the dot's colour. */
+/** Solar bold-duotone glyph for each source (foundations.sourceGlyph): local metadata's mark, a provider's fallback. */
 export const SOURCE_GLYPH: Record<SourceKey, string> = {
   comicvine: sourceGlyph.comicvine,
   metron: sourceGlyph.metron,
@@ -40,6 +40,14 @@ export const SOURCE_GLYPH: Record<SourceKey, string> = {
   locg: sourceGlyph.locg,
   comicInfo: sourceGlyph.comicinfo,
   inferredMetadata: sourceGlyph.local,
+}
+
+/** The provider logos (reconciler `SourceMark`); local metadata has none and uses its document glyph. */
+export const SOURCE_LOGO: Partial<Record<SourceKey, string>> = {
+  comicvine: cvLogo,
+  metron: metronLogo,
+  gcd: gcdLogo,
+  locg: locgLogo,
 }
 
 /**
@@ -258,7 +266,7 @@ export const OPTION_SELECTED = "border-slate-700 ring-1 ring-inset ring-slate-70
  */
 export function getOptionClasses(isSelected: boolean, fitContent = false, quiet = true, inline = false): string {
   const layout = inline ? "flex-row items-center justify-between gap-2" : "flex-col gap-0.5"
-  const base = `${fitContent ? "w-fit" : "w-full"} flex min-w-0 ${layout} text-left ${type.body} font-normal px-2 py-1.5 rounded-md border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 dark:focus-visible:ring-slate-300`
+  const base = `relative ${fitContent ? "w-fit" : "w-full"} flex min-w-0 ${layout} text-left ${type.body} font-normal px-2 py-1.5 rounded-md border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 dark:focus-visible:ring-slate-300`
   if (isSelected) {
     return `${base} ${OPTION_SELECTED} ${quiet ? text.secondary : text.primary}`
   }
@@ -289,37 +297,17 @@ export function ConflictWarning(): ReactElement {
 }
 
 /**
- * Outline every swatch carries: slate-500 / dark slate-300 keeps the mark's edge at >= 3:1 against the light and dark
- * surfaces even where the brand colour does not (ComicVine and GCD on light, Metron on dark).
+ * The selected value's source accent: a 2px bar on the option's left edge in the source's identity colour
+ * (`SOURCE_MARK`). The only place a source colour appears on a value; decorative (the check glyph, the selected edge
+ * and `aria-pressed` carry the state, the column header / logo carries the name).
  */
-const SWATCH_EDGE = "ring-1 ring-inset ring-slate-500 dark:ring-slate-300"
-
-/** The source's colour mark: a small decorative dot (10px). Always placed next to the written source name. */
-export function SourceSwatch({ source, className }: { source: SourceKey; className?: string }): ReactElement {
+export function SourceAccent({ source }: { source: SourceKey }): ReactElement {
   return (
     <span
       aria-hidden="true"
-      data-swatch={source}
-      className={cx("inline-block h-2.5 w-2.5 shrink-0 rounded-full", SOURCE_MARK[source], SWATCH_EDGE, className)}
+      data-accent={source}
+      className={cx("pointer-events-none absolute inset-y-0 left-0 w-0.5 rounded-l-md", SOURCE_MARK[source])}
     />
-  )
-}
-
-/** The source's glyph (shape; the dot is its colour). Decorative: the name is always written beside it. */
-export function SourceGlyph({ source }: { source: SourceKey }): ReactElement {
-  return <Icon icon={SOURCE_GLYPH[source]} size="sm" className="opacity-80" />
-}
-
-/** Dot + glyph + the source's name ("● ▯ ComicVine"); `short` uses the abbreviation. Inherits the text style. */
-export function SourceName({ source, short = false }: { source: SourceKey; short?: boolean }): ReactElement {
-  return (
-    <span className="inline-flex min-w-0 items-center gap-1.5">
-      <SourceSwatch source={source} />
-      <span data-glyph={source} className="inline-flex shrink-0">
-        <SourceGlyph source={source} />
-      </span>
-      <span className="truncate">{short ? SOURCE_SHORT[source] : SOURCE_LABELS[source]}</span>
-    </span>
   )
 }
 

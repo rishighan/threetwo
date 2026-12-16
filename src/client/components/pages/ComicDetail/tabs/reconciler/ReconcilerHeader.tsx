@@ -3,7 +3,8 @@ import { SourceKey, SOURCE_LABELS } from "./useReconciler"
 import { Button, IconButton, SectionHeading, eyebrowClass } from "../../../../ui/primitives"
 import { ChoiceChip } from "../../../../ui/forms"
 import { border, text, type } from "../../../../ui/foundations"
-import { ReconcilerSummary, ReconcilerView, SourceName, reconcilerType, summaryLine } from "./reconciler.utils"
+import { ReconcilerSummary, ReconcilerView, reconcilerType, summaryLine } from "./reconciler.utils"
+import { SourceMark } from "./SourceMark"
 
 interface ReconcilerHeaderProps {
   /** The comic as it will be saved ("Series #Issue") */
@@ -35,8 +36,9 @@ const VIEW_LABELS: Record<ReconcilerView, string> = {
  *   the comic's name (h2)
  *   one status line: "N fields differ · M conflicts · K selected"
  *   one quiet control row (at most two lines, compact `size="sm"` chips, text-xs group labels): "View" (Side by side /
- *   Merged), then "Use all from <source>". There is no filter: every field is always listed. The "Use all from" buttons (dot + name) are the drawer's only source legend; the
- *   side-by-side column header and the merged cards name their sources themselves.
+ *   Merged), then "Use all from <source>". There is no filter: every field is always listed. The "Use all from" buttons are logo-only (local metadata: glyph + short name), each
+ *   with the accessible name "Use all from <source>"; the side-by-side column header and the merged cards name their
+ *   sources themselves.
  */
 export function ReconcilerHeader({
   identity,
@@ -103,7 +105,7 @@ export function ReconcilerHeader({
                   aria-label={`Use all from ${SOURCE_LABELS[src]}`}
                   onClick={() => onSetBaseSource(src)}
                 >
-                  <SourceName source={src} />
+                  <SourceMark source={src} />
                 </Button>
               ))}
             </div>
