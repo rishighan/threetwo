@@ -170,3 +170,44 @@ describe.each(["side-by-side", "merged"] as const)("selected state (%s)", (view)
     expect(picked.lastElementChild!.tagName).toBe("I");
   });
 });
+
+describe("control row and type sizes", () => {
+  it("every control chip is the compact ChoiceChip sm (text-xs, Button sm height), never text-sm", () => {
+    renderAll("side-by-side");
+    for (const radio of screen.getAllByRole("radio")) {
+      const chip = radio.nextElementSibling as HTMLElement;
+      expect(chip.className).toContain("px-2.5 py-1.5 text-xs leading-[18px]");
+      expect(chip.className).not.toMatch(/\btext-sm\b/);
+    }
+    expect(screen.getAllByRole("radio")).toHaveLength(5);
+  });
+
+  it("two tidy lines at most: View + Filter (each with a text-xs label) together, then Use all from (right-aligned)", () => {
+    renderAll("side-by-side");
+    const controls = screen.getByTestId("reconciler-controls");
+    const [line1, useAll] = Array.from(controls.children) as HTMLElement[];
+    expect(controls.children).toHaveLength(2);
+    expect(within(line1).getByRole("group", { name: "View" })).toBeInTheDocument();
+    expect(within(line1).getByRole("group", { name: "Show fields" })).toBeInTheDocument();
+    for (const word of ["View", "Filter"]) {
+      const label = within(line1).getByText(word, { selector: "span[aria-hidden]" });
+      expect(label.className).toContain(reconcilerType.meta);
+    }
+    expect(useAll).toHaveAttribute("aria-label", "Use all values from one source");
+    expect(useAll.className).toContain("ml-auto");
+    expect(within(useAll).getByText("Use all from").className).toBe(reconcilerType.meta);
+    for (const b of within(useAll).getAllByRole("button")) expect(b.className).toMatch(/\btext-xs\b/);
+  });
+
+  it("title : group heading : label : value : meta = xl : lg : sm : sm : xs, the group count is text-xs", () => {
+    renderAll("side-by-side");
+    expect(screen.getByRole("heading", { level: 2 }).className).toMatch(/\btext-xl\b/);
+    const h3 = screen.getAllByRole("heading", { level: 3 })[0];
+    expect(h3.className).toMatch(/\btext-lg\b/);
+    expect(h3.querySelector("span")!.className).toContain(reconcilerType.meta);
+    expect(h3.querySelector("span")!.className).toMatch(/\btext-xs\b/);
+    expect(reconcilerType.label).toMatch(/\btext-sm\b/);
+    expect(reconcilerType.value).toMatch(/\btext-sm\b/);
+    expect(reconcilerType.meta).toMatch(/\btext-xs\b/);
+  });
+});

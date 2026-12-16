@@ -3,7 +3,7 @@ import { SourceKey, SOURCE_LABELS } from "./useReconciler"
 import { Button, IconButton, SectionHeading, eyebrowClass } from "../../../../ui/primitives"
 import { ChoiceChip } from "../../../../ui/forms"
 import { border, text, type } from "../../../../ui/foundations"
-import { FilterMode, ReconcilerSummary, ReconcilerView, SourceSwatch, summaryLine } from "./reconciler.utils"
+import { FilterMode, ReconcilerSummary, ReconcilerView, SourceSwatch, reconcilerType, summaryLine } from "./reconciler.utils"
 
 interface ReconcilerHeaderProps {
   /** The comic as it will be saved ("Series #Issue") */
@@ -43,7 +43,8 @@ const FILTER_LABELS: Record<FilterMode, string> = {
  *   eyebrow "Reconcile metadata" (+ Reset, Close)
  *   the comic's name (h2)
  *   one status line: "N fields differ · M conflicts · K selected"
- *   one quiet control row: view (Side by side / Merged), filter (All / Conflicts / Changed) and
+ *   one quiet control row (at most two lines, compact `size="sm"` chips, text-xs group labels): "View" (Side by side /
+ *   Merged) and "Filter" (All / Conflicts / Changed), then
  *   "Use all from <source>". The "Use all from" buttons (dot + name) are the drawer's only source legend; the
  *   side-by-side column header and the merged cards name their sources themselves.
  */
@@ -79,47 +80,55 @@ export function ReconcilerHeader({
           {summaryLine(summary)}
         </p>
 
-        <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2">
-          {onViewChange && (
-            <fieldset className="flex min-w-0 items-center gap-2 border-0 p-0">
-              <legend className="sr-only">View</legend>
-              <span aria-hidden="true" className={`${type.label} ${text.muted}`}>
-                View
+        {/* Two tidy lines at most: View + Filter on line 1; "Use all from" right-aligned on line 1 when it fits, else line 2. */}
+        <div data-testid="reconciler-controls" className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            {onViewChange && (
+              <fieldset className="flex min-w-0 items-center gap-1.5 border-0 p-0">
+                <legend className="sr-only">View</legend>
+                <span aria-hidden="true" className={`mr-0.5 ${reconcilerType.meta}`}>
+                  View
+                </span>
+                {(Object.keys(VIEW_LABELS) as ReconcilerView[]).map((mode) => (
+                  <ChoiceChip
+                    key={mode}
+                    size="sm"
+                    name="reconciler-view"
+                    value={mode}
+                    checked={view === mode}
+                    onChange={() => onViewChange(mode)}
+                    label={VIEW_LABELS[mode]}
+                  />
+                ))}
+              </fieldset>
+            )}
+
+            <fieldset className="flex min-w-0 items-center gap-1.5 border-0 p-0">
+              <legend className="sr-only">Show fields</legend>
+              <span aria-hidden="true" className={`mr-0.5 ${reconcilerType.meta}`}>
+                Filter
               </span>
-              {(Object.keys(VIEW_LABELS) as ReconcilerView[]).map((mode) => (
+              {filterModes.map((mode) => (
                 <ChoiceChip
                   key={mode}
-                  name="reconciler-view"
+                  size="sm"
+                  name="reconciler-filter"
                   value={mode}
-                  checked={view === mode}
-                  onChange={() => onViewChange(mode)}
-                  label={VIEW_LABELS[mode]}
+                  checked={filter === mode}
+                  onChange={() => onFilterChange(mode)}
+                  label={
+                    mode === "conflicts" && summary.conflicts > 0
+                      ? `${FILTER_LABELS[mode]} ${summary.conflicts}`
+                      : FILTER_LABELS[mode]
+                  }
                 />
               ))}
             </fieldset>
-          )}
-
-          <fieldset className="flex min-w-0 items-center gap-2 border-0 p-0">
-            <legend className="sr-only">Show fields</legend>
-            {filterModes.map((mode) => (
-              <ChoiceChip
-                key={mode}
-                name="reconciler-filter"
-                value={mode}
-                checked={filter === mode}
-                onChange={() => onFilterChange(mode)}
-                label={
-                  mode === "conflicts" && summary.conflicts > 0
-                    ? `${FILTER_LABELS[mode]} ${summary.conflicts}`
-                    : FILTER_LABELS[mode]
-                }
-              />
-            ))}
-          </fieldset>
+          </div>
 
           {activeSources.length > 1 && (
-            <div role="group" aria-label="Use all values from one source" className="flex flex-wrap items-center gap-1">
-              <span aria-hidden="true" className={`${type.label} ${text.muted}`}>
+            <div role="group" aria-label="Use all values from one source" className="ml-auto flex flex-wrap items-center gap-1">
+              <span aria-hidden="true" className={reconcilerType.meta}>
                 Use all from
               </span>
               {activeSources.map((src) => (

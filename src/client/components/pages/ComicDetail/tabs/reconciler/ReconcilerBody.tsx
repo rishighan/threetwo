@@ -8,6 +8,7 @@ import {
   fieldDiffers,
   fieldTier,
   isFieldUnresolved,
+  reconcilerType,
   rowRuleClass,
   shouldShowField,
 } from "./reconciler.utils"
@@ -157,7 +158,7 @@ export function ReconcilerBody({
         const heading = (actions?: ReactElement) => (
           <SectionHeading id={headingId} level={3} actions={actions}>
             {group}{" "}
-            <span className={`ml-1 ${type.body} font-normal ${text.muted}`}>
+            <span className={`ml-1 ${reconcilerType.meta} font-normal`}>
               {differCount} of {fields.length} differ
             </span>
           </SectionHeading>
