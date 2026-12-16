@@ -2,6 +2,7 @@ import React, { ReactElement, useCallback, useEffect, useState } from "react";
 import { DnD } from "../../../ui/draggable/DnD";
 import { isEmpty } from "lodash";
 import { ThemedSlidingPane } from "../../../ui/layout/ThemedSlidingPane";
+import { SlidingPaneFrame } from "../../../ui/layout/SlidingPaneFrame";
 import { Canvas } from "../../../ui/data-display/Canvas";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import axios from "axios";
@@ -230,11 +231,14 @@ export const ArchiveOperations = (props: { data: any }): ReactElement => {
       <ThemedSlidingPane
         isOpen={visible}
         onRequestClose={() => setVisible(false)}
-        title={"Image Analysis"}
+        hideHeader
+        bare
         width={"600px"}
       >
-        {slidingPanelContentId !== "" &&
-          contentForSlidingPanel[slidingPanelContentId].content()}
+        <SlidingPaneFrame eyebrow="Archive operations" title="Image Analysis" onClose={() => setVisible(false)}>
+          {slidingPanelContentId !== "" &&
+            contentForSlidingPanel[slidingPanelContentId].content()}
+        </SlidingPaneFrame>
       </ThemedSlidingPane>
     </div>
   );
