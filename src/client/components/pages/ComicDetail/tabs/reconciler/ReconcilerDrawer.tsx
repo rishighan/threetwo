@@ -8,7 +8,7 @@ import {
   CanonicalRecord,
 } from "./useReconciler"
 import { SOURCE_ORDER, comicIdentity, summarize } from "./reconciler.utils"
-import { ReconcilerHeader, RECONCILER_SUMMARY_ID } from "./ReconcilerHeader"
+import { ReconcilerHeader, RECONCILER_EYEBROW_ID, RECONCILER_SUMMARY_ID, RECONCILER_TITLE_ID } from "./ReconcilerHeader"
 import { ReconcilerBody } from "./ReconcilerBody"
 import { ReconcilerFooter } from "./ReconcilerFooter"
 
@@ -99,11 +99,10 @@ export function ReconcilerDrawer({
       <Drawer.Portal>
         <Drawer.Overlay className="fixed inset-0 bg-black/50 z-40" />
         <Drawer.Content
-          aria-describedby={RECONCILER_SUMMARY_ID}
+          aria-labelledby={RECONCILER_TITLE_ID}
+          aria-describedby={`${RECONCILER_EYEBROW_ID} ${RECONCILER_SUMMARY_ID}`}
           className="fixed inset-0 z-50 flex flex-col bg-theme-light-bg dark:bg-theme-dark-bg outline-none"
         >
-          <Drawer.Title className="sr-only">Reconcile metadata sources</Drawer.Title>
-
           <ReconcilerHeader
             identity={identity}
             summary={summary}

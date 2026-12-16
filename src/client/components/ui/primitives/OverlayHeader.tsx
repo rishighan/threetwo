@@ -30,6 +30,8 @@ export interface OverlayHeaderProps {
   description?: ReactNode;
   /** id of the title; point the container's `aria-labelledby` at it. Generated when omitted. */
   titleId?: string;
+  /** id of the eyebrow; add it to the container's `aria-describedby` so the kind of task is announced with the status. */
+  eyebrowId?: string;
   /** id of the status line; point the container's (or Save's) `aria-describedby` at it. */
   statusId?: string;
   /** id of the description; point the container's `aria-describedby` at it. */
@@ -48,6 +50,7 @@ export const OverlayHeader = ({
   statusColorClassName,
   description,
   titleId,
+  eyebrowId,
   statusId,
   descriptionId,
   maxWidthClassName,
@@ -56,7 +59,7 @@ export const OverlayHeader = ({
   return (
     <div className={`flex-none border-b ${border.base}`}>
       <div className={cx("mx-auto w-full", maxWidthClassName, "px-6 pt-4 pb-3")}>
-        {eyebrow && <p className={eyebrowClass}>{eyebrow}</p>}
+        {eyebrow && <p id={eyebrowId} className={eyebrowClass}>{eyebrow}</p>}
         <SectionHeading id={titleId ?? fallbackId} actions={<IconButton icon="icon-[solar--close-square-bold-duotone]" label={closeLabel} onClick={onClose} />}>
           {title}
         </SectionHeading>

@@ -42,10 +42,13 @@ describe("ReconcilerDrawer reading order", () => {
     render(<ReconcilerDrawer open onOpenChange={onOpenChange} sourcedMetadata={{} as any} onSave={jest.fn()} />);
 
     const dialog = await screen.findByRole("dialog");
-    expect(dialog).toHaveAccessibleDescription("1 conflict");
-    // the dialog keeps its name from the sr-only Drawer.Title, wired by aria-labelledby (unchanged by the OverlayHeader swap)
-    expect(dialog).toHaveAccessibleName("Reconcile metadata sources");
-    expect(document.getElementById(dialog.getAttribute("aria-labelledby")!)).toHaveTextContent("Reconcile metadata sources");
+    // named by the VISIBLE title (the comic's name), described by the eyebrow + the status line; no hidden label
+    expect(dialog).toHaveAccessibleName("Batman");
+    const titleEl = document.getElementById(dialog.getAttribute("aria-labelledby")!)!;
+    expect(titleEl).toBe(screen.getByRole("heading", { level: 2, name: "Batman" }));
+    expect(titleEl.closest(".sr-only")).toBeNull();
+    expect(dialog).toHaveAccessibleDescription("Reconcile metadata 1 conflict");
+    expect(screen.queryByText("Reconcile metadata sources")).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Save Canonical Record" })).toHaveAccessibleDescription("1 conflict");
     expect(screen.getAllByRole("status")).toHaveLength(1);
 

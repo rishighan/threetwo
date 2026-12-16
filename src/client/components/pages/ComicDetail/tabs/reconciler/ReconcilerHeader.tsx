@@ -11,8 +11,12 @@ interface ReconcilerHeaderProps {
   onClose: () => void
 }
 
-/** Id of the status line (the drawer's description). */
+/** Id of the status line (Save is described by it). */
 export const RECONCILER_SUMMARY_ID = "reconciler-summary"
+/** Id of the visible title (the comic's name): the drawer dialog's `aria-labelledby`. */
+export const RECONCILER_TITLE_ID = "reconciler-title"
+/** Id of the eyebrow "Reconcile metadata": with the status line it is the dialog's `aria-describedby`. */
+export const RECONCILER_EYEBROW_ID = "reconciler-eyebrow"
 
 /**
  * Title zone of the ReconcilerDrawer (the approved OverlayHeader), in reading order:
@@ -31,6 +35,8 @@ export function ReconcilerHeader({
     <OverlayHeader
       maxWidthClassName="max-w-6xl"
       eyebrow="Reconcile metadata"
+      eyebrowId={RECONCILER_EYEBROW_ID}
+      titleId={RECONCILER_TITLE_ID}
       title={identity}
       onClose={onClose}
       status={summaryLine(summary)}
