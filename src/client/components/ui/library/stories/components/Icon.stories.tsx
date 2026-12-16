@@ -17,7 +17,7 @@ const meta = {
       ],
       dont: [
         "Don't use -outline, -bold, -linear or -broken variants, or another icon set.",
-        "Only a few exceptions exist (allow-listed in the guard test): the external-link arrow `solar--arrow-right-up-outline`, the pager arrows `solar--arrow-left-linear` / `solar--arrow-right-linear`, the Match panel disclosure chevron and the reconciler "Use all" arrow `solar--arrow-down-linear`. Do not add more.",
+        "Only a few exceptions exist (allow-listed in the guard test): the external-link arrow `solar--arrow-right-up-outline`, the pager arrows `solar--arrow-left-linear` / `solar--arrow-right-linear`, the Match panel disclosure chevron and the reconciler column-header Use all arrow `solar--arrow-down-linear`. Do not add more.",
         "Don't build the class from a name (`icon-[solar--${name}]`): Tailwind will not see it.",
         "Don't wrap an Icon in a sized `<span>`; size it with `size`.",
         "Don't use an `xl` size; there is none.",
