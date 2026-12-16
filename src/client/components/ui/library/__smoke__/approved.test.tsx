@@ -4,6 +4,7 @@ import { act, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { SourceMark, Badge, Button, Icon, IconButton, OverlayFooter, OverlayHeader, PageHeader, Pill, SectionHeading, Skeleton, Spinner } from "../../primitives";
 import { Checkbox, ChoiceChip, DatePickerField, Field, Input, MultiSelect, Select, SourceBadge, TextArea, Toggle, textAreaClassName } from "../../forms";
+import { StatsCard } from "../../feedback/StatsCard";
 import { AlertCard } from "../../feedback/AlertCard";
 import { Alert } from "../proposed/Alert";
 import * as foundations from "../../foundations";
@@ -481,5 +482,13 @@ describe("banner dismiss (owner 2026-12-16: bigger)", () => {
     expect(buttons[1].className).toContain("text-amber-800");
     buttons[0].click();
     expect(onDismiss).toHaveBeenCalled();
+  });
+});
+
+describe("type scale: stat number", () => {
+  it("type.stat is text-4xl semibold tabular-nums and StatsCard uses it", () => {
+    expect(foundations.type.stat).toBe("text-4xl font-semibold tabular-nums");
+    render(<StatsCard value={42} label="imported" />);
+    expect(screen.getByText("42").className).toContain(foundations.type.stat);
   });
 });

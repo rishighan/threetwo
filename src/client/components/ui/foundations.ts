@@ -146,6 +146,8 @@ export const type = {
   sectionSm: "text-lg",
   section: "text-xl",
   page: "text-2xl sm:text-3xl",
+  /** Big number in stat cards (owner 2026-12-16: "add it to scale"): 36px semibold, tabular figures so digits line up. */
+  stat: "text-4xl font-semibold tabular-nums",
   /** Weights: medium (labels, buttons, badges), semibold (headings, table headers), bold (page title only). */
   weightLabel: "font-medium",
   weightHeading: "font-semibold",

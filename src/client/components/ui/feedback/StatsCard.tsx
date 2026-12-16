@@ -4,8 +4,9 @@
  * @module components/shared/StatsCard
  */
 
-import { ReactElement } from "react";
+import React, { ReactElement } from "react";
 import type { StatsCardProps } from "../../types";
+import { type } from "../foundations";
 
 /**
  * A reusable stats card component for displaying numeric metrics.
@@ -35,7 +36,7 @@ export function StatsCard({
       className={`rounded-lg p-6 text-center ${!isHexColor ? backgroundColor : ""} ${className}`}
       style={isHexColor ? { backgroundColor } : undefined}
     >
-      <div className={`text-4xl font-semibold ${valueColor} mb-2`}>{value}</div>
+      <div className={`${type.stat} ${valueColor} mb-2`}>{value}</div>
       <div className={`text-sm ${labelColor} font-medium`}>{label}</div>
     </div>
   );

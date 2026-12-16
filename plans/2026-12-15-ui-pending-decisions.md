@@ -12,6 +12,6 @@ Not decided. Do not build on a guess; ask.
 | 6 | ~~Alert dismiss button contrast~~ | Resolved 2026-12-16 (owner: "i hate it, and it needs to be bigger"): `IconButton` md (36px target), banner-tone text colour, focus ring. |
 | 7 | ~~Search box size~~ | Resolved 2026-12-15: all search boxes use the Input default `text-sm` (matches Button md height); see Decisions. |
 | 8 | Page header: band vs bandless | PageHeader is bandless; six pages keep a band. |
-| 9 | StatsCard value size and weight | Off the type scale (`text-4xl`); went from bold to semibold. |
+| 9 | ~~StatsCard value size and weight~~ | Resolved 2026-12-16 (owner: "add it to scale"): `type.stat` = `text-4xl` semibold tabular-nums. |
 | 10 | Secret display (set/not set plus a lock vs dots) | Masked value; recommendation was set/not set. |
 | 11 | Alert component for status banners | Alert is proposed, not approved; banners use `foundations.status`. |
