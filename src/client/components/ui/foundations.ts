@@ -119,10 +119,10 @@ export const card = {
 
 /**
  * Metadata source identity colours, for ONE job only (owner, 2026-12-16: "the colours need to be applied
- * intelligently"): marking which source supplies a value, as the 2px accent on the SELECTED value in the reconciler
- * and the underline of its side-by-side column header. Never dots, fills or general UI. Brand colours for the four
+ * intelligently"): marking which source a side-by-side column is, as the 2px underline of its column header in the reconciler. Value cells carry
+ * no source colour (owner, 2026-12-16: no accent colours around the input fields). Never dots, fills or general UI. Brand colours for the four
  * providers; ComicInfo.xml and the local file are local metadata and share one neutral slate. Colour is never the only
- * carrier: the logo / glyph + name, the check glyph and the selected edge say the same thing.
+ * carrier: the logo / glyph + name say the same thing.
  */
 export const sourceMark = {
   comicvine: "bg-comicvine",

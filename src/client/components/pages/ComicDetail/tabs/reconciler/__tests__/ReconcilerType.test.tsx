@@ -183,9 +183,8 @@ describe("selected state", () => {
     renderAll();
     const picked = within(screen.getByRole("group", { name: "Publisher" })).getByRole("button", { name: "Grand Comics Database: IDW" });
     expect(picked.className).toContain("flex-row");
-    // the check is the value line's last visible part; only the decorative source accent follows it
-    expect(picked.lastElementChild).toHaveAttribute("data-accent", "gcd");
-    expect(picked.lastElementChild!.previousElementSibling!.tagName).toBe("I");
+    // the check is the last child of the cell: nothing (no source accent) follows it
+    expect(picked.lastElementChild!.tagName).toBe("I");
   });
 });
 

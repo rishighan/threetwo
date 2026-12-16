@@ -247,21 +247,6 @@ export function ConflictWarning(): ReactElement {
 }
 
 /**
- * The selected value's source accent: a 2px bar on the option's left edge in the source's identity colour
- * (`SOURCE_MARK`). The only place a source colour appears on a value; decorative (the check glyph, the selected edge
- * and `aria-pressed` carry the state, the column header / logo carries the name).
- */
-export function SourceAccent({ source }: { source: SourceKey }): ReactElement {
-  return (
-    <span
-      aria-hidden="true"
-      data-accent={source}
-      className={cx("pointer-events-none absolute inset-y-0 left-0 w-0.5 rounded-l-md", SOURCE_MARK[source])}
-    />
-  )
-}
-
-/**
  * What a Volume value is, so a ComicVine volume id is not mistaken for a start year: a 4-digit number from 1900 to 2100 is a
  * "year"; any other whole number from ComicVine or Metron is a "volume id"; anything else (other sources, text) gets no label.
  * Display only; it never changes which values conflict.

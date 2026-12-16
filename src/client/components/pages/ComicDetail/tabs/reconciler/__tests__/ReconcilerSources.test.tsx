@@ -178,7 +178,7 @@ describe("source tokens", () => {
 });
 
 describe("no colour dots", () => {
-  it("no swatch / dot anywhere; source colour only on the selected-value accent and column underline", () => {
+  it("no swatch / dot anywhere; source colour only on the column underlines", () => {
     const { container } = render(
       <>
         {header()}
@@ -194,10 +194,9 @@ describe("no colour dots", () => {
     for (const el of coloured) {
       expect(el).toHaveAttribute("data-accent");
       expect(el).toHaveAttribute("aria-hidden", "true");
-      const owner = el.closest("button");
-      // either the accent of a pressed (selected) value, or a column header underline
-      if (owner) expect(owner).toHaveAttribute("aria-pressed", "true");
-      else expect(el.closest('[data-testid="reconciler-source-columns"]')).not.toBeNull();
+      // never inside a value cell: only a column header underline carries a source colour
+      expect(el.closest("button")).toBeNull();
+      expect(el.closest('[data-testid="reconciler-source-columns"]')).not.toBeNull();
     }
     expectMarks(container);
   });
@@ -261,19 +260,12 @@ describe("source identity in the drawer", () => {
     }
   });
 
-  it("the selected value carries a 2px left accent in its source's colour; unselected values none", () => {
+  it("value cells carry no source colour: the selected value uses the neutral selected look only", () => {
     renderBody();
     const publisher = screen.getByRole("group", { name: "Publisher" });
     const picked = within(publisher).getByRole("button", { name: /Grand Comics Database: IDW$/ });
-    const accent = picked.querySelector<HTMLElement>("[data-accent]")!;
-    expect(accent).toHaveAttribute("data-accent", "gcd");
-    expect(accent.className).toContain("w-0.5");
-    expect(accent.className).toContain("left-0");
-    expect(accent.className).toContain(SOURCE_MARK.gcd);
+    expect(picked.querySelector("[data-accent]")).toBeNull();
     expect(picked.className).toContain(OPTION_SELECTED);
-    const other = within(publisher).getByRole("button", { name: /Metron: IDW Publishing$/ });
-    expect(other.querySelector("[data-accent]")).toBeNull();
-    // an unresolved conflict has no accent anywhere
     expect(screen.getByRole("group", { name: "Issue Number" }).querySelector("[data-accent]")).toBeNull();
   });
 

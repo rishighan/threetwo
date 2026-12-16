@@ -10,7 +10,6 @@ import {
   describeVolumeValue,
   ConflictWarning,
   SOURCE_MARK,
-  SourceAccent,
   ROW_INSET,
   reconcilerType,
 } from "./reconciler.utils"
@@ -154,7 +153,6 @@ function ValueOption({
         </span>
       )}
       {isSelected && check}
-      {isSelected && <SourceAccent source={candidate.source} />}
     </button>
   )
 }
