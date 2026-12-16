@@ -1,5 +1,5 @@
 import { isEmpty, isNil, isUndefined, map, partialRight, pick } from "lodash";
-import React, { ReactElement, useState, useCallback } from "react";
+import React, { ReactElement, useState, useCallback, useId } from "react";
 import { useParams } from "react-router";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import PotentialLibraryMatches from "./components/PotentialLibraryMatches";
@@ -12,7 +12,7 @@ import {
   LIBRARY_SERVICE_BASE_URI,
 } from "../../../constants/endpoints";
 import axios from "axios";
-import { Button, Icon, PublisherLogo } from "../../ui/primitives";
+import { Button, PublisherLogo, TabPanel, Tabs } from "../../ui/primitives";
 import { labelValue } from "../../ui/foundations";
 
 interface VolumeDetailsProps {
@@ -72,6 +72,7 @@ const VolumeDetails = (_props: VolumeDetailsProps): ReactElement => {
   const [matches, setMatches] = useState<MatchItem[]>([]);
   const [storyArcsData, setStoryArcsData] = useState<StoryArc[]>([]);
   const [active, setActive] = useState(1);
+  const tabsPrefix = `volume-${useId()}`;
 
   // sliding panel init
   const contentForSlidingPanel: ContentForSlidingPanel = {
@@ -240,22 +241,18 @@ const VolumeDetails = (_props: VolumeDetailsProps): ReactElement => {
     {
       id: 1,
       name: "Issues in Volume",
-      icon: <Icon icon="icon-[solar--documents-bold-duotone]" size="lg" />,
+      icon: "icon-[solar--documents-bold-duotone]",
       content: <Issues />,
     },
     {
       id: 2,
-      icon: (
-        <Icon icon="icon-[solar--users-group-rounded-bold-duotone]" size="lg" />
-      ),
+      icon: "icon-[solar--users-group-rounded-bold-duotone]",
       name: "Characters",
       content: <div key={2}>Characters</div>,
     },
     {
       id: 3,
-      icon: (
-        <Icon icon="icon-[solar--book-bookmark-bold-duotone]" size="lg" />
-      ),
+      icon: "icon-[solar--book-bookmark-bold-duotone]",
       name: "Story Arcs",
       content: (
         <div key={3}>
@@ -285,30 +282,21 @@ const VolumeDetails = (_props: VolumeDetailsProps): ReactElement => {
   const MetadataTabGroup = () => {
     return (
       <>
-        <div className="hidden sm:block mt-7 mb-3 w-fit">
-          <div className="border-b border-slate-200">
-            <nav className="flex gap-4" aria-label="Tabs">
-              {tabGroup.map(({ id, name, icon }) => (
-                <a
-                  key={id}
-                  className={`inline-flex shrink-0 items-center gap-2 px-1 py-1 font-medium text-slate-500 dark:text-slate-400 hover:border-slate-300 hover:border-b hover:dark:text-slate-200 ${
-                    active === id
-                      ? "border-b border-cyan-50 dark:text-slate-200"
-                      : "border-b border-transparent"
-                  }`}
-                  aria-current="page"
-                  onClick={() => setActive(id)}
-                >
-                  <span className="pt-1">{icon}</span>
-                  {name}
-                </a>
-              ))}
-            </nav>
-          </div>
+        <div className="hidden sm:block mt-7 mb-3">
+          <Tabs
+            label="Volume sections"
+            panelIdPrefix={tabsPrefix}
+            activation="manual"
+            active={String(active)}
+            onChange={(id) => setActive(Number(id))}
+            tabs={tabGroup.map(({ id, name, icon }) => ({ id: String(id), label: name, icon }))}
+          />
         </div>
-        {tabGroup.map(({ id, content }) => {
-          return active === id ? content : null;
-        })}
+        {tabGroup.map(({ id, content }) => (
+          <TabPanel key={id} id={String(id)} panelIdPrefix={tabsPrefix} selected={active === id}>
+            {active === id ? content : null}
+          </TabPanel>
+        ))}
       </>
     );
   };
