@@ -2,7 +2,7 @@
 import React, { useState } from "react";
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { Badge, Button, Icon, IconButton, PageHeader, Pill, SectionHeading, Skeleton, Spinner } from "../../primitives";
+import { Badge, Button, Icon, IconButton, OverlayFooter, OverlayHeader, PageHeader, Pill, SectionHeading, Skeleton, Spinner } from "../../primitives";
 import { Checkbox, ChoiceChip, DatePickerField, Field, Input, MultiSelect, Select, SourceBadge, TextArea, Toggle, textAreaClassName } from "../../forms";
 import * as foundations from "../../foundations";
 
@@ -341,5 +341,59 @@ describe("approved DatePickerField", () => {
     expect(dialog.textContent).toContain("February 2027");
     fireEvent.click(next);
     expect(dialog.textContent).toContain("March 2027");
+  });
+});
+
+describe("approved OverlayHeader and OverlayFooter", () => {
+  it("header: eyebrow, h2 title with Close at the far right of the title row, live status line, description", async () => {
+    const onClose = jest.fn();
+    render(
+      <div role="dialog" aria-labelledby="t" aria-describedby="s d">
+        <OverlayHeader titleId="t" statusId="s" descriptionId="d" eyebrow="Reconcile metadata" title="Batman #12" status="3 conflicts" description="Pick one value per field." onClose={onClose} />
+      </div>,
+    );
+    const dialog = screen.getByRole("dialog", { name: "Batman #12" });
+    expect(dialog).toHaveAccessibleDescription("3 conflicts Pick one value per field.");
+    const h2 = screen.getByRole("heading", { level: 2, name: "Batman #12" });
+    expect(h2.className).toContain("text-xl");
+    expect(h2.className).toContain("font-semibold");
+    const close = screen.getByRole("button", { name: "Close" });
+    const row = h2.parentElement!;
+    expect(row.lastElementChild!.contains(close)).toBe(true);
+    expect(close.parentElement!.className).toContain("ml-auto");
+    expect(row.previousElementSibling).toHaveTextContent("Reconcile metadata");
+    expect(row.previousElementSibling!.className).toContain("uppercase");
+    const status = screen.getByRole("status");
+    expect(status).toHaveAttribute("aria-live", "polite");
+    expect(status.className).toContain(foundations.text.muted);
+    await userEvent.click(close);
+    expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
+  it("header: status colour override, static status, generated title id, custom close name", () => {
+    const { rerender } = render(<OverlayHeader title="T" status="2 conflicts" statusColorClassName={foundations.conflictText} onClose={() => {}} />);
+    expect(screen.getByRole("status").className).toContain(foundations.conflictText);
+    expect(screen.getByRole("status").className).not.toContain(foundations.text.muted);
+    expect(screen.getByRole("heading", { level: 2 }).id).not.toBe("");
+    rerender(<OverlayHeader title="T" status="Static" statusLive={false} closeLabel="Close panel" onClose={() => {}} />);
+    expect(screen.queryByRole("status")).toBeNull();
+    expect(screen.getByText("Static")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Close panel" })).toBeInTheDocument();
+  });
+
+  it("footer: pinned; tertiary on the left; status then Save, Cancel grouped on the right", () => {
+    const { container } = render(
+      <OverlayFooter start={<Button variant="ghost">Reset to saved</Button>} status="Saved">
+        <Button variant="primary">Save</Button>
+        <Button>Cancel</Button>
+      </OverlayFooter>,
+    );
+    expect((container.firstChild as HTMLElement).className).toMatch(/\bsticky\b.*\bbottom-0\b/);
+    const buttons = screen.getAllByRole("button");
+    expect(buttons.map((b) => b.textContent)).toEqual(["Reset to saved", "Save", "Cancel"]);
+    const right = buttons[1].parentElement!;
+    expect(right.className).toContain("ml-auto");
+    expect(right.contains(buttons[0])).toBe(false);
+    expect(right.firstElementChild).toHaveTextContent("Saved");
   });
 });

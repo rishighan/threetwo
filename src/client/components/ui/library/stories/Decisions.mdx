@@ -92,6 +92,18 @@ The approved set itself is in `src/client/components/ui/APPROVED.md`.
 - **Link arrow:** external links end in `arrow-right-up-outline` at `Icon size="inline"`.
 - **One size for every search box (2026-12-15):** every search input (library, global/Search page, DC++ and torrent search panels, Settings filter) uses the approved `Input` at its default `text-sm`, so its height (38px with border) equals a `Button` `md` beside it. No `text-base!` or other per-box text size; only `pl-10` (icon inset) and `rounded-r-none` (joined button) are allowed.
 
+## Overlays (2026-12-16, owner yes)
+
+Owner asked "whats the paradigm for headers for drawers and modals" and said "yes" to lifting the reconciler drawer's header and footer into one approved anatomy.
+
+- **One header, one footer for every drawer and modal:** `OverlayHeader` and `OverlayFooter` (`ui/primitives`). A drawer and a modal share the same header and footer; only the container's width and position differ (a full-screen drawer bounds the rows with `maxWidthClassName`, e.g. `max-w-6xl`; a modal leaves it out).
+- **Header anatomy, in reading order:** optional eyebrow (text-xs uppercase muted, `eyebrowClass`), title (`h2`, text-xl semibold, via `SectionHeading`), optional status line (text-sm muted; a polite live region when it conveys state, its colour can be swapped e.g. to `conflictText`), optional description (text-sm muted). Nothing else lives in the header.
+- **Close position:** an `IconButton` with the accessible name "Close", at the far right of the title row. Never on the left, never in a separate top bar.
+- **Footer order:** pinned (`sticky bottom-0`, outside the scrolling body). Left: at most one tertiary ghost action ("Reset to saved"). Right: optional status, then the actions in the project's Save-then-Cancel order.
+- **a11y:** the container's `aria-labelledby` points at the title (`titleId`; the reconciler keeps its existing sr-only dialog title, see below) and `aria-describedby` at the status or description (`statusId` / `descriptionId`); Escape and focus handling stay with the container.
+- **The container is not approved:** `Proposed/ModalPopover` stays proposed. The three `react-sliding-pane` panels (ComicDetail match / edit panels, Image Analysis, Potential Matches in Library) draw their own header (close on the left, unnamed) and were not changed; moving them onto `OverlayHeader` changes structure and awaits the owner.
+- **Reconciler adoption:** `ReconcilerHeader` / `ReconcilerFooter` render `OverlayHeader` / `OverlayFooter` with the same visible result. The drawer's accessible name stays the sr-only "Reconcile metadata sources" `Drawer.Title` (vaul wires `aria-labelledby` to it); whether the dialog should instead be named by the visible title awaits the owner. Not seen rendered (no browser).
+
 ## Reconciler drawer
 
 - **No publisher logos in the reconciler (2026-12-16, owner: "remove publisher logos, i misspoke"; reverts the earlier "Publisher logos in values" rule):** publisher and imprint values are plain text like any other text field, in the side-by-side cells. `PublisherLogo` itself and its other sites (dashboard, volumes, ...) are unchanged.

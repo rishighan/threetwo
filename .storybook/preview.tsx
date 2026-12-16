@@ -80,6 +80,8 @@ const preview: Preview = {
             "Spinner and Skeleton",
             "PageHeader",
             "SectionHeading",
+            "OverlayHeader",
+            "OverlayFooter",
             "Field",
             "Input",
             "TextArea",

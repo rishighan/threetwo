@@ -16,3 +16,7 @@ export type { IconProps, IconSize } from "./Icon";
 export { PublisherLogo } from "./PublisherLogo";
 export type { PublisherLogoProps, PublisherLogoSize } from "./PublisherLogo";
 export { resolvePublisher } from "./publishers/publisherMap";
+export { OverlayHeader } from "./OverlayHeader";
+export type { OverlayHeaderProps } from "./OverlayHeader";
+export { OverlayFooter } from "./OverlayFooter";
+export type { OverlayFooterProps } from "./OverlayFooter";

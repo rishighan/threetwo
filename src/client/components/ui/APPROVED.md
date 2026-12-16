@@ -10,6 +10,8 @@ If a story's title or tag disagrees with this file, this file wins.
 | Spinner (+ Skeleton) | skeleton-spinner | 2026-12-15 | Spinner has `role="status"`; Skeleton has no current uses, approved as proposed. `ui/primitives/Spinner.tsx` |
 | PageHeader | page-header | 2026-12-15 | h1 with subtitle and actions. `ui/primitives/PageHeader.tsx` |
 | SectionHeading | section-heading | 2026-12-15 | h2/h3 title or eyebrow, optional rule and actions. `ui/primitives/SectionHeading.tsx` |
+| OverlayHeader | overlay-header | 2026-12-16 | Owner "yes" to one header anatomy for drawers and modals. Optional eyebrow (text-xs uppercase muted), title `h2` text-xl semibold (SectionHeading), Close (IconButton, accessible name "Close") at the far right of the title row, optional status line (text-sm muted, polite live region by default; `statusColorClassName` swaps the colour), optional description. `titleId` / `statusId` / `descriptionId` for the container's `aria-labelledby` / `aria-describedby`. `ui/primitives/OverlayHeader.tsx` |
+| OverlayFooter | overlay-footer | 2026-12-16 | Owner "yes". Pinned (`sticky bottom-0`, outside the scrolling body); left slot for one tertiary ghost action ("Reset to saved"); right group: optional status, then actions in Save-then-Cancel order. The overlay container (drawer, modal) is NOT approved: only the header and footer. `ui/primitives/OverlayFooter.tsx` |
 | Field | form field | 2026-12-15 | Label, help, error, source badge slot (env-only badge showing the env var name via `envKey`; no badge for db/default); boxed style (flat/underline alternative rejected). `ui/forms/Field.tsx` |
 | Input | form control | 2026-12-15 | Boxed. `ui/forms/Input.tsx` |
 | TextArea | form control | 2026-12-15 | Boxed. `ui/forms/TextArea.tsx` |

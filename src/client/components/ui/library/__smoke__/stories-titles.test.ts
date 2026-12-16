@@ -60,6 +60,15 @@ describe("storybook title and tag convention", () => {
     }
   });
 
+  it("OverlayHeader and OverlayFooter are approved Components; the overlay container (ModalPopover) stays Proposed", () => {
+    const byTitle = (t: string) => stories.find((s) => s.title === t);
+    for (const t of ["Components/OverlayHeader", "Components/OverlayFooter"]) {
+      expect({ t, tags: byTitle(t)?.tags }).toEqual({ t, tags: ["approved", "autodocs"] });
+    }
+    expect(byTitle("Proposed/ModalPopover")?.tags).toEqual(["proposed"]);
+    expect(stories.some((s) => s.title === "Components/ModalPopover" || s.title === "Components/Modal")).toBe(false);
+  });
+
   it("no story still uses the old Library/ titles", () => {
     expect(stories.filter((s) => s.title?.startsWith("Library/")).map((s) => s.file)).toEqual([]);
   });
