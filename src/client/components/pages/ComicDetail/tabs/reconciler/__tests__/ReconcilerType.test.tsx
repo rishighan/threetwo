@@ -110,7 +110,10 @@ describe("reconciler type roles", () => {
     expect(conflictShade).toContain("bg-linear-to-r");
     expect(conflictShade).toContain("from-amber-500/[0.07]");
     expect(conflictShade).toContain("dark:from-amber-500/10");
+    expect(conflictShade).toContain("via-amber-500/[0.03]");
+    expect(conflictShade).toContain("dark:via-amber-500/[0.04]");
     expect(conflictShade).toContain("to-transparent");
+    expect(conflictShade).not.toMatch(/\bto-\d+%/);
   });
 
   it("the conflict marker is one sm warning Badge on the label line plus a quiet left rule", () => {
