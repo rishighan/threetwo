@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { tableHead } from "../../../ui/foundations";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import axios from "axios";
 import { Form, Field } from "react-final-form";
@@ -132,14 +133,14 @@ export const TorrentSearchPanel = (props: TorrentSearchPanelProps) => {
           <table className="min-w-full divide-y-2 divide-slate-200 dark:divide-slate-500">
             <thead>
               <tr>
-                <th className="whitespace-nowrap px-2 py-2 font-medium text-slate-900 dark:text-slate-200">
+                <th className={`whitespace-nowrap px-2 py-2 text-left ${tableHead.cell}`}>
                   Name
                 </th>
-                <th className="whitespace-nowrap py-2 font-medium text-slate-900 dark:text-slate-200">
+                <th className={`whitespace-nowrap py-2 text-left ${tableHead.cell}`}>
                   Indexer
                 </th>
 
-                <th className="whitespace-nowrap py-2 font-medium text-slate-900 dark:text-slate-200">
+                <th className={`whitespace-nowrap py-2 text-left ${tableHead.cell}`}>
                   Action
                 </th>
               </tr>

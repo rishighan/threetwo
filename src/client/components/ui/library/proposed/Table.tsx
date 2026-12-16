@@ -8,6 +8,7 @@
  */
 import React, { ReactNode } from "react";
 import { cx } from "../../primitives/cx";
+import { tableHead } from "../../foundations";
 
 export interface Column<T> {
   key: string;
@@ -37,7 +38,7 @@ export const Table = <T,>({ columns, rows, getRowKey, caption, captionHidden = f
             key={c.key}
             scope="col"
             className={cx(
-              "border-b-2 border-slate-200 px-3 py-2 text-xs font-semibold uppercase tracking-wide text-slate-500 dark:border-slate-600 dark:text-slate-400",
+              "px-3 py-2", tableHead.cell,
               c.align === "right" ? "text-right" : "text-left",
             )}
           >

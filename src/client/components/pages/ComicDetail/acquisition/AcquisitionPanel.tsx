@@ -4,6 +4,7 @@ import React, {
   useRef,
   useState,
 } from "react";
+import { tableHead } from "../../../ui/foundations";
 import ellipsize from "ellipsize";
 import { toast } from "react-toastify";
 import { Form, Field } from "react-final-form";
@@ -286,16 +287,16 @@ export const AcquisitionPanel = (
             <table className="w-full table-auto text-sm text-slate-900 dark:text-slate-100">
               <thead>
                 <tr className="border-b border-slate-300 dark:border-slate-700">
-                  <th className="whitespace-nowrap px-3 py-2 text-left text-xs font-semibold tracking-wide text-slate-500 dark:text-slate-400 uppercase">
+                  <th className={`whitespace-nowrap px-3 py-2 text-left ${tableHead.cell}`}>
                     Name
                   </th>
-                  <th className="whitespace-nowrap px-3 py-2 text-left text-xs font-semibold tracking-wide text-slate-500 dark:text-slate-400 uppercase">
+                  <th className={`whitespace-nowrap px-3 py-2 text-left ${tableHead.cell}`}>
                     Type
                   </th>
-                  <th className="whitespace-nowrap px-3 py-2 text-left text-xs font-semibold tracking-wide text-slate-500 dark:text-slate-400 uppercase">
+                  <th className={`whitespace-nowrap px-3 py-2 text-left ${tableHead.cell}`}>
                     Slots
                   </th>
-                  <th className="whitespace-nowrap px-3 py-2 text-left text-xs font-semibold tracking-wide text-slate-500 dark:text-slate-400 uppercase">
+                  <th className={`whitespace-nowrap px-3 py-2 text-left ${tableHead.cell}`}>
                     Actions
                   </th>
                 </tr>

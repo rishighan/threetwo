@@ -3,6 +3,7 @@
  * @module components/Import/PastImportsTable
  */
 
+import { tableHead } from "../../../ui/foundations";
 import { ReactElement } from "react";
 import { format } from "date-fns";
 import type { JobResultStatistics } from "./import.types";
@@ -36,19 +37,19 @@ export const PastImportsTable = ({ data }: PastImportsTableProps): ReactElement 
         <table className="min-w-full divide-y-2 divide-slate-200 dark:divide-slate-200">
           <thead className="ltr:text-left rtl:text-right">
             <tr>
-              <th className="whitespace-nowrap px-4 py-2 font-medium text-slate-900 dark:text-slate-200">
+              <th className={`whitespace-nowrap px-4 py-2 text-left ${tableHead.cell}`}>
                 #
               </th>
-              <th className="whitespace-nowrap px-4 py-2 font-medium text-slate-900 dark:text-slate-200">
+              <th className={`whitespace-nowrap px-4 py-2 text-left ${tableHead.cell}`}>
                 Time Started
               </th>
-              <th className="whitespace-nowrap px-4 py-2 font-medium text-slate-900 dark:text-slate-200">
+              <th className={`whitespace-nowrap px-4 py-2 text-left ${tableHead.cell}`}>
                 Session Id
               </th>
-              <th className="whitespace-nowrap px-4 py-2 font-medium text-slate-900 dark:text-slate-200">
+              <th className={`whitespace-nowrap px-4 py-2 text-left ${tableHead.cell}`}>
                 Imported
               </th>
-              <th className="whitespace-nowrap px-4 py-2 font-medium text-slate-900 dark:text-slate-200">
+              <th className={`whitespace-nowrap px-4 py-2 text-left ${tableHead.cell}`}>
                 Failed
               </th>
             </tr>

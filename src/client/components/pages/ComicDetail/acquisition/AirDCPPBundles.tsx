@@ -1,4 +1,5 @@
 import React from "react";
+import { tableHead } from "../../../ui/foundations";
 import prettyBytes from "pretty-bytes";
 import dayjs from "dayjs";
 import ellipsize from "ellipsize";
@@ -22,16 +23,16 @@ export const AirDCPPBundles = (props: AirDCPPBundlesProps) => {
       <table className="min-w-full text-sm text-slate-900 dark:text-slate-100">
         <thead>
           <tr className="border-b border-slate-300 dark:border-slate-700">
-            <th className="px-3 py-2 text-left text-xs font-semibold tracking-wide text-slate-500 dark:text-slate-400 uppercase">
+            <th className={`px-3 py-2 text-left ${tableHead.cell}`}>
               Filename
             </th>
-            <th className="px-3 py-2 text-left text-xs font-semibold tracking-wide text-slate-500 dark:text-slate-400 uppercase">
+            <th className={`px-3 py-2 text-left ${tableHead.cell}`}>
               Size
             </th>
-            <th className="px-3 py-2 text-left text-xs font-semibold tracking-wide text-slate-500 dark:text-slate-400 uppercase">
+            <th className={`px-3 py-2 text-left ${tableHead.cell}`}>
               Download Status
             </th>
-            <th className="px-3 py-2 text-left text-xs font-semibold tracking-wide text-slate-500 dark:text-slate-400 uppercase">
+            <th className={`px-3 py-2 text-left ${tableHead.cell}`}>
               Bundle ID
             </th>
           </tr>

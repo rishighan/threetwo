@@ -7,6 +7,7 @@ import {
 } from "@tanstack/react-table";
 import type { T2TableProps } from "../../../types";
 import { Icon } from "../primitives";
+import { tableHead } from "../foundations";
 
 /**
  * A paginated data table with a two-row sticky header.
@@ -151,11 +152,11 @@ export const T2Table = <TData,>({
                         colSpan={header.colSpan}
                         style={width ? { width } : undefined}
                         className={[
-                          'px-3 py-2 text-xs font-semibold tracking-wide uppercase text-left',
-                          'text-slate-500 dark:text-slate-400 bg-white dark:bg-slate-900',
+                          'px-3 py-2 text-left',
+                          tableHead.cell,
                           groupIndex === 0
-                            ? 'first:rounded-tl-xl last:rounded-tr-xl'
-                            : 'border-b-2 border-slate-200 dark:border-slate-600 first:rounded-bl-xl last:rounded-br-xl',
+                            ? 'first:rounded-tl-xl last:rounded-tr-xl border-b-0!'
+                            : 'first:rounded-bl-xl last:rounded-br-xl',
                         ].join(' ')}
                       >
                         {header.isPlaceholder
@@ -180,11 +181,11 @@ export const T2Table = <TData,>({
                   colSpan={header.colSpan}
                   data-column-id={`${groupIndex}-${header.id}`}
                   className={[
-                    'px-3 py-2 text-xs font-semibold tracking-wide uppercase text-left',
-                    'text-slate-500 dark:text-slate-400 bg-white dark:bg-slate-900',
+                    'px-3 py-2 text-left',
+                    tableHead.cell,
                     groupIndex === 0
-                      ? 'first:rounded-tl-xl last:rounded-tr-xl'
-                      : 'border-b-2 border-slate-200 dark:border-slate-600',
+                      ? 'first:rounded-tl-xl last:rounded-tr-xl border-b-0!'
+                      : '',
                   ].join(' ')}
                 >
                   {header.isPlaceholder
