@@ -21,7 +21,6 @@ describe("reconciler title zone", () => {
     const props = {
       identity: "Batman #12",
       summary: { differ: 4, conflicts: 3 },
-      onReset: jest.fn(),
       onClose: jest.fn(),
       activeSources: ["comicvine", "metron"] as any,
       onSetBaseSource: jest.fn(),
@@ -45,15 +44,28 @@ describe("reconciler title zone", () => {
     expect(screen.queryByRole("radio")).not.toBeInTheDocument();
   });
 
-  it("keeps reset, close and per-source Use all", async () => {
+  it("header = eyebrow + title + status line + Close; Close sits on the title row, far right; no Reset in the header", async () => {
     const p = setup();
-    await userEvent.click(screen.getByRole("button", { name: "Reset" }));
-    await userEvent.click(screen.getByRole("button", { name: "Close" }));
+    const h2 = screen.getByRole("heading", { level: 2, name: "Batman #12" });
+    const close = screen.getByRole("button", { name: "Close" });
+    // same row as the title (SectionHeading's actions slot, ml-auto), not a separate top bar
+    const titleRow = h2.parentElement!;
+    expect(titleRow.contains(close)).toBe(true);
+    expect(close.parentElement!.className).toContain("ml-auto");
+    expect(titleRow.lastElementChild!.contains(close)).toBe(true);
+    // the eyebrow is the only thing above the title row
+    expect(titleRow.previousElementSibling).toHaveTextContent("Reconcile metadata");
+    expect(titleRow.previousElementSibling!.previousElementSibling).toBeNull();
+    expect(screen.queryByRole("button", { name: /Reset/ })).not.toBeInTheDocument();
+    await userEvent.click(close);
+    expect(p.onClose).toHaveBeenCalled();
+  });
+
+  it("keeps per-source Use all", async () => {
+    const p = setup();
     const useAll = within(screen.getByRole("group", { name: "Use all values from one source" })).getAllByRole("button");
     expect(useAll.map((b) => b.getAttribute("aria-label"))).toEqual(["Use all from ComicVine", "Use all from Metron"]);
     await userEvent.click(useAll[1]);
-    expect(p.onReset).toHaveBeenCalled();
-    expect(p.onClose).toHaveBeenCalled();
     expect(p.onSetBaseSource).toHaveBeenCalledWith("metron");
   });
 
@@ -86,21 +98,31 @@ describe("summary helpers", () => {
 });
 
 describe("reconciler pinned action bar", () => {
-  it("puts the primary Save first, Cancel second, then a quiet status; Save is disabled until resolved", async () => {
+  it("Reset to saved (tertiary) on the left; status, Save (primary) then Cancel on the right; Save is disabled until resolved", async () => {
     const onSave = jest.fn();
     const onCancel = jest.fn();
+    const onReset = jest.fn();
     const record = { title: "x" } as any;
     const { container, rerender } = render(
-      <ReconcilerFooter unresolvedCount={2} canonicalRecord={record} onCancel={onCancel} onSave={onSave} />,
+      <ReconcilerFooter unresolvedCount={2} canonicalRecord={record} onCancel={onCancel} onSave={onSave} onReset={onReset} />,
     );
     expect((container.firstChild as HTMLElement).className).toContain("sticky");
     const buttons = screen.getAllByRole("button");
-    expect(buttons.map((b) => b.textContent)).toEqual(["Save Canonical Record", "Cancel"]);
-    expect(buttons[0]).toBeDisabled();
-    expect(screen.getByText("Resolve 2 conflicts to save")).toBeInTheDocument();
-    await userEvent.click(buttons[1]);
+    expect(buttons.map((b) => b.textContent)).toEqual(["Reset to saved", "Save Canonical Record", "Cancel"]);
+    // Reset is the quiet ghost button, alone on the left; Save and Cancel are grouped on the right
+    expect(buttons[0].className).not.toMatch(/\bborder\b/);
+    const right = buttons[1].parentElement!;
+    expect(right.className).toContain("ml-auto");
+    expect(right.contains(buttons[0])).toBe(false);
+    expect(right.contains(buttons[2])).toBe(true);
+    expect(within(right).getByText("Resolve 2 conflicts to save")).toBeInTheDocument();
+    expect(buttons[1]).toBeDisabled();
+    await userEvent.click(buttons[2]);
     expect(onCancel).toHaveBeenCalled();
-    rerender(<ReconcilerFooter unresolvedCount={0} canonicalRecord={record} onCancel={onCancel} onSave={onSave} />);
+    buttons[0].focus();
+    await userEvent.keyboard("{Enter}");
+    expect(onReset).toHaveBeenCalledTimes(1);
+    rerender(<ReconcilerFooter unresolvedCount={0} canonicalRecord={record} onCancel={onCancel} onSave={onSave} onReset={onReset} />);
     expect(screen.getByText("Ready to save")).toBeInTheDocument();
     await userEvent.click(screen.getByRole("button", { name: "Save Canonical Record" }));
     expect(onSave).toHaveBeenCalledWith(record);

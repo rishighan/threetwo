@@ -47,7 +47,6 @@ const renderAll = (view: "side-by-side" | "merged") =>
         summary={{ differ: 3, conflicts: 1 }}
         view={view}
         onViewChange={jest.fn()}
-        onReset={jest.fn()}
         onClose={jest.fn()}
         activeSources={["comicvine", "metron", "gcd", "inferredMetadata"] as any}
         onSetBaseSource={jest.fn()}
@@ -59,7 +58,7 @@ const renderAll = (view: "side-by-side" | "merged") =>
         onSelectScalar={jest.fn()}
         onToggleItem={jest.fn()}
       />
-      <ReconcilerFooter unresolvedCount={1} canonicalRecord={{} as any} onCancel={jest.fn()} onSave={jest.fn()} />
+      <ReconcilerFooter unresolvedCount={1} canonicalRecord={{} as any} onCancel={jest.fn()} onSave={jest.fn()} onReset={jest.fn()} />
     </div>,
   );
 

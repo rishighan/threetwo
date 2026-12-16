@@ -14,7 +14,6 @@ interface ReconcilerHeaderProps {
   /** Current row layout (default side-by-side when omitted) */
   view?: ReconcilerView
   onViewChange?: (view: ReconcilerView) => void
-  onReset: () => void
   onClose: () => void
   /** Sources that contributed data (one "Use all" action each) */
   activeSources: SourceKey[]
@@ -32,20 +31,19 @@ const VIEW_LABELS: Record<ReconcilerView, string> = {
 
 /**
  * Title zone of the ReconcilerDrawer, in reading order:
- *   eyebrow "Reconcile metadata" (+ Reset, Close)
- *   the comic's name (h2)
+ *   eyebrow "Reconcile metadata"
+ *   the comic's name (h2), with Close (IconButton) at the far right of the same row
  *   one status line: "N fields differ · M conflicts"
- *   one quiet control row (at most two lines, compact `size="sm"` chips): the view switch (Side by side | Merged,
- *   self-explanatory, so its "View" legend is sr-only), then "Use all from [logo][logo]...". There is no filter: every field is always listed. The "Use all from" buttons are logo-only (local metadata: glyph + short name), each
- *   with the accessible name "Use all from <source>"; the side-by-side column header and the merged cards name their
- *   sources themselves.
+ *   one quiet control row: the view switch (Side by side | Merged; its "View" legend is sr-only), then
+ *   "Use all from [logo][logo]...": logo-only buttons (local metadata: glyph + short name), each named
+ *   "Use all from <source>". There is no filter: every field is always listed.
+ * Reset is not here: it is "Reset to saved" on the left of the pinned footer.
  */
 export function ReconcilerHeader({
   identity,
   summary,
   view = "side-by-side",
   onViewChange,
-  onReset,
   onClose,
   activeSources,
   onSetBaseSource,
@@ -53,17 +51,11 @@ export function ReconcilerHeader({
   return (
     <div className={`flex-none border-b ${border.base}`}>
       <div className="mx-auto w-full max-w-6xl px-6 pt-4 pb-3">
-        <div className="flex items-center gap-2">
-          <span className={eyebrowClass}>Reconcile metadata</span>
-          <div className="ml-auto flex items-center gap-1">
-            <Button variant="ghost" size="sm" onClick={onReset} title="Reset all selections">
-              Reset
-            </Button>
-            <IconButton icon="icon-[solar--close-square-bold-duotone]" label="Close" onClick={onClose} />
-          </div>
-        </div>
-
-        <SectionHeading>{identity}</SectionHeading>
+        <p className={eyebrowClass}>Reconcile metadata</p>
+        {/* The title row: the comic's name, and Close at its far right (the standard drawer pattern). */}
+        <SectionHeading actions={<IconButton icon="icon-[solar--close-square-bold-duotone]" label="Close" onClick={onClose} />}>
+          {identity}
+        </SectionHeading>
         <p id={RECONCILER_SUMMARY_ID} aria-live="polite" className={`-mt-2 ${type.body} ${text.muted}`}>
           {summaryLine(summary)}
         </p>

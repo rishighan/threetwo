@@ -37,7 +37,7 @@ beforeAll(() => {
 });
 
 describe("ReconcilerDrawer reading order", () => {
-  it("reads (keyboard only, vaul swallows pointer events in jsdom): comic name, status, view switch, groups with conflicts first, then Save and Cancel", async () => {
+  it("reads (keyboard only, vaul swallows pointer events in jsdom): comic name, status, view switch, groups with conflicts first, then Reset to saved, Save and Cancel", async () => {
     const onOpenChange = jest.fn();
     render(<ReconcilerDrawer open onOpenChange={onOpenChange} sourcedMetadata={{} as any} onSave={jest.fn()} />);
 
@@ -52,6 +52,7 @@ describe("ReconcilerDrawer reading order", () => {
       screen.getByRole("group", { name: "Issue Number" }),
       screen.getByRole("group", { name: "Series" }),
       screen.getByRole("heading", { level: 3, name: /Publication/ }),
+      screen.getByRole("button", { name: "Reset to saved" }),
       screen.getByRole("button", { name: "Save Canonical Record" }),
       screen.getByRole("button", { name: "Cancel" }),
     ];
@@ -66,6 +67,11 @@ describe("ReconcilerDrawer reading order", () => {
     screen.getByRole("button", { name: "Use all from Metron" }).focus();
     await userEvent.keyboard("{Enter}");
     expect(setBaseSource).toHaveBeenCalledWith("metron");
+    screen.getByRole("button", { name: "Reset to saved" }).focus();
+    await userEvent.keyboard("{Enter}");
+    expect(reset).toHaveBeenCalled();
+    // Close is on the title row; Reset is not in the header
+    expect(screen.getByRole("heading", { level: 2, name: "Batman" }).parentElement!.contains(screen.getByRole("button", { name: "Close" }))).toBe(true);
     screen.getByRole("button", { name: "Cancel" }).focus();
     await userEvent.keyboard("{Enter}");
     expect(onOpenChange).toHaveBeenCalledWith(false);

@@ -48,7 +48,6 @@ const header = () => (
     summary={{ differ: 1, conflicts: 1 }}
     view="side-by-side"
     onViewChange={jest.fn()}
-    onReset={jest.fn()}
     onClose={jest.fn()}
     activeSources={all}
     onSetBaseSource={jest.fn()}

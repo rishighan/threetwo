@@ -36,7 +36,7 @@ export interface ReconcilerDrawerProps {
  *   a quiet control row: view (Side by side / Merged, persisted) and "Use all from <source>"
  * - fields grouped by meaning, conflicts first within each group; each row states the value that will be
  *   saved, then the per-source alternatives; fields whose sources agree are shown quieter
- * - a pinned action bar: Save (primary), Cancel
+ * - a pinned action bar: "Reset to saved" on the left; Save (primary), Cancel on the right
  *
  * The reconciler enforces that all conflicts must be resolved before
  * the canonical record can be saved.
@@ -112,7 +112,6 @@ export function ReconcilerDrawer({
             summary={summary}
             view={view}
             onViewChange={setView}
-            onReset={reset}
             onClose={() => onOpenChange(false)}
             activeSources={activeSources}
             onSetBaseSource={setBaseSource}
@@ -131,6 +130,7 @@ export function ReconcilerDrawer({
             canonicalRecord={canonicalRecord}
             onCancel={() => onOpenChange(false)}
             onSave={handleSave}
+            onReset={reset}
           />
         </Drawer.Content>
       </Drawer.Portal>

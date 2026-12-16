@@ -152,7 +152,6 @@ describe("view control", () => {
         summary={{ differ: 1, conflicts: 1 }}
         view={view}
         onViewChange={onViewChange}
-        onReset={jest.fn()}
         onClose={jest.fn()}
         activeSources={sources}
         onSetBaseSource={jest.fn()}
