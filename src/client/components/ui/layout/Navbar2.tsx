@@ -3,6 +3,8 @@ import { Link } from "react-router-dom";
 import { useDarkMode } from "../../../hooks/useDarkMode";
 import { Toggle } from "../forms";
 import { Icon } from "../primitives";
+import { cx } from "../primitives/cx";
+import { surface } from "../foundations";
 
 export const Navbar2 = (): ReactElement => {
   const [theme, setTheme] = useDarkMode();
@@ -13,7 +15,7 @@ export const Navbar2 = (): ReactElement => {
   };
 
   return (
-    <header className="bg-white dark:bg-slate-900 border-b-2 border-slate-300 dark:border-slate-200">
+    <header className={cx(surface.chrome, surface.chromeBorder)}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
         <div className="flex items-center gap-8">
           {/* Logo */}
@@ -29,7 +31,7 @@ export const Navbar2 = (): ReactElement => {
               <li>
                 <Link
                   to="/dashboard"
-                  className="text-slate-500 transition hover:text-slate-500/75 dark:text-white dark:hover:text-white/75"
+                  className="text-slate-600 transition hover:text-slate-600/75 dark:text-white dark:hover:text-white/75"
                 >
                   Dashboard
                 </Link>
@@ -38,7 +40,7 @@ export const Navbar2 = (): ReactElement => {
               <li>
                 <Link
                   to="/import"
-                  className="text-slate-500 transition hover:text-slate-500/75 dark:text-white dark:hover:text-white/75"
+                  className="text-slate-600 transition hover:text-slate-600/75 dark:text-white dark:hover:text-white/75"
                 >
                   Import
                 </Link>
@@ -47,7 +49,7 @@ export const Navbar2 = (): ReactElement => {
               <li>
                 <Link
                   to="/library"
-                  className="text-slate-500 transition hover:text-slate-500/75 dark:text-white dark:hover:text-white/75"
+                  className="text-slate-600 transition hover:text-slate-600/75 dark:text-white dark:hover:text-white/75"
                 >
                   Library
                 </Link>
@@ -56,7 +58,7 @@ export const Navbar2 = (): ReactElement => {
               <li>
                 <Link
                   to="/volumes"
-                  className="text-slate-500 transition hover:text-slate-500/75 dark:text-white dark:hover:text-white/75"
+                  className="text-slate-600 transition hover:text-slate-600/75 dark:text-white dark:hover:text-white/75"
                 >
                   Volumes
                 </Link>
@@ -64,7 +66,7 @@ export const Navbar2 = (): ReactElement => {
 
               <li>
                 <a
-                  className="text-slate-500 transition hover:text-slate-500/75 dark:text-white dark:hover:text-white/75"
+                  className="text-slate-600 transition hover:text-slate-600/75 dark:text-white dark:hover:text-white/75"
                   href="/"
                 >
                   Downloads
@@ -72,7 +74,7 @@ export const Navbar2 = (): ReactElement => {
               </li>
               <li>
                 <Link
-                  className="text-slate-500 transition hover:text-slate-500/75 dark:text-white dark:hover:text-white/75"
+                  className="text-slate-600 transition hover:text-slate-600/75 dark:text-white dark:hover:text-white/75"
                   to="/search"
                 >
                   Comicvine Search
@@ -88,7 +90,7 @@ export const Navbar2 = (): ReactElement => {
                 <li>
                   <Link
                     to="/settings"
-                    className="flex items-center space-x-1 text-slate-500 transition hover:text-slate-500/75 dark:text-white dark:hover:text-white/75"
+                    className="flex items-center space-x-1 text-slate-600 transition hover:text-slate-600/75 dark:text-white dark:hover:text-white/75"
                   >
                     <Icon icon="icon-[solar--settings-bold-duotone]" />
                     <span>Settings</span>

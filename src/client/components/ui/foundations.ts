@@ -22,12 +22,44 @@ export const labelValue = {
   value: "text-sm font-medium text-slate-900 dark:text-white",
 } as const;
 
-/** Backgrounds. */
+/**
+ * Backgrounds. `base` / `subtle` / `subtleStrong` / `page` are the older card and drawer surfaces (`page` is the drawer and
+ * sliding-pane surface, `theme-*`). The rest is the app's ONE SURFACE LADDER (owner, 2026-12-16: the navbar, the search field
+ * and the table header were three competing dark navies). Dark, darkest to lightest (all slate, no new colour):
+ *   control  slate-800   form controls (Input, Select, search field): read as inputs, not chrome
+ *   chrome   slate-700   the navbar: quiet app chrome, one step darker than the page, a hairline border below it
+ *   appPage  slate-600   the page (the `<body>`); rows and cards sit on it, they carry no fill of their own
+ *   tableHead ~slate-550 slate-500 at 50% over the page: a tint LIGHTER than the rows, never darker than the navbar
+ *   band     slate-500   the page header band (kept, unchanged)
+ * Light: appPage white, chrome slate-100, tableHead slate-50, band slate-200, control white (slate-300 border).
+ * Locked by `ui/__tests__/surfaceLadder.test.ts`.
+ */
 export const surface = {
   base: "bg-white dark:bg-slate-800",
   subtle: "bg-slate-50 dark:bg-slate-900/40",
   subtleStrong: "bg-slate-100 dark:bg-slate-700",
   page: "bg-theme-light-bg dark:bg-theme-dark-bg",
+  /** The app page behind everything (matches `<body class="dark:bg-slate-600">` in index.html). */
+  appPage: "bg-white dark:bg-slate-600",
+  /** The page header band (Library, Volumes, ...). Kept as is. */
+  band: "bg-slate-200 dark:bg-slate-500",
+  /** App chrome (the navbar): quiet, one step off the page, hairline `chromeBorder` below. */
+  chrome: "bg-slate-100 dark:bg-slate-700",
+  chromeBorder: "border-b border-slate-200 dark:border-slate-500",
+  /** Form controls: the approved control fill (see `forms/controlStyles`: slate-800 fill, slate-600 border in dark). */
+  control: "bg-white dark:bg-slate-800",
+  /** Table header: a faint tint off the row surface (lighter than the rows in dark), never the darkest block. */
+  tableHead: "bg-slate-50 dark:bg-slate-500/50",
+  /** Rows and cards sit on the page surface (no fill of their own). */
+  row: "bg-white dark:bg-slate-600",
+} as const;
+
+/**
+ * Table header cell recipe (every table in the app): xs semibold small caps, muted text that stays 4.5:1 on its tint
+ * (slate-600 on slate-50; slate-200 on the dark tint, 4.8:1), a hairline border below. Add padding and alignment at the site.
+ */
+export const tableHead = {
+  cell: "bg-slate-50 dark:bg-slate-500/50 text-xs font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-200 border-b border-slate-200 dark:border-slate-500",
 } as const;
 
 /**
