@@ -267,6 +267,22 @@ describe("approved ChoiceChip", () => {
   });
 });
 
+describe("arrows are linear in the approved controls", () => {
+  it("Select's chevron and MultiSelect's dropdown chevron are alt-arrow-down-linear", () => {
+    const sel = render(
+      <Select aria-label="Protocol" defaultValue="http">
+        <option value="http">http://</option>
+      </Select>,
+    );
+    expect(sel.container.querySelector("i")!.className).toContain("icon-[solar--alt-arrow-down-linear]");
+    sel.unmount();
+    const { container } = render(<MultiSelect aria-label="Letters" options={[{ value: "a", label: "A" }]} />);
+    const icons = Array.from(container.querySelectorAll("i")).map((i) => i.className);
+    expect(icons.some((c) => c.includes("icon-[solar--alt-arrow-down-linear]"))).toBe(true);
+    expect(container.querySelector("svg")).toBeNull();
+  });
+});
+
 describe("approved MultiSelect", () => {
   const options = [
     { value: "a", label: "Alpha" },

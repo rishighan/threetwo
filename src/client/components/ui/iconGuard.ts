@@ -23,3 +23,24 @@ export function findDynamicIcons(src: string): string[] {
 export function nonSolarRefs(refs: IconRef[], allowed: Record<string, string>): IconRef[] {
   return refs.filter((r) => r.set !== "solar" && !(r.cls in allowed));
 }
+
+/**
+ * Arrow-like glyph names (Solar): `arrow-*`, `alt-arrow-*`, `double-alt-arrow-*`, `round-alt-arrow-*`, `square-alt-arrow-*`,
+ * `arrow-to-*`, any `chevron` and any `sort-*` indicator. House rule (owner 2026-12-16, "use linear everywhere"):
+ * bold-duotone is the house style for glyphs EXCEPT arrows and chevrons, which must be `-linear`.
+ */
+export const ARROW_GLYPH = /(^|-)(arrows?|chevrons?|sort)(-|$)/;
+
+export function isArrowGlyph(name: string): boolean {
+  return ARROW_GLYPH.test(name);
+}
+
+/** The style a Solar glyph must have: `-linear` for arrows and chevrons, `-bold-duotone` for everything else. */
+export function requiredStyle(name: string): "-linear" | "-bold-duotone" {
+  return isArrowGlyph(name) ? "-linear" : "-bold-duotone";
+}
+
+/** Solar refs that break the style rule (an arrow that is not linear, or any other glyph that is not bold-duotone). */
+export function styleViolations<T extends IconRef>(refs: T[], allowed: Record<string, string> = {}): T[] {
+  return refs.filter((r) => r.set === "solar" && !r.name.endsWith(requiredStyle(r.name)) && !(r.cls in allowed));
+}

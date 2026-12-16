@@ -4,7 +4,8 @@
  *   <Select unstyled classNames={multiSelectClassNames()} isMulti ... />
  */
 import React from "react";
-import Select, { ClassNamesConfig, GroupBase, Props } from "react-select";
+import Select, { ClassNamesConfig, DropdownIndicatorProps, GroupBase, Props, components } from "react-select";
+import { Icon } from "../primitives/Icon";
 import { cx } from "../primitives/cx";
 import { bad, boxIdle } from "./controlStyles";
 
@@ -34,7 +35,22 @@ export const multiSelectClassNames = <O, M extends boolean = boolean, G extends 
   noOptionsMessage: () => "px-3 py-2 text-sm text-slate-500",
 });
 
+/** react-select's own chevron replaced by the house linear chevron (arrows and chevrons are Solar `-linear`). */
+const DropdownIndicator = <O, M extends boolean, G extends GroupBase<O>>(props: DropdownIndicatorProps<O, M, G>) => {
+  // resolved at render time (not import time) so a test double of react-select without `components` still loads
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const Base = components.DropdownIndicator as React.ComponentType<any>;
+  return (
+    <Base {...props}>
+      <Icon icon="icon-[solar--alt-arrow-down-linear]" size="sm" />
+    </Base>
+  );
+};
+
+/** Pass as `components={multiSelectComponents}` next to `classNames={multiSelectClassNames()}` on every react-select. */
+export const multiSelectComponents = { DropdownIndicator };
+
 export const MultiSelect = <O, M extends boolean = true, G extends GroupBase<O> = GroupBase<O>>(props: Props<O, M, G> & { invalid?: boolean }) => {
   const { invalid, ...rest } = props;
-  return <Select<O, M, G> unstyled isMulti={true as M} classNames={multiSelectClassNames<O, M, G>(invalid)} {...rest} />;
+  return <Select<O, M, G> unstyled isMulti={true as M} classNames={multiSelectClassNames<O, M, G>(invalid)} components={multiSelectComponents} {...rest} />;
 };

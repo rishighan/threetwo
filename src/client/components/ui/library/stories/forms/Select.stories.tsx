@@ -11,7 +11,7 @@ const meta: Meta<typeof Select> = {
   tags: ["approved", "autodocs"],
   ...approvedMeta(
     usage({
-      intro: 'Boxed native `<select>` with the approved chevron.',
+      intro: 'Boxed native `<select>` with the approved chevron (Solar `alt-arrow-down-linear`: arrows are linear).',
       useWhen: ["Choosing one of a short, fixed list (protocol, mode), inside a Field."],
       dont: ["Don't build a custom dropdown for a short list.", "Don't make it full width: use a compact width.", "react-select, date pickers and radio/checkbox chips are other widgets and are not part of this component."],
     }),

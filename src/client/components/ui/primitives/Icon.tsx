@@ -6,7 +6,8 @@
  * generates them; pass the full class, never build it from a name.
  *
  * House style (owner decision): Solar **bold-duotone** is the single icon style, e.g.
- * `icon-[solar--settings-bold-duotone]`. Do not mix in -outline, -bold, -linear or -broken variants.
+ * `icon-[solar--settings-bold-duotone]`. Exception: arrows and chevrons are `-linear` (`icon-[solar--alt-arrow-down-linear]`).
+ * Do not mix in -outline, -bold or -broken variants.
  */
 import React from "react";
 import { cx } from "./cx";

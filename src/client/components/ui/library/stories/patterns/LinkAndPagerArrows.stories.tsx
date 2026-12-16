@@ -7,13 +7,13 @@ const meta: Meta = {
   title: "Patterns/Link and pager arrows",
   tags: ["patterns", "autodocs"],
   ...patternMeta({
-    intro: "The two places the house icon style has an exception: the external-link arrow after a link's text, and the previous/next arrows on the table pager. Both are allow-listed in the icon guard test.",
+    intro: "Arrows are linear: the external-link arrow after a link's text and the previous/next arrows on the table pager, like every arrow and chevron in the app, use the Solar `-linear` style (checked by the icon guard test's name pattern).",
     useWhen: [
-      "A link that leaves the app or opens an external page: text, then `arrow-right-up-outline` with `Icon size=\"inline\"` (18px, baseline-aligned).",
+      "A link that leaves the app or opens an external page: text, then `arrow-right-up-linear` with `Icon size=\"inline\"` (18px, baseline-aligned).",
       "Table paging: `arrow-left-linear` and `arrow-right-linear` in a joined pair of buttons, each with an `aria-label`.",
     ],
     dont: [
-      "Don't use the duotone arrow for these; it reads as a filled triangle.",
+      "Don't use a bold-duotone or outline arrow for these; arrows are linear.",
       "Don't add a third non-duotone icon.",
       "Don't wrap the arrow in a sized span or use `size=\"sm\"` inside text; `inline` does the baseline alignment.",
       "Don't leave a pager button without an accessible name.",
@@ -31,13 +31,13 @@ export const LinkArrow: Story = {
         is a part of{" "}
         <span className="underline">
           Fantastic Four
-          <Icon icon="icon-[solar--arrow-right-up-outline]" size="inline" />
+          <Icon icon="icon-[solar--arrow-right-up-linear]" size="inline" />
         </span>
       </p>
       <p className="text-lg">
         <span className="underline">
           A larger line of text
-          <Icon icon="icon-[solar--arrow-right-up-outline]" size="inline" />
+          <Icon icon="icon-[solar--arrow-right-up-linear]" size="inline" />
         </span>
       </p>
     </div>

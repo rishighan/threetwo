@@ -1,7 +1,7 @@
 import React, { ReactElement } from "react";
 import Select, { SingleValue } from "react-select";
 import { ActionOption } from "../actionMenuConfig";
-import { multiSelectClassNames } from "../../../ui/forms";
+import { multiSelectClassNames, multiSelectComponents } from "../../../ui/forms";
 import { Icon } from "../../../ui/primitives";
 
 interface MenuConfiguration {
@@ -34,6 +34,7 @@ export const Menu = (props: MenuProps): ReactElement => {
       }
       unstyled
       classNames={multiSelectClassNames<ActionOption, false>()}
+      components={multiSelectComponents}
       name="actions"
       aria-label="Actions"
       isSearchable={false}

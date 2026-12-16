@@ -1,35 +1,23 @@
 /**
- * Guard for the house icon style (see ui/APPROVED.md, Icon row): every glyph is Solar `-bold-duotone`,
+ * Guard for the house icon style (see ui/APPROVED.md, Icon row): every glyph is Solar `-bold-duotone` EXCEPT arrows and
+ * chevrons, which are `-linear` ("arrows are linear", owner 2026-12-16),
  * every referenced glyph exists in @iconify-json/solar (a typo renders nothing, silently), and no icon class
  * is built dynamically (Tailwind would not generate it).
  */
 import fs from "fs";
 import path from "path";
-import { findDynamicIcons, findIconRefs, nonSolarRefs } from "../iconGuard";
+import { findDynamicIcons, findIconRefs, isArrowGlyph, nonSolarRefs, requiredStyle, styleViolations } from "../iconGuard";
 
 const CLIENT_ROOT = path.resolve(__dirname, "../../..");
 const SOLAR: { icons: Record<string, unknown> } = JSON.parse(
   fs.readFileSync(require.resolve("@iconify-json/solar/icons.json"), "utf8"),
 );
 
-/** Documented exceptions to the bold-duotone rule. Add a full class and say why; keep this empty if possible. */
-const ALLOWED_NON_DUOTONE: Record<string, string> = {
-  "icon-[solar--arrow-right-up-outline]":
-    "Owner decision: the external-link arrow stays the slim outline glyph; the duotone arrow reads as a filled triangle.",
-  "icon-[solar--arrow-left-linear]": "Owner decision: table pager keeps the original slim linear arrows.",
-  "icon-[solar--arrow-right-linear]": "Owner decision: table pager keeps the original slim linear arrows.",
-  "icon-[solar--arrow-down-linear]":
-    "Owner decision: the reconciler column header 'Use all' button ends in a slim linear down arrow; the filled-triangle arrows are rejected.",
-  "icon-[solar--alt-arrow-right-linear]":
-    "Disclosure chevron of the Match panel 'Manual Search' toggle (rotates 90deg when open); replaces the filled-triangle bold-duotone alt-arrow.",
-};
-
 /**
- * Disclosure / expand toggles must not use the filled-triangle `alt-arrow-*-bold(-duotone)` glyphs.
- * Only the approved Select keeps its chevron until the owner decides (see taskV-report.md).
+ * Documented exceptions to the style rule (bold-duotone for glyphs, -linear for arrows and chevrons). Add a full class and
+ * say why; keep this empty. (The old per-glyph allow-list was replaced by the pattern rule on 2026-12-16.)
  */
-const FILLED_TRIANGLE = /^alt-arrow-(up|down|left|right)-bold(-duotone)?$/;
-const FILLED_TRIANGLE_ALLOWED_FILES = new Set(["components/ui/forms/Select.tsx"]);
+const ALLOWED_STYLE_EXCEPTIONS: Record<string, string> = {};
 
 /** Documented exceptions to the Solar-only rule. Add a full class and say why; keep this empty if possible. */
 const ALLOWED_NON_SOLAR: Record<string, string> = {};
@@ -71,9 +59,12 @@ describe("Solar icon style", () => {
     expect(nonSolarRefs(found, ALLOWED_NON_SOLAR).map((f) => `${(f as any).file}: ${f.cls}`)).toEqual([]);
   });
 
-  it("uses only -bold-duotone glyphs", () => {
-    const bad = solar.filter((f) => !f.name.endsWith("-bold-duotone") && !(f.cls in ALLOWED_NON_DUOTONE));
-    expect(bad.map((f) => `${f.file}: ${f.cls}`)).toEqual([]);
+  it("uses -bold-duotone for glyphs and -linear for arrows and chevrons (pattern rule, no per-glyph allow-list)", () => {
+    expect(styleViolations(solar, ALLOWED_STYLE_EXCEPTIONS).map((f) => `${f.file}: ${f.cls} (needs ${requiredStyle(f.name)})`)).toEqual([]);
+  });
+
+  it("finds arrow glyphs in the app (guards against the pattern matching nothing)", () => {
+    expect(solar.filter((f) => isArrowGlyph(f.name)).length).toBeGreaterThan(8);
   });
 
   it("only references glyphs that exist in @iconify-json/solar", () => {
@@ -85,15 +76,8 @@ describe("Solar icon style", () => {
     expect(dynamic).toEqual([]);
   });
 
-  it("uses no filled-triangle alt-arrow glyph for a disclosure (slim linear chevrons instead)", () => {
-    const bad = solar.filter((f) => FILLED_TRIANGLE.test(f.name) && !FILLED_TRIANGLE_ALLOWED_FILES.has(f.file));
-    expect(bad.map((f) => `${f.file}: ${f.cls}`)).toEqual([]);
-    expect(FILLED_TRIANGLE.test("alt-arrow-down-bold-duotone")).toBe(true);
-    expect(FILLED_TRIANGLE.test("alt-arrow-down-linear")).toBe(false);
-  });
-
   it("documents every allow-listed exception with a reason", () => {
-    for (const why of [...Object.values(ALLOWED_NON_DUOTONE), ...Object.values(ALLOWED_NON_SOLAR)]) expect(why.length).toBeGreaterThan(10);
+    for (const why of [...Object.values(ALLOWED_STYLE_EXCEPTIONS), ...Object.values(ALLOWED_NON_SOLAR)]) expect(why.length).toBeGreaterThan(10);
   });
 });
 
@@ -119,6 +103,31 @@ describe("guard rules fire on bad samples", () => {
   it("flags string-concatenated classes", () => {
     expect(findDynamicIcons('"icon-[" + name + "]"')).toHaveLength(1);
     expect(findDynamicIcons("'icon-[' + name")).toHaveLength(1);
+  });
+
+  it("classifies arrow-like glyph names", () => {
+    for (const n of ["arrow-down", "alt-arrow-down", "double-alt-arrow-up", "round-alt-arrow-left", "arrow-to-top-left", "arrow-right-up", "chevron-down", "sort-vertical"]) {
+      expect(isArrowGlyph(n)).toBe(true);
+      expect(requiredStyle(n)).toBe("-linear");
+    }
+    for (const n of ["settings", "danger-triangle", "download-minimalistic", "calendar", "course-up", "archive-down-minimlistic"]) {
+      expect(isArrowGlyph(n)).toBe(false);
+      expect(requiredStyle(n)).toBe("-bold-duotone");
+    }
+  });
+
+  it("flags a non-linear arrow and a non-duotone glyph, accepts the right style", () => {
+    const refs = findIconRefs(
+      '"icon-[solar--alt-arrow-down-bold-duotone]" "icon-[solar--arrow-right-up-outline]" "icon-[solar--round-alt-arrow-left-bold]" "icon-[solar--settings-linear]" ' +
+        '"icon-[solar--alt-arrow-down-linear]" "icon-[solar--settings-bold-duotone]"',
+    );
+    expect(styleViolations(refs).map((r) => r.name)).toEqual([
+      "alt-arrow-down-bold-duotone",
+      "arrow-right-up-outline",
+      "round-alt-arrow-left-bold",
+      "settings-linear",
+    ]);
+    expect(styleViolations(refs, { "icon-[solar--settings-linear]": "documented reason" }).map((r) => r.name)).not.toContain("settings-linear");
   });
 
   it("leaves a literal class alone", () => {

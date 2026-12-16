@@ -9,15 +9,15 @@ const meta = {
   tags: ["approved", "autodocs"],
   ...approvedMeta(
     usage({
-      intro: "Solar **bold-duotone** is the one house icon style: every class is `icon-[solar--<name>-bold-duotone]`. Sizes `sm`/`md`/`lg` = 16/20/24px, plus `inline` (18px, baseline-aligned) for a glyph inside a line of text. Decorative (`aria-hidden`) unless given a `label`.",
+      intro: "Solar **bold-duotone** is the house icon style (`icon-[solar--<name>-bold-duotone]`), EXCEPT arrows and chevrons: arrows are linear (`icon-[solar--alt-arrow-down-linear]`). Sizes `sm`/`md`/`lg` = 16/20/24px, plus `inline` (18px, baseline-aligned) for a glyph inside a line of text. Decorative (`aria-hidden`) unless given a `label`.",
       useWhen: [
         "Any glyph: pass the FULL literal Iconify class so Tailwind generates it.",
         "`size=\"inline\"` inside a line of text (the link arrow).",
         "`label` only when the icon alone carries the meaning.",
       ],
       dont: [
-        "Don't use -outline, -bold, -linear or -broken variants, or another icon set.",
-        "Only a few exceptions exist (allow-listed in the guard test): the external-link arrow `solar--arrow-right-up-outline`, the pager arrows `solar--arrow-left-linear` / `solar--arrow-right-linear`, the Match panel disclosure chevron and the reconciler column-header Use all arrow `solar--arrow-down-linear`. Do not add more.",
+        "Don't use -outline, -bold, or -broken variants, or another icon set. A non-arrow glyph is never -linear.",
+        "Don't use a bold-duotone, outline or filled-triangle arrow or chevron: arrows are linear (the guard test checks the name pattern `arrow` / `chevron` / `sort`, no per-glyph allow-list).",
         "Don't build the class from a name (`icon-[solar--${name}]`): Tailwind will not see it.",
         "Don't wrap an Icon in a sized `<span>`; size it with `size`.",
         "Don't use an `xl` size; there is none.",
@@ -56,14 +56,17 @@ export const HouseStyle: Story = {
 };
 
 export const Exceptions: Story = {
-  name: "The two allow-listed exceptions",
+  name: "Arrows are linear",
   render: () => (
     <div className="space-y-2 text-sm text-slate-700 dark:text-slate-200">
       <p>
-        Link arrow: <a href="#x" className="underline">Open on ComicVine <Icon icon="icon-[solar--arrow-right-up-outline]" size="inline" /></a>
+        Link arrow: <a href="#x" className="underline">Open on ComicVine <Icon icon="icon-[solar--arrow-right-up-linear]" size="inline" /></a>
       </p>
       <p className="flex items-center gap-2">
         Pager arrows: <Icon icon="icon-[solar--arrow-left-linear]" /> <Icon icon="icon-[solar--arrow-right-linear]" />
+      </p>
+      <p className="flex items-center gap-2">
+        Chevrons (Select, disclosures): <Icon icon="icon-[solar--alt-arrow-down-linear]" /> <Icon icon="icon-[solar--alt-arrow-right-linear]" />
       </p>
     </div>
   ),

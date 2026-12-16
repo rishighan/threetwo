@@ -9,6 +9,6 @@ export { Checkbox } from "./Checkbox";
 export type { CheckboxProps } from "./Checkbox";
 export { ChoiceChip } from "./ChoiceChip";
 export type { ChoiceChipProps } from "./ChoiceChip";
-export { MultiSelect, multiSelectClassNames } from "./MultiSelect";
+export { MultiSelect, multiSelectClassNames, multiSelectComponents } from "./MultiSelect";
 export { DatePickerField } from "./DatePickerField";
 export type { DatePickerFieldProps } from "./DatePickerField";

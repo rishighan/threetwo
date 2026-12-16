@@ -9,7 +9,7 @@ const meta = {
   tags: ["approved", "autodocs"],
   ...approvedMeta(
     usage({
-      intro: "The one button. Variants `primary` (green), `secondary`, `danger` (red) and `ghost`; sizes `sm` and `md`; optional leading `icon`; `loading` state. `IconButton` is the icon-only form and requires a `label`.",
+      intro: "The one button. Variants `primary` (green), `secondary`, `danger` (red) and `ghost`; sizes `sm` and `md`; optional leading `icon`; `loading` state. `IconButton` is the icon-only form and requires a `label`; an arrow or chevron glyph on it (or on a Button) is the `-linear` style.",
       useWhen: [
         "`primary` for the single main action of a region (Save, Search); `secondary` for the other actions beside it.",
         "`danger` for destructive actions (Delete, Force Re-Import).",
@@ -76,6 +76,7 @@ export const IconOnly: Story = {
     <div className="flex items-center gap-3">
       <IconButton icon="icon-[solar--close-circle-bold-duotone]" label="Close" />
       <IconButton icon="icon-[solar--trash-bin-trash-bold-duotone]" label="Delete" />
+      <IconButton icon="icon-[solar--alt-arrow-down-linear]" label="Expand" />
     </div>
   ),
 };

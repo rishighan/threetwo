@@ -66,12 +66,12 @@ export const TorrentDownloads = (props: TorrentDownloadsProps) => {
 
                   {/* downloaded/left */}
                   <span className="inline-flex items-center gap-2">
-                    <Badge tone="success" icon="icon-[solar--arrow-to-down-left-bold-duotone]">
+                    <Badge tone="success" icon="icon-[solar--arrow-to-down-left-linear]">
                       <span className="sr-only">Downloaded: </span>
                       {prettyBytes(torrent.downloaded)}
                     </Badge>
                     {/* uploaded */}
-                    <Badge tone="info" icon="icon-[solar--arrow-to-top-left-bold-duotone]">
+                    <Badge tone="info" icon="icon-[solar--arrow-to-top-left-linear]">
                       <span className="sr-only">Uploaded: </span>
                       {prettyBytes(torrent.uploaded)}
                     </Badge>

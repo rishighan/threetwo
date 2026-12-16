@@ -3,7 +3,7 @@ import axios from "axios";
 import { isNil } from "lodash";
 import Creatable from "react-select/creatable";
 import { withAsyncPaginate } from "react-select-async-paginate";
-import { multiSelectClassNames } from "../../../ui/forms";
+import { multiSelectClassNames, multiSelectComponents } from "../../../ui/forms";
 import { METRON_SERVICE_URI } from "../../../../constants/endpoints";
 
 const CreatableAsyncPaginate = withAsyncPaginate(Creatable);
@@ -66,6 +66,7 @@ export const AsyncSelectPaginate = (props: AsyncSelectPaginateProps): ReactEleme
       inputId={props.inputId}
       unstyled
       classNames={multiSelectClassNames()}
+      components={multiSelectComponents}
       value={props.value}
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       loadOptions={loadData as any}

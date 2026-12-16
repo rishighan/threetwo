@@ -98,7 +98,7 @@ export const Popover = ({ trigger, children, align = "start" }: PopoverProps) =>
         className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-700 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
       >
         {trigger}
-        <i aria-hidden="true" className="icon-[solar--alt-arrow-down-bold] h-4 w-4" />
+        <i aria-hidden="true" className="icon-[solar--alt-arrow-down-linear] h-4 w-4" />
       </button>
       {open && (
         <div
