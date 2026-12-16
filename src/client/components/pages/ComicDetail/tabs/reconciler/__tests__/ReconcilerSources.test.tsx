@@ -6,7 +6,7 @@ import { ReconcilerBody } from "../ReconcilerBody";
 import { ReconcilerHeader } from "../ReconcilerHeader";
 import { SourceMark } from "../SourceMark";
 import { SOURCE_LABELS } from "../useReconciler";
-import { OPTION_SELECTED, SOURCE_GLYPH, SOURCE_LOGO, SOURCE_LOGO_ASPECT, SOURCE_MARK, SOURCE_ORDER, SOURCE_WORD } from "../reconciler.utils";
+import { OPTION_SELECTED, SOURCE_BG_COLORS, SOURCE_ICONS, SOURCE_GLYPH, SOURCE_LOGO, SOURCE_LOGO_ASPECT, SOURCE_MARK, SOURCE_ORDER, SOURCE_WORD } from "../reconciler.utils";
 import { sourceGlyph, sourceMark } from "../../../../../ui/foundations";
 
 const scalar = (values: Array<[string, string]>, selectedSource: string | null = null) => ({
@@ -196,10 +196,15 @@ describe("source identity in the drawer", () => {
     const useAll = within(screen.getByRole("group", { name: "Use all values from one source" })).getAllByRole("button");
     expect(useAll.map((b) => b.getAttribute("aria-label"))).toEqual(SOURCE_ORDER.map((s) => `Use all from ${SOURCE_LABELS[s]}`));
     for (const [i, s] of SOURCE_ORDER.entries()) {
-      expect(useAll[i].querySelector(`[data-source-mark="${s}"]`)).not.toBeNull();
+      // The same badge as the comic details page (SourceChip): tinted chip + coloured logo + full name; not a mono mark, no dark tile.
+      const chip = useAll[i].querySelector(`[data-source-chip="${s}"]`) as HTMLElement;
+      expect(chip.className).toContain(SOURCE_BG_COLORS[s]);
+      expect(chip).toHaveTextContent(SOURCE_LABELS[s]);
+      expect(useAll[i].querySelector("[data-source-mark]")).toBeNull();
+      expect(useAll[i].querySelector("[data-mark-tile]")).toBeNull();
       expect(useAll[i].tagName).toBe("BUTTON");
       expect(useAll[i].className).toContain("focus-visible:ring-2");
-      if (SOURCE_LOGO[s]) expect(useAll[i].textContent).toBe("");
+      if (SOURCE_LOGO[s]) expect(useAll[i].querySelector("img")).toHaveAttribute("src", SOURCE_ICONS[s]);
     }
     expect(screen.queryByTestId("reconciler-source-legend")).not.toBeInTheDocument();
     expectMarks(document.body);
@@ -211,6 +216,7 @@ describe("source identity in the drawer", () => {
     expect(Array.from(columns.querySelectorAll("[data-source-mark]")).map((s) => s.getAttribute("data-source-mark"))).toEqual(SOURCE_ORDER);
     expect(within(columns).getByRole("img", { name: "ComicVine" })).toHaveAttribute("title", "ComicVine");
     for (const s of PROVIDERS) expect(within(columns).getByRole("img", { name: SOURCE_LABELS[s] })).toBeInTheDocument();
+    expect(columns.querySelector("[data-source-chip]")).toBeNull();
     expect(columns).not.toHaveTextContent("ComicVine");
     expect(columns).toHaveTextContent("Local file");
     expect(columns).toHaveTextContent("ComicInfo");

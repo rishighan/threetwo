@@ -196,7 +196,7 @@ describe("control row and type sizes", () => {
     expect(useAll).toHaveAttribute("aria-label", "Use all values from one source");
     expect(useAll.className).toContain("ml-auto");
     expect(within(useAll).getByText("Use all from").className).toBe(reconcilerType.meta);
-    for (const b of within(useAll).getAllByRole("button")) expect(b.querySelector('[data-source-mark][data-mark-size="md"]')).not.toBeNull();
+    for (const b of within(useAll).getAllByRole("button")) expect(b.querySelector("[data-source-chip]")).not.toBeNull();
   });
 
   it("title : group heading : label : value : meta = xl : lg : sm : sm : xs; group headings carry no count", () => {

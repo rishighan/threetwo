@@ -3,7 +3,7 @@ import { SourceKey, SOURCE_LABELS } from "./useReconciler"
 import { IconButton, SectionHeading, eyebrowClass } from "../../../../ui/primitives"
 import { border, text, type } from "../../../../ui/foundations"
 import { ReconcilerSummary, reconcilerType, summaryLine } from "./reconciler.utils"
-import { SourceMark } from "./SourceMark"
+import { SourceChip } from "./SourceChip"
 
 interface ReconcilerHeaderProps {
   /** The comic as it will be saved ("Series #Issue") */
@@ -25,7 +25,7 @@ export const RECONCILER_SUMMARY_ID = "reconciler-summary"
  *   eyebrow "Reconcile metadata"
  *   the comic's name (h2), with Close (IconButton) at the far right of the same row
  *   one status line (live region, also what Save is described by): "M conflicts to resolve · N fields differ" or "Ready to save · N fields differ"
- *   one quiet control row: "Use all from [logo][logo]...": logo-only buttons (local metadata: glyph + short name), each named
+ *   one quiet control row: "Use all from [logo][logo]...": the details page's source badge (`SourceChip`: coloured logo + full name on its tinted chip), each named
  *   "Use all from <source>". There is no filter: every field is always listed.
  * Reset is not here: it is "Reset to saved" on the left of the pinned footer.
  */
@@ -63,7 +63,7 @@ export function ReconcilerHeader({
                   onClick={() => onSetBaseSource(src)}
                   className={`inline-flex max-w-full rounded-md transition-opacity hover:opacity-80 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-offset-2 dark:focus-visible:ring-slate-300 dark:focus-visible:ring-offset-slate-900 ${reconcilerType.sourceWord}`}
                 >
-                  <SourceMark source={src} size="md" />
+                  <SourceChip source={src} />
                 </button>
               ))}
             </div>
