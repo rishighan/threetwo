@@ -11,8 +11,11 @@ import { cx } from "../primitives/cx";
 import { bad, boxIdle } from "./controlStyles";
 
 /**
- * `compact` (2026-12-16, action menus): option rows are `py-1.5` (32px with text-sm) instead of `py-2`, and the menu is at least
- * as wide as the trigger (`min-w-full`) so a short trigger never clips an option. Everything else is the same recipe.
+ * `compact` (2026-12-16, action menus): option rows are `py-1.5` (32px with text-sm) instead of `py-2`, with a smaller end padding
+ * (`pl-3 pr-2` instead of `px-3`: owner "right padding of the option items reduced a smidge"), and the menu is at least
+ * as wide as the trigger (`min-w-full`) so a short trigger never clips an option. The trigger's right side is tighter too: the chevron
+ * has `pl-1 pr-2` and the value `pr-1` (a 37px right and 13px left overhead, border and `px-1` included), which `Menu`'s sizer reproduces.
+ * Everything else is the same recipe.
  */
 export interface MultiSelectStyleOptions {
   compact?: boolean;
@@ -28,7 +31,7 @@ export const multiSelectClassNames = <O, M extends boolean = boolean, G extends 
       s.isDisabled && "cursor-not-allowed bg-slate-100 text-slate-500 dark:bg-slate-900",
       s.isFocused ? "border-slate-500 ring-2 ring-slate-400/40 dark:border-slate-400" : invalid ? bad : boxIdle,
     ),
-  valueContainer: () => "gap-1 px-2 py-0.5",
+  valueContainer: () => cx("gap-1 py-0.5", compact ? "pl-2 pr-1" : "px-2"),
   placeholder: () => "text-slate-400 dark:text-slate-500",
   input: () => "text-slate-900 dark:text-white",
   singleValue: () => "text-slate-900 dark:text-white",
@@ -36,15 +39,15 @@ export const multiSelectClassNames = <O, M extends boolean = boolean, G extends 
   multiValueLabel: () => "px-2 py-0.5 text-xs font-medium",
   multiValueRemove: () => "rounded-r-md px-1 hover:bg-red-100 hover:text-red-800 dark:hover:bg-red-300 dark:hover:text-red-950",
   indicatorSeparator: () => "hidden",
-  dropdownIndicator: () => "px-2 text-slate-500",
+  dropdownIndicator: () => cx(compact ? "pl-1 pr-2" : "px-2", "text-slate-500"),
   clearIndicator: () => "px-2 text-slate-500 hover:text-slate-700",
   menu: () =>
     cx("mt-1 overflow-hidden rounded-lg border border-slate-300 bg-white shadow-lg dark:border-slate-600 dark:bg-slate-800", compact && "z-20 min-w-full"),
   groupHeading: () => "px-3 pt-2 pb-1 text-xs font-medium text-slate-500 dark:text-slate-400",
   option: (s) =>
     cx(
-      "cursor-pointer px-3 text-sm",
-      compact ? "py-1.5" : "py-2",
+      "cursor-pointer text-sm",
+      compact ? "py-1.5 pl-3 pr-2" : "px-3 py-2",
       s.isSelected ? "bg-slate-700 text-white dark:bg-slate-300 dark:text-slate-900" : s.isFocused ? "bg-slate-100 dark:bg-slate-700" : "text-slate-900 dark:text-white",
     ),
   noOptionsMessage: () => "px-3 py-2 text-sm text-slate-500",

@@ -51,7 +51,22 @@ describe("action Menu (approved react-select styling)", () => {
       expect(r.className).toContain("py-1.5");
       expect(r.className).toContain("text-sm");
       expect(r.className).not.toContain("py-2");
+      // end padding is a smidge less than the start padding (owner: "right padding of the option items reduced")
+      expect(r.className).toContain("pl-3");
+      expect(r.className).toContain("pr-2");
+      expect(r.className).not.toMatch(/\bpx-3\b|pr-12/);
     }
+  });
+
+  it("the sizer's padding reproduces the compact trigger's overhead, which always covers an option row's own padding", () => {
+    const { container } = renderMenu();
+    const sizer = container.querySelector<HTMLElement>("[data-actions-sizer]")!;
+    expect(sizer.className).toContain("pl-3.5");
+    expect(sizer.className).toContain("pr-10");
+    expect(sizer.className).not.toMatch(/pr-12|pl-4/);
+    // trigger: value pl-2 / pr-1 and chevron pl-1 / pr-2 (compact), so the right overhead is 1 + 4 + 4 + (4 + 16 + 8) = 37px <= pr-10 (40px)
+    const value = container.querySelector<HTMLElement>('[class*="pl-2"][class*="pr-1"]');
+    expect(value).not.toBeNull();
   });
 
   it("the trigger is as wide as its widest option: an invisible aria-hidden sizer holds the placeholder and every option row", () => {

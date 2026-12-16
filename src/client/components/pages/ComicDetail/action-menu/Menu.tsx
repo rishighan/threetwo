@@ -43,8 +43,10 @@ export const Menu = (props: MenuProps): ReactElement => {
 
   return (
     <div className="inline-grid max-w-full" data-testid="actions-select">
-      {/* sizer: widest of the placeholder and the option rows, + control border, paddings (pl-4) and chevron (pr-12) */}
-      <div aria-hidden="true" className="invisible col-start-1 row-start-1 flex h-0 flex-col overflow-hidden whitespace-nowrap pl-4 pr-12" data-actions-sizer>
+      {/* sizer: widest of the placeholder and the option rows + the compact trigger's own overhead: left 13px (border, px-1, value pl-2) -> pl-3.5 (14px),
+          right 37px (border, px-1, value pr-1, chevron pl-1 + 16px + pr-2) -> pr-10 (40px). An option row is content + pl-3 + pr-2 (20px), always
+          inside that overhead, so the menu (min-w-full = trigger width) never clips a row. */}
+      <div aria-hidden="true" className="invisible col-start-1 row-start-1 flex h-0 flex-col overflow-hidden whitespace-nowrap pl-3.5 pr-10" data-actions-sizer>
         <Placeholder />
         {filteredActionOptions.map((o) => (
           <div key={o.value}>{formatMarkedOption(o)}</div>
