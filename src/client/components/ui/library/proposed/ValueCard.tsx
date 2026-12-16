@@ -1,9 +1,9 @@
 /**
  * PROPOSED (not approved). Canonical ValueCard for the "value-card" role: one selectable candidate value from one
- * source, in a single-choice set (the reconciler's per-source alternates).
+ * source, in a single-choice set (the reconciler's per-source value cells).
  *
- * Evidence: the reconciler drawer's per-source value buttons (`aria-pressed`, slate ring when chosen, source marker
- * above the value, text or cover image), which have no approved component (ChoiceChip is a short label only).
+ * Evidence: the reconciler drawer's per-source value buttons (`aria-pressed`, slate ring when chosen, text or cover image),
+ * which have no approved component (ChoiceChip is a short label only).
  * States: alternate (quiet), selected (slate ring + check), conflict (amber dashed border: no value chosen yet in the
  * set), disabled. Not used in app code until approved.
  */
