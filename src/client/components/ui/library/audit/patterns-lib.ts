@@ -947,7 +947,6 @@ export const ELEMENT_TAGS = [
   "Header",
   "PopoverButton",
   "DatePickerDialog",
-  "ConnectionForm",
 ];
 
 export interface CollectInput {
