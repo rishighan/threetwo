@@ -107,11 +107,11 @@ export const sourceMark = {
  * (the glyph is the fallback, and the Match panel's source tabs use it); local metadata (ComicInfo.xml, the local file)
  * uses the document glyph, always beside its written name. Literal classes so the Tailwind Iconify plugin sees them;
  * render with `Icon` (size `sm` or `inline`).
- *   comicvine  library          Metron  planet          gcd  database
+ *   (ComicVine has none: it is always its real logo, `SourceMark`)
+ *   Metron  planet          gcd  database
  *   locg       calendar-mark    comicinfo, local  document-text
  */
 export const sourceGlyph = {
-  comicvine: "icon-[solar--library-bold-duotone]",
   metron: "icon-[solar--planet-bold-duotone]",
   gcd: "icon-[solar--database-bold-duotone]",
   locg: "icon-[solar--calendar-mark-bold-duotone]",

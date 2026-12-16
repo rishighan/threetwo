@@ -2,7 +2,7 @@
 import React, { useState } from "react";
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { Badge, Button, Icon, IconButton, OverlayFooter, OverlayHeader, PageHeader, Pill, SectionHeading, Skeleton, Spinner } from "../../primitives";
+import { SourceMark, Badge, Button, Icon, IconButton, OverlayFooter, OverlayHeader, PageHeader, Pill, SectionHeading, Skeleton, Spinner } from "../../primitives";
 import { Checkbox, ChoiceChip, DatePickerField, Field, Input, MultiSelect, Select, SourceBadge, TextArea, Toggle, textAreaClassName } from "../../forms";
 import * as foundations from "../../foundations";
 
@@ -427,5 +427,15 @@ describe("approved OverlayHeader and OverlayFooter", () => {
     expect(right.className).toContain("ml-auto");
     expect(right.contains(buttons[0])).toBe(false);
     expect(right.firstElementChild).toHaveTextContent("Saved");
+  });
+});
+
+describe("SourceMark (shared)", () => {
+  it("shows ComicVine by its real logo mark, not a glyph", () => {
+    const { container } = render(<SourceMark source="comicvine" size="sm" />);
+    const el = container.firstElementChild as HTMLElement;
+    expect(el).toHaveAttribute("role", "img");
+    expect(el).toHaveAttribute("aria-label", "ComicVine");
+    expect(el.querySelector("i")).toBeNull();
   });
 });

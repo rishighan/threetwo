@@ -8,7 +8,7 @@
  * @module components/ComicDetail/MatchPanel/MatchPanel
  */
 
-import { Spinner, Icon } from "../../../ui/primitives";
+import { Spinner, Icon, SourceMark } from "../../../ui/primitives";
 import React, { useEffect } from "react";
 import { isEmpty } from "lodash";
 import { useShallow } from "zustand/react/shallow";
@@ -84,7 +84,11 @@ const EmptyState: React.FC<{ source: MetadataSource }> = ({ source }) => {
       className="mt-4 rounded-lg max-w-screen-md border-s-4 border-yellow-500 bg-yellow-50 p-4 dark:border-s-4 dark:border-yellow-600 dark:bg-yellow-300 dark:text-slate-600 text-sm"
     >
       <div className="flex items-center gap-2 mb-2">
-        <Icon icon={config.iconClass} className="text-yellow-600" />
+        {config.iconClass ? (
+          <Icon icon={config.iconClass} className="text-yellow-600" />
+        ) : (
+          <SourceMark source={source} size="sm" colorClassName="text-yellow-600" />
+        )}
         <span className="font-medium">{config.displayName}</span>
       </div>
       <div>

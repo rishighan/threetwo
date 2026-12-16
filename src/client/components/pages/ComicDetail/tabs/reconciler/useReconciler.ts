@@ -9,6 +9,7 @@
  */
 
 import { useReducer, useMemo } from "react";
+import { SOURCE_NAMES } from "../../../../ui/primitives/SourceMark";
 import { isNil, isEmpty } from "lodash";
 import { LIBRARY_SERVICE_HOST } from "../../../../../constants/endpoints";
 import { escapePoundSymbol } from "../../../../../shared/utils/formatting.utils";
@@ -33,14 +34,7 @@ export type SourceKey =
  * Human-readable labels for each metadata source.
  * Used in UI displays to show the origin of metadata values.
  */
-export const SOURCE_LABELS = {
-  comicvine: "ComicVine",
-  metron: "Metron",
-  gcd: "Grand Comics Database",
-  locg: "League of Comic Geeks",
-  comicInfo: "ComicInfo.xml",
-  inferredMetadata: "Local File",
-} as const satisfies Record<SourceKey, string>;
+export const SOURCE_LABELS = SOURCE_NAMES satisfies Record<SourceKey, string>;
 
 // ═══════════════════════════════════════════════════════════════════════════════
 // Candidate Types

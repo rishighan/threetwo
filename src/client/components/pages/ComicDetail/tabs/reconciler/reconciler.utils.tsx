@@ -4,18 +4,8 @@ import cvLogo from "../../../../../assets/img/cvlogo.svg"
 import locgLogo from "../../../../../assets/img/locglogo.svg"
 import gcdLogo from "../../../../../assets/img/gcd_logo.png"
 import metronLogo from "../../../../../assets/img/metron_logo.png"
-import cvMark from "../../../../../assets/sources/cv.svg"
-import locgMark from "../../../../../assets/sources/locg.svg"
-import gcdMark from "../../../../../assets/sources/gcd.svg"
-import metronMark from "../../../../../assets/sources/metron.svg"
 import { Badge, cx } from "../../../../ui/primitives"
-import { border, conflictShade, sourceGlyph, sourceMark, surface, text, type } from "../../../../ui/foundations"
-
-/** The short plain word shown beside the document glyph, only for the two sources without a logo (sm / md). */
-export const SOURCE_WORD: Partial<Record<SourceKey, { sm: string; md: string }>> = {
-  comicInfo: { sm: "ComicInfo", md: "ComicInfo" },
-  inferredMetadata: { sm: "Local", md: "Local file" },
-}
+import { border, conflictShade, sourceMark, surface, text, type } from "../../../../ui/foundations"
 
 /**
  * Identity colour of each source (foundations.sourceMark), used for one job only: the 2px accent on the selected value
@@ -30,35 +20,8 @@ export const SOURCE_MARK: Record<SourceKey, string> = {
   inferredMetadata: sourceMark.local,
 }
 
-/** Solar bold-duotone glyph for each source (foundations.sourceGlyph): local metadata's mark, a provider's fallback. */
-export const SOURCE_GLYPH: Record<SourceKey, string> = {
-  comicvine: sourceGlyph.comicvine,
-  metron: sourceGlyph.metron,
-  gcd: sourceGlyph.gcd,
-  locg: sourceGlyph.locg,
-  comicInfo: sourceGlyph.comicinfo,
-  inferredMetadata: sourceGlyph.local,
-}
-
-/** The provider logos (reconciler `SourceMark`); local metadata has none and uses its document glyph. */
-export const SOURCE_LOGO: Partial<Record<SourceKey, string>> = {
-  comicvine: cvMark,
-  metron: metronMark,
-  gcd: gcdMark,
-  locg: locgMark,
-}
-
-/**
- * The provider logos are monochrome single-path SVGs (`assets/sources/<id>.svg`, `fill="currentColor"`) drawn through a CSS mask,
- * like the publisher logos: transparent, in the surrounding text colour. Width / height of each file's viewBox, so the mark can
- * reserve its width.
- */
-export const SOURCE_LOGO_ASPECT: Partial<Record<SourceKey, number>> = {
-  comicvine: 450.8 / 381.8,
-  metron: 569 / 617,
-  gcd: 763 / 536,
-  locg: 1219 / 240,
-}
+/** The source logos, glyphs and words live in the shared `ui/primitives/SourceMark` (also used by the Match panel). */
+export { SOURCE_GLYPH, SOURCE_LOGO, SOURCE_LOGO_ASPECT, SOURCE_WORD } from "../../../../ui/primitives/SourceMark"
 
 /**
  * Icon/logo for each source. Values starting with "icon-[" are Iconify classes; everything else is an imported logo

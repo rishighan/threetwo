@@ -169,8 +169,8 @@ export interface SourceConfig {
   displayName: string;
   /** Short identifier (e.g., "CV", "GCD", "Metron") */
   shortName: string;
-  /** Icon class for the source (Iconify format) */
-  iconClass: string;
+  /** Icon class for the source (Iconify format); absent where the source is shown by its real logo (`SourceMark`, ComicVine) */
+  iconClass?: string;
   /** Status message shown when no matches found */
   emptyMessage: string;
   /** Accent color class for source branding */

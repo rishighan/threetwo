@@ -161,11 +161,14 @@ describe("source tokens", () => {
       expect(SOURCE_LOGO[s]).toBeUndefined();
       expect(SOURCE_GLYPH[s]).toBe("icon-[solar--document-text-bold-duotone]");
     }
+    expect(SOURCE_GLYPH.comicvine).toBeUndefined();
+    expect(Object.values(sourceGlyph).join(" ")).not.toContain("library");
     for (const s of SOURCE_ORDER) {
-      const m = SOURCE_GLYPH[s].match(/^icon-\[solar--([a-z0-9-]+-bold-duotone)\]$/);
+      if (s !== "comicvine") expect(SOURCE_GLYPH[s]).toBeDefined();
+      if (s !== "comicvine") expect(Object.values(sourceGlyph)).toContain(SOURCE_GLYPH[s]);
+      const m = (SOURCE_GLYPH[s] ?? "icon-[solar--document-text-bold-duotone]").match(/^icon-\[solar--([a-z0-9-]+-bold-duotone)\]$/);
       expect(m).not.toBeNull();
       expect(solar[m![1]]).toBeDefined();
-      expect(Object.values(sourceGlyph)).toContain(SOURCE_GLYPH[s]);
       expect(Object.values(sourceMark)).toContain(SOURCE_MARK[s]);
       expect(SOURCE_LABELS[s]).toBeTruthy();
     }
