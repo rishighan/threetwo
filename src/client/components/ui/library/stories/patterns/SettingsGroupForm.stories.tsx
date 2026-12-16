@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
+import { SecretField } from "../../../../pages/Settings/fields/SecretField";
 import React from "react";
 import type { ISettingDef, ISettingsValuesResponse } from "threetwo-ui-typings";
 import { Field, Input, Select } from "../../../forms";
@@ -66,7 +67,7 @@ export const FieldRows: Story = {
     <Card>
       <div className="space-y-5">
         <Field label="ComicVine API key" required source="env" envKey="COMICVINE_API_KEY" help="Used for every ComicVine lookup.">
-          {(c) => <Input {...c} type="password" defaultValue="secret-value" />}
+          {(c) => <SecretField id={c.id} def={{ key: "k", type: "secret", label: "ComicVine API key" } as any} value="" onChange={() => undefined} hasValue cleared={false} onClear={() => undefined} />}
         </Field>
         <Field label="Requests per minute" error="Must be at most 200">
           {(c) => (

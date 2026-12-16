@@ -77,7 +77,7 @@ describe("GroupForm", () => {
 
   it("shows secrets as set with Change and never the value", () => {
     const { container } = setup();
-    expect(within(row("s.secret")).getByText("set")).toBeInTheDocument();
+    expect(within(row("s.secret")).getByText("Set")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /Change s.secret/ })).toBeInTheDocument();
     expect(container.innerHTML).not.toContain(MASK);
     expect(container.querySelector("input[type=password]")).toBeNull();
@@ -92,6 +92,17 @@ describe("GroupForm", () => {
     fireEvent.click(screen.getByRole("button", { name: "Save" }));
     await waitFor(() => expect(onSave).toHaveBeenCalledTimes(1));
     expect(onSave).toHaveBeenCalledWith({ "s.text": "bye", "s.secret": "pw", "s.list": [3, 4] });
+  });
+
+  it("an empty Change input never clears a set secret and the placeholder is never sent", async () => {
+    const { onSave } = setup();
+    fireEvent.change(screen.getByLabelText("s.text"), { target: { value: "bye" } });
+    fireEvent.click(screen.getByRole("button", { name: /Change s.secret/ }));
+    expect((screen.getByLabelText("s.secret") as HTMLInputElement).value).toBe("");
+    fireEvent.click(screen.getByRole("button", { name: "Save" }));
+    await waitFor(() => expect(onSave).toHaveBeenCalledTimes(1));
+    expect(onSave).toHaveBeenCalledWith({ "s.text": "bye" });
+    expect(JSON.stringify(onSave.mock.calls)).not.toContain("Enter new value");
   });
 
   it("clearing a secret sends null", async () => {

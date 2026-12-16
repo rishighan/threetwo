@@ -24,7 +24,7 @@ The approved set itself is in `src/client/components/ui/APPROVED.md`.
 - **No per-row reset button.** Removed from the Settings rows.
 - **Widths:** field column at most 42rem (`max-w-2xl`); number and select inputs are compact; custom panels may use `max-w-4xl`; Service Status is full width.
 - **No number steppers.** The approved Input hides the spin buttons but stays `type="number"`.
-- **Secrets** show a masked value.
+- **Secrets show state, not characters (2026-12-16, owner: "set/not set and a lock"; supersedes "Secrets show a masked value"; resolves pending row 10):** `SecretField` shows "Set" with a `lock-bold-duotone` glyph or "Not set" (muted) with `lock-unlocked-bold-duotone`; never dots, length or the value. The empty password Input (placeholder "Enter new value") appears when the user chooses Change (a quiet ghost button) or straight away when Not set. Saving an empty value never clears a set secret (only the explicit Clear sends null) and the placeholder is never sent. Not seen rendered (no browser).
 
 - **Checkbox:** a native checkbox, 16px, slate accent, label to its right; the whole label is the click target. States: unchecked, checked, disabled (dimmed, not-allowed cursor), keyboard focus (slate ring with offset).
 - **ChoiceChip:** a rounded-lg chip over a visually hidden radio or checkbox. States: idle (white, slate border), selected (slate-700 fill, white text; inverted in dark), disabled (dimmed), keyboard focus (ring on the chip). Radio chips are grouped in a `fieldset` with a `legend`; arrow keys move the choice, Space toggles a checkbox chip. The compact `size="sm"` added 2026-12-16 was removed the same day (owner: "remove it"); ChoiceChip has one size, text-sm.

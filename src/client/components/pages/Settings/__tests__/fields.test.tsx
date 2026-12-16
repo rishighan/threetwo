@@ -50,24 +50,36 @@ describe("field adapters", () => {
     expect(onChange).toHaveBeenCalledWith("250");
   });
 
-  it("SecretField shows only the stored state, and Cancel discards the typed value", () => {
+  it("SecretField: Not set shows a muted unlocked state and the empty password input straight away", () => {
     const onChange = jest.fn();
     const { container } = render(
-      <SecretField
-        id="s"
-        def={def({ key: "s", type: "secret", label: "Key" })}
-        value=""
-        onChange={onChange}
-        hasValue={false}
-        cleared={false}
-        onClear={jest.fn()}
-      />,
+      <SecretField id="s" def={def({ key: "s", type: "secret", label: "Key" })} value="" onChange={onChange} hasValue={false} cleared={false} onClear={jest.fn()} />,
     );
-    expect(screen.getByText("not set")).toBeInTheDocument();
+    expect(screen.getByText("Not set")).toBeInTheDocument();
+    expect(container.querySelector("i")!.className).toContain("lock-unlocked-bold-duotone");
     expect(screen.queryByRole("button", { name: /Clear Key/ })).toBeNull();
+    expect(screen.queryByRole("button", { name: /Change Key/ })).toBeNull();
+    const input = container.querySelector("input[type=password]") as HTMLInputElement;
+    expect(input).not.toBeNull();
+    expect(input.value).toBe("");
+    expect(input).toHaveAttribute("placeholder", "Enter new value");
+    fireEvent.change(input, { target: { value: "pw" } });
+    expect(onChange).toHaveBeenCalledWith("pw");
+  });
+
+  it("SecretField: Set shows a lock and no characters; Change reveals the input, Cancel discards the typed value", () => {
+    const onChange = jest.fn();
+    const { container } = render(
+      <SecretField id="s" def={def({ key: "s", type: "secret", label: "Key" })} value="" onChange={onChange} hasValue cleared={false} onClear={jest.fn()} />,
+    );
+    expect(screen.getByText("Set")).toBeInTheDocument();
+    expect(container.querySelector("i")!.className).toContain("icon-[solar--lock-bold-duotone]");
+    expect(container.querySelector("input")).toBeNull();
+    expect(container.textContent).not.toMatch(/[•*]/);
     fireEvent.click(screen.getByRole("button", { name: "Change Key" }));
     expect(container.querySelector("input[type=password]")).not.toBeNull();
     expect(container.querySelector("input[type=password]")).toHaveFocus();
+    expect(container.querySelector("input[type=password]")).toHaveAttribute("placeholder", "Enter new value");
     fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
     expect(onChange).toHaveBeenLastCalledWith("");
     expect(container.querySelector("input[type=password]")).toBeNull();
