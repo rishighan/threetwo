@@ -50,7 +50,7 @@ const expectNamedSwatches = (root: HTMLElement): number => {
 
 const renderBody = (view: "side-by-side" | "merged") =>
   render(
-    <ReconcilerBody state={state} filter="all" view={view} activeSources={all} onSelectScalar={jest.fn()} onToggleItem={jest.fn()} />,
+    <ReconcilerBody state={state} view={view} activeSources={all} onSelectScalar={jest.fn()} onToggleItem={jest.fn()} />,
   );
 
 describe("source colour tokens", () => {
@@ -69,8 +69,6 @@ describe("source identity in the drawer", () => {
       <ReconcilerHeader
         identity="Batman #12"
         summary={{ differ: 1, conflicts: 1, selected: 2 }}
-        filter="all"
-        onFilterChange={jest.fn()}
         view="side-by-side"
         onViewChange={jest.fn()}
         onReset={jest.fn()}
@@ -145,8 +143,8 @@ describe("source glyphs", () => {
   it("every named source shows dot, glyph and name together (legend buttons, column header, cards, 'from X', mixed lists)", () => {
     const { container } = render(
       <>
-        <ReconcilerHeader identity="Batman #12" summary={{ differ: 1, conflicts: 0, selected: 1 }} filter="all" onFilterChange={jest.fn()} onReset={jest.fn()} onClose={jest.fn()} activeSources={all} onSetBaseSource={jest.fn()} />
-        <ReconcilerBody state={state} filter="all" view="side-by-side" activeSources={all} onSelectScalar={jest.fn()} onToggleItem={jest.fn()} />
+        <ReconcilerHeader identity="Batman #12" summary={{ differ: 1, conflicts: 0, selected: 1 }} onReset={jest.fn()} onClose={jest.fn()} activeSources={all} onSetBaseSource={jest.fn()} />
+        <ReconcilerBody state={state} view="side-by-side" activeSources={all} onSelectScalar={jest.fn()} onToggleItem={jest.fn()} />
       </>,
     );
     const names = Array.from(container.querySelectorAll<HTMLElement>("[data-glyph]"));

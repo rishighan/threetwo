@@ -37,7 +37,7 @@ beforeAll(() => {
 });
 
 describe("ReconcilerDrawer reading order", () => {
-  it("reads (keyboard only, vaul swallows pointer events in jsdom): comic name, status, filter, groups with conflicts first, then Save and Cancel", async () => {
+  it("reads (keyboard only, vaul swallows pointer events in jsdom): comic name, status, view switch, groups with conflicts first, then Save and Cancel", async () => {
     const onOpenChange = jest.fn();
     render(<ReconcilerDrawer open onOpenChange={onOpenChange} sourcedMetadata={{} as any} onSave={jest.fn()} />);
 
@@ -47,7 +47,7 @@ describe("ReconcilerDrawer reading order", () => {
     const order = [
       screen.getByRole("heading", { level: 2, name: "Batman" }),
       screen.getByText("1 field differs · 1 conflict · 2 selected"),
-      screen.getByRole("group", { name: "Show fields" }),
+      screen.getByRole("group", { name: "View" }),
       screen.getByRole("heading", { level: 3, name: /Identity/ }),
       screen.getByRole("group", { name: "Issue Number" }),
       screen.getByRole("group", { name: "Series" }),

@@ -27,13 +27,12 @@ const state: any = {
 };
 const sources = ["comicvine", "metron", "gcd"] as any;
 
-const renderBody = (view: "side-by-side" | "merged", filter: any = "all") => {
+const renderBody = (view: "side-by-side" | "merged") => {
   const onSelectScalar = jest.fn();
   const onToggleItem = jest.fn();
   const utils = render(
     <ReconcilerBody
       state={state}
-      filter={filter}
       view={view}
       activeSources={sources}
       onSelectScalar={onSelectScalar}
@@ -70,7 +69,7 @@ describe("side-by-side view", () => {
       creators: { kind: "credits", items: [{ itemKey: "w", name: "Tom King", role: "Writer", source: "comicvine", selected: true }] },
     };
     render(
-      <ReconcilerBody state={agreeing} filter="all" view="side-by-side" activeSources={sources} onSelectScalar={jest.fn()} onToggleItem={jest.fn()} />,
+      <ReconcilerBody state={agreeing} view="side-by-side" activeSources={sources} onSelectScalar={jest.fn()} onToggleItem={jest.fn()} />,
     );
     const credits = screen.getByRole("region", { name: /^Credits/ });
     expect(credits).not.toHaveAttribute("data-collapsed-group");
@@ -105,15 +104,20 @@ describe("side-by-side view", () => {
     expect(screen.getByRole("group", { name: "Title" }).querySelectorAll("button")).toHaveLength(1);
   });
 
-  it("shares groups, ordering, conflict badges and filters with the merged view; every field is shown", () => {
+  it("shares groups, ordering and conflict badges with the merged view; every field is shown", () => {
     renderBody("side-by-side");
     expect(screen.getAllByText("Conflict")).toHaveLength(1);
     expect(fieldOrder()).toEqual(["issueNumber", "series", "title", "publisher", "characters"]);
   });
 
-  it("filters the same way", () => {
-    renderBody("side-by-side", "conflicts");
-    expect(fieldOrder()).toEqual(["issueNumber"]);
+  it("has no filter and nothing collapsible: every field of every group is listed in both views", () => {
+    for (const view of ["side-by-side", "merged"] as const) {
+      const { unmount } = renderBody(view);
+      expect(fieldOrder()).toEqual(["issueNumber", "series", "title", "publisher", "characters"]);
+      expect(document.querySelector("[aria-expanded]")).toBeNull();
+      expect(document.querySelector("details, summary, [data-collapsed-group]")).toBeNull();
+      unmount();
+    }
   });
 
   it("list rows keep their checkboxes", async () => {
@@ -146,8 +150,6 @@ describe("view control", () => {
       <ReconcilerHeader
         identity="Batman #12"
         summary={{ differ: 1, conflicts: 1, selected: 2 }}
-        filter="all"
-        onFilterChange={jest.fn()}
         view={view}
         onViewChange={onViewChange}
         onReset={jest.fn()}
@@ -159,12 +161,13 @@ describe("view control", () => {
     return onViewChange;
   };
 
-  it("is a labelled radio group: Side by side | Merged, before the filter", async () => {
+  it("is a labelled radio group: Side by side | Merged; there is no filter group", async () => {
     const onViewChange = setup("side-by-side");
     const group = screen.getByRole("group", { name: "View" });
     expect(within(group).getAllByRole("radio").map((r) => (r as HTMLInputElement).value)).toEqual(["side-by-side", "merged"]);
     expect(within(group).getByRole("radio", { name: "Side by side" })).toBeChecked();
-    expect(group.compareDocumentPosition(screen.getByRole("group", { name: "Show fields" })) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(screen.queryByRole("group", { name: "Show fields" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("radio", { name: /^(All|Conflicts|Changed)/ })).not.toBeInTheDocument();
     await userEvent.click(within(group).getByRole("radio", { name: "Merged" }));
     expect(onViewChange).toHaveBeenCalledWith("merged");
   });

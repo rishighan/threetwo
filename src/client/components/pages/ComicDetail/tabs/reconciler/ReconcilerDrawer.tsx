@@ -1,4 +1,4 @@
-import React, { ReactElement, useMemo, useState } from "react"
+import React, { ReactElement, useMemo } from "react"
 import { Drawer } from "vaul"
 import {
   useReconciler,
@@ -7,7 +7,7 @@ import {
   RawInferredMetadata,
   CanonicalRecord,
 } from "./useReconciler"
-import { SOURCE_ORDER, FilterMode, comicIdentity, summarize, useReconcilerView } from "./reconciler.utils"
+import { SOURCE_ORDER, comicIdentity, summarize, useReconcilerView } from "./reconciler.utils"
 import { ReconcilerHeader, RECONCILER_SUMMARY_ID } from "./ReconcilerHeader"
 import { ReconcilerBody } from "./ReconcilerBody"
 import { ReconcilerFooter } from "./ReconcilerFooter"
@@ -33,8 +33,7 @@ export interface ReconcilerDrawerProps {
  *
  * Reading order (most important first):
  * - title zone: the comic's name and one status line ("N fields differ · M conflicts · K selected"),
- *   a quiet control row: view (Side by side / Merged, persisted), filter (All / Conflicts / Changed) and
- *   "Use all from <source>"
+ *   a quiet control row: view (Side by side / Merged, persisted) and "Use all from <source>"
  * - fields grouped by meaning, conflicts first within each group; each row states the value that will be
  *   saved, then the per-source alternatives; fields whose sources agree are shown quieter
  * - a pinned action bar: Save (primary), Cancel
@@ -65,7 +64,6 @@ export function ReconcilerDrawer({
   inferredMetadata,
   onSave,
 }: ReconcilerDrawerProps): ReactElement {
-  const [filter, setFilter] = useState<FilterMode>("all")
   const [view, setView] = useReconcilerView()
 
   // Initialize reconciler hook with all metadata sources
@@ -115,8 +113,6 @@ export function ReconcilerDrawer({
           <ReconcilerHeader
             identity={identity}
             summary={summary}
-            filter={filter}
-            onFilterChange={setFilter}
             view={view}
             onViewChange={setView}
             onReset={reset}
@@ -127,7 +123,6 @@ export function ReconcilerDrawer({
 
           <ReconcilerBody
             state={state}
-            filter={filter}
             view={view}
             activeSources={activeSources}
             onSelectScalar={selectScalar}

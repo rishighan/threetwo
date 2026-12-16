@@ -45,8 +45,6 @@ const renderAll = (view: "side-by-side" | "merged") =>
       <ReconcilerHeader
         identity="TMNT #1"
         summary={{ differ: 3, conflicts: 1, selected: 2 }}
-        filter="all"
-        onFilterChange={jest.fn()}
         view={view}
         onViewChange={jest.fn()}
         onReset={jest.fn()}
@@ -56,7 +54,6 @@ const renderAll = (view: "side-by-side" | "merged") =>
       />
       <ReconcilerBody
         state={state}
-        filter="all"
         view={view}
         activeSources={["comicvine", "metron", "gcd", "inferredMetadata"] as any}
         onSelectScalar={jest.fn()}
@@ -180,17 +177,17 @@ describe("control row and type sizes", () => {
       expect(chip.className).toContain("px-2.5 py-1.5 text-xs leading-[18px]");
       expect(chip.className).not.toMatch(/\btext-sm\b/);
     }
-    expect(screen.getAllByRole("radio")).toHaveLength(5);
+    expect(screen.getAllByRole("radio")).toHaveLength(2);
   });
 
-  it("two tidy lines at most: View + Filter (each with a text-xs label) together, then Use all from (right-aligned)", () => {
+  it("two tidy lines at most: View (text-xs label), then Use all from (right-aligned); no filter", () => {
     renderAll("side-by-side");
     const controls = screen.getByTestId("reconciler-controls");
     const [line1, useAll] = Array.from(controls.children) as HTMLElement[];
     expect(controls.children).toHaveLength(2);
     expect(within(line1).getByRole("group", { name: "View" })).toBeInTheDocument();
-    expect(within(line1).getByRole("group", { name: "Show fields" })).toBeInTheDocument();
-    for (const word of ["View", "Filter"]) {
+    expect(screen.queryByRole("group", { name: "Show fields" })).not.toBeInTheDocument();
+    for (const word of ["View"]) {
       const label = within(line1).getByText(word, { selector: "span[aria-hidden]" });
       expect(label.className).toContain(reconcilerType.meta);
     }

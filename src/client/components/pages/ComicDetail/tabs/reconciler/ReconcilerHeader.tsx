@@ -3,16 +3,13 @@ import { SourceKey, SOURCE_LABELS } from "./useReconciler"
 import { Button, IconButton, SectionHeading, eyebrowClass } from "../../../../ui/primitives"
 import { ChoiceChip } from "../../../../ui/forms"
 import { border, text, type } from "../../../../ui/foundations"
-import { FilterMode, ReconcilerSummary, ReconcilerView, SourceName, reconcilerType, summaryLine } from "./reconciler.utils"
+import { ReconcilerSummary, ReconcilerView, SourceName, reconcilerType, summaryLine } from "./reconciler.utils"
 
 interface ReconcilerHeaderProps {
   /** The comic as it will be saved ("Series #Issue") */
   identity: string
   /** Counts for the status line */
   summary: ReconcilerSummary
-  /** Current filter mode */
-  filter: FilterMode
-  onFilterChange: (mode: FilterMode) => void
   /** Current row layout (default side-by-side when omitted) */
   view?: ReconcilerView
   onViewChange?: (view: ReconcilerView) => void
@@ -32,27 +29,18 @@ const VIEW_LABELS: Record<ReconcilerView, string> = {
   merged: "Merged",
 }
 
-const FILTER_LABELS: Record<FilterMode, string> = {
-  all: "All",
-  conflicts: "Conflicts",
-  changed: "Changed",
-}
-
 /**
  * Title zone of the ReconcilerDrawer, in reading order:
  *   eyebrow "Reconcile metadata" (+ Reset, Close)
  *   the comic's name (h2)
  *   one status line: "N fields differ · M conflicts · K selected"
  *   one quiet control row (at most two lines, compact `size="sm"` chips, text-xs group labels): "View" (Side by side /
- *   Merged) and "Filter" (All / Conflicts / Changed), then
- *   "Use all from <source>". The "Use all from" buttons (dot + name) are the drawer's only source legend; the
+ *   Merged), then "Use all from <source>". There is no filter: every field is always listed. The "Use all from" buttons (dot + name) are the drawer's only source legend; the
  *   side-by-side column header and the merged cards name their sources themselves.
  */
 export function ReconcilerHeader({
   identity,
   summary,
-  filter,
-  onFilterChange,
   view = "side-by-side",
   onViewChange,
   onReset,
@@ -60,8 +48,6 @@ export function ReconcilerHeader({
   activeSources,
   onSetBaseSource,
 }: ReconcilerHeaderProps): ReactElement {
-  const filterModes: FilterMode[] = ["all", "conflicts", "changed"]
-
   return (
     <div className={`flex-none border-b ${border.base}`}>
       <div className="mx-auto w-full max-w-6xl px-6 pt-4 pb-3">
@@ -80,7 +66,7 @@ export function ReconcilerHeader({
           {summaryLine(summary)}
         </p>
 
-        {/* Two tidy lines at most: View + Filter on line 1; "Use all from" right-aligned on line 1 when it fits, else line 2. */}
+        {/* Two tidy lines at most: View on line 1; "Use all from" right-aligned on line 1 when it fits, else line 2. */}
         <div data-testid="reconciler-controls" className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2">
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             {onViewChange && (
@@ -102,28 +88,6 @@ export function ReconcilerHeader({
                 ))}
               </fieldset>
             )}
-
-            <fieldset className="flex min-w-0 items-center gap-1.5 border-0 p-0">
-              <legend className="sr-only">Show fields</legend>
-              <span aria-hidden="true" className={`mr-0.5 ${reconcilerType.meta}`}>
-                Filter
-              </span>
-              {filterModes.map((mode) => (
-                <ChoiceChip
-                  key={mode}
-                  size="sm"
-                  name="reconciler-filter"
-                  value={mode}
-                  checked={filter === mode}
-                  onChange={() => onFilterChange(mode)}
-                  label={
-                    mode === "conflicts" && summary.conflicts > 0
-                      ? `${FILTER_LABELS[mode]} ${summary.conflicts}`
-                      : FILTER_LABELS[mode]
-                  }
-                />
-              ))}
-            </fieldset>
           </div>
 
           {activeSources.length > 1 && (

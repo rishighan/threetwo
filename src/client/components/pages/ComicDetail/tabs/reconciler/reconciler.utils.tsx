@@ -80,15 +80,7 @@ export const SOURCE_ORDER: SourceKey[] = [
 ]
 
 /**
- * Filter modes for the reconciler view.
- * - all: every field (the default; identical fields are shown quieter, never collapsed)
- * - conflicts: scalar fields whose sources disagree and that have no chosen value yet (they block Save)
- * - changed: fields whose sources disagree (resolved or not)
- */
-export type FilterMode = "all" | "conflicts" | "changed"
-
-/**
- * How the drawer lays out a scalar field. Both views share the same state, selection model, groups and filter; only the row layout differs.
+ * How the drawer lays out a scalar field. Both views share the same state, selection model and groups, and both always list every field; only the row layout differs.
  * - side-by-side: one column per source (header row names the sources), the selectable values aligned across rows
  * - merged: the chosen value stated plainly, then the per-source alternates
  */
@@ -163,15 +155,6 @@ export function fieldTier(fieldState: FieldState): 0 | 1 | 2 {
   return fieldState.kind === "scalar" ? 0 : 1
 }
 
-/**
- * Whether a field is shown under the current filter.
- */
-export function shouldShowField(fieldState: FieldState, filter: FilterMode): boolean {
-  if (filter === "all") return true
-  if (filter === "conflicts") return isFieldUnresolved(fieldState)
-  return fieldDiffers(fieldState)
-}
-
 /** Counts for the one-line status under the drawer title. */
 export interface ReconcilerSummary {
   /** Fields whose sources disagree */
@@ -227,7 +210,7 @@ export function comicIdentity(record: CanonicalRecord): string {
  *   title          SectionHeading level 2           text-xl semibold slate-700 / slate-200
  *   group heading  SectionHeading level 3           text-lg semibold slate-700 / slate-200 (count: text-xs muted)
  *                  (SectionHeading's own classes; text-base is not in the approved type scale, see Decisions)
- *   controls       ChoiceChip size="sm", Button sm  text-xs (group labels "View" / "Filter" / "Use all from": meta)
+ *   controls       ChoiceChip size="sm", Button sm  text-xs (group labels "View" / "Use all from": meta)
  *   label          field name                       text-sm medium   slate-700 / slate-300
  *   value          chosen value, side-by-side cell  text-sm regular  slate-900 / white
  *   altValue       merged alternate card value      text-sm regular  muted (selected card: slate-700 / slate-200)

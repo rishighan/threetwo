@@ -21,8 +21,6 @@ describe("reconciler title zone", () => {
     const props = {
       identity: "Batman #12",
       summary: { differ: 4, conflicts: 3, selected: 20 },
-      filter: "all" as const,
-      onFilterChange: jest.fn(),
       onReset: jest.fn(),
       onClose: jest.fn(),
       activeSources: ["comicvine", "metron"] as any,
@@ -39,19 +37,10 @@ describe("reconciler title zone", () => {
     expect(screen.getByText("4 fields differ · 3 conflicts · 20 selected")).toBeInTheDocument();
   });
 
-  it("has one quiet radio group for the filter: All / Conflicts / Changed", async () => {
-    const p = setup();
-    const group = screen.getByRole("group", { name: "Show fields" });
-    const radios = within(group).getAllByRole("radio");
-    expect(radios.map((r) => (r as HTMLInputElement).value)).toEqual(["all", "conflicts", "changed"]);
-    expect(within(group).getByRole("radio", { name: "All" })).toBeChecked();
-    expect(within(group).getByRole("radio", { name: "Conflicts 3" })).toBeInTheDocument();
-    await userEvent.click(within(group).getByRole("radio", { name: "Changed" }));
-    expect(p.onFilterChange).toHaveBeenCalledWith("changed");
-    // keyboard: arrow keys move within the radio group
-    within(group).getByRole("radio", { name: "All" }).focus();
-    await userEvent.keyboard("{ArrowRight}");
-    expect(p.onFilterChange).toHaveBeenLastCalledWith("conflicts");
+  it("has no filter: no All / Conflicts / Changed radios", () => {
+    setup();
+    expect(screen.queryByRole("group", { name: "Show fields" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("radio")).not.toBeInTheDocument();
   });
 
   it("keeps reset, close and per-source Use all", async () => {
@@ -210,11 +199,10 @@ describe("reconciler body hierarchy", () => {
     },
   };
 
-  const renderBody = (filter: any = "all") =>
+  const renderBody = () =>
     render(
       <ReconcilerBody
         state={state}
-        filter={filter}
         activeSources={["comicvine", "metron"] as any}
         onSelectScalar={jest.fn()}
         onToggleItem={jest.fn()}
@@ -251,30 +239,8 @@ describe("reconciler body hierarchy", () => {
     expect(within(screen.getByRole("group", { name: "Title" })).queryByText("Conflict")).not.toBeInTheDocument();
   });
 
-  it("the Conflicts filter shows only fields that still need a value; Changed shows every differing field", () => {
-    const { unmount } = renderBody("conflicts");
-    expect(screen.getAllByRole("group").map((g) => g.getAttribute("data-field"))).toEqual(["issueNumber", "publisher"]);
-    unmount();
-    renderBody("changed");
-    expect(screen.getAllByRole("group").map((g) => g.getAttribute("data-field"))).toEqual([
-      "issueNumber",
-      "title",
-      "publisher",
-      "characters",
-    ]);
-    expect(screen.queryByRole("button", { name: /matching field/ })).not.toBeInTheDocument();
-  });
-
-  it("shows a quiet sentence when a filter matches nothing", () => {
-    render(
-      <ReconcilerBody
-        state={{ series: scalar([["comicvine", "Batman"]], "comicvine") } as any}
-        filter="conflicts"
-        activeSources={["comicvine"] as any}
-        onSelectScalar={jest.fn()}
-        onToggleItem={jest.fn()}
-      />,
-    );
-    expect(screen.getByText("No conflicts left: every field has a value.")).toBeInTheDocument();
+  it("shows a quiet sentence when there is nothing to reconcile", () => {
+    render(<ReconcilerBody state={{} as any} activeSources={[] as any} onSelectScalar={jest.fn()} onToggleItem={jest.fn()} />);
+    expect(screen.getByText("No metadata to reconcile.")).toBeInTheDocument();
   });
 });

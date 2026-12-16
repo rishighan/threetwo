@@ -2,7 +2,6 @@ import React, { ReactElement } from "react"
 import { SourceKey, ReconcilerState } from "./useReconciler"
 import { FIELD_CONFIG, FIELD_GROUPS, FieldConfig, FieldGroup } from "./reconciler.fieldConfig"
 import {
-  FilterMode,
   ReconcilerView,
   ROW_INSET,
   fieldDiffers,
@@ -10,7 +9,6 @@ import {
   isFieldUnresolved,
   reconcilerType,
   rowRuleClass,
-  shouldShowField,
 } from "./reconciler.utils"
 import {
   ScalarFieldRow,
@@ -27,8 +25,6 @@ import { border, surface, text, type } from "../../../../ui/foundations"
 interface ReconcilerBodyProps {
   /** Current reconciler state for all fields */
   state: ReconcilerState
-  /** Active filter mode */
-  filter: FilterMode
   /** Row layout: one column per source, or chosen value + alternates (default merged) */
   view?: ReconcilerView
   /** Active sources that have contributed data (one alternate column each) */
@@ -60,13 +56,12 @@ export function orderGroupFields(state: ReconcilerState, group: FieldGroup): Fie
 /**
  * Scrollable body of the ReconcilerDrawer: one section per meaning group (Identity, Publication, Credits, Story,
  * Identifiers & links), each with a heading that says how many of its fields differ. Every field is always shown
- * expanded (the filter, not a collapse, decides what is listed); fields whose sources agree sort last in their group
+ * listed and expanded (nothing filters, hides or collapses a field); fields whose sources agree sort last in their group
  * and are drawn quieter (`data-matching`) but stay fully selectable. The side-by-side view has ONE sticky source column header for the whole list (it
  * stays under the control row while scrolling); the merged view keeps each group's heading sticky instead.
  */
 export function ReconcilerBody({
   state,
-  filter,
   view = "merged",
   activeSources,
   onSelectScalar,
@@ -121,20 +116,15 @@ export function ReconcilerBody({
   const sections = FIELD_GROUPS.map((group) => {
     const fields = orderGroupFields(state, group)
     const differCount = fields.filter(([key]) => fieldDiffers(state[key])).length
-    // The filter decides what is shown; nothing is ever collapsed.
-    const visible = fields.filter(([key]) => shouldShowField(state[key], filter))
-    return { group, fields, differCount, visible }
-  }).filter((s) => s.visible.length > 0)
+    // Every field of every group is listed: nothing filters, hides or collapses a row.
+    return { group, fields, differCount }
+  }).filter((s) => s.fields.length > 0)
 
   if (sections.length === 0) {
     return (
       <div className="flex-1 overflow-y-auto">
         <p className={`mx-auto w-full max-w-6xl px-6 py-16 ${type.body} ${text.muted}`}>
-          {filter === "conflicts"
-            ? "No conflicts left: every field has a value."
-            : filter === "changed"
-              ? "All sources agree on every field."
-              : "No metadata to reconcile."}
+          No metadata to reconcile.
         </p>
       </div>
     )
@@ -150,7 +140,7 @@ export function ReconcilerBody({
         </div>
       )}
 
-      {sections.map(({ group, fields, differCount, visible }) => {
+      {sections.map(({ group, fields, differCount }) => {
         const headingId = reconcilerGroupId(group)
         return (
           <section key={group} aria-labelledby={headingId} className="pb-2">
@@ -165,7 +155,7 @@ export function ReconcilerBody({
               </div>
             </div>
 
-            <div className="mx-auto w-full max-w-6xl px-6">{visible.map(renderRow)}</div>
+            <div className="mx-auto w-full max-w-6xl px-6">{fields.map(renderRow)}</div>
           </section>
         )
       })}

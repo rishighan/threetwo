@@ -17,7 +17,7 @@ const state: any = {
 };
 const sources = ["comicvine", "metron", "gcd"] as any;
 const renderBody = (view: "side-by-side" | "merged") =>
-  render(<ReconcilerBody state={state} filter="all" view={view} activeSources={sources} onSelectScalar={jest.fn()} onToggleItem={jest.fn()} />);
+  render(<ReconcilerBody state={state} view={view} activeSources={sources} onSelectScalar={jest.fn()} onToggleItem={jest.fn()} />);
 
 describe("publisher values", () => {
   it("only publisher, and a publisher-valued imprint, count as publisher values", () => {
