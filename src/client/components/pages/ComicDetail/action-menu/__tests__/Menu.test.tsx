@@ -16,7 +16,7 @@ describe("action Menu (approved react-select styling)", () => {
     const { handle, container } = renderMenu();
     const combo = screen.getByRole("combobox", { name: "Actions" });
     await userEvent.click(combo);
-    await userEvent.click(await screen.findByText("Edit Metadata"));
+    await userEvent.click(await within(await screen.findByRole("listbox")).findByText("Edit Metadata"));
     expect(handle).toHaveBeenCalledTimes(1);
     expect(handle.mock.calls[0][0].value).toBe("edit-metdata");
     // Styled through approved classNames (unstyled), not the legacy inline grey styles.
@@ -32,11 +32,11 @@ describe("action Menu (approved react-select styling)", () => {
     expect(handle.mock.calls[0][0].value).toBe("match-on-metron");
   });
 
-  it("is the approved Select size: 38px text-sm trigger, w-64, 20px glyph, compact option rows, menu at least the trigger's width", async () => {
+  it("is the approved Select size: 38px text-sm trigger, fitted width, 20px glyph, compact option rows, menu at least the trigger's width", async () => {
     const { container } = renderMenu();
     const control = container.querySelector<HTMLElement>('[class*="min-h-[2.375rem]"]')!;
     expect(control.className).toContain("text-sm");
-    expect(container.firstElementChild!.className).toContain("w-64");
+    expect(container.querySelector(".w-64")).toBeNull();
     // the placeholder glyph is the 20px md size, not the old 24px lg
     expect(control.querySelector("i")!.className).toContain("h-5 w-5");
     expect(container.innerHTML).not.toMatch(/h-6 w-6/);
@@ -52,6 +52,22 @@ describe("action Menu (approved react-select styling)", () => {
       expect(r.className).toContain("text-sm");
       expect(r.className).not.toContain("py-2");
     }
+  });
+
+  it("the trigger is as wide as its widest option: an invisible aria-hidden sizer holds the placeholder and every option row", () => {
+    const { container } = renderMenu();
+    const sizer = container.querySelector<HTMLElement>("[data-actions-sizer]")!;
+    expect(sizer.getAttribute("aria-hidden")).toBe("true");
+    expect(sizer.className).toContain("invisible");
+    expect(sizer.className).toContain("h-0");
+    expect(container.firstElementChild!.className).toContain("inline-grid");
+    expect(sizer).toHaveTextContent("Select an action");
+    for (const o of options) expect(sizer).toHaveTextContent(o.label);
+    // the logo of a source option is in the sizer too, so it counts toward the width
+    expect(sizer.querySelector('[data-source-mark="gcd"]')).not.toBeNull();
+    // the sizer is hidden from assistive tech: only the real select is named
+    expect(screen.getAllByRole("combobox")).toHaveLength(1);
+    expect(screen.queryAllByRole("img", { name: "ComicVine" })).toHaveLength(0);
   });
 
   it("source actions show the source logo (SourceMark, named) beside the visible text; the others a glyph", async () => {
@@ -77,8 +93,9 @@ describe("action Menu (approved react-select styling)", () => {
   it("the chosen action shows in the trigger with the same mark", async () => {
     const { container } = renderMenu();
     await userEvent.click(screen.getByRole("combobox", { name: "Actions" }));
-    await userEvent.click(await screen.findByText("Match on GCD"));
-    expect(container.querySelector('[data-source-mark="gcd"]')).not.toBeNull();
-    expect(container).toHaveTextContent("Match on GCD");
+    await userEvent.click(await within(await screen.findByRole("listbox")).findByText("Match on GCD"));
+    const control = container.querySelector<HTMLElement>('[class*="min-h-[2.375rem]"]')!;
+    expect(control.querySelector('[data-source-mark="gcd"]')).not.toBeNull();
+    expect(control).toHaveTextContent("Match on GCD");
   });
 });
