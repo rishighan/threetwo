@@ -1,7 +1,7 @@
 import React, { ReactElement, useCallback, useEffect, useState } from "react";
 import { DnD } from "../../../ui/draggable/DnD";
 import { isEmpty } from "lodash";
-import SlidingPane from "react-sliding-pane";
+import { ThemedSlidingPane } from "../../../ui/layout/ThemedSlidingPane";
 import { Canvas } from "../../../ui/data-display/Canvas";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import axios from "axios";
@@ -227,7 +227,7 @@ export const ArchiveOperations = (props: { data: any }): ReactElement => {
           ) : null}
         </div>
       </div>
-      <SlidingPane
+      <ThemedSlidingPane
         isOpen={visible}
         onRequestClose={() => setVisible(false)}
         title={"Image Analysis"}
@@ -235,7 +235,7 @@ export const ArchiveOperations = (props: { data: any }): ReactElement => {
       >
         {slidingPanelContentId !== "" &&
           contentForSlidingPanel[slidingPanelContentId].content()}
-      </SlidingPane>
+      </ThemedSlidingPane>
     </div>
   );
 };

@@ -5,10 +5,8 @@ import { RawFileDetails } from "./components/RawFileDetails";
 import TabControls from "./components/TabControls";
 import { Menu } from "./action-menu/Menu";
 import { isEmpty, isUndefined, isNil, filter } from "lodash";
-import "react-sliding-pane/dist/react-sliding-pane.css";
-import SlidingPane from "react-sliding-pane";
+import { ThemedSlidingPane } from "../../ui/layout/ThemedSlidingPane";
 import { determineCoverFile } from "../../../shared/utils/metadata.utils";
-import { styled } from "styled-components";
 import type { ComicDetailProps } from "../../../types";
 
 // Extracted modules
@@ -18,27 +16,6 @@ import { useGCDMatching } from "./metadata-matching/gcd/useGCDMatching";
 import { createTabConfig } from "./tabConfig";
 import { actionOptions, ActionOption } from "./action-menu/actionMenuConfig";
 import { CVMatchesPanel, MetronMatchesPanel, GCDMatchesPanel, EditMetadataPanelWrapper } from "./components/SlidingPanelContent";
-
-/**
- * Styled sliding panel component with custom background color.
- * Extends the base SlidingPane component with the theme background color.
- */
-const StyledSlidingPanel = styled(SlidingPane)`
-  background: #f1f2f3;
-
-  @media (prefers-color-scheme: dark) {
-    background: #20252d;
-  }
-
-  /* Match drawers draw their own OverlayHeader and scroll their own body (MatchDrawer), so the library's content box is a bare
-     column with no padding or scroll of its own. */
-  &.match-drawer .slide-pane__content {
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    padding: 0;
-  }
-`;
 
 /** Side-panel contents that are match drawers (OverlayHeader instead of the library's header). */
 const MATCH_PANEL_IDS = new Set(["CVMatches", "MetronMatches", "GCDMatches"]);
@@ -469,16 +446,16 @@ export const ComicDetail = (data: ComicDetailProps): ReactElement => {
               setActiveTab={setActiveTab}
             />
 
-            <StyledSlidingPanel
+            <ThemedSlidingPane
               isOpen={visible}
               onRequestClose={() => setVisible(false)}
               title={getSlidingPanelTitle()}
               hideHeader={MATCH_PANEL_IDS.has(slidingPanelContentId)}
-              className={MATCH_PANEL_IDS.has(slidingPanelContentId) ? "match-drawer" : undefined}
+              bare={MATCH_PANEL_IDS.has(slidingPanelContentId)}
               width={"600px"}
             >
               {renderSlidingPanelContent()}
-            </StyledSlidingPanel>
+            </ThemedSlidingPane>
           </>
         )}
       </div>

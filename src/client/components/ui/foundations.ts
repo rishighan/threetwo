@@ -31,6 +31,26 @@ export const surface = {
 } as const;
 
 /**
+ * The ONE surface rule for every `react-sliding-pane` (Edit Metadata, Image Analysis, the ComicVine / Metron / GCD match drawers,
+ * Potential Matches in Library), applied by `ui/layout/ThemedSlidingPane`. Same surface as the reconciler drawer (`surface.page`:
+ * `theme-light-bg` / `theme-dark-bg`), `border.base`, `text.primary`.
+ *
+ * Why every value is an important (`!`) arbitrary variant: the library's stylesheet is unlayered (`.slide-pane { background: #fff }`,
+ * `.slide-pane__header { background: #ebebeb }`) and beats Tailwind's layered utilities, and the library only accepts a class on
+ * the pane itself, so the header and content are reached with `[&_.slide-pane\_\_header]:` (the backslashes keep Tailwind from turning the class's double underscore into spaces; they are `String.raw` so the scanned source and the runtime class are the same text). The old `@media (prefers-color-scheme: dark)`
+ * pane colour followed the OS, not the app's class-based dark mode (`dark:` = `html.dark`), which is why a light page could carry a dark pane.
+ * Each recipe carries a light value AND a `dark:` value (guard test `slidingPaneSurface.test.tsx`).
+ */
+export const slidingPaneSurface = {
+  pane: "bg-theme-light-bg! text-slate-900 dark:bg-theme-dark-bg! dark:text-white",
+  header:
+    String.raw`[&_.slide-pane\_\_header]:bg-theme-light-bg! [&_.slide-pane\_\_header]:border-slate-200! [&_.slide-pane\_\_header]:text-slate-900 dark:[&_.slide-pane\_\_header]:bg-theme-dark-bg! dark:[&_.slide-pane\_\_header]:border-slate-700! dark:[&_.slide-pane\_\_header]:text-white`,
+  content: String.raw`[&_.slide-pane\_\_content]:bg-theme-light-bg! [&_.slide-pane\_\_content]:text-slate-900 dark:[&_.slide-pane\_\_content]:bg-theme-dark-bg! dark:[&_.slide-pane\_\_content]:text-white`,
+  /** Match drawers draw their own OverlayHeader and scroll their own body: the library's content box becomes a bare column. */
+  bare: String.raw`[&_.slide-pane\_\_content]:flex! [&_.slide-pane\_\_content]:flex-col! [&_.slide-pane\_\_content]:overflow-hidden! [&_.slide-pane\_\_content]:p-0!`,
+} as const;
+
+/**
  * The faint shade of a row that needs a decision (the reconciler's unresolved conflicts), in the same amber as the
  * row's left rule and Conflict badge: a left-to-right gradient, 7% amber on light / 10% on dark at the left edge,
  * about 3% (4% dark) at the middle, fading to transparent only at the right edge, so it travels the full row width.

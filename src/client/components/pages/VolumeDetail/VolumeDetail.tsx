@@ -4,7 +4,7 @@ import { useParams } from "react-router";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import PotentialLibraryMatches from "./components/PotentialLibraryMatches";
 import { Card } from "../../ui/data-display/Carda";
-import SlidingPane from "react-sliding-pane";
+import { ThemedSlidingPane } from "../../ui/layout/ThemedSlidingPane";
 import { convert } from "html-to-text";
 import ellipsize from "ellipsize";
 import {
@@ -389,7 +389,7 @@ const VolumeDetails = (_props: VolumeDetailsProps): ReactElement => {
             <MetadataTabGroup />
           </div>
 
-          <SlidingPane
+          <ThemedSlidingPane
             isOpen={visible}
             onRequestClose={() => setVisible(false)}
             title={"Potential Matches in Library"}
@@ -397,7 +397,7 @@ const VolumeDetails = (_props: VolumeDetailsProps): ReactElement => {
           >
             {slidingPanelContentId !== "" &&
               (contentForSlidingPanel as ContentForSlidingPanel)[slidingPanelContentId]?.content()}
-          </SlidingPane>
+          </ThemedSlidingPane>
         </div>
       </>
     );
