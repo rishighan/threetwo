@@ -2,7 +2,7 @@ import { conflictShade } from "../../../../../ui/foundations";
 import fs from "fs";
 import path from "path";
 import React from "react";
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { ReconcilerBody } from "../ReconcilerBody";
 import { ReconcilerHeader } from "../ReconcilerHeader";
 import { ReconcilerFooter } from "../ReconcilerFooter";
@@ -231,5 +231,51 @@ describe("values wrap, never truncate", () => {
     const cols = screen.getByTestId("reconciler-source-columns");
     expect(cols.children[1].className).toContain(reconcilerType.sourceWord);
     for (const b of within(cols).getAllByRole("button")) expect(b.className).toContain("text-xs");
+  });
+});
+
+describe("cover conflict wording", () => {
+  const renderCovers = (selected: string | null) =>
+    render(
+      <ReconcilerBody
+        state={{ coverImage: scalar([["metron", "a.jpg"], ["comicvine", "b.jpg"]], selected), issueNumber: state.issueNumber } as any}
+        activeSources={["comicvine", "metron"] as any}
+        onSelectScalar={jest.fn()}
+        onToggleItem={jest.fn()}
+      />,
+    );
+
+  it("an unresolved cover conflict is worded as a quality choice, with the Conflict badge", () => {
+    renderCovers(null);
+    const row = screen.getByRole("group", { name: "Cover Image" });
+    expect(within(row).getByText("Conflict")).toBeInTheDocument();
+    expect(within(row).getByTestId("reconciler-conflict-note")).toHaveTextContent("Covers differ \u2014 pick the best quality");
+    expect(within(row).getByTestId("reconciler-pick-hint")).toHaveTextContent("Pick the best cover");
+    // other conflicts keep the generic hint and have no note
+    const other = screen.getByRole("group", { name: "Issue Number" });
+    expect(within(other).getByTestId("reconciler-pick-hint")).toHaveTextContent("Pick one");
+    expect(within(other).queryByTestId("reconciler-conflict-note")).toBeNull();
+  });
+
+  it("a resolved cover row shows neither the note nor the hint", () => {
+    renderCovers("metron");
+    const row = screen.getByRole("group", { name: "Cover Image" });
+    expect(within(row).queryByTestId("reconciler-conflict-note")).toBeNull();
+    expect(within(row).queryByTestId("reconciler-pick-hint")).toBeNull();
+  });
+
+  it("shows each cover's natural WxH (text-xs muted) once the image has loaded; nothing before", () => {
+    renderCovers(null);
+    const row = screen.getByRole("group", { name: "Cover Image" });
+    expect(within(row).queryByTestId("reconciler-cover-size")).toBeNull();
+    const imgs = Array.from(row.querySelectorAll("img"));
+    Object.defineProperty(imgs[0], "naturalWidth", { value: 800 });
+    Object.defineProperty(imgs[0], "naturalHeight", { value: 1200 });
+    Object.defineProperty(imgs[1], "naturalWidth", { value: 400 });
+    Object.defineProperty(imgs[1], "naturalHeight", { value: 600 });
+    imgs.forEach((i) => fireEvent.load(i));
+    const sizes = within(row).getAllByTestId("reconciler-cover-size");
+    expect(sizes.map((e) => e.textContent).sort()).toEqual(["400x600", "800x1200"]);
+    for (const e of sizes) expect(e.className).toBe(reconcilerType.meta);
   });
 });

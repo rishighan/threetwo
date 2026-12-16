@@ -1,4 +1,4 @@
-import React, { ReactElement } from "react"
+import React, { ReactElement, useState } from "react"
 import { SourceKey, SOURCE_LABELS } from "./useReconciler"
 import { Checkbox } from "../../../../ui/forms"
 import { Button, Icon, cx } from "../../../../ui/primitives"
@@ -37,12 +37,15 @@ function RowLabel({
   fieldKey,
   fieldConfig,
   hint,
+  note,
   children,
 }: {
   fieldKey: string
   fieldConfig: FieldConfig
   /** Quiet second line, e.g. "Pick one" when a conflict has no value yet */
   hint?: string
+  /** Quiet plain-words explanation of a conflict (text-xs muted), under the label */
+  note?: string
   children?: React.ReactNode
 }): ReactElement {
   return (
@@ -53,6 +56,11 @@ function RowLabel({
         </span>
         {children}
       </div>
+      {note && (
+        <span data-testid="reconciler-conflict-note" className={reconcilerType.meta}>
+          {note}
+        </span>
+      )}
       {hint && (
         <span data-testid="reconciler-pick-hint" className={reconcilerType.meta}>
           {hint}
@@ -94,6 +102,8 @@ function ValueOption({
   bare?: boolean
 }): ReactElement {
   const isImage = fieldConfig.renderAs === "image"
+  // Natural pixel size of the loaded cover (already fetched for display: no extra request), so covers can be compared by quality.
+  const [dims, setDims] = useState<{ w: number; h: number } | null>(null)
   // The column header names the source, so the check sits at the end of the value's own line.
   const check = <Icon icon="icon-[solar--check-circle-bold-duotone]" size="sm" className={`mt-0.5 shrink-0 ${text.secondary}`} />
 
@@ -107,14 +117,25 @@ function ValueOption({
     >
       <span className="sr-only">{SOURCE_LABELS[candidate.source]}: </span>
       {isImage ? (
-        <img
-          src={candidate.value}
-          alt={`${fieldConfig.label} from ${SOURCE_LABELS[candidate.source]}`}
-          className={`h-42 w-auto max-w-full object-contain rounded ${surface.subtleStrong}`}
-          onError={(e) => {
-            ;(e.target as HTMLImageElement).style.display = "none"
-          }}
-        />
+        <span className="flex min-w-0 flex-col items-start gap-1">
+          <img
+            src={candidate.value}
+            alt={`${fieldConfig.label} from ${SOURCE_LABELS[candidate.source]}`}
+            className={`h-42 w-auto max-w-full object-contain rounded ${surface.subtleStrong}`}
+            onLoad={(e) => {
+              const { naturalWidth: w, naturalHeight: h } = e.currentTarget
+              if (w > 0 && h > 0) setDims({ w, h })
+            }}
+            onError={(e) => {
+              ;(e.target as HTMLImageElement).style.display = "none"
+            }}
+          />
+          {dims && (
+            <span data-testid="reconciler-cover-size" className={reconcilerType.meta}>
+              {dims.w}x{dims.h}
+            </span>
+          )}
+        </span>
       ) : (
         <span className="block min-w-0 flex-1 whitespace-normal break-words">{candidate.value}</span>
       )}
@@ -164,9 +185,15 @@ export function ScalarFieldRow({
   matching = false,
   onSelect,
 }: ScalarFieldRowProps): ReactElement {
+  const isCover = fieldConfig.renderAs === "image"
   return (
     <>
-      <RowLabel fieldKey={fieldKey} fieldConfig={fieldConfig} hint={isUnresolved ? "Pick one" : undefined}>
+      <RowLabel
+        fieldKey={fieldKey}
+        fieldConfig={fieldConfig}
+        hint={isUnresolved ? (isCover ? "Pick the best cover" : "Pick one") : undefined}
+        note={isUnresolved && isCover ? "Covers differ \u2014 pick the best quality" : undefined}
+      >
         {isUnresolved && <ConflictWarning />}
       </RowLabel>
       {activeSources.map((src) => {
