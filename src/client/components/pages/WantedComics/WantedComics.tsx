@@ -5,15 +5,14 @@
 import React, { ReactElement, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import prettyBytes from "pretty-bytes";
-import { Alert, Badge, Button, EmptyState, PageHeader, Pill, Spinner, type PillTone } from "../../ui/primitives";
+import { Alert, Badge, Button, EmptyState, Icon, PageHeader, Pill, Spinner, type PillTone } from "../../ui/primitives";
 import { KIND } from "../../ui/primitives/SearchResultCard";
 import { surface, text } from "../../ui/foundations";
 import {
-  bestCandidate, fetchWanted, pickCandidate, removeWant, wantKind, wantTitle, wantedState,
+  PAGE_SIZE, actionFirst, bestCandidate, fetchWanted, pickCandidate, removeWant, wantKind, wantTitle, wantedState,
   type Candidate, type WantHit, type WantedState,
 } from "./wanted";
 
-const QUERY_KEY = ["wanted"];
 const KIND_BADGE: Record<string, { label: string; icon: string }> = {
   ...KIND,
   arc: { label: "Arc", icon: "icon-[solar--routing-2-bold-duotone]" },
@@ -40,11 +39,14 @@ const candidateFacts = (c: Candidate) =>
 export const WantedComics = (): ReactElement => {
   const queryClient = useQueryClient();
   const [open, setOpen] = useState<string | null>(null);
-  const { data: hits = [], error, isLoading } = useQuery({ queryKey: QUERY_KEY, queryFn: fetchWanted });
+  const [page, setPage] = useState(1);
+  const queryKey = ["wanted", page];
+  const { data = [], error, isLoading } = useQuery({ queryKey, queryFn: () => fetchWanted(page) });
+  const hits = actionFirst(data);
 
   /** Replaces one want in the cache (the search index can lag behind core's write). */
   const patchHit = (id: string, next: (h: WantHit) => WantHit[]) =>
-    queryClient.setQueryData<WantHit[]>(QUERY_KEY, (old) => old?.flatMap((h) => (h._id === id ? next(h) : [h])));
+    queryClient.setQueryData<WantHit[]>(queryKey, (old) => old?.flatMap((h) => (h._id === id ? next(h) : [h])));
 
   const pick = useMutation({
     mutationFn: ({ hit, candidate }: { hit: WantHit; candidate: Candidate }) => pickCandidate({ doc: hit._source, candidate }),
@@ -133,6 +135,33 @@ export const WantedComics = (): ReactElement => {
             );
           })}
         </ul>
+
+        {(page > 1 || data.length === PAGE_SIZE) && (
+          <div className={`text-sm ${text.primary}`}>
+            <div className="mb-1">Page {page}</div>
+            {data.length === PAGE_SIZE && (
+              <p className={`text-xs ${text.muted}`}>Showing {PAGE_SIZE} wants on this page; the rest are on the next page.</p>
+            )}
+            <div className="mt-3 inline-flex flex-row">
+              <button
+                onClick={() => setPage(page - 1)}
+                aria-label="Previous page"
+                disabled={page === 1}
+                className="rounded-l border-r border-slate-600 bg-slate-300 px-2 py-1 dark:bg-slate-400"
+              >
+                <Icon icon="icon-[solar--arrow-left-linear]" />
+              </button>
+              <button
+                onClick={() => setPage(page + 1)}
+                aria-label="Next page"
+                disabled={data.length < PAGE_SIZE}
+                className="rounded-r bg-slate-300 px-2 py-1 dark:bg-slate-400"
+              >
+                <Icon icon="icon-[solar--arrow-right-linear]" />
+              </button>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

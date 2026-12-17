@@ -74,11 +74,25 @@ export const wantIdentity = (doc: WantDoc) => ({
 export const bestCandidate = (list: Candidate[]) =>
   list.reduce<Candidate | undefined>((best, c) => ((c.score ?? 0) > (best?.score ?? -1) ? c : best), undefined);
 
-export const fetchWanted = async (): Promise<WantHit[]> =>
+/** Wants per page: core's largest page size. */
+export const PAGE_SIZE = 100;
+
+const ACTION_FIRST: WantedState[] = ["Found, pick one", "Needs attention", "Downloading"];
+
+/** Rows that need the user (or are in flight) first; the rest keep their order. */
+export const actionFirst = (hits: WantHit[]): WantHit[] => {
+  const rank = (h: WantHit) => {
+    const i = ACTION_FIRST.indexOf(wantedState(h._source));
+    return i < 0 ? ACTION_FIRST.length : i;
+  };
+  return [...hits].sort((a, b) => rank(a) - rank(b));
+};
+
+export const fetchWanted = async (page: number): Promise<WantHit[]> =>
   (
     await axios.post(`${SEARCH_SERVICE_BASE_URI}/searchIssue`, {
       query: {},
-      pagination: { size: 100, from: 0 },
+      pagination: { size: PAGE_SIZE, from: (page - 1) * PAGE_SIZE },
       type: "wanted",
       trigger: "wantedComicsPage",
     })

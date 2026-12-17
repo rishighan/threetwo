@@ -4,7 +4,7 @@ import userEvent from "@testing-library/user-event";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import axios from "axios";
 import { WantedComics } from "../WantedComics";
-import { wantedState, wantIdentity, type WantDoc, type WantHit } from "../wanted";
+import { actionFirst, wantedState, wantIdentity, type WantDoc, type WantHit } from "../wanted";
 
 jest.mock("../../../../constants/endpoints", () => ({
   LIBRARY_SERVICE_BASE_URI: "http://core/api/library",
@@ -60,6 +60,20 @@ const renderWith = (hits: WantHit[]) => {
 const row = async (title: string) => (await screen.findByText(title)).closest("li") as HTMLElement;
 
 beforeEach(() => post.mockReset());
+
+describe("actionFirst", () => {
+  const h = (id: string, doc: WantDoc): WantHit => ({ _id: id, _source: doc });
+  it("puts pick, attention and downloading rows first, keeping the order within a group", () => {
+    const rows = [
+      h("wait1", want()),
+      h("dl", want({ download: { kind: "torrent", id: "x" } })),
+      h("wait2", want()),
+      h("bad", want({ download: { kind: "dc++", id: "7", error: "x" } })),
+      h("pick", found),
+    ];
+    expect(actionFirst(rows).map((r) => r._id)).toEqual(["pick", "bad", "dl", "wait1", "wait2"]);
+  });
+});
 
 describe("Wanted page", () => {
   it("shows an empty state when nothing is wanted", async () => {
@@ -121,5 +135,21 @@ describe("Wanted page", () => {
     expect(post).toHaveBeenCalledWith("http://core/api/library/unmarkWanted", expect.objectContaining({ source: "comicvine", kind: "issue", volume: { id: 42, name: "Batman" } }));
     await waitFor(() => expect(screen.queryByText("Batman #12")).toBeNull());
     expect(screen.getByText("Hulk #12")).toBeInTheDocument();
+  });
+
+  it("at the 100 cap shows a note and pages with Next, asking core for the next 100", async () => {
+    const full = Array.from({ length: 100 }, (_, i) => hit(`w${i}`, want({ volume: { id: i, name: `V${i}` } })));
+    renderWith(full);
+    expect(await screen.findByText(/Showing 100 wants on this page/)).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Next page" }));
+    expect(await screen.findByText("Page 2")).toBeInTheDocument();
+    expect(post).toHaveBeenLastCalledWith(expect.stringContaining("/searchIssue"), expect.objectContaining({ pagination: { size: 100, from: 100 } }));
+  });
+
+  it("shows no pager or note under the cap", async () => {
+    renderWith([hit("a", want())]);
+    await screen.findByText("Batman #12");
+    expect(screen.queryByRole("button", { name: "Next page" })).toBeNull();
+    expect(screen.queryByText(/Showing 100/)).toBeNull();
   });
 });
