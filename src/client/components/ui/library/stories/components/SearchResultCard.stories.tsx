@@ -1,11 +1,27 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import React, { ReactNode } from "react";
-import { SearchResultCard, SearchResultCardProps } from "../proposed/SearchResultCard";
-import { Description, Row, proposedParameters } from "./ProposedKit";
+import { SearchResultCard, type SearchResultCardProps } from "../../../primitives";
+import { approvedMeta, usage } from "../DocsText";
 
-const meta: Meta = { title: "Proposed/SearchResultCard", tags: ["proposed"], parameters: proposedParameters };
+const meta: Meta<typeof SearchResultCard> = {
+  title: "Components/SearchResultCard",
+  component: SearchResultCard,
+  tags: ["approved", "autodocs"],
+  ...approvedMeta(
+    usage({
+      intro:
+        "One search hit on the surface ladder: cover, title, issue number and year, the publisher logo alone, a kind Badge (Issue / Trade / Series), source logos alone (one per merged source), a status Pill and one action. Owned reads \"In library\" with nothing clickable; wanted reads \"Wanted\" with a ghost \"Remove from wanted\"; otherwise the green primary \"Mark wanted\" (a series adds \"All issues, including new ones\"). `marking` shows the Button Spinner; `loading` renders a Skeleton card. No data fetching: the page passes the hit's fields and handlers.",
+      useWhen: ["A search lists hits that can be marked wanted (issues, trades, series), in a responsive grid."],
+      dont: [
+        "Don't use it for items already in the library grid (use the library card).",
+        "Don't add chips, plates or tiles around the publisher or source logos.",
+        "Don't put a second primary action on the card.",
+      ],
+    }),
+  ),
+};
 export default meta;
-type Story = StoryObj;
+type Story = StoryObj<typeof SearchResultCard>;
 
 const cover = (hue: string) =>
   `data:image/svg+xml;utf8,${encodeURIComponent(
@@ -37,21 +53,6 @@ const Grid = ({ dark }: { dark?: boolean }) => (
     </div>
   </div>
 );
-
-export const Default: Story = {
-  name: "Overview",
-  render: () => (
-    <>
-      <Description>
-        One search hit on the surface ladder: cover, title, issue number and year, the publisher logo alone, a kind Badge, source logos
-        alone, a status Pill and one action. Use when a search lists hits that can be marked wanted (issues, trades, series). Don&apos;t use it
-        for items already in the library grid (use the library card), and don&apos;t add chips or tiles around the logos. Use the Theme toolbar
-        for light and dark. Not used in app code until approved.
-      </Description>
-      <Row label="Issue"><Card /></Row>
-    </>
-  ),
-};
 
 export const Issue: Story = { render: () => <Card /> };
 export const Trade: Story = { render: () => <Card kind="trade" title="Saga Vol. 1" issueNumber={null} year={2014} publisher="Image Comics" image={cover("#475569")} /> };

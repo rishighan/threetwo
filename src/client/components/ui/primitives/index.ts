@@ -26,3 +26,5 @@ export { OverlayFooter } from "./OverlayFooter";
 export { TabPanel, Tabs, tabId, tabPanelId } from "./TabsNav";
 export type { TabItem, TabPanelProps, TabsProps } from "./TabsNav";
 export type { OverlayFooterProps } from "./OverlayFooter";
+export { SearchResultCard } from "./SearchResultCard";
+export type { SearchHitKind, SearchResultCardProps } from "./SearchResultCard";

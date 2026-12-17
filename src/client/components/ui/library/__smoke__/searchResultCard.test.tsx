@@ -1,7 +1,7 @@
-/** State matrix for the proposed SearchResultCard. */
+/** State matrix for the approved SearchResultCard. */
 import React from "react";
 import { fireEvent, render, screen } from "@testing-library/react";
-import { SearchResultCard, SearchResultCardProps } from "../proposed/SearchResultCard";
+import { SearchResultCard, SearchResultCardProps } from "../../primitives";
 
 const base: SearchResultCardProps = { kind: "issue", title: "Batman", issueNumber: "12", year: 2012, publisher: "DC Comics", sources: ["comicvine"], image: "x.jpg" };
 
@@ -66,5 +66,11 @@ describe("SearchResultCard", () => {
     render(<SearchResultCard {...base} loading />);
     expect(screen.getByLabelText("Loading result").getAttribute("aria-busy")).toBe("true");
     expect(screen.queryAllByRole("button")).toHaveLength(0);
+  });
+
+  it("the proposal is gone: SearchResultCard lives only in ui/primitives", () => {
+    const fs = require("fs");
+    const path = require("path");
+    expect(fs.existsSync(path.resolve(__dirname, "../proposed/SearchResultCard.tsx"))).toBe(false);
   });
 });

@@ -1,18 +1,20 @@
 /**
- * PROPOSED (not approved). Canonical SearchResultCard for the "search-result" role: one hit from the Search page.
- *
- * Evidence: the Search page's inline duplicate result cards (one for series, one for issues, each with its own markup).
- * Anatomy (owner walkthrough): cover, title, issue number and year, the PUBLISHER LOGO alone, a Badge with a glyph for the kind,
- * SOURCE LOGOS alone (one per source the hit was merged from), a status Pill (owned / wanted), a "Possible match" Badge, and one
- * action. Owned: Pill "In library", nothing clickable. Wanted: Pill "Wanted" and a quiet "Remove" (ghost). Otherwise the green
- * primary "Mark wanted" (series: help text "All issues, including new ones"). Loading is a Skeleton card; `marking` puts the
- * Button's Spinner on it. No data fetching: the page passes the hit's fields and the handlers. Not used in app code until approved.
+ * Approved SearchResultCard (2026-12-16, owner: "looks fine"): one hit on the Search page.
+ * Cover, title, issue number and year, the publisher logo alone, a kind Badge, source logos alone (one per merged source),
+ * a status Pill (In library / Wanted), a "Possible match" Badge and one action: "Mark wanted" (primary; a series adds
+ * "All issues, including new ones"), or for a wanted hit the ghost "Remove from wanted". Owned: nothing clickable.
+ * Loading is a Skeleton card; `marking` puts the Button's Spinner on it. No data fetching: the page passes the hit's fields and the handlers.
  */
 import React from "react";
-import { Badge, Button, Pill, PublisherLogo, Skeleton, SourceMark } from "../../primitives";
-import type { SourceMarkKey } from "../../primitives";
-import { cx } from "../../primitives/cx";
-import { surface } from "../../foundations";
+import { Badge } from "./Badge";
+import { Button } from "./Button";
+import { Pill } from "./Pill";
+import { PublisherLogo } from "./PublisherLogo";
+import { Skeleton } from "./Spinner";
+import { SourceMark } from "./SourceMark";
+import type { SourceMarkKey } from "./SourceMark";
+import { cx } from "./cx";
+import { surface } from "../foundations";
 
 export type SearchHitKind = "issue" | "trade" | "series";
 
