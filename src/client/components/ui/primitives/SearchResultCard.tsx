@@ -2,7 +2,8 @@
  * Approved SearchResultCard (2026-12-16, owner: "looks fine"): one hit on the Search page.
  * Cover, title, issue number and year, the publisher logo alone, a kind Badge, source logos alone (one per merged source),
  * a status Pill (In library / Wanted), a "Possible match" Badge and one action: "Mark wanted" (primary; a series adds
- * "All issues, including new ones"), or for a wanted hit the ghost "Remove from wanted". Owned: nothing clickable.
+ * "All issues, including new ones"), or for a wanted hit the ghost "Remove from wanted"
+ * (only when `onUnmarkWanted` is given: core has no unmark action yet). Owned: nothing clickable.
  * Loading is a Skeleton card; `marking` puts the Button's Spinner on it. No data fetching: the page passes the hit's fields and the handlers.
  */
 import React from "react";
@@ -38,6 +39,7 @@ export interface SearchResultCardProps {
   /** Render the Skeleton card instead. */
   loading?: boolean;
   onMarkWanted?: () => void;
+  /** Shows "Remove from wanted" on a wanted hit; without it the wanted card has no action. */
   onUnmarkWanted?: () => void;
 }
 
@@ -99,7 +101,7 @@ export const SearchResultCard = ({
               {kind === "series" && <p className="text-xs text-slate-600 dark:text-slate-300">All issues, including new ones</p>}
             </>
           )}
-          {!owned && wanted && (
+          {!owned && wanted && onUnmarkWanted && (
             <Button variant="ghost" size="sm" loading={marking} onClick={onUnmarkWanted}>Remove from wanted</Button>
           )}
         </div>

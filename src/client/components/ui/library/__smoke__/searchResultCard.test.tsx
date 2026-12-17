@@ -41,6 +41,12 @@ describe("SearchResultCard", () => {
     expect(onUnmarkWanted).toHaveBeenCalledTimes(1);
   });
 
+  it("wanted without onUnmarkWanted has no action", () => {
+    render(<SearchResultCard {...base} wanted />);
+    expect(screen.getByText("Wanted")).toBeTruthy();
+    expect(screen.queryAllByRole("button")).toHaveLength(0);
+  });
+
   it("shows Possible match only for a non-empty list", () => {
     const { rerender } = render(<SearchResultCard {...base} possibleMatch={[]} />);
     expect(screen.queryByText("Possible match")).toBeNull();

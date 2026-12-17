@@ -10,7 +10,7 @@ const meta: Meta<typeof SearchResultCard> = {
   ...approvedMeta(
     usage({
       intro:
-        "One search hit on the surface ladder: cover, title, issue number and year, the publisher logo alone, a kind Badge (Issue / Trade / Series), source logos alone (one per merged source), a status Pill and one action. Owned reads \"In library\" with nothing clickable; wanted reads \"Wanted\" with a ghost \"Remove from wanted\"; otherwise the green primary \"Mark wanted\" (a series adds \"All issues, including new ones\"). `marking` shows the Button Spinner; `loading` renders a Skeleton card. No data fetching: the page passes the hit's fields and handlers.",
+        "One search hit on the surface ladder: cover, title, issue number and year, the publisher logo alone, a kind Badge (Issue / Trade / Series), source logos alone (one per merged source), a status Pill and one action. Owned reads \"In library\" with nothing clickable; wanted reads \"Wanted\" with a ghost \"Remove from wanted\" when `onUnmarkWanted` is given (no action without it); otherwise the green primary \"Mark wanted\" (a series adds \"All issues, including new ones\"). `marking` shows the Button Spinner; `loading` renders a Skeleton card. No data fetching: the page passes the hit's fields and handlers.",
       useWhen: ["A search lists hits that can be marked wanted (issues, trades, series), in a responsive grid."],
       dont: [
         "Don't use it for items already in the library grid (use the library card).",
@@ -40,7 +40,7 @@ const six: Partial<SearchResultCardProps>[] = [
   { kind: "trade", title: "Saga Vol. 1", issueNumber: null, year: 2014, publisher: "Image Comics", sources: ["comicvine", "metron"], image: cover("#475569") },
   { kind: "series", title: "Ultimate Spider-Man", issueNumber: null, year: 2000, publisher: "Marvel Comics", image: cover("#94a3b8") },
   { owned: true, title: "Hellboy: Seed of Destruction", issueNumber: "1", year: 1994, publisher: "Dark Horse Comics", sources: ["gcd"], image: cover("#334155") },
-  { wanted: true, title: "Monstress", issueNumber: "5", year: 2016, publisher: "Image Comics", image: cover("#6b7280") },
+  { wanted: true, onUnmarkWanted: () => {}, title: "Monstress", issueNumber: "5", year: 2016, publisher: "Image Comics", image: cover("#6b7280") },
   { title: "Batman", issueNumber: "12", year: 2012, possibleMatch: ["metron:812"], sources: ["comicvine", "metron"], image: null },
 ];
 
@@ -58,7 +58,8 @@ export const Issue: Story = { render: () => <Card /> };
 export const Trade: Story = { render: () => <Card kind="trade" title="Saga Vol. 1" issueNumber={null} year={2014} publisher="Image Comics" image={cover("#475569")} /> };
 export const Series: Story = { render: () => <Card kind="series" title="Ultimate Spider-Man" issueNumber={null} year={2000} publisher="Marvel Comics" /> };
 export const Owned: Story = { render: () => <Card owned /> };
-export const Wanted: Story = { render: () => <Card wanted /> };
+export const Wanted: Story = { render: () => <Card wanted onUnmarkWanted={() => {}} /> };
+export const WantedNoRemove: Story = { name: "Wanted (no remove action)", render: () => <Card wanted /> };
 export const PossibleMatch: Story = { name: "Possible match", render: () => <Card possibleMatch={["metron:812"]} sources={["comicvine"]} /> };
 export const Marking: Story = { render: () => <Card marking /> };
 export const Loading: Story = { render: () => <Card loading /> };
