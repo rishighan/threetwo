@@ -76,7 +76,6 @@ export const Search = ({}: SearchPageProps): ReactElement => {
         url: `${COMICVINE_SERVICE_URI}/search`,
         method: "GET",
         params: {
-          api_key: "a5fa0663683df8145a85d694b5da4b87e1c92c69",
           query: search,
           format: "json",
           limit: "10",
