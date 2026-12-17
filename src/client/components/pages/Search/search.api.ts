@@ -1,5 +1,5 @@
 /**
- * Search page data: the core GraphQL `search` query and the `library.markWanted` call.
+ * Search page data: the core GraphQL `search` query and the `library.markWanted` and `unmarkWanted` calls.
  */
 import axios from "axios";
 import { LIBRARY_SERVICE_BASE_URI } from "../../../constants/endpoints";
@@ -86,10 +86,14 @@ export const toWant = (h: SearchHit) => {
 
 export type MarkState = "created" | "exists" | "owned";
 
-/** Posts any validated want body to `library.markWanted` (the one wanted write path). */
-export const postWant = async (want: object): Promise<MarkState> => {
-  const { data } = await axios.post(`${LIBRARY_SERVICE_BASE_URI}/markWanted`, want);
-  return data.state;
-};
+const postWantAction = async (action: "markWanted" | "unmarkWanted", want: object) =>
+  (await axios.post(`${LIBRARY_SERVICE_BASE_URI}/${action}`, want)).data.state;
 
-export const markWanted = (h: SearchHit): Promise<MarkState> => postWant(toWant(h));
+/** Posts any validated want body to `library.markWanted` (the one wanted write path). */
+export const postWant = (want: object): Promise<MarkState> => postWantAction("markWanted", want);
+
+/** Posts the same want body to `library.unmarkWanted`. */
+export const postUnwant = (want: object): Promise<"absent" | "cleared" | "removed"> => postWantAction("unmarkWanted", want);
+
+export const markWanted = (h: SearchHit) => postWant(toWant(h));
+export const unmarkWanted = (h: SearchHit) => postUnwant(toWant(h));

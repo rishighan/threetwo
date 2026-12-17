@@ -11,7 +11,7 @@ import { ChoiceChip, Input, Select } from "../../ui/forms";
 import { surface } from "../../ui/foundations";
 import { fetcher } from "../../../graphql/fetcher";
 import {
-  KINDS, LIMIT, SEARCH_QUERY, SOURCES, cardKind, hitKey, hitSources, markWanted,
+  KINDS, LIMIT, SEARCH_QUERY, SOURCES, cardKind, hitKey, hitSources, markWanted, unmarkWanted,
   type Kind, type MarkState, type SearchHit, type SearchResult, type SearchVars, type Source,
 } from "./search.api";
 
@@ -47,20 +47,22 @@ export const Search = (): ReactElement => {
     enabled: vars.q !== "",
   });
 
+  const patchHit = (hit: SearchHit, patch: Partial<SearchHit>) =>
+    queryClient.setQueryData<Data>(queryKey, (old) =>
+      old && {
+        search: { ...old.search, hits: old.search.hits.map((h) => (hitKey(h) === hitKey(hit) ? { ...h, ...patch } : h)) },
+      },
+    );
   const mark = useMutation({
     mutationFn: markWanted,
-    onSuccess: (state: MarkState, hit: SearchHit) =>
-      queryClient.setQueryData<Data>(queryKey, (old) =>
-        old && {
-          search: {
-            ...old.search,
-            hits: old.search.hits.map((h) =>
-              hitKey(h) === hitKey(hit) ? { ...h, owned: state === "owned", wanted: state !== "owned" } : h,
-            ),
-          },
-        },
-      ),
+    onSuccess: (state: MarkState, hit: SearchHit) => patchHit(hit, { owned: state === "owned", wanted: state !== "owned" }),
   });
+  const unmark = useMutation({
+    mutationFn: unmarkWanted,
+    onSuccess: (_state, hit: SearchHit) => patchHit(hit, { wanted: false }),
+  });
+  const busy = (m: typeof mark | typeof unmark, h: SearchHit) =>
+    m.isPending && m.variables !== undefined && hitKey(m.variables) === hitKey(h);
 
   /** Writes the changes to the URL; any change but the page goes back to page 1. */
   const update = (next: Partial<Pick<SearchVars, "q" | "kind" | "sources" | "page">>) => {
@@ -128,6 +130,7 @@ export const Search = (): ReactElement => {
 
         {error && <Alert tone="danger" title="Search failed">{error.message}</Alert>}
         {mark.error && <Alert tone="danger" title="Could not mark wanted">{mark.error.message}</Alert>}
+        {unmark.error && <Alert tone="danger" title="Could not remove from wanted">{unmark.error.message}</Alert>}
         {problems.length > 0 && (
           <Alert tone="warning">
             {problems.map((s) => `${SOURCE_NAMES[s.source]} ${PROBLEM[s.state]}`).join("; ")}. Showing results from the other sources.
@@ -160,8 +163,9 @@ export const Search = (): ReactElement => {
                       possibleMatch={h.possibleMatch}
                       owned={h.owned}
                       wanted={h.wanted}
-                      marking={mark.isPending && mark.variables !== undefined && hitKey(mark.variables) === hitKey(h)}
+                      marking={busy(mark, h) || busy(unmark, h)}
                       onMarkWanted={() => mark.mutate(h)}
+                      onUnmarkWanted={() => unmark.mutate(h)}
                     />
                   </li>
                 ))}

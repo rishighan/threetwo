@@ -94,7 +94,7 @@ describe("Search page", () => {
     expect(await screen.findByText("No results for “zzz”")).toBeInTheDocument();
   });
 
-  it("Mark wanted posts the want and the card turns Wanted (no remove action); an owned reply shows In library", async () => {
+  it("Mark wanted posts the want and the card turns Wanted; an owned reply shows In library", async () => {
     mockSearch.mockResolvedValue(ok([issue, series]));
     post.mockResolvedValueOnce({ data: { ok: true, state: "created" } }).mockResolvedValueOnce({ data: { ok: true, state: "owned" } });
     renderAt("/search?q=batman");
@@ -103,10 +103,40 @@ describe("Search page", () => {
     await userEvent.click(within(first).getByRole("button", { name: "Mark wanted" }));
     expect(post).toHaveBeenCalledWith("http://core/api/library/markWanted", toWant(issue));
     expect(await within(first).findByText("Wanted")).toBeInTheDocument();
-    expect(within(first).queryAllByRole("button")).toHaveLength(0);
 
     await userEvent.click(within(second).getByRole("button", { name: "Mark wanted" }));
     expect(await within(second).findByText("In library")).toBeInTheDocument();
+  });
+
+  it("Remove from wanted posts the same want to unmarkWanted and the card returns to Mark wanted", async () => {
+    mockSearch.mockResolvedValue(ok([{ ...issue, wanted: true }]));
+    post.mockResolvedValue({ data: { ok: true, state: "removed" } });
+    renderAt("/search?q=batman");
+    const card = await screen.findByRole("article");
+
+    await userEvent.click(within(card).getByRole("button", { name: "Remove from wanted" }));
+    expect(post).toHaveBeenCalledWith("http://core/api/library/unmarkWanted", toWant(issue));
+    expect(await within(card).findByRole("button", { name: "Mark wanted" })).toBeInTheDocument();
+    expect(within(card).queryByText("Wanted")).toBeNull();
+  });
+
+  it("shows a danger Alert when removing fails and keeps the card wanted", async () => {
+    mockSearch.mockResolvedValue(ok([{ ...issue, wanted: true }]));
+    post.mockRejectedValue(new Error("boom"));
+    renderAt("/search?q=batman");
+    const card = await screen.findByRole("article");
+
+    await userEvent.click(within(card).getByRole("button", { name: "Remove from wanted" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("Could not remove from wantedboom");
+    expect(within(card).getByText("Wanted")).toBeInTheDocument();
+  });
+
+  it("an owned card offers no remove action", async () => {
+    mockSearch.mockResolvedValue(ok([{ ...issue, owned: true, wanted: true }]));
+    renderAt("/search?q=batman");
+    const card = await screen.findByRole("article");
+    expect(within(card).getByText("In library")).toBeInTheDocument();
+    expect(within(card).queryAllByRole("button")).toHaveLength(0);
   });
 
   it("pages through results: Next writes page=2 to the URL and asks core for page 2", async () => {
