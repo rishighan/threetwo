@@ -77,7 +77,7 @@ export const Navbar2 = (): ReactElement => {
                   className="text-slate-600 transition hover:text-slate-600/75 dark:text-white dark:hover:text-white/75"
                   to="/search"
                 >
-                  Comicvine Search
+                  Search
                 </Link>
               </li>
             </ul>

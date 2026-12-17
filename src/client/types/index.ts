@@ -55,11 +55,8 @@ export type {
   LibrarySearchQuery,
   AirDCPPSearchData,
   SearchBarProps,
-  SearchPageProps,
   FilterOption,
   FilterOptionConfig,
-  ComicVineResourceType,
-  ComicVineSearchResult,
   GlobalSearchBarProps,
 } from "./search.types";
 
@@ -74,7 +71,6 @@ export type {
   MetadataPanelProps,
   HeaderProps,
   DatePickerProps,
-  PopoverButtonProps,
   TabulatedContentContainerProps,
   DownloadsProps,
   LibraryGridProps,

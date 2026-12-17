@@ -1,37 +1,140 @@
 import React from "react";
-import { act, render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { MemoryRouter, useLocation } from "react-router-dom";
+import axios from "axios";
 import { Search } from "../Search";
+import { toWant, type SearchHit } from "../search.api";
 
-jest.mock("ellipsize", () => ({ __esModule: true, default: (s: string) => s }));
-jest.mock("html-to-text", () => ({ convert: (s: string) => s }));
-jest.mock("../../../../shared/utils/i18n.util", () => ({}));
-jest.mock("react-i18next", () => ({ useTranslation: () => ({ t: (k: string) => k }) }));
+const mockSearch = jest.fn();
+jest.mock("../../../../graphql/fetcher", () => ({ fetcher: (_q: string, vars: unknown) => () => mockSearch(vars) }));
+jest.mock("../../../../constants/endpoints", () => ({ LIBRARY_SERVICE_BASE_URI: "http://core/api/library" }));
+jest.mock("axios", () => ({ __esModule: true, default: { post: jest.fn() } }));
+const post = axios.post as jest.Mock;
 
-const renderSearch = () =>
+const issue: SearchHit = {
+  source: "comicvine", kind: "issue", ids: { comicvine: 11, metron: 7 }, title: "The Long Halloween", issueNumber: "12",
+  year: 2012, coverDate: "2012-10-01", publisher: "DC Comics", format: "issue", volume: { id: 42, name: "Batman" },
+  image: "x.jpg", url: "https://cv/issue/11", raw: { comicvine: { id: 11 }, metron: { id: 7 } }, owned: false, wanted: false,
+};
+const series: SearchHit = {
+  source: "metron", kind: "series", ids: { metron: 5 }, title: "Saga", year: 2012, publisher: "Image Comics", format: "series",
+  image: "s.jpg", url: "https://metron/series/5", raw: { metron: { id: 5 } }, owned: false, wanted: false,
+};
+const ok = (hits: SearchHit[], status = [{ source: "comicvine", state: "ok" }]) => ({ search: { hits, status } });
+
+const Location = () => <output data-testid="url">{useLocation().search}</output>;
+const renderAt = (url = "/search") =>
   render(
-    <QueryClientProvider client={new QueryClient()}>
-      <Search {...({} as any)} />
+    <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
+      <MemoryRouter initialEntries={[url]}>
+        <Search />
+        <Location />
+      </MemoryRouter>
     </QueryClientProvider>,
   );
 
-describe("Search resource chips", () => {
-  it("are radio chips in a named group, Volumes selected by default", () => {
-    renderSearch();
-    const group = screen.getByRole("group", { name: "Search for" });
-    expect(group.tagName).toBe("FIELDSET");
-    expect(screen.getByRole("radio", { name: "Volumes" })).toBeChecked();
-    expect(screen.getByRole("radio", { name: "Issues" })).not.toBeChecked();
-    expect(screen.getByRole("radio", { name: "Volumes" })).toHaveAttribute("id", "volume");
+beforeEach(() => {
+  mockSearch.mockReset();
+  post.mockReset();
+});
+
+describe("Search page", () => {
+  it("starts with a prompt and no request; typing a query shows cards and puts it in the URL", async () => {
+    mockSearch.mockResolvedValue(ok([issue, series]));
+    renderAt();
+    expect(screen.getByText("Type a name to search.")).toBeInTheDocument();
+    expect(mockSearch).not.toHaveBeenCalled();
+
+    await userEvent.type(screen.getByRole("textbox", { name: "Search" }), "batman");
+    await userEvent.click(screen.getByRole("button", { name: "Search" }));
+
+    expect(await screen.findByRole("heading", { name: "Batman" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Saga" })).toBeInTheDocument();
+    expect(screen.getByTestId("url")).toHaveTextContent("?q=batman");
+    expect(mockSearch).toHaveBeenCalledWith({ q: "batman", kind: "all", sources: ["comicvine", "metron", "gcd"], limit: 20, page: 1 });
   });
 
-  it("move with the arrow keys and click", async () => {
-    renderSearch();
-    act(() => screen.getByRole("radio", { name: "Volumes" }).focus());
-    await userEvent.keyboard("{ArrowRight}");
-    expect(screen.getByRole("radio", { name: "Issues" })).toBeChecked();
-    await userEvent.click(screen.getByText("Volumes"));
-    expect(screen.getByRole("radio", { name: "Volumes" })).toBeChecked();
+  it("reads kind and sources from the URL; the chips are logos and changing them updates the URL", async () => {
+    mockSearch.mockResolvedValue(ok([issue]));
+    renderAt("/search?q=batman&kind=series&sources=metron");
+    await screen.findByRole("heading", { name: "Batman" });
+    expect(mockSearch).toHaveBeenCalledWith(expect.objectContaining({ kind: "series", sources: ["metron"] }));
+    const sources = screen.getByRole("group", { name: "Sources" });
+    expect(within(sources).getByRole("checkbox", { name: "Metron" })).toBeChecked();
+    expect(within(sources).getByRole("checkbox", { name: "Metron" })).toBeDisabled();
+    expect(within(sources).queryByRole("checkbox", { name: /League/ })).toBeNull();
+
+    await userEvent.click(within(sources).getByRole("checkbox", { name: "ComicVine" }));
+    expect(screen.getByTestId("url")).toHaveTextContent("?q=batman&kind=series&sources=comicvine%2Cmetron");
+    await userEvent.selectOptions(screen.getByRole("combobox", { name: "Kind" }), "trade");
+    expect(screen.getByTestId("url")).toHaveTextContent("kind=trade");
+  });
+
+  it("names the sources that had a problem in one warning Alert and still shows the other hits", async () => {
+    mockSearch.mockResolvedValue(
+      ok([issue], [{ source: "comicvine", state: "ok" }, { source: "metron", state: "timeout" }, { source: "gcd", state: "unconfigured" }]),
+    );
+    renderAt("/search?q=batman");
+    const alert = await screen.findByRole("alert");
+    expect(alert).toHaveTextContent("Metron timed out; Grand Comics Database is not configured. Showing results from the other sources.");
+    expect(screen.getByRole("heading", { name: "Batman" })).toBeInTheDocument();
+  });
+
+  it("shows a danger Alert when the query fails", async () => {
+    mockSearch.mockRejectedValue(new Error("Failed to fetch: boom"));
+    renderAt("/search?q=batman");
+    expect(await screen.findByRole("alert")).toHaveTextContent("Search failedFailed to fetch: boom");
+  });
+
+  it("says so when nothing matches", async () => {
+    mockSearch.mockResolvedValue(ok([]));
+    renderAt("/search?q=zzz");
+    expect(await screen.findByText("No results for “zzz”.")).toBeInTheDocument();
+  });
+
+  it("Mark wanted posts the want and the card turns Wanted (no remove action); an owned reply shows In library", async () => {
+    mockSearch.mockResolvedValue(ok([issue, series]));
+    post.mockResolvedValueOnce({ data: { ok: true, state: "created" } }).mockResolvedValueOnce({ data: { ok: true, state: "owned" } });
+    renderAt("/search?q=batman");
+    const [first, second] = await screen.findAllByRole("article");
+
+    await userEvent.click(within(first).getByRole("button", { name: "Mark wanted" }));
+    expect(post).toHaveBeenCalledWith("http://core/api/library/markWanted", toWant(issue));
+    expect(await within(first).findByText("Wanted")).toBeInTheDocument();
+    expect(within(first).queryAllByRole("button")).toHaveLength(0);
+
+    await userEvent.click(within(second).getByRole("button", { name: "Mark wanted" }));
+    expect(await within(second).findByText("In library")).toBeInTheDocument();
+  });
+
+  it("pages through results: Next writes page=2 to the URL and asks core for page 2", async () => {
+    mockSearch.mockResolvedValue(ok(Array.from({ length: 20 }, (_, i) => ({ ...issue, ids: { comicvine: i } }))));
+    renderAt("/search?q=batman");
+    expect(await screen.findByText("Page 1")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Previous page" })).toBeDisabled();
+
+    await userEvent.click(screen.getByRole("button", { name: "Next page" }));
+    expect(screen.getByTestId("url")).toHaveTextContent("?q=batman&page=2");
+    expect(await screen.findByText("Page 2")).toBeInTheDocument();
+    expect(mockSearch).toHaveBeenLastCalledWith(expect.objectContaining({ page: 2 }));
+    expect(screen.getByRole("button", { name: "Previous page" })).toBeEnabled();
+  });
+});
+
+describe("toWant", () => {
+  it("maps an issue hit to an issue want with its volume and the source's raw record", () => {
+    expect(toWant(issue)).toEqual({
+      source: "comicvine", kind: "issue", volume: { id: 42, name: "Batman" },
+      issue: { id: 11, issueNumber: "12", coverDate: "2012-10-01" }, raw: { id: 11 },
+    });
+  });
+
+  it("maps a trade by format, and a series to a volume want with no issue", () => {
+    expect(toWant({ ...issue, format: "trade" }).kind).toBe("trade");
+    expect(toWant(series)).toEqual({
+      source: "metron", kind: "series", volume: { id: 5, name: "Saga", url: "https://metron/series/5", image: "s.jpg" }, raw: { id: 5 },
+    });
   });
 });

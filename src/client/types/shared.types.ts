@@ -124,14 +124,6 @@ export type DatePickerProps = {
 };
 
 /**
- * Props for PopoverButton component.
- */
-export type PopoverButtonProps = {
-  content: string;
-  clickHandler: () => void;
-};
-
-/**
  * Props for TabulatedContentContainer component.
  */
 export type TabulatedContentContainerProps = {

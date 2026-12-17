@@ -36,11 +36,6 @@ export type SearchBarProps = {
 };
 
 /**
- * Props for Search page component.
- */
-export type SearchPageProps = Record<string, never>;
-
-/**
  * Filter options for library.
  */
 export type FilterOption = "all" | "missingFiles";
@@ -51,39 +46,6 @@ export type FilterOption = "all" | "missingFiles";
 export type FilterOptionConfig = {
   value: FilterOption;
   label: string;
-};
-
-/**
- * ComicVine search result resource types.
- */
-export type ComicVineResourceType = "volume" | "issue";
-
-/**
- * ComicVine search result structure.
- */
-export type ComicVineSearchResult = {
-  id: number;
-  name?: string;
-  deck?: string;
-  api_detail_url?: string;
-  image?: {
-    small_url?: string;
-    medium_url?: string;
-    original_url?: string;
-  };
-  description?: string;
-  volume?: {
-    api_detail_url?: string;
-    name?: string;
-  };
-  cover_date?: string;
-  start_year?: string;
-  count_of_issues?: number;
-  publisher?: {
-    name?: string;
-  };
-  issue_number?: string;
-  resource_type?: ComicVineResourceType;
 };
 
 /**

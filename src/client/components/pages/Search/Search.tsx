@@ -1,479 +1,196 @@
-import React, { ReactElement, useState } from "react";
-import { Badge, Button, Spinner, Icon } from "../../ui/primitives";
-import { labelValue } from "../../ui/foundations";
-import { ChoiceChip, Input } from "../../ui/forms";
-import { isNil, isEmpty, isUndefined } from "lodash";
-import { detectIssueTypes } from "../../../shared/utils/tradepaperback.utils";
-import { Form, Field } from "react-final-form";
-import Card from "../../ui/data-display/Carda";
-import ellipsize from "ellipsize";
-import { convert } from "html-to-text";
-import { useTranslation } from "react-i18next";
-import "../../../shared/utils/i18n.util";
-import PopoverButton from "../../ui/inputs/PopoverButton";
-import dayjs from "dayjs";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+/**
+ * Search page: searches ComicVine, Metron and GCD through core GraphQL `search` and marks hits wanted.
+ * The query, kind, sources and page live in the URL, so refresh and back work.
+ */
+import React, { FormEvent, ReactElement } from "react";
+import { useSearchParams } from "react-router-dom";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { Alert, Button, Icon, PageHeader, SearchResultCard, SourceMark } from "../../ui/primitives";
+import { SOURCE_NAMES } from "../../ui/primitives/SourceMark";
+import { ChoiceChip, Input, Select } from "../../ui/forms";
+import { surface } from "../../ui/foundations";
+import { fetcher } from "../../../graphql/fetcher";
 import {
-  COMICVINE_SERVICE_URI,
-  LIBRARY_SERVICE_BASE_URI,
-} from "../../../constants/endpoints";
-import axios from "axios";
-import type { SearchPageProps, ComicVineSearchResult } from "../../../types";
+  KINDS, LIMIT, SEARCH_QUERY, SOURCES, cardKind, hitKey, hitSources, markWanted,
+  type Kind, type MarkState, type SearchHit, type SearchResult, type SearchVars, type Source,
+} from "./search.api";
 
-/**
- * Shape of a single ComicVine search result. Fields present depend on
- * `resource_type` — issue results carry `cover_date`/`issue_number`/`volume`,
- * while volume results carry `start_year`/`count_of_issues`/`publisher`.
- */
-interface ComicData {
-  id: number;
-  api_detail_url: string;
-  image: { small_url: string; thumb_url?: string };
-  cover_date?: string;
-  issue_number?: string;
-  name?: string;
-  description?: string;
-  volume?: { name: string; api_detail_url: string };
-  start_year?: string;
-  count_of_issues?: number;
-  publisher?: { name: string };
-  resource_type?: string;
-}
+type Data = { search: SearchResult };
 
-/**
- * ComicVine search page. Lets the user search for issues or volumes on
- * ComicVine and add results to the local wanted list.
- *
- * @returns The search page element.
- */
-export const Search = ({}: SearchPageProps): ReactElement => {
+const KIND_LABEL: Record<Kind, string> = { all: "All", issue: "Issue", trade: "Trade", series: "Series" };
+const PROBLEM: Record<string, string> = { timeout: "timed out", error: "failed", unconfigured: "is not configured" };
+const MAX_PAGE = 50;
+const muted = "text-sm text-slate-600 dark:text-slate-300";
+
+/** Reads the search state from the URL; unknown values fall back to the defaults. */
+const readParams = (p: URLSearchParams): SearchVars => {
+  const kind = p.get("kind") as Kind;
+  const sources = SOURCES.filter((s) => (p.get("sources") ?? "").split(",").includes(s));
+  const page = Number(p.get("page"));
+  return {
+    q: (p.get("q") ?? "").trim(),
+    kind: KINDS.includes(kind) ? kind : "all",
+    sources: sources.length ? sources : [...SOURCES],
+    limit: LIMIT,
+    page: Number.isInteger(page) && page >= 1 && page <= MAX_PAGE ? page : 1,
+  };
+};
+
+export const Search = (): ReactElement => {
+  const [params, setParams] = useSearchParams();
+  const vars = readParams(params);
+  const queryKey = ["search", vars];
   const queryClient = useQueryClient();
-  const formData = {
-    search: "",
-  };
-  const [comicVineMetadata, setComicVineMetadata] = useState<{
-    sourceName?: string;
-    comicData?: ComicData;
-  }>({});
-  const [selectedResource, setSelectedResource] = useState("volume");
-  const { t } = useTranslation();
-  const handleResourceChange = (value: string) => {
-    setSelectedResource(value);
-  };
 
-  const {
-    mutate,
-    data: comicVineSearchResults,
-    isPending,
-    isSuccess,
-  } = useMutation({
-    // Queries the ComicVine proxy service. `field_list` is restricted to the
-    // fields this page actually renders, and `resources` scopes the search
-    // to either "volume" or "issue" per the selected radio option.
-    mutationFn: async (data: { search: string; resource: string }) => {
-      const { search, resource } = data;
-      return await axios({
-        url: `${COMICVINE_SERVICE_URI}/search`,
-        method: "GET",
-        params: {
-          query: search,
-          format: "json",
-          limit: "10",
-          offset: "0",
-          field_list:
-            "id,name,deck,api_detail_url,image,description,volume,cover_date,start_year,count_of_issues,publisher,issue_number",
-          resources: resource,
-        },
-      });
-    },
+  const { data, error, isLoading } = useQuery({
+    queryKey,
+    queryFn: fetcher<Data, SearchVars>(SEARCH_QUERY, vars),
+    enabled: vars.q !== "",
   });
 
-  /**
-   * Adds a search result to the wanted list.
-   *
-   * For an "issue" result, ComicVine only gives us the issue's own fields,
-   * so we make a second request to fetch the parent volume's metadata
-   * before importing — the library needs volume info even when only one
-   * issue is wanted. For a "volume" result the metadata is already
-   * complete, so no extra fetch is needed.
-   */
-  const { data: additionResult, mutate: addToWantedList } = useMutation({
-    mutationFn: async ({
-      source,
-      comicObject,
-      markEntireVolumeWanted,
-      resourceType,
-    }: {
-      source: string;
-      comicObject: any;
-      markEntireVolumeWanted: boolean;
-      resourceType: string;
-    }) => {
-      let volumeInformation = {};
-      let issues = [];
-      switch (resourceType) {
-        case "issue": {
-          const { id, api_detail_url, image, cover_date, issue_number } =
-            comicObject;
-          // Add issue metadata
-          issues.push({
-            id,
-            url: api_detail_url,
-            image,
-            coverDate: cover_date,
-            issueNumber: issue_number,
-          });
-          // Get volume metadata from CV
-          const response = await axios({
-            url: `${COMICVINE_SERVICE_URI}/getVolumes`,
-            method: "POST",
-            data: {
-              volumeURI: comicObject.volume.api_detail_url,
-              fieldList:
-                "id,name,deck,api_detail_url,image,description,start_year,year,count_of_issues,publisher,first_issue,last_issue",
-            },
-          });
-          // set volume metadata key
-          volumeInformation = response.data?.results;
-          break;
-        }
-
-        case "volume": {
-          const {
-            id: volumeId,
-            api_detail_url: apiUrl,
-            image: volumeImage,
-            name,
-            publisher,
-          } = comicObject;
-          volumeInformation = {
-            id: volumeId,
-            url: apiUrl,
-            image: volumeImage,
-            name,
-            publisher,
-          };
-          break;
-        }
-
-        default:
-          break;
-      }
-      // Add to wanted list
-      return await axios({
-        url: `${LIBRARY_SERVICE_BASE_URI}/rawImportToDb`,
-        method: "POST",
-        data: {
-          importType: "new",
-          payload: {
-            importStatus: {
-              isImported: false, // wanted, but not acquired yet.
-              tagged: false,
-              matchedResult: {
-                score: "0",
-              },
-            },
-            wanted: {
-              source,
-              markEntireVolumeWanted,
-              issues,
-              volume: volumeInformation,
-            },
-            sourcedMetadata: { comicvine: volumeInformation },
+  const mark = useMutation({
+    mutationFn: markWanted,
+    onSuccess: (state: MarkState, hit: SearchHit) =>
+      queryClient.setQueryData<Data>(queryKey, (old) =>
+        old && {
+          search: {
+            ...old.search,
+            hits: old.search.hits.map((h) =>
+              hitKey(h) === hitKey(hit) ? { ...h, owned: state === "owned", wanted: state !== "owned" } : h,
+            ),
           },
         },
-      });
-    },
-    onSuccess: () => {
-      // Refetch the wanted list so the newly added item shows up elsewhere in the app.
-      queryClient.invalidateQueries({ queryKey: ["wantedComics"] });
-    },
+      ),
   });
 
-  /** Stores the selected search result in state for later use. */
-  const addToLibrary = (sourceName: string, comicData: ComicData) =>
-    setComicVineMetadata({ sourceName, comicData });
-
-  /** Wraps an HTML string in the `{ __html }` shape React expects for `dangerouslySetInnerHTML`. */
-  const createDescriptionMarkup = (html: string) => {
-    return { __html: html };
+  /** Writes the changes to the URL; any change but the page goes back to page 1. */
+  const update = (next: Partial<Pick<SearchVars, "q" | "kind" | "sources" | "page">>) => {
+    const v = { ...vars, page: 1, ...next };
+    const out = new URLSearchParams({ q: v.q });
+    if (v.kind !== "all") out.set("kind", v.kind);
+    if (v.sources.length < SOURCES.length) out.set("sources", v.sources.join(","));
+    if (v.page > 1) out.set("page", String(v.page));
+    setParams(out);
   };
 
-  /** Combines the submitted search term with the currently selected resource type and runs the search. */
-  const onSubmit = async (values: { search: string }) => {
-    const formData = { ...values, resource: selectedResource };
-    try {
-      mutate(formData);
-    } catch (error) {
-      // Handle error
-    }
+  const onSubmit = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    update({ q: String(new FormData(e.currentTarget).get("q") ?? "").trim() });
   };
+
+  /** Flips one source, keeping SOURCES order. */
+  const toggleSource = (s: Source) =>
+    update({ sources: SOURCES.filter((x) => (x === s) !== vars.sources.includes(x)) });
+
+  const hits = data?.search.hits ?? [];
+  const problems = (data?.search.status ?? []).filter((s) => s.state !== "ok");
 
   return (
     <div>
-      <section>
-        <header className="bg-slate-200 dark:bg-slate-500">
-          <div className="mx-auto max-w-screen-xl px-4 py-2 sm:px-6 sm:py-8 lg:px-8 lg:py-4">
-            <div className="sm:flex sm:items-center sm:justify-between">
-              <div className="text-center sm:text-left">
-                <h1 className="text-2xl font-bold text-slate-900 dark:text-white sm:text-3xl">
-                  Search
-                </h1>
+      <header className={surface.band}>
+        <div className="mx-auto max-w-screen-xl px-4 pt-4 sm:px-6 sm:pt-6 lg:px-8">
+          <PageHeader title="Search" subtitle="Find issues, trades and series on ComicVine, Metron and GCD, and mark them wanted." />
+        </div>
+      </header>
 
-                <p className="mt-1.5 text-sm text-slate-500 dark:text-white">
-                  Browse your comic book collection.
-                </p>
-              </div>
+      <div className="mx-auto flex max-w-screen-xl flex-col gap-6 px-4 py-6 sm:px-6 lg:px-8">
+        <form role="search" onSubmit={onSubmit} className="flex flex-col gap-4">
+          <div className="flex w-full max-w-xl flex-row">
+            <div className="relative flex flex-1">
+              <Icon icon="icon-[solar--magnifer-bold-duotone]" className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-slate-500 dark:text-slate-400" />
+              <Input key={vars.q} name="q" defaultValue={vars.q} aria-label="Search" maxLength={200} className="rounded-r-none pl-10" placeholder="Type an issue, trade or series name" />
+            </div>
+            <Button variant="primary" type="submit" className="rounded-l-none">Search</Button>
+          </div>
+          <div className="flex flex-wrap items-center gap-4">
+            <fieldset className="flex min-w-0 flex-row gap-2">
+              <legend className="sr-only">Sources</legend>
+              {SOURCES.map((s) => (
+                <ChoiceChip
+                  key={s}
+                  type="checkbox"
+                  label={<SourceMark source={s} size="xs" colorClassName="" />}
+                  checked={vars.sources.includes(s)}
+                  // The last selected source stays selected: a search needs at least one.
+                  disabled={vars.sources.length === 1 && vars.sources[0] === s}
+                  onChange={() => toggleSource(s)}
+                />
+              ))}
+            </fieldset>
+            <div className="w-40">
+              <Select aria-label="Kind" value={vars.kind} onChange={(e) => update({ kind: e.target.value as Kind })}>
+                {KINDS.map((k) => (
+                  <option key={k} value={k}>{KIND_LABEL[k]}</option>
+                ))}
+              </Select>
             </div>
           </div>
-        </header>
-        <div className="mx-auto max-w-screen-sm px-4 py-4 sm:px-6 sm:py-8 lg:px-8">
-          <Form
-            onSubmit={onSubmit}
-            initialValues={{
-              ...formData,
-            }}
-            render={({ handleSubmit, form, submitting, pristine, values }) => (
-              <form onSubmit={handleSubmit} role="search">
-                <div className="flex flex-row w-full">
-                  <div className="relative flex flex-1">
-                    <Icon icon="icon-[solar--magnifer-bold-duotone]" className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-slate-400" />
-                    <Field name="search">
-                      {({ input, meta }) => {
-                        return (
-                          <Input
-                            {...input}
-                            aria-label="Search"
-                            className="rounded-r-none pl-10"
-                            placeholder="Type an issue/volume name"
-                          />
-                        );
-                      }}
-                    </Field>
-                  </div>
+        </form>
 
-                  <Button variant="primary" type="submit" className="rounded-l-none">
-                    Search
-                  </Button>
-                </div>
-                {/* resource type selection: volume, issue etc. */}
-                <fieldset className="flex min-w-0 flex-row gap-3 mt-4">
-                  <legend className="sr-only">Search for</legend>
-                  <Field name="resource" type="radio" value="volume">
-                    {({ input: volumesInput }) => (
-                      <ChoiceChip
-                        {...volumesInput}
-                        type="radio"
-                        id="volume"
-                        label="Volumes"
-                        checked={selectedResource === "volume"}
-                        onChange={() => handleResourceChange("volume")}
-                      />
-                    )}
-                  </Field>
+        {error && <Alert tone="danger" title="Search failed">{error.message}</Alert>}
+        {mark.error && <Alert tone="danger" title="Could not mark wanted">{mark.error.message}</Alert>}
+        {problems.length > 0 && (
+          <Alert tone="warning">
+            {problems.map((s) => `${SOURCE_NAMES[s.source]} ${PROBLEM[s.state]}`).join("; ")}. Showing results from the other sources.
+          </Alert>
+        )}
 
-                  <Field name="resource" type="radio" value="issue">
-                    {({ input: issuesInput }) => (
-                      <ChoiceChip
-                        {...issuesInput}
-                        type="radio"
-                        id="issue"
-                        label="Issues"
-                        checked={selectedResource === "issue"}
-                        onChange={() => handleResourceChange("issue")}
-                      />
-                    )}
-                  </Field>
-                </fieldset>
-              </form>
-            )}
-          />
-        </div>
-        {isPending && (
-          <div className="max-w-screen-xl px-4 py-4 sm:px-6 sm:py-8 lg:px-8">
-            <Spinner label="Loading results..." />
+        {vars.q === "" && <p className={muted}>Type a name to search.</p>}
+        {data && hits.length === 0 && <p className={muted}>No results for “{vars.q}”.</p>}
+
+        {(isLoading || hits.length > 0) && (
+          <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
+            {isLoading
+              ? Array.from({ length: 6 }, (_, i) => (
+                  <li key={i}><SearchResultCard loading kind="issue" title="" sources={[]} /></li>
+                ))
+              : hits.map((h) => (
+                  <li key={hitKey(h)}>
+                    <SearchResultCard
+                      kind={cardKind(h)}
+                      title={h.kind === "issue" ? (h.volume?.name ?? h.title) : h.title}
+                      issueNumber={h.issueNumber}
+                      year={h.year}
+                      publisher={h.publisher}
+                      sources={hitSources(h)}
+                      image={h.image}
+                      possibleMatch={h.possibleMatch}
+                      owned={h.owned}
+                      wanted={h.wanted}
+                      marking={mark.isPending && mark.variables !== undefined && hitKey(mark.variables) === hitKey(h)}
+                      onMarkWanted={() => mark.mutate(h)}
+                    />
+                  </li>
+                ))}
+          </ul>
+        )}
+
+        {data && (
+          <div className="text-sm text-slate-800 dark:text-slate-200">
+            <div className="mb-1">Page {vars.page}</div>
+            <p className="text-xs text-slate-600 dark:text-slate-400">{hits.length} results on this page</p>
+            <div className="mt-3 inline-flex flex-row">
+              <button
+                onClick={() => update({ page: vars.page - 1 })}
+                aria-label="Previous page"
+                disabled={vars.page === 1}
+                className="rounded-l border-r border-slate-600 bg-slate-300 px-2 py-1 dark:bg-slate-400"
+              >
+                <Icon icon="icon-[solar--arrow-left-linear]" />
+              </button>
+              <button
+                onClick={() => update({ page: vars.page + 1 })}
+                aria-label="Next page"
+                // A close guess: a source with a full page (LIMIT hits) may have more; merged hits can hide one.
+                disabled={hits.length < LIMIT || vars.page >= MAX_PAGE}
+                className="rounded-r bg-slate-300 px-2 py-1 dark:bg-slate-400"
+              >
+                <Icon icon="icon-[solar--arrow-right-linear]" />
+              </button>
+            </div>
           </div>
         )}
-        {!isEmpty(comicVineSearchResults?.data?.results) ? (
-          <div className="mx-auto max-w-screen-xl px-4 py-4 sm:px-6 sm:py-8 lg:px-8">
-            {comicVineSearchResults?.data?.results?.map((result: ComicData) => {
-              return result.resource_type === "issue" ? (
-                <div
-                  key={result.id}
-                  className="mb-5 dark:bg-slate-400 p-4 rounded-lg"
-                >
-                  <div className="flex flex-row">
-                    <div className="mr-5 min-w-[80px] max-w-[13%]">
-                      <Card
-                        key={result.id}
-                        orientation={"cover-only"}
-                        imageUrl={result.image.small_url}
-                        hasDetails={false}
-                      />
-                    </div>
-                    <div className="w-3/4">
-                      <div className="text-xl">
-                        {!isEmpty(result.volume?.name) ? (
-                          result.volume?.name
-                        ) : (
-                          <span>No Name</span>
-                        )}
-                      </div>
-                      {result.cover_date && (
-                        <dl className={labelValue.row}>
-                          <dt className={labelValue.label}>Cover date</dt>
-                          <dd className={labelValue.value}>{dayjs(result.cover_date).format("MMM D, YYYY")}</dd>
-                        </dl>
-                      )}
-
-                      <p className="text-sm font-medium text-slate-900 dark:text-white">{result.id}</p>
-
-                      <a href={result.api_detail_url}>
-                        {result.api_detail_url}
-                      </a>
-                      <p className="text-sm">
-                        {result.description ? ellipsize(
-                          convert(result.description, {
-                            baseElements: {
-                              selectors: ["p", "div"],
-                            },
-                          }),
-                          320,
-                        ) : ''}
-                      </p>
-                      <div className="mt-2">
-                        <PopoverButton
-                          content={`This will add ${result.volume?.name || 'this issue'} to your wanted list.`}
-                          clickHandler={() =>
-                            addToWantedList({
-                              source: "comicvine",
-                              comicObject: result,
-                              markEntireVolumeWanted: false,
-                              resourceType: "issue",
-                            })
-                          }
-                        />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              ) : (
-                result.resource_type === "volume" && (
-                  <div
-                    key={result.id}
-                    className="mb-5 dark:bg-slate-500 p-4 rounded-lg"
-                  >
-                    <div className="flex flex-row">
-                      <div className="mr-5 min-w-[80px] max-w-[13%]">
-                        <Card
-                          key={result.id}
-                          orientation={"cover-only"}
-                          imageUrl={result.image.small_url}
-                          hasDetails={false}
-                        />
-                      </div>
-                      <div className="w-3/4">
-                        <div className="text-xl">
-                          {!isEmpty(result.name) ? (
-                            result.name
-                          ) : (
-                            <span className="text-xl">No Name</span>
-                          )}
-                          {result.start_year && <> ({result.start_year})</>}
-                        </div>
-
-                        <div className="flex flex-row gap-2">
-                          {/* issue count */}
-                          {result.count_of_issues && (
-                            <div className="my-2">
-                              <Badge icon="icon-[solar--documents-minimalistic-bold-duotone]">{t("issueWithCount", {
-                                    count: result.count_of_issues,
-                                  })}</Badge>
-                            </div>
-                          )}
-                          {/* type: TPB, one-shot, graphic novel etc. */}
-                          {!isNil(result.description) &&
-                            !isUndefined(result.description) && (
-                              <>
-                                {!isEmpty(
-                                  detectIssueTypes(result.description),
-                                ) && (
-                                  <div className="my-2">
-                                    <Badge icon="icon-[solar--book-2-bold-duotone]">{
-                                          detectIssueTypes(result.description)
-                                            .displayName
-                                        }</Badge>
-                                  </div>
-                                )}
-                              </>
-                            )}
-                        </div>
-
-                        <span className="text-sm font-medium text-slate-900 dark:text-white">{result.id}</span>
-                        <p>
-                          <a href={result.api_detail_url}>
-                            {result.api_detail_url}
-                          </a>
-                        </p>
-
-                        {/* description */}
-                        <p className="text-sm">
-                          {result.description ? ellipsize(
-                            convert(result.description, {
-                              baseElements: {
-                                selectors: ["p", "div"],
-                              },
-                            }),
-                            320,
-                          ) : ''}
-                        </p>
-                        <div className="mt-2">
-                          <PopoverButton
-                            content={`Adding this volume will add ${t(
-                              "issueWithCount",
-                              {
-                                count: result.count_of_issues,
-                              },
-                            )} to your wanted list.`}
-                            clickHandler={() =>
-                              addToWantedList({
-                                source: "comicvine",
-                                comicObject: result,
-                                markEntireVolumeWanted: true,
-                                resourceType: "volume",
-                              })
-                            }
-                          />
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                )
-              );
-            })}
-          </div>
-        ) : (
-          <div className="mx-auto max-w-screen-md px-4 py-4 sm:px-6 sm:py-8 lg:px-8">
-            <article
-              role="alert"
-              className="mt-4 rounded-lg max-w-screen-md border-s-4 border-blue-500 bg-blue-50 p-4 dark:border-blue-600 dark:bg-blue-300 dark:text-slate-600"
-            >
-              <div>
-                <p> Search the ComicVine database</p>
-                <p>
-                  Note that you need an instance of AirDC++ already running to
-                  use this form to connect to it.
-                </p>
-                <p>
-                  Search and add issues, series and trade paperbacks to your
-                  library. Then, download them using the configured AirDC++ or
-                  torrent clients.
-                </p>
-              </div>
-            </article>
-          </div>
-        )}
-      </section>
+      </div>
     </div>
   );
 };
