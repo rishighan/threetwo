@@ -1,43 +1,69 @@
 /**
  * Search page: searches ComicVine, Metron and GCD through core GraphQL `search` and marks hits wanted.
- * The query, kind, sources and page live in the URL, so refresh and back work.
+ * The query, sources, types and page live in the URL, so refresh and back work.
  */
 import React, { FormEvent, ReactElement } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Alert, Button, EmptyState, Icon, PageHeader, SearchResultCard, SourceMark } from "../../ui/primitives";
+import { Alert, Button, EmptyState, Icon, PageHeader, SearchResultCard } from "../../ui/primitives";
 import { SOURCE_NAMES } from "../../ui/primitives/SourceMark";
-import { ChoiceChip, Input, Select } from "../../ui/forms";
+import { KIND } from "../../ui/primitives/SearchResultCard";
+import { Field, Input, MultiSelect, OptionMark, formatMarkedOption, type MarkedOption } from "../../ui/forms";
 import { surface } from "../../ui/foundations";
 import { fetcher } from "../../../graphql/fetcher";
 import {
-  KINDS, LIMIT, SEARCH_QUERY, SOURCES, cardKind, hasNextPage, hitKey, hitSources, markWanted, unmarkWanted,
-  type Kind, type MarkState, type SearchHit, type SearchResult, type SearchVars, type Source,
+  CARD_KINDS, LIMIT, SEARCH_QUERY, SOURCES, cardKind, hasNextPage, hitKey, hitSources, markWanted, unmarkWanted,
+  type CardKind, type MarkState, type SearchHit, type SearchResult, type SearchVars, type Source,
 } from "./search.api";
 
 type Data = { search: SearchResult };
+/** What the URL holds; an empty `sources` or `kinds` list means all. */
+interface PageState {
+  q: string;
+  sources: Source[];
+  kinds: CardKind[];
+  page: number;
+}
 
-const KIND_LABEL: Record<Kind, string> = { all: "All", issue: "Issue", trade: "Trade", series: "Series" };
 const PROBLEM: Record<string, string> = { timeout: "timed out", error: "failed", unconfigured: "is not configured" };
 const MAX_PAGE = 50;
+const SOURCE_OPTIONS: MarkedOption[] = SOURCES.map((s) => ({ value: s, label: SOURCE_NAMES[s], source: s }));
+const KIND_OPTIONS: MarkedOption[] = CARD_KINDS.map((k) => ({ value: k, label: KIND[k].label, icon: KIND[k].icon }));
+/** The selected options of a MultiSelect, and the values of its picked options. */
+const selected = (options: MarkedOption[], values: string[]) => options.filter((o) => values.includes(o.value));
+const valuesOf = <T extends string>(picked: readonly MarkedOption[]) => picked.map((o) => o.value as T);
 
-/** Reads the search state from the URL; unknown values fall back to the defaults. */
-const readParams = (p: URLSearchParams): SearchVars => {
-  const kind = p.get("kind") as Kind;
-  const sources = SOURCES.filter((s) => (p.get("sources") ?? "").split(",").includes(s));
+/** Keeps the listed values of a comma-separated URL param that are in `allowed`, in `allowed` order. */
+const list = <T extends string>(p: URLSearchParams, key: string, allowed: readonly T[]) =>
+  allowed.filter((v) => (p.get(key) ?? "").split(",").includes(v));
+
+/** Reads the page state from the URL; unknown values are dropped. */
+const readParams = (p: URLSearchParams): PageState => {
   const page = Number(p.get("page"));
   return {
     q: (p.get("q") ?? "").trim(),
-    kind: KINDS.includes(kind) ? kind : "all",
-    sources: sources.length ? sources : [...SOURCES],
-    limit: LIMIT,
+    sources: list(p, "sources", SOURCES),
+    kinds: list(p, "kind", CARD_KINDS),
     page: Number.isInteger(page) && page >= 1 && page <= MAX_PAGE ? page : 1,
   };
 };
 
+/**
+ * Core's `search` takes one kind: one selected type is sent as is; any other selection asks for all,
+ * and the page keeps the selected types (see `shown`).
+ */
+const toVars = ({ q, sources, kinds, page }: PageState): SearchVars => ({
+  q,
+  kind: kinds.length === 1 ? kinds[0] : "all",
+  sources: sources.length ? sources : [...SOURCES],
+  limit: LIMIT,
+  page,
+});
+
 export const Search = (): ReactElement => {
   const [params, setParams] = useSearchParams();
-  const vars = readParams(params);
+  const state = readParams(params);
+  const vars = toVars(state);
   const queryKey = ["search", vars];
   const queryClient = useQueryClient();
 
@@ -65,11 +91,11 @@ export const Search = (): ReactElement => {
     m.isPending && m.variables !== undefined && hitKey(m.variables) === hitKey(h);
 
   /** Writes the changes to the URL; any change but the page goes back to page 1. */
-  const update = (next: Partial<Pick<SearchVars, "q" | "kind" | "sources" | "page">>) => {
-    const v = { ...vars, page: 1, ...next };
+  const update = (next: Partial<PageState>) => {
+    const v = { ...state, page: 1, ...next };
     const out = new URLSearchParams({ q: v.q });
-    if (v.kind !== "all") out.set("kind", v.kind);
-    if (v.sources.length < SOURCES.length) out.set("sources", v.sources.join(","));
+    if (v.sources.length) out.set("sources", v.sources.join(","));
+    if (v.kinds.length) out.set("kind", v.kinds.join(","));
     if (v.page > 1) out.set("page", String(v.page));
     setParams(out);
   };
@@ -79,11 +105,8 @@ export const Search = (): ReactElement => {
     update({ q: String(new FormData(e.currentTarget).get("q") ?? "").trim() });
   };
 
-  /** Flips one source, keeping SOURCES order. */
-  const toggleSource = (s: Source) =>
-    update({ sources: SOURCES.filter((x) => (x === s) !== vars.sources.includes(x)) });
-
   const hits = data?.search.hits ?? [];
+  const shown = hits.filter((h) => !state.kinds.length || state.kinds.includes(cardKind(h)));
   const problems = (data?.search.status ?? []).filter((s) => s.state !== "ok");
 
   return (
@@ -95,36 +118,24 @@ export const Search = (): ReactElement => {
       </header>
 
       <div className="mx-auto flex max-w-screen-xl flex-col gap-6 px-4 py-6 sm:px-6 lg:px-8">
-        <form role="search" onSubmit={onSubmit} className="flex flex-col gap-4">
-          <div className="flex w-full max-w-xl flex-row">
-            <div className="relative flex flex-1">
-              <Icon icon="icon-[solar--magnifer-bold-duotone]" className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-slate-500 dark:text-slate-400" />
-              <Input key={vars.q} name="q" defaultValue={vars.q} aria-label="Search" maxLength={200} className="rounded-r-none pl-10" placeholder="Type an issue, trade or series name" />
-            </div>
-            <Button variant="primary" type="submit" className="rounded-l-none">Search</Button>
+        <form role="search" onSubmit={onSubmit} className="mx-auto flex w-full max-w-2xl flex-col gap-4">
+          <div className="flex">
+            <Input key={vars.q} name="q" defaultValue={vars.q} aria-label="Search" maxLength={200} className="rounded-r-none" placeholder="Type an issue, trade or series name" />
+            <Button variant="primary" type="submit" icon="icon-[solar--magnifer-bold-duotone]" className="rounded-l-none">
+              <span className="sr-only">Search</span>
+            </Button>
           </div>
-          <div className="flex flex-wrap items-center gap-4">
-            <fieldset className="flex min-w-0 flex-row gap-2">
-              <legend className="sr-only">Sources</legend>
-              {SOURCES.map((s) => (
-                <ChoiceChip
-                  key={s}
-                  type="checkbox"
-                  label={<SourceMark source={s} size="xs" colorClassName="" />}
-                  checked={vars.sources.includes(s)}
-                  // The last selected source stays selected: a search needs at least one.
-                  disabled={vars.sources.length === 1 && vars.sources[0] === s}
-                  onChange={() => toggleSource(s)}
-                />
-              ))}
-            </fieldset>
-            <div className="w-40">
-              <Select aria-label="Kind" value={vars.kind} onChange={(e) => update({ kind: e.target.value as Kind })}>
-                {KINDS.map((k) => (
-                  <option key={k} value={k}>{KIND_LABEL[k]}</option>
-                ))}
-              </Select>
-            </div>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <Field label="Source">
+              {({ id }) => (
+                <MultiSelect<MarkedOption> inputId={id} options={SOURCE_OPTIONS} placeholder="All sources" formatOptionLabel={(o) => <OptionMark source={o.source} />} value={selected(SOURCE_OPTIONS, state.sources)} onChange={(o) => update({ sources: valuesOf<Source>(o) })} />
+              )}
+            </Field>
+            <Field label="Type">
+              {({ id }) => (
+                <MultiSelect<MarkedOption> inputId={id} options={KIND_OPTIONS} placeholder="All types" formatOptionLabel={formatMarkedOption} value={selected(KIND_OPTIONS, state.kinds)} onChange={(o) => update({ kinds: valuesOf<CardKind>(o) })} />
+              )}
+            </Field>
           </div>
         </form>
 
@@ -140,17 +151,18 @@ export const Search = (): ReactElement => {
         {vars.q === "" && (
           <EmptyState icon="icon-[solar--magnifer-bold-duotone]" title="Search for a comic" message="Type an issue, trade or series name above." />
         )}
-        {data && hits.length === 0 && (
-          <EmptyState icon="icon-[solar--magnifer-bold-duotone]" title={`No results for “${vars.q}”`} message="Try another spelling, or select more sources." />
+        {data && shown.length === 0 && (
+          <EmptyState icon="icon-[solar--magnifer-bold-duotone]" title={`No results for “${vars.q}”`} message="Try another spelling, or select more sources or types." />
         )}
 
-        {(isLoading || hits.length > 0) && (
-          <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
+        {(isLoading || shown.length > 0) && (
+          // Cards are never narrower than the approved story's 14rem (w-56) slot.
+          <ul className="grid grid-cols-[repeat(auto-fill,minmax(14rem,1fr))] gap-4">
             {isLoading
               ? Array.from({ length: 6 }, (_, i) => (
                   <li key={i}><SearchResultCard loading kind="issue" title="" sources={[]} /></li>
                 ))
-              : hits.map((h) => (
+              : shown.map((h) => (
                   <li key={hitKey(h)}>
                     <SearchResultCard
                       kind={cardKind(h)}
@@ -175,7 +187,7 @@ export const Search = (): ReactElement => {
         {data && (
           <div className="text-sm text-slate-800 dark:text-slate-200">
             <div className="mb-1">Page {vars.page}</div>
-            <p className="text-xs text-slate-600 dark:text-slate-400">{hits.length} results on this page</p>
+            <p className="text-xs text-slate-600 dark:text-slate-400">{shown.length} results on this page</p>
             <div className="mt-3 inline-flex flex-row">
               <button
                 onClick={() => update({ page: vars.page - 1 })}

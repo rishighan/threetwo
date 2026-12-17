@@ -9,6 +9,9 @@ export const SOURCES = ["comicvine", "metron", "gcd"] as const;
 export type Source = (typeof SOURCES)[number];
 export const KINDS = ["all", "issue", "trade", "series"] as const;
 export type Kind = (typeof KINDS)[number];
+/** The types a user can pick (the card kinds); core's `kind` takes one of them or "all". */
+export const CARD_KINDS = ["issue", "trade", "series"] as const satisfies readonly SearchHitKind[];
+export type CardKind = (typeof CARD_KINDS)[number];
 /** Hits per source per page (core caps it at 50): one page holds up to LIMIT x sources hits. */
 export const LIMIT = 20;
 

@@ -56,20 +56,49 @@ describe("Search page", () => {
     expect(mockSearch).toHaveBeenCalledWith({ q: "batman", kind: "all", sources: ["comicvine", "metron", "gcd"], limit: 20, page: 1 });
   });
 
-  it("reads kind and sources from the URL; the chips are logos and changing them updates the URL", async () => {
-    mockSearch.mockResolvedValue(ok([issue]));
-    renderAt("/search?q=batman&kind=series&sources=metron");
-    await screen.findByRole("heading", { name: "Batman" });
-    expect(mockSearch).toHaveBeenCalledWith(expect.objectContaining({ kind: "series", sources: ["metron"] }));
-    const sources = screen.getByRole("group", { name: "Sources" });
-    expect(within(sources).getByRole("checkbox", { name: "Metron" })).toBeChecked();
-    expect(within(sources).getByRole("checkbox", { name: "Metron" })).toBeDisabled();
-    expect(within(sources).queryByRole("checkbox", { name: /League/ })).toBeNull();
+  it("centres the search bar, with the search icon button at its right", () => {
+    renderAt();
+    const form = screen.getByRole("search");
+    expect(form).toHaveClass("mx-auto", "max-w-2xl");
+    expect(within(form).getByRole("button", { name: "Search" }).querySelector("i")!.className).toContain("solar--magnifer");
+  });
 
-    await userEvent.click(within(sources).getByRole("checkbox", { name: "ComicVine" }));
-    expect(screen.getByTestId("url")).toHaveTextContent("?q=batman&kind=series&sources=comicvine%2Cmetron");
-    await userEvent.selectOptions(screen.getByRole("combobox", { name: "Kind" }), "trade");
-    expect(screen.getByTestId("url")).toHaveTextContent("kind=trade");
+  it("Source and Type are multi-selects; empty means all, and the picks live in the URL as badges", async () => {
+    mockSearch.mockResolvedValue(ok([issue, series]));
+    renderAt("/search?q=batman");
+    await screen.findByRole("heading", { name: "Batman" });
+    expect(mockSearch).toHaveBeenLastCalledWith(expect.objectContaining({ kind: "all", sources: ["comicvine", "metron", "gcd"] }));
+
+    await userEvent.click(screen.getByRole("combobox", { name: "Source" }));
+    await userEvent.click(await screen.findByRole("option", { name: "Metron" }));
+    expect(screen.getByTestId("url")).toHaveTextContent("?q=batman&sources=metron");
+    expect(mockSearch).toHaveBeenLastCalledWith(expect.objectContaining({ sources: ["metron"] }));
+
+    await userEvent.click(screen.getByRole("combobox", { name: "Type" }));
+    await userEvent.click(await screen.findByRole("option", { name: "Series" }));
+    expect(screen.getByTestId("url")).toHaveTextContent("?q=batman&sources=metron&kind=series");
+    expect(mockSearch).toHaveBeenLastCalledWith(expect.objectContaining({ kind: "series" }));
+    // The pick shows as a chip with the kind's glyph, like the card's kind Badge.
+    const form = screen.getByRole("search");
+    expect(within(form).getByText("Series").previousElementSibling!.innerHTML).toContain("solar--library-bold-duotone");
+  });
+
+  it("several types ask core for all and keep only the picked types", async () => {
+    mockSearch.mockResolvedValue(ok([issue, { ...issue, ids: { comicvine: 12 }, format: "trade", volume: { id: 1, name: "Trade" } }, series]));
+    renderAt("/search?q=batman&kind=trade,series&sources=gcd,metron");
+    await screen.findByRole("heading", { name: "Saga" });
+    expect(mockSearch).toHaveBeenCalledWith(expect.objectContaining({ kind: "all", sources: ["metron", "gcd"] }));
+    expect(screen.getByRole("heading", { name: "Trade" })).toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "Batman" })).toBeNull();
+  });
+
+  it("every hit is an approved SearchResultCard with its kind Badge", async () => {
+    mockSearch.mockResolvedValue(ok([issue, series]));
+    renderAt("/search?q=batman");
+    const [first, second] = await screen.findAllByRole("article");
+    expect(within(first).getByText("Issue")).toBeInTheDocument();
+    expect(within(second).getByText("Series")).toBeInTheDocument();
+    expect(first.closest("ul")!.className).toContain("minmax(14rem,1fr)");
   });
 
   it("names the sources that had a problem in one warning Alert and still shows the other hits", async () => {
