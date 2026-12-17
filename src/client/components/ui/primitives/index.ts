@@ -28,3 +28,5 @@ export type { TabItem, TabPanelProps, TabsProps } from "./TabsNav";
 export type { OverlayFooterProps } from "./OverlayFooter";
 export { SearchResultCard } from "./SearchResultCard";
 export type { SearchHitKind, SearchResultCardProps } from "./SearchResultCard";
+export { EmptyState } from "./EmptyState";
+export type { EmptyStateProps } from "./EmptyState";

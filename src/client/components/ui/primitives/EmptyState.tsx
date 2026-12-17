@@ -1,10 +1,4 @@
-/**
- * PROPOSED (not approved). Canonical EmptyState for the "empty-state" role.
- *
- * Evidence: empty states are plain text today (`text-slate-400 dark:text-slate-500 text-sm` x4,
- * `text-center text-gray-500`, yellow border-s-4 notices reused as "No results"), and ZeroState renders unstyled.
- * Proposal: one quiet centred block, dashed border as used for empty slots in the reconciler.
- */
+/** Quiet centred block for a list or area with nothing to show: optional icon, message and action. */
 import React, { ReactNode } from "react";
 
 export interface EmptyStateProps {

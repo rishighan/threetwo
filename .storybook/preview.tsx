@@ -96,6 +96,7 @@ const preview: Preview = {
             "Alert",
             "TabsNav",
             "SearchResultCard",
+            "EmptyState",
             "Badge vs Pill",
             "Icon",
             "Publisher logo",
