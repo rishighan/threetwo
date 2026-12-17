@@ -5,7 +5,8 @@
 import React, { FormEvent, ReactElement } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Alert, Badge, Button, EmptyState, Icon, PageHeader, SearchResultCard } from "../../ui/primitives";
+import { Alert, Badge, Button, EmptyState, Icon, PageHeader, Pill, PublisherLogo, Skeleton } from "../../ui/primitives";
+import Card from "../../ui/data-display/Carda";
 import { SOURCE_NAMES, SourceMark } from "../../ui/primitives/SourceMark";
 import { KIND } from "../../ui/primitives/SearchResultCard";
 import { Field, Input, MultiSelect, OptionMark, formatMarkedOption, type MarkedOption } from "../../ui/forms";
@@ -77,6 +78,45 @@ const toVars = ({ q, sources, kinds, page }: PageState): SearchVars => ({
   limit: LIMIT,
   page,
 });
+
+/** Carda's preset for a hit: in library = imported, wanted = wanted, otherwise the neutral card. */
+const preset = (h: SearchHit) => (h.owned ? "imported" : h.wanted ? "wanted" : undefined);
+
+interface HitProps {
+  hit: SearchHit;
+  marking: boolean;
+  onMarkWanted: () => void;
+  onUnmarkWanted: () => void;
+}
+
+/** One hit as the app's comic card (Carda vertical-2, like the Dashboard): cover, title, Badges, logos alone, the want action. */
+const Hit = ({ hit: h, marking, onMarkWanted, onUnmarkWanted }: HitProps) => {
+  const kind = cardKind(h);
+  return (
+    <Card orientation="vertical-2" imageUrl={h.image ?? undefined} title={<h3>{h.kind === "issue" ? (h.volume?.name ?? h.title) : h.title}</h3>} hasDetails cardState={preset(h)}>
+      <div className="flex flex-col gap-2 pb-2 text-xs text-slate-800 dark:text-slate-900">
+        <div className="flex flex-wrap items-center gap-1.5">
+          <Badge icon={KIND[kind].icon} size="sm">{KIND[kind].label}</Badge>
+          {h.issueNumber && <Badge icon="icon-[solar--hashtag-bold-duotone]" glyph="sm" size="sm">{h.issueNumber}</Badge>}
+          {h.year ? <span>{h.year}</span> : null}
+          {h.possibleMatch?.length ? <Badge icon="icon-[solar--question-circle-bold-duotone]" tone="warning" size="sm">Possible match</Badge> : null}
+          {h.owned ? <Pill tone="success">In library</Pill> : h.wanted && <Pill tone="info">Wanted</Pill>}
+        </div>
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+          {h.publisher && <PublisherLogo name={h.publisher} size="sm" colorClassName="text-slate-900" />}
+          {hitSources(h).map((s) => <SourceMark key={s} source={s} size="sm" colorClassName="text-slate-900" />)}
+        </div>
+        {!h.owned && !h.wanted && (
+          <>
+            <Button variant="primary" size="sm" icon="icon-[solar--bookmark-bold-duotone]" loading={marking} onClick={onMarkWanted}>Mark wanted</Button>
+            {kind === "series" && <p>All issues, including new ones</p>}
+          </>
+        )}
+        {!h.owned && h.wanted && <Button variant="secondary" size="sm" loading={marking} onClick={onUnmarkWanted}>Remove from wanted</Button>}
+      </div>
+    </Card>
+  );
+};
 
 export const Search = (): ReactElement => {
   const [params, setParams] = useSearchParams();
@@ -182,25 +222,20 @@ export const Search = (): ReactElement => {
         )}
 
         {(isLoading || shown.length > 0) && (
-          // Cards are never narrower than the approved story's 14rem (w-56) slot.
+          // Cards are never narrower than 14rem.
           <ul className="grid grid-cols-[repeat(auto-fill,minmax(14rem,1fr))] gap-4">
             {isLoading
               ? Array.from({ length: 6 }, (_, i) => (
-                  <li key={i}><SearchResultCard loading kind="issue" title="" sources={[]} /></li>
+                  <li key={i} aria-busy="true" aria-label="Loading result">
+                    <Card orientation="vertical-2" hasDetails>
+                      <Skeleton className="mb-3 h-4 w-3/4" />
+                    </Card>
+                  </li>
                 ))
               : shown.map((h) => (
                   <li key={hitKey(h)}>
-                    <SearchResultCard
-                      kind={cardKind(h)}
-                      title={h.kind === "issue" ? (h.volume?.name ?? h.title) : h.title}
-                      issueNumber={h.issueNumber}
-                      year={h.year}
-                      publisher={h.publisher}
-                      sources={hitSources(h)}
-                      image={h.image}
-                      possibleMatch={h.possibleMatch}
-                      owned={h.owned}
-                      wanted={h.wanted}
+                    <Hit
+                      hit={h}
                       marking={busy(mark, h) || busy(unmark, h)}
                       onMarkWanted={() => mark.mutate(h)}
                       onUnmarkWanted={() => unmark.mutate(h)}

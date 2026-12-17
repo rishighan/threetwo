@@ -24,6 +24,10 @@ const series: SearchHit = {
 };
 const ok = (hits: SearchHit[], status = [{ source: "comicvine", state: "ok" }]) => ({ search: { hits, status } });
 
+/** The result cards (once loaded): the Results list item around each hit's title. */
+const cards = async () => (await screen.findAllByRole("heading", { level: 3 })).map((h) => h.closest("li")!);
+const card = async () => (await cards())[0];
+
 const Location = () => <output data-testid="url">{useLocation().search}</output>;
 const renderAt = (url = "/search") =>
   render(
@@ -103,13 +107,37 @@ describe("Search page", () => {
     expect(screen.queryByRole("heading", { name: "Batman" })).toBeNull();
   });
 
-  it("every hit is an approved SearchResultCard with its kind Badge", async () => {
+  it("every hit is the app's Carda card with its kind Badge, issue number and source logos alone", async () => {
     mockSearch.mockResolvedValue(ok([issue, series]));
     renderAt("/search?q=batman");
-    const [first, second] = await screen.findAllByRole("article");
-    expect(within(first).getByText("Issue")).toBeInTheDocument();
-    expect(within(second).getByText("Series")).toBeInTheDocument();
+    const [first, second] = await cards();
+    // Carda vertical-2 (the Dashboard's card): the neutral preset for a hit that is neither wanted nor owned.
+    expect(first.firstElementChild).toHaveClass("max-w-64", "bg-slate-200", "dark:bg-slate-500");
+    expect(within(first).getByText("Issue").parentElement!.querySelector("i")!.className).toContain("solar--book-bold-duotone");
+    expect(within(first).getByText("12")).toBeInTheDocument();
+    expect(within(first).getByText("2012")).toBeInTheDocument();
+    expect(within(first).getByRole("img", { name: "ComicVine" })).toBeInTheDocument();
+    expect(within(first).getByRole("img", { name: "Metron" })).toBeInTheDocument();
+    expect(within(first).queryByText("ComicVine")).toBeNull();
+    expect(within(second).getByText("Series").parentElement!.querySelector("i")!.className).toContain("solar--library-bold-duotone");
+    expect(within(second).getByText("All issues, including new ones")).toBeInTheDocument();
     expect(first.closest("ul")!.className).toContain("minmax(14rem,1fr)");
+  });
+
+  it.each([
+    ["wanted", { wanted: true }, "bg-card-wanted"],
+    ["owned", { owned: true }, "bg-card-imported"],
+    ["owned and wanted", { owned: true, wanted: true }, "bg-card-imported"],
+  ])("a %s hit picks Carda's preset", async (_name, flags, preset) => {
+    mockSearch.mockResolvedValue(ok([{ ...issue, ...flags }]));
+    renderAt("/search?q=batman");
+    expect((await card()).firstElementChild).toHaveClass(preset);
+  });
+
+  it("a possible match shows its hint Badge", async () => {
+    mockSearch.mockResolvedValue(ok([{ ...issue, possibleMatch: ["metron:7"] }]));
+    renderAt("/search?q=batman");
+    expect(within(await card()).getByText("Possible match")).toBeInTheDocument();
   });
 
   it("names the sources that had a problem in one warning Alert and still shows the other hits", async () => {
@@ -138,45 +166,47 @@ describe("Search page", () => {
     mockSearch.mockResolvedValue(ok([issue, series]));
     post.mockResolvedValueOnce({ data: { ok: true, state: "created" } }).mockResolvedValueOnce({ data: { ok: true, state: "owned" } });
     renderAt("/search?q=batman");
-    const [first, second] = await screen.findAllByRole("article");
+    const [first, second] = await cards();
 
     await userEvent.click(within(first).getByRole("button", { name: "Mark wanted" }));
     expect(post).toHaveBeenCalledWith("http://core/api/library/markWanted", toWant(issue));
     expect(await within(first).findByText("Wanted")).toBeInTheDocument();
+    expect(first.firstElementChild).toHaveClass("bg-card-wanted");
 
     await userEvent.click(within(second).getByRole("button", { name: "Mark wanted" }));
     expect(await within(second).findByText("In library")).toBeInTheDocument();
+    expect(second.firstElementChild).toHaveClass("bg-card-imported");
   });
 
   it("Remove from wanted posts the same want to unmarkWanted and the card returns to Mark wanted", async () => {
     mockSearch.mockResolvedValue(ok([{ ...issue, wanted: true }]));
     post.mockResolvedValue({ data: { ok: true, state: "removed" } });
     renderAt("/search?q=batman");
-    const card = await screen.findByRole("article");
+    const hit = await card();
 
-    await userEvent.click(within(card).getByRole("button", { name: "Remove from wanted" }));
+    await userEvent.click(within(hit).getByRole("button", { name: "Remove from wanted" }));
     expect(post).toHaveBeenCalledWith("http://core/api/library/unmarkWanted", toWant(issue));
-    expect(await within(card).findByRole("button", { name: "Mark wanted" })).toBeInTheDocument();
-    expect(within(card).queryByText("Wanted")).toBeNull();
+    expect(await within(hit).findByRole("button", { name: "Mark wanted" })).toBeInTheDocument();
+    expect(within(hit).queryByText("Wanted")).toBeNull();
   });
 
   it("shows a danger Alert when removing fails and keeps the card wanted", async () => {
     mockSearch.mockResolvedValue(ok([{ ...issue, wanted: true }]));
     post.mockRejectedValue(new Error("boom"));
     renderAt("/search?q=batman");
-    const card = await screen.findByRole("article");
+    const hit = await card();
 
-    await userEvent.click(within(card).getByRole("button", { name: "Remove from wanted" }));
+    await userEvent.click(within(hit).getByRole("button", { name: "Remove from wanted" }));
     expect(await screen.findByRole("alert")).toHaveTextContent("Could not remove from wantedboom");
-    expect(within(card).getByText("Wanted")).toBeInTheDocument();
+    expect(within(hit).getByText("Wanted")).toBeInTheDocument();
   });
 
   it("an owned card offers no remove action", async () => {
     mockSearch.mockResolvedValue(ok([{ ...issue, owned: true, wanted: true }]));
     renderAt("/search?q=batman");
-    const card = await screen.findByRole("article");
-    expect(within(card).getByText("In library")).toBeInTheDocument();
-    expect(within(card).queryAllByRole("button")).toHaveLength(0);
+    const hit = await card();
+    expect(within(hit).getByText("In library")).toBeInTheDocument();
+    expect(within(hit).queryAllByRole("button")).toHaveLength(0);
   });
 
   it("pages through results: Next writes page=2 to the URL and asks core for page 2", async () => {
