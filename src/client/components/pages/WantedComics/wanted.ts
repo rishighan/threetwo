@@ -1,0 +1,90 @@
+/**
+ * Wanted page data: a want record as the core `search.issue` (type "wanted") returns it, its derived state,
+ * and the core `library.*` want actions it calls (the same helper as the Search page).
+ */
+import axios from "axios";
+import { SEARCH_SERVICE_BASE_URI } from "../../../constants/endpoints";
+import { postUnwant, postWantAction } from "../Search/search.api";
+
+export interface Candidate {
+  source: string;
+  title: string;
+  size?: number;
+  seeders?: number;
+  score?: number;
+  id?: string;
+}
+
+export interface WantDoc {
+  wanted?: {
+    source?: string;
+    volume?: { id?: number; name?: string } | null;
+    issue?: { id?: number; issueNumber?: string; coverDate?: string } | null;
+    lastSearch?: { at?: string; outcome?: "found" | "none" | "error"; candidates?: Candidate[] } | null;
+    download?: { kind?: string; id?: string; error?: string } | null;
+  };
+  canonicalMetadata?: { format?: { value?: string } };
+  sourcedMetadata?: { locg?: { id?: string; name?: string } };
+}
+
+export interface WantHit {
+  _id: string;
+  _source: WantDoc;
+}
+
+export type WantedState =
+  | "Waiting"
+  | "Searched: nothing found"
+  | "Search error"
+  | "Found, pick one"
+  | "Downloading"
+  | "Needs attention";
+
+/** The want's state, derived from its record; nothing about it is stored. */
+export const wantedState = ({ wanted = {} }: WantDoc): WantedState => {
+  const { lastSearch, download } = wanted;
+  if (download?.error) return "Needs attention";
+  if (download) return "Downloading";
+  if (!lastSearch) return "Waiting";
+  if (lastSearch.outcome === "error") return "Search error";
+  if (lastSearch.outcome === "found" && lastSearch.candidates?.length) return "Found, pick one";
+  return "Searched: nothing found";
+};
+
+/** issue, trade, series or arc: `canonicalMetadata.format`, else issue when the want names an issue. */
+export const wantKind = (doc: WantDoc): string =>
+  doc.canonicalMetadata?.format?.value ?? (doc.wanted?.issue ? "issue" : "series");
+
+/** "Batman #12"; a pull-list want has no volume and uses its LoCG name. */
+export const wantTitle = ({ wanted, sourcedMetadata }: WantDoc): string => {
+  const name = wanted?.volume?.name ?? sourcedMetadata?.locg?.name ?? "Untitled";
+  return wanted?.issue?.issueNumber ? `${name} #${wanted.issue.issueNumber}` : name;
+};
+
+/** The want identity core's want actions validate (see core utils/wanted.utils.ts validateWant). */
+export const wantIdentity = (doc: WantDoc) => ({
+  source: doc.wanted?.source,
+  kind: wantKind(doc),
+  volume: doc.wanted?.volume ?? undefined,
+  issue: doc.wanted?.issue ?? undefined,
+  locgId: doc.sourcedMetadata?.locg?.id,
+});
+
+/** The highest-scoring candidate (the list is stored best first, but this does not rely on it). */
+export const bestCandidate = (list: Candidate[]) =>
+  list.reduce<Candidate | undefined>((best, c) => ((c.score ?? 0) > (best?.score ?? -1) ? c : best), undefined);
+
+export const fetchWanted = async (): Promise<WantHit[]> =>
+  (
+    await axios.post(`${SEARCH_SERVICE_BASE_URI}/searchIssue`, {
+      query: {},
+      pagination: { size: 100, from: 0 },
+      type: "wanted",
+      trigger: "wantedComicsPage",
+    })
+  ).data?.hits?.hits ?? [];
+
+export const pickCandidate = ({ doc, candidate }: { doc: WantDoc; candidate: Candidate }) =>
+  postWantAction("pickWantedCandidate", { ...wantIdentity(doc), candidateId: candidate.id });
+
+export const removeWant = (doc: WantDoc) => postUnwant(wantIdentity(doc));

@@ -1,229 +1,139 @@
-import React, { ReactElement } from "react";
-import { Badge, Spinner } from "../../ui/primitives";
-import T2Table from "../../ui/data-display/T2Table";
-import MetadataPanel from "../../ui/data-display/MetadataPanel";
-import { useQuery } from "@tanstack/react-query";
-import axios from "axios";
-import { SEARCH_SERVICE_BASE_URI } from "../../../constants/endpoints";
-import { CellContext } from "@tanstack/react-table";
+/**
+ * Wanted page: every want with its derived state. A want with candidates and no download lists them for a manual
+ * pick (core `library.pickWantedCandidate`); any want can be removed (`library.unmarkWanted`).
+ */
+import React, { ReactElement, useState } from "react";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import prettyBytes from "pretty-bytes";
+import { Alert, Badge, Button, EmptyState, PageHeader, Pill, Spinner, type PillTone } from "../../ui/primitives";
+import { KIND } from "../../ui/primitives/SearchResultCard";
+import { surface, text } from "../../ui/foundations";
+import {
+  bestCandidate, fetchWanted, pickCandidate, removeWant, wantKind, wantTitle, wantedState,
+  type Candidate, type WantHit, type WantedState,
+} from "./wanted";
 
-interface WantedComicsProps {
-  [key: string]: unknown;
-}
+const QUERY_KEY = ["wanted"];
+const KIND_BADGE: Record<string, { label: string; icon: string }> = {
+  ...KIND,
+  arc: { label: "Arc", icon: "icon-[solar--routing-2-bold-duotone]" },
+};
+const STATE_TONE: Record<WantedState, PillTone> = {
+  Waiting: "neutral",
+  "Searched: nothing found": "neutral",
+  "Search error": "danger",
+  "Found, pick one": "warning",
+  Downloading: "info",
+  "Needs attention": "danger",
+};
+const SOURCE_WORD: Record<string, string> = { "dc++": "DC++", prowlarr: "Prowlarr" };
 
-interface WantedSourceData {
-  _id: string;
-  _source: {
-    acquisition?: {
-      directconnect?: {
-        downloads: DownloadItem[];
-      };
-    };
-    [key: string]: unknown;
-  };
-}
+/** "Prowlarr · 120 MB · 15 seeders · score 87", skipping what the candidate lacks. */
+const candidateFacts = (c: Candidate) =>
+  [
+    SOURCE_WORD[c.source] ?? c.source,
+    c.size != null && prettyBytes(c.size),
+    c.seeders != null && `${c.seeders} seeders`,
+    c.score != null && `score ${c.score}`,
+  ].filter(Boolean).join(" · ");
 
-interface DownloadItem {
-  name: string;
-  [key: string]: unknown;
-}
+export const WantedComics = (): ReactElement => {
+  const queryClient = useQueryClient();
+  const [open, setOpen] = useState<string | null>(null);
+  const { data: hits = [], error, isLoading } = useQuery({ queryKey: QUERY_KEY, queryFn: fetchWanted });
 
-interface AcquisitionData {
-  directconnect?: {
-    downloads: DownloadItem[];
-  };
-}
+  /** Replaces one want in the cache (the search index can lag behind core's write). */
+  const patchHit = (id: string, next: (h: WantHit) => WantHit[]) =>
+    queryClient.setQueryData<WantHit[]>(QUERY_KEY, (old) => old?.flatMap((h) => (h._id === id ? next(h) : [h])));
 
-export const WantedComics = (_props: WantedComicsProps): ReactElement => {
-  const {
-    data: wantedComics,
-    isSuccess,
-    isFetched,
-    isError,
-    isLoading,
-  } = useQuery({
-    queryFn: async () =>
-      await axios({
-        url: `${SEARCH_SERVICE_BASE_URI}/searchIssue`,
-        method: "POST",
-        data: {
-          query: {},
-
-          pagination: {
-            size: 25,
-            from: 0,
-          },
-          type: "wanted",
-          trigger: "wantedComicsPage",
-        },
-      }),
-    queryKey: ["wantedComics"],
-    enabled: true,
+  const pick = useMutation({
+    mutationFn: ({ hit, candidate }: { hit: WantHit; candidate: Candidate }) => pickCandidate({ doc: hit._source, candidate }),
+    onSuccess: (_r, { hit, candidate }) =>
+      patchHit(hit._id, (h) => [
+        { ...h, _source: { ...h._source, wanted: { ...h._source.wanted, download: { kind: candidate.source === "dc++" ? "dc++" : "torrent" } } } },
+      ]),
   });
-  const columnData = [
-    {
-      header: "Comic Information",
-      columns: [
-        {
-          header: "Details",
-          id: "comicDetails",
-          size: 350,
-          accessorFn: (data: WantedSourceData) => data,
-          cell: (value: CellContext<WantedSourceData, WantedSourceData>) => {
-            const row = value.getValue()._source;
-            return row && <MetadataPanel data={row} />;
-          },
-        },
-      ],
-    },
-    {
-      header: "Download Status",
-      columns: [
-        {
-          header: "Files",
-          accessorKey: "_source.acquisition",
-          cell: (props: CellContext<WantedSourceData, AcquisitionData | undefined>) => {
-            const acquisition = props.getValue();
-            const downloads = acquisition?.directconnect?.downloads || [];
-            return (
-              <div
-                style={{
-                  display: "flex",
-                  justifyContent: "center",
-                }}
-              >
-                {downloads.length > 0 ? (
-                  <Badge size="sm" icon="icon-[solar--download-minimalistic-bold-duotone]">{downloads.length}</Badge>
-                ) : null}
-              </div>
-            );
-          },
-        },
-        {
-          header: "Download Details",
-          id: "downloadDetails",
-          accessorKey: "_source.acquisition",
-          cell: (data: CellContext<WantedSourceData, AcquisitionData | undefined>) => {
-            const acquisition = data.getValue();
-            const downloads = acquisition?.directconnect?.downloads || [];
-            return (
-              <ol>
-                {downloads.map((download: DownloadItem, idx: number) => {
-                  return (
-                    <li key={idx}>
-                      {download.name}
-                    </li>
-                  );
-                })}
-              </ol>
-            );
-          },
-        },
-        {
-          header: "Type",
-          id: "dcc",
-        },
-      ],
-    },
-  ];
-
-  /**
-   * Pagination control that fetches the next x (pageSize) items
-   * based on the y (pageIndex) offset from the Elasticsearch index
-   * @param {number} pageIndex
-   * @param {number} pageSize
-   * @returns void
-   *
-   **/
-  // const nextPage = useCallback((pageIndex: number, pageSize: number) => {
-  //   dispatch(
-  //     searchIssue(
-  //       {
-  //         query: {},
-  //       },
-  //       {
-  //         pagination: {
-  //           size: pageSize,
-  //           from: pageSize * pageIndex + 1,
-  //         },
-  //         type: "wanted",
-  //         trigger: "wantedComicsPage",
-  //       },
-  //     ),
-  //   );
-  // }, []);
-
-  /**
-   * Pagination control that fetches the previous x (pageSize) items
-   * based on the y (pageIndex) offset from the Elasticsearch index
-   * @param {number} pageIndex
-   * @param {number} pageSize
-   * @returns void
-   **/
-  // const previousPage = useCallback((pageIndex: number, pageSize: number) => {
-  //   let from = 0;
-  //   if (pageIndex === 2) {
-  //     from = (pageIndex - 1) * pageSize + 2 - 17;
-  //   } else {
-  //     from = (pageIndex - 1) * pageSize + 2 - 16;
-  //   }
-  //   dispatch(
-  //     searchIssue(
-  //       {
-  //         query: {},
-  //       },
-  //       {
-  //         pagination: {
-  //           size: pageSize,
-  //           from,
-  //         },
-  //         type: "wanted",
-  //         trigger: "wantedComicsPage",
-  //       },
-  //     ),
-  //   );
-  // }, []);
+  const remove = useMutation({
+    mutationFn: (hit: WantHit) => removeWant(hit._source),
+    onSuccess: (_r, hit) => patchHit(hit._id, () => []),
+  });
 
   return (
     <div>
-      <section>
-        <header className="bg-slate-200 dark:bg-slate-500">
-          <div className="mx-auto max-w-screen-xl px-4 py-2 sm:px-6 sm:py-8 lg:px-8 lg:py-4">
-            <div className="sm:flex sm:items-center sm:justify-between">
-              <div className="text-center sm:text-left">
-                <h1 className="text-2xl font-bold text-slate-900 dark:text-white sm:text-3xl">
-                  Wanted Comics
-                </h1>
+      <header className={surface.band}>
+        <div className="mx-auto max-w-screen-xl px-4 pt-4 sm:px-6 sm:pt-6 lg:px-8">
+          <PageHeader title="Wanted" subtitle="Comics you marked wanted, and where each one is on its way to the library." />
+        </div>
+      </header>
 
-                <p className="mt-1.5 text-sm text-slate-500 dark:text-white">
-                  Browse through comics you marked as "wanted."
-                </p>
-              </div>
-            </div>
-          </div>
-        </header>
-        {isSuccess && wantedComics?.data.hits?.hits ? (
-          <div className="mx-auto max-w-screen-xl px-4 py-4 sm:px-6 sm:py-8 lg:px-8">
-            <div className="library">
-              <T2Table
-                sourceData={wantedComics?.data.hits.hits}
-                totalPages={wantedComics?.data.hits.hits.length}
-                columns={columnData}
-                paginationHandlers={{
-                  nextPage: () => {},
-                  previousPage: () => {},
-                }}
-                // rowClickHandler={navigateToComicDetail}
-              />
-              {/* pagination controls */}
-            </div>
-          </div>
-        ) : null}
-        {isLoading ? <div><Spinner label="Loading..." /></div> : null}
-        {isError ? (
-          <div>An error occurred while retrieving the pull list.</div>
-        ) : null}
-      </section>
+      <div className="mx-auto flex max-w-screen-xl flex-col gap-6 px-4 py-6 sm:px-6 lg:px-8">
+        {error && <Alert tone="danger" title="Could not load the wanted list">{error.message}</Alert>}
+        {pick.error && <Alert tone="danger" title="Could not start the download">{pick.error.message}</Alert>}
+        {remove.error && <Alert tone="danger" title="Could not remove from wanted">{remove.error.message}</Alert>}
+        {isLoading && <Spinner label="Loading wanted comics" />}
+        {!isLoading && !error && hits.length === 0 && (
+          <EmptyState icon="icon-[solar--bookmark-bold-duotone]" title="Nothing wanted yet" message="Mark issues, trades or series wanted from Search." />
+        )}
+
+        <ul className="divide-y divide-slate-200 dark:divide-slate-500">
+          {hits.map((hit) => {
+            const doc = hit._source;
+            const state = wantedState(doc);
+            const kind = KIND_BADGE[wantKind(doc)] ?? KIND_BADGE.issue;
+            const candidates = doc.wanted?.lastSearch?.candidates ?? [];
+            const best = bestCandidate(candidates);
+            const showing = open === hit._id && state === "Found, pick one";
+            return (
+              <li key={hit._id} className="flex flex-col gap-3 py-4">
+                <div className="flex flex-wrap items-center gap-3">
+                  <span className={`font-medium ${text.primary}`}>{wantTitle(doc)}</span>
+                  <Badge size="sm" icon={kind.icon}>{kind.label}</Badge>
+                  <Pill tone={STATE_TONE[state]} pulse={state === "Downloading"}>{state}</Pill>
+                  {state === "Needs attention" && <span className={`text-sm ${text.secondary}`}>{doc.wanted?.download?.error}</span>}
+                  <div className="ml-auto flex gap-2">
+                    {state === "Found, pick one" && (
+                      <Button size="sm" variant="secondary" aria-expanded={showing} onClick={() => setOpen(showing ? null : hit._id)}>
+                        {showing ? "Hide candidates" : `Show ${candidates.length} candidates`}
+                      </Button>
+                    )}
+                    <Button
+                      size="sm"
+                      variant="ghost"
+                      loading={remove.isPending && remove.variables?._id === hit._id}
+                      onClick={() => remove.mutate(hit)}
+                    >
+                      Remove from wanted
+                    </Button>
+                  </div>
+                </div>
+
+                {showing && (
+                  <ol aria-label={`Candidates for ${wantTitle(doc)}`} className="flex flex-col gap-2">
+                    {candidates.map((c) => (
+                      <li key={`${c.source}:${c.id ?? c.title}`} className="flex flex-wrap items-center gap-3 rounded-lg border border-slate-200 px-3 py-2 dark:border-slate-500">
+                        <div className="min-w-0 flex-1">
+                          <p className={`text-sm break-words ${text.primary}`}>{c.title}</p>
+                          <p className={`text-xs ${text.muted}`}>{candidateFacts(c)}</p>
+                        </div>
+                        {c === best && <Badge size="sm" tone="success" icon="icon-[solar--star-bold-duotone]">Best match</Badge>}
+                        <Button
+                          size="sm"
+                          variant="primary"
+                          disabled={!c.id || pick.isPending}
+                          loading={pick.isPending && pick.variables?.candidate === c}
+                          onClick={() => pick.mutate({ hit, candidate: c })}
+                        >
+                          Pick
+                        </Button>
+                      </li>
+                    ))}
+                  </ol>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      </div>
     </div>
   );
 };

@@ -43,7 +43,8 @@ export interface SearchResultCardProps {
   onUnmarkWanted?: () => void;
 }
 
-const KIND = {
+/** Kind badge label and glyph (also used by the Wanted page). */
+export const KIND = {
   issue: { label: "Issue", icon: "icon-[solar--book-bold-duotone]" },
   trade: { label: "Trade", icon: "icon-[solar--notebook-bold-duotone]" },
   series: { label: "Series", icon: "icon-[solar--library-bold-duotone]" },

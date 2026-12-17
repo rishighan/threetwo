@@ -1,5 +1,5 @@
 /**
- * Search page data: the core GraphQL `search` query and the `library.markWanted` and `unmarkWanted` calls.
+ * Search page data: the core GraphQL `search` query and the `library.*` want calls (also used by the Wanted page).
  */
 import axios from "axios";
 import { LIBRARY_SERVICE_BASE_URI } from "../../../constants/endpoints";
@@ -86,8 +86,9 @@ export const toWant = (h: SearchHit) => {
 
 export type MarkState = "created" | "exists" | "owned";
 
-const postWantAction = async (action: "markWanted" | "unmarkWanted", want: object) =>
-  (await axios.post(`${LIBRARY_SERVICE_BASE_URI}/${action}`, want)).data.state;
+/** Posts a want body to a core `library.*` want action; resolves to the reply's `state`. */
+export const postWantAction = async (action: "markWanted" | "unmarkWanted" | "pickWantedCandidate", want: object) =>
+  (await axios.post(`${LIBRARY_SERVICE_BASE_URI}/${action}`, want)).data?.state;
 
 /** Posts any validated want body to `library.markWanted` (the one wanted write path). */
 export const postWant = (want: object): Promise<MarkState> => postWantAction("markWanted", want);
