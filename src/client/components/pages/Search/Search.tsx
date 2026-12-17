@@ -11,7 +11,7 @@ import { ChoiceChip, Input, Select } from "../../ui/forms";
 import { surface } from "../../ui/foundations";
 import { fetcher } from "../../../graphql/fetcher";
 import {
-  KINDS, LIMIT, SEARCH_QUERY, SOURCES, cardKind, hitKey, hitSources, markWanted, unmarkWanted,
+  KINDS, LIMIT, SEARCH_QUERY, SOURCES, cardKind, hasNextPage, hitKey, hitSources, markWanted, unmarkWanted,
   type Kind, type MarkState, type SearchHit, type SearchResult, type SearchVars, type Source,
 } from "./search.api";
 
@@ -188,8 +188,7 @@ export const Search = (): ReactElement => {
               <button
                 onClick={() => update({ page: vars.page + 1 })}
                 aria-label="Next page"
-                // A close guess: a source with a full page (LIMIT hits) may have more; merged hits can hide one.
-                disabled={hits.length < LIMIT || vars.page >= MAX_PAGE}
+                disabled={!hasNextPage(hits, vars) || vars.page >= MAX_PAGE}
                 className="rounded-r bg-slate-300 px-2 py-1 dark:bg-slate-400"
               >
                 <Icon icon="icon-[solar--arrow-right-linear]" />

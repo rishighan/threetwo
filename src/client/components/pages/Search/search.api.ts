@@ -59,6 +59,14 @@ export const SEARCH_QUERY = `
 /** Stable per-hit key: source, kind and the id in that source. */
 export const hitKey = (h: SearchHit) => `${h.source}:${h.kind}:${h.ids[h.source]}`;
 
+/**
+ * Whether another page can exist. The merged hits are all the page sees of each source's raw page, so:
+ * issue and trade searches are filtered by format after fetching (a full ComicVine page can show few hits): always
+ * maybe. Otherwise a source that returned `limit` hits (counting hits merged from it) may have more.
+ */
+export const hasNextPage = (hits: SearchHit[], { kind, sources, limit }: Pick<SearchVars, "kind" | "sources" | "limit">) =>
+  kind === "issue" || kind === "trade" || sources.some((s) => hits.filter((h) => h.ids[s] !== undefined).length >= limit);
+
 /** The card's kind: a series, else a trade when the source guessed one, else an issue. */
 export const cardKind = (h: SearchHit): SearchHitKind =>
   h.kind === "series" ? "series" : h.format === "trade" ? "trade" : "issue";

@@ -5,7 +5,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { MemoryRouter, useLocation } from "react-router-dom";
 import axios from "axios";
 import { Search } from "../Search";
-import { toWant, type SearchHit } from "../search.api";
+import { hasNextPage, toWant, type SearchHit } from "../search.api";
 
 const mockSearch = jest.fn();
 jest.mock("../../../../graphql/fetcher", () => ({ fetcher: (_q: string, vars: unknown) => () => mockSearch(vars) }));
@@ -151,6 +151,27 @@ describe("Search page", () => {
     expect(mockSearch).toHaveBeenLastCalledWith(expect.objectContaining({ page: 2 }));
     expect(screen.getByRole("button", { name: "Previous page" })).toBeEnabled();
   });
+});
+
+describe("hasNextPage", () => {
+  const cv = (count: number) => Array.from({ length: count }, (_, i) => ({ ...issue, ids: { comicvine: i } }));
+  const metron = (count: number) => Array.from({ length: count }, (_, i) => ({ ...series, ids: { metron: i } }));
+  const all = ["comicvine", "metron", "gcd"] as const;
+
+  it.each<[string, SearchHit[], "all" | "issue" | "trade" | "series", boolean]>([
+    ["all: one source has a full page", [...cv(20), ...metron(3)], "all", true],
+    ["all: merged hits still count for each source", cv(20).map((h) => ({ ...h, ids: { ...h.ids, metron: 1 } })), "all", true],
+    ["all: 10 + 8 + 5 hits, no source is full", [...cv(10), ...metron(8), ...metron(5)], "all", false],
+    ["all: no hits", [], "all", false],
+    ["series: a full page", metron(20), "series", true],
+    ["series: a short page", metron(19), "series", false],
+    ["trade: a short page may hide a full ComicVine page", cv(3), "trade", true],
+    ["issue: one trade filtered out of a full page", cv(19), "issue", true],
+  ])("%s", (_name, hits, kind, expected) =>
+    expect(hasNextPage(hits, { kind, sources: [...all], limit: 20 })).toBe(expected));
+
+  it("ignores a source that was not requested", () =>
+    expect(hasNextPage(metron(20), { kind: "series", sources: ["comicvine"], limit: 20 })).toBe(false));
 });
 
 describe("toWant", () => {
