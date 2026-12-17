@@ -35,6 +35,12 @@ const defs: ISettingDef[] = [
   d({ key: "sources.metron.apiKey", group: "Metadata sources/Metron", label: "Metron key", type: "secret", test: "metron" }),
   d({ key: "acquisition.airdcpp.url", group: "Acquisition/AirDC++", label: "AirDC++ URL" }),
   d({ key: "sources.comicvine.key", group: "Metadata sources/ComicVine", label: "CV key" }),
+  // As core defines them (utils/settings/defs/acquisition.ts).
+  d({ key: "acquisition.autodownload.enabled", group: "Acquisition/Auto-download", label: "Enable auto-download", type: "boolean", default: false }),
+  d({
+    key: "acquisition.autodownload.minScore", group: "Acquisition/Auto-download", label: "Minimum match score", type: "number",
+    default: 80, min: 0, max: 100, help: "Candidates below this score are listed for manual pick.",
+  }),
 ];
 const values: ISettingsValuesResponse = {
   version: 12,
@@ -45,6 +51,8 @@ const values: ISettingsValuesResponse = {
     "sources.metron.apiKey": { hasValue: true, source: "db" },
     "acquisition.airdcpp.url": { value: "http://x", source: "default" },
     "sources.comicvine.key": { value: "cv", source: "default" },
+    "acquisition.autodownload.enabled": { value: false, source: "default" },
+    "acquisition.autodownload.minScore": { value: 80, source: "default" },
   },
 };
 
@@ -180,6 +188,27 @@ describe("Settings page", () => {
       expect(patchAsync).toHaveBeenCalledWith({
         baseVersion: 12,
         changes: { "sources.metron.username": "alice" },
+      }),
+    );
+  });
+
+  it("renders Acquisition/Auto-download from its defs (Toggle, bounded number with help) and saves both", async () => {
+    renderAt("/settings?group=Acquisition%2FAuto-download");
+    expect(within(nav()).getByText("Auto-download")).toBeInTheDocument();
+    const toggle = within(screen.getByTestId("row-acquisition.autodownload.enabled")).getByRole("switch", { name: "Enable auto-download" });
+    expect(toggle).toHaveAttribute("aria-checked", "false");
+    const score = within(screen.getByTestId("row-acquisition.autodownload.minScore")).getByRole("spinbutton", { name: "Minimum match score" });
+    expect(score).toHaveValue(80);
+    expect(score).toHaveAttribute("min", "0");
+    expect(score).toHaveAttribute("max", "100");
+    expect(score).toHaveAccessibleDescription(expect.stringContaining("listed for manual pick"));
+    fireEvent.click(toggle);
+    fireEvent.change(score, { target: { value: "70" } });
+    fireEvent.click(screen.getByRole("button", { name: "Save" }));
+    await waitFor(() =>
+      expect(patchAsync).toHaveBeenCalledWith({
+        baseVersion: 12,
+        changes: { "acquisition.autodownload.enabled": true, "acquisition.autodownload.minScore": 70 },
       }),
     );
   });
