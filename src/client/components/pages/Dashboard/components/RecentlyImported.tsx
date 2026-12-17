@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import ellipsize from "ellipsize";
 import { isEmpty, isNil, isUndefined, map } from "lodash";
 import { detectIssueTypes } from "../../../../shared/utils/tradepaperback.utils";
-import { determineCoverFile } from "../../../../shared/utils/metadata.utils";
+import { determineCoverFile, displayIssueNumber } from "../../../../shared/utils/metadata.utils";
 import { LIBRARY_SERVICE_HOST } from "../../../../constants/endpoints";
 import Header from "../../../ui/layout/Header";
 import useEmblaCarousel from "embla-carousel-react";
@@ -66,6 +66,7 @@ export const RecentlyImported = (
               !isUndefined(comicvine) &&
               !isUndefined(comicvine.volumeInformation);
             const hasComicInfo = !isNil(comicInfo) && !isEmpty(comicInfo);
+            const issueNumber = displayIssueNumber(comic);
             const isMissingFile = importStatus?.isRawFileMissing === true;
             const cardState = isMissingFile
               ? "missing"
@@ -85,9 +86,7 @@ export const RecentlyImported = (
                 <div>
                   <dd className="text-sm my-1 flex flex-row gap-1">
                     {/* Issue number */}
-                    {inferredMetadata?.issue?.number != null && String(inferredMetadata.issue.number) !== "" && (
-                      <Badge icon="icon-[solar--hashtag-bold-duotone]" glyph="sm">{inferredMetadata.issue.number}</Badge>
-                    )}
+                    {issueNumber && <Badge icon="icon-[solar--hashtag-bold-duotone]" glyph="sm">{issueNumber}</Badge>}
                     {/* File extension */}
                     {rawFileDetails?.extension != null && rawFileDetails.extension !== "" && (
                       <Badge icon="icon-[solar--file-bold-duotone]">{rawFileDetails.extension}</Badge>

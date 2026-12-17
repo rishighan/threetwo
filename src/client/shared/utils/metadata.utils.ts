@@ -217,3 +217,20 @@ export const determineExternalMetadata = (
   }
   return null;
 };
+
+/**
+ * The issue number to show on a card: the canonical one, else the want's, else the one parsed from the filename.
+ * A want has no file, so its inferred number is the schema's placeholder 0 and is never shown.
+ */
+export const displayIssueNumber = (comic: {
+  canonicalMetadata?: { issueNumber?: { value?: string | null } | null } | null;
+  wanted?: { issue?: { issueNumber?: string } | null } | null;
+  rawFileDetails?: { name?: string | null } | null;
+  inferredMetadata?: { issue?: { number?: number | string | null } | null } | null;
+}): string | undefined => {
+  const n =
+    comic.canonicalMetadata?.issueNumber?.value ??
+    comic.wanted?.issue?.issueNumber ??
+    (comic.rawFileDetails?.name ? comic.inferredMetadata?.issue?.number : undefined);
+  return n == null || n === "" ? undefined : String(n);
+};
