@@ -44,7 +44,7 @@ describe("Search page", () => {
   it("starts with a prompt and no request; typing a query shows cards and puts it in the URL", async () => {
     mockSearch.mockResolvedValue(ok([issue, series]));
     renderAt();
-    expect(screen.getByText("Type a name to search.")).toBeInTheDocument();
+    expect(screen.getByText("Search for a comic")).toBeInTheDocument();
     expect(mockSearch).not.toHaveBeenCalled();
 
     await userEvent.type(screen.getByRole("textbox", { name: "Search" }), "batman");
@@ -91,7 +91,7 @@ describe("Search page", () => {
   it("says so when nothing matches", async () => {
     mockSearch.mockResolvedValue(ok([]));
     renderAt("/search?q=zzz");
-    expect(await screen.findByText("No results for “zzz”.")).toBeInTheDocument();
+    expect(await screen.findByText("No results for “zzz”")).toBeInTheDocument();
   });
 
   it("Mark wanted posts the want and the card turns Wanted (no remove action); an owned reply shows In library", async () => {

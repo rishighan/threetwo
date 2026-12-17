@@ -5,7 +5,7 @@
 import React, { FormEvent, ReactElement } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Alert, Button, Icon, PageHeader, SearchResultCard, SourceMark } from "../../ui/primitives";
+import { Alert, Button, EmptyState, Icon, PageHeader, SearchResultCard, SourceMark } from "../../ui/primitives";
 import { SOURCE_NAMES } from "../../ui/primitives/SourceMark";
 import { ChoiceChip, Input, Select } from "../../ui/forms";
 import { surface } from "../../ui/foundations";
@@ -20,7 +20,6 @@ type Data = { search: SearchResult };
 const KIND_LABEL: Record<Kind, string> = { all: "All", issue: "Issue", trade: "Trade", series: "Series" };
 const PROBLEM: Record<string, string> = { timeout: "timed out", error: "failed", unconfigured: "is not configured" };
 const MAX_PAGE = 50;
-const muted = "text-sm text-slate-600 dark:text-slate-300";
 
 /** Reads the search state from the URL; unknown values fall back to the defaults. */
 const readParams = (p: URLSearchParams): SearchVars => {
@@ -135,8 +134,12 @@ export const Search = (): ReactElement => {
           </Alert>
         )}
 
-        {vars.q === "" && <p className={muted}>Type a name to search.</p>}
-        {data && hits.length === 0 && <p className={muted}>No results for “{vars.q}”.</p>}
+        {vars.q === "" && (
+          <EmptyState icon="icon-[solar--magnifer-bold-duotone]" title="Search for a comic" message="Type an issue, trade or series name above." />
+        )}
+        {data && hits.length === 0 && (
+          <EmptyState icon="icon-[solar--magnifer-bold-duotone]" title={`No results for “${vars.q}”`} message="Try another spelling, or select more sources." />
+        )}
 
         {(isLoading || hits.length > 0) && (
           <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
