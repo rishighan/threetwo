@@ -94,4 +94,22 @@ describe("PullList Want button", () => {
     setup("created");
     expect(screen.getAllByRole("button", { name: "Want" })[1]).toBeDisabled();
   });
+
+  it("disables Want while a request is pending, so a second click sends nothing", async () => {
+    setup("created");
+    postWant.mockReturnValue(new Promise(() => {}));
+    const [want] = screen.getAllByRole("button", { name: "Want" });
+    fireEvent.click(want);
+    await waitFor(() => expect(want).toBeDisabled());
+    fireEvent.click(want);
+    expect(postWant).toHaveBeenCalledTimes(1);
+  });
+
+  it("shows an error Alert when marking fails and lets the user retry", async () => {
+    setup("created");
+    postWant.mockRejectedValueOnce(new Error("core is down"));
+    fireEvent.click(screen.getAllByRole("button", { name: "Want" })[0]);
+    expect(await screen.findByText("core is down")).toBeInTheDocument();
+    expect(screen.getAllByRole("button", { name: "Want" })[0]).toBeEnabled();
+  });
 });

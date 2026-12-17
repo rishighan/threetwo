@@ -1,5 +1,5 @@
 import React, { ReactElement, useId, useState } from "react";
-import { Button, Spinner, Icon, PublisherLogo, Pill } from "../../../ui/primitives";
+import { Alert, Button, Spinner, Icon, PublisherLogo, Pill } from "../../../ui/primitives";
 import { map } from "lodash";
 import Card from "../../../ui/data-display/Carda";
 import Header from "../../../ui/layout/Header";
@@ -59,11 +59,11 @@ export const PullList = (): ReactElement => {
 
   // Per card (keyed by its LoCG id): what markWanted answered, so the card shows Wanted / In library.
   const [marked, setMarked] = useState<Record<string, MarkState>>({});
-  const { mutate: markItem } = useMutation({
+  const markItem = useMutation({
     mutationFn: ({ want }: { want: NonNullable<ReturnType<typeof toLocgWant>> }) => postWant(want),
     onSuccess: (state, { want }) => {
       setMarked((m) => ({ ...m, [want.locgId]: state }));
-      queryClient.invalidateQueries({ queryKey: ["wantedComics"] });
+      queryClient.invalidateQueries({ queryKey: ["wanted"] });
     },
   });
 
@@ -94,6 +94,7 @@ export const PullList = (): ReactElement => {
           <DatePickerField id={weekId} variant="picker" value={pickedDate} onChange={handleDateChange} />
         </div>
       <div className="mr-[calc(-1*(1rem+max(0px,(100vw-80rem)/2)))] sm:mr-[calc(-1*(1.5rem+max(0px,(100vw-80rem)/2)))] lg:mr-[calc(-1*(2rem+max(0px,(100vw-80rem)/2)))]">
+        {markItem.error && <Alert tone="danger" title="Could not mark wanted">{markItem.error.message}</Alert>}
         {isSuccess && !isLoading && (
           <div className="overflow-hidden" ref={emblaRef}>
             <div className="flex">
@@ -130,8 +131,9 @@ export const PullList = (): ReactElement => {
                               size="sm"
                               icon="icon-[solar--add-square-bold-duotone]"
                               className="mb-2"
-                              disabled={!want}
-                              onClick={() => want && markItem({ want })}
+                              disabled={!want || markItem.isPending}
+                              loading={markItem.isPending && markItem.variables?.want.locgId === want?.locgId}
+                              onClick={() => want && markItem.mutate({ want })}
                             >
                               Want
                             </Button>
