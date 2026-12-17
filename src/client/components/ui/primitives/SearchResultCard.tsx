@@ -3,7 +3,7 @@
  * Cover, title, issue number and year, the publisher logo alone, a kind Badge, source logos alone (one per merged source),
  * a status Pill (In library / Wanted), a "Possible match" Badge and one action: "Mark wanted" (primary; a series adds
  * "All issues, including new ones"), or for a wanted hit the ghost "Remove from wanted"
- * (only when `onUnmarkWanted` is given: core has no unmark action yet). Owned: nothing clickable.
+ * (only when `onUnmarkWanted` is given; the Search page passes it). Owned: nothing clickable.
  * Loading is a Skeleton card; `marking` puts the Button's Spinner on it. No data fetching: the page passes the hit's fields and the handlers.
  */
 import React from "react";
