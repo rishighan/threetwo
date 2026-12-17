@@ -55,10 +55,11 @@ export const wantedState = ({ wanted = {} }: WantDoc): WantedState => {
 export const wantKind = (doc: WantDoc): string =>
   doc.canonicalMetadata?.format?.value ?? (doc.wanted?.issue ? "issue" : "series");
 
-/** "Batman #12"; a pull-list want has no volume and uses its LoCG name. */
+/** "Batman #12"; a pull-list want has no volume and uses its LoCG name, which already carries the number. */
 export const wantTitle = ({ wanted, sourcedMetadata }: WantDoc): string => {
-  const name = wanted?.volume?.name ?? sourcedMetadata?.locg?.name ?? "Untitled";
-  return wanted?.issue?.issueNumber ? `${name} #${wanted.issue.issueNumber}` : name;
+  const volume = wanted?.volume?.name;
+  if (!volume) return sourcedMetadata?.locg?.name ?? "Untitled";
+  return wanted?.issue?.issueNumber ? `${volume} #${wanted.issue.issueNumber}` : volume;
 };
 
 /** The want identity core's want actions validate (see core utils/wanted.utils.ts validateWant). */
@@ -70,9 +71,9 @@ export const wantIdentity = (doc: WantDoc) => ({
   locgId: doc.sourcedMetadata?.locg?.id,
 });
 
-/** The highest-scoring candidate (the list is stored best first, but this does not rely on it). */
+/** The highest-scoring candidate (the list is stored best first, but this does not rely on it); none when nothing has a score. */
 export const bestCandidate = (list: Candidate[]) =>
-  list.reduce<Candidate | undefined>((best, c) => ((c.score ?? 0) > (best?.score ?? -1) ? c : best), undefined);
+  list.reduce<Candidate | undefined>((best, c) => (c.score != null && c.score > (best?.score ?? -Infinity) ? c : best), undefined);
 
 /** Wants per page: core's largest page size. */
 export const PAGE_SIZE = 100;

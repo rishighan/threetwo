@@ -4,7 +4,7 @@ import userEvent from "@testing-library/user-event";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import axios from "axios";
 import { WantedComics } from "../WantedComics";
-import { actionFirst, wantedState, wantIdentity, type WantDoc, type WantHit } from "../wanted";
+import { actionFirst, bestCandidate, wantTitle, wantedState, wantIdentity, type WantDoc, type WantHit } from "../wanted";
 
 jest.mock("../../../../constants/endpoints", () => ({
   LIBRARY_SERVICE_BASE_URI: "http://core/api/library",
@@ -60,6 +60,21 @@ const renderWith = (hits: WantHit[]) => {
 const row = async (title: string) => (await screen.findByText(title)).closest("li") as HTMLElement;
 
 beforeEach(() => post.mockReset());
+
+describe("wantTitle", () => {
+  it("adds the issue number to a volume name, but not to a LoCG name that has it", () => {
+    expect(wantTitle(want())).toBe("Batman #12");
+    expect(wantTitle({ wanted: { source: "locg", issue: { id: 7, issueNumber: "12" } }, sourcedMetadata: { locg: { name: "Batman #12" } } })).toBe("Batman #12");
+    expect(wantTitle({})).toBe("Untitled");
+  });
+});
+
+describe("bestCandidate", () => {
+  it("picks the top score, and none when no candidate has one", () => {
+    expect(bestCandidate(candidates)?.id).toBe("c1");
+    expect(bestCandidate([{ source: "dc++", title: "a" }, { source: "dc++", title: "b" }])).toBeUndefined();
+  });
+});
 
 describe("actionFirst", () => {
   const h = (id: string, doc: WantDoc): WantHit => ({ _id: id, _source: doc });
