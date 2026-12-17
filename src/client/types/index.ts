@@ -57,7 +57,6 @@ export type {
   SearchBarProps,
   FilterOption,
   FilterOptionConfig,
-  GlobalSearchBarProps,
 } from "./search.types";
 
 // Shared component types

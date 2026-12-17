@@ -28,8 +28,6 @@ export default defineConfig({
             "dayjs",
             "axios",
             "socket.io-client",
-            "i18next",
-            "react-i18next",
           ],
         },
       },

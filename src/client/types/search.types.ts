@@ -47,10 +47,3 @@ export type FilterOptionConfig = {
   value: FilterOption;
   label: string;
 };
-
-/**
- * Props for GlobalSearchBar component.
- */
-export type GlobalSearchBarProps = {
-  data?: any;
-};
