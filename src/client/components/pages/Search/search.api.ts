@@ -86,7 +86,10 @@ export const toWant = (h: SearchHit) => {
 
 export type MarkState = "created" | "exists" | "owned";
 
-export const markWanted = async (h: SearchHit): Promise<MarkState> => {
-  const { data } = await axios.post(`${LIBRARY_SERVICE_BASE_URI}/markWanted`, toWant(h));
+/** Posts any validated want body to `library.markWanted` (the one wanted write path). */
+export const postWant = async (want: object): Promise<MarkState> => {
+  const { data } = await axios.post(`${LIBRARY_SERVICE_BASE_URI}/markWanted`, want);
   return data.state;
 };
+
+export const markWanted = (h: SearchHit): Promise<MarkState> => postWant(toWant(h));

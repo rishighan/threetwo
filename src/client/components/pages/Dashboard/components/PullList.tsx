@@ -1,14 +1,14 @@
 import React, { ReactElement, useId, useState } from "react";
-import { Button, Spinner, Icon, PublisherLogo } from "../../../ui/primitives";
+import { Button, Spinner, Icon, PublisherLogo, Pill } from "../../../ui/primitives";
 import { map } from "lodash";
 import Card from "../../../ui/data-display/Carda";
 import Header from "../../../ui/layout/Header";
 import ellipsize from "ellipsize";
 
-import axios from "axios";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import useEmblaCarousel from "embla-carousel-react";
-import { LIBRARY_SERVICE_BASE_URI } from "../../../../constants/endpoints";
+import { postWant, type MarkState } from "../../Search/search.api";
+import { toLocgWant } from "./pullList.want";
 import { DatePickerField } from "../../../ui/forms";
 import { format } from "date-fns";
 import { LocgMetadata, useGetWeeklyPullListQuery } from "../../../../graphql/generated";
@@ -59,34 +59,12 @@ export const PullList = (): ReactElement => {
   // Transform the data to match the old structure
   const pullList = pullListData ? { data: pullListData.getWeeklyPullList } : undefined;
 
-  const { mutate: addToLibrary } = useMutation({
-    mutationFn: async ({ sourceName, metadata }: { sourceName: string; metadata: any }) => {
-      const comicBookMetadata = {
-        importType: "new",
-        payload: {
-          rawFileDetails: {
-            name: "",
-          },
-          importStatus: {
-            isImported: true,
-            tagged: false,
-            matchedResult: {
-              score: "0",
-            },
-          },
-          sourcedMetadata: metadata || null,
-          acquisition: { source: { wanted: true, name: sourceName } },
-        },
-      };
-      
-      return await axios.request({
-        url: `${LIBRARY_SERVICE_BASE_URI}/rawImportToDb`,
-        method: "POST",
-        data: comicBookMetadata,
-      });
-    },
-    onSuccess: () => {
-      // Invalidate and refetch wanted comics queries
+  // Per card (keyed by its LoCG id): what markWanted answered, so the card shows Wanted / In library.
+  const [marked, setMarked] = useState<Record<string, MarkState>>({});
+  const { mutate: markItem } = useMutation({
+    mutationFn: ({ want }: { want: NonNullable<ReturnType<typeof toLocgWant>> }) => postWant(want),
+    onSuccess: (state, { want }) => {
+      setMarked((m) => ({ ...m, [want.locgId]: state }));
       queryClient.invalidateQueries({ queryKey: ["wantedComics"] });
     },
   });
@@ -129,6 +107,8 @@ export const PullList = (): ReactElement => {
           <div className="overflow-hidden" ref={emblaRef}>
             <div className="flex">
               {map(pullList?.data.result, (issue: LocgMetadata, idx: number) => {
+                const want = toLocgWant(issue);
+                const state = want && marked[want.locgId];
                 return (
                   <div
                     key={idx}
@@ -151,15 +131,20 @@ export const PullList = (): ReactElement => {
                           )}
                         </div>
                         <div className="flex flex-row justify-end">
-                          <Button
-                            variant="primary"
-                            size="sm"
-                            icon="icon-[solar--add-square-bold-duotone]"
-                            className="mb-2"
-                            onClick={() => addToLibrary({ sourceName: "locg", metadata: { locg: issue } })}
-                          >
-                            Want
-                          </Button>
+                          {state ? (
+                            <Pill tone={state === "owned" ? "success" : "info"}>{state === "owned" ? "In library" : "Wanted"}</Pill>
+                          ) : (
+                            <Button
+                              variant="primary"
+                              size="sm"
+                              icon="icon-[solar--add-square-bold-duotone]"
+                              className="mb-2"
+                              disabled={!want}
+                              onClick={() => want && markItem({ want })}
+                            >
+                              Want
+                            </Button>
+                          )}
                         </div>
                       </div>
                     </Card>

@@ -222,6 +222,7 @@ query GetWeeklyPullList($input: WeeklyPullListInput!) {
       name
       publisher
       cover
+      url
     }
   }
 }

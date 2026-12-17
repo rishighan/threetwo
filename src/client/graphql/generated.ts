@@ -1888,7 +1888,7 @@ export type GetWeeklyPullListQueryVariables = Exact<{
 }>;
 
 
-export type GetWeeklyPullListQuery = { __typename?: 'Query', getWeeklyPullList: { __typename?: 'MetadataPullListResponse', result: Array<{ __typename?: 'MetadataPullListItem', name?: string | null, publisher?: string | null, cover?: string | null }> } };
+export type GetWeeklyPullListQuery = { __typename?: 'Query', getWeeklyPullList: { __typename?: 'MetadataPullListResponse', result: Array<{ __typename?: 'MetadataPullListItem', name?: string | null, publisher?: string | null, cover?: string | null, url?: string | null }> } };
 
 export type GetImportStatisticsQueryVariables = Exact<{
   directoryPath?: InputMaybe<Scalars['String']['input']>;
@@ -2667,6 +2667,7 @@ export const GetWeeklyPullListDocument = `
       name
       publisher
       cover
+      url
     }
   }
 }
