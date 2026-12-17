@@ -12,7 +12,6 @@ import { toLocgWant } from "./pullList.want";
 import { DatePickerField } from "../../../ui/forms";
 import { format } from "date-fns";
 import { LocgMetadata, useGetWeeklyPullListQuery } from "../../../../graphql/generated";
-import type { PullListProps } from "../../../../types";
 
 export const PullList = (): ReactElement => {
   const queryClient = useQueryClient();
@@ -33,7 +32,7 @@ export const PullList = (): ReactElement => {
   };
 
   // embla carousel
-  const [emblaRef, emblaApi] = useEmblaCarousel({
+  const [emblaRef] = useEmblaCarousel({
     loop: false,
     align: "start",
     containScroll: "trimSnaps",
@@ -42,7 +41,6 @@ export const PullList = (): ReactElement => {
 
   const {
     data: pullListData,
-    refetch,
     isSuccess,
     isLoading,
     isError,
@@ -68,13 +66,6 @@ export const PullList = (): ReactElement => {
       queryClient.invalidateQueries({ queryKey: ["wantedComics"] });
     },
   });
-
-  const next = () => {
-    // sliderRef.slickNext();
-  };
-  const previous = () => {
-    // sliderRef.slickPrev();
-  };
 
   return (
     <>

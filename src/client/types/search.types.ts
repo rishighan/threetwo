@@ -3,11 +3,6 @@
  * @module types/search.types
  */
 
-import type {
-  SearchQuery as AirDCPPSearchQuery,
-  PriorityEnum,
-} from "threetwo-ui-typings";
-
 /**
  * Library search query structure.
  */
@@ -16,15 +11,6 @@ export type LibrarySearchQuery = {
   pagination: { size: number; from: number };
   type: string;
   trigger: string;
-};
-
-/**
- * AirDC++ search data configuration.
- */
-export type AirDCPPSearchData = {
-  query: Pick<AirDCPPSearchQuery, "pattern"> & Partial<Omit<AirDCPPSearchQuery, "pattern">>;
-  hub_urls: string[] | undefined | null;
-  priority: PriorityEnum;
 };
 
 /**
@@ -39,11 +25,3 @@ export type SearchBarProps = {
  * Filter options for library.
  */
 export type FilterOption = "all" | "missingFiles";
-
-/**
- * Filter option configuration.
- */
-export type FilterOptionConfig = {
-  value: FilterOption;
-  label: string;
-};

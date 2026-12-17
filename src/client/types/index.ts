@@ -53,10 +53,8 @@ export type {
 // Search types
 export type {
   LibrarySearchQuery,
-  AirDCPPSearchData,
   SearchBarProps,
   FilterOption,
-  FilterOptionConfig,
 } from "./search.types";
 
 // Shared component types

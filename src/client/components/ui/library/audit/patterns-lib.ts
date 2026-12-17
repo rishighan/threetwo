@@ -945,7 +945,6 @@ export const ELEMENT_TAGS = [
   "T2Table",
   "Card",
   "Header",
-  "PopoverButton",
   "DatePickerDialog",
 ];
 

@@ -1,6 +1,6 @@
 {
  "snapshot": {
-  "commit": "1d67e5d",
+  "commit": "17ada5b",
   "dirtyWorkingTree": true,
   "filesScanned": 161,
   "files": [
@@ -322,7 +322,7 @@
      "via": [],
      "dead": [],
      "refs": [
-      "src/client/components/pages/Search/Search.tsx:180"
+      "src/client/components/pages/Search/Search.tsx:184"
      ]
     },
     {
@@ -343,7 +343,7 @@
      "via": [],
      "dead": [],
      "refs": [
-      "src/client/components/pages/Search/Search.tsx:189"
+      "src/client/components/pages/Search/Search.tsx:193"
      ]
     },
     {
@@ -395,7 +395,7 @@
       "src/client/components/pages/ComicDetail/acquisition/AcquisitionPanel.tsx:200",
       "src/client/components/pages/ComicDetail/acquisition/TorrentSearchPanel.tsx:100",
       "src/client/components/pages/Library/components/SearchBar.tsx:29",
-      "src/client/components/pages/Search/Search.tsx:100"
+      "src/client/components/pages/Search/Search.tsx:102"
      ]
     },
     {
@@ -636,7 +636,7 @@
      "via": [],
      "dead": [],
      "refs": [
-      "src/client/components/pages/Search/Search.tsx:105"
+      "src/client/components/pages/Search/Search.tsx:107"
      ]
     },
     {
@@ -720,7 +720,7 @@
      "via": [],
      "dead": [],
      "refs": [
-      "src/client/components/pages/Dashboard/components/PullList.tsx:100"
+      "src/client/components/pages/Dashboard/components/PullList.tsx:91"
      ]
     },
     {
@@ -4543,9 +4543,9 @@
       "src/client/components/pages/ComicDetail/acquisition/TorrentSearchPanel.tsx:95",
       "src/client/components/pages/ComicDetail/MatchPanel/MatchSearchForm.tsx:133",
       "src/client/components/pages/Library/components/SearchBar.tsx:25",
-      "src/client/components/pages/Search/Search.tsx:99",
-      "src/client/components/pages/Search/Search.tsx:138",
+      "src/client/components/pages/Search/Search.tsx:101",
       "src/client/components/pages/Search/Search.tsx:141",
+      "src/client/components/pages/Search/Search.tsx:144",
       "src/client/components/pages/Settings/Settings.tsx:184"
      ]
     },
@@ -4596,7 +4596,7 @@
      "via": [],
      "dead": [],
      "refs": [
-      "src/client/components/pages/Dashboard/components/PullList.tsx:91",
+      "src/client/components/pages/Dashboard/components/PullList.tsx:82",
       "src/client/components/pages/Import/components/RealTimeImportStats.tsx:235",
       "src/client/components/ui/data-display/MetadataPanel.tsx:67",
       "src/client/components/ui/layout/Header.tsx:21"
@@ -4808,7 +4808,7 @@
      "via": [],
      "dead": [],
      "refs": [
-      "src/client/components/pages/Search/Search.tsx:182",
+      "src/client/components/pages/Search/Search.tsx:186",
       "src/client/components/ui/data-display/T2Table.tsx:122",
       "src/client/components/ui/forms/DayCalendar.tsx:50"
      ]
@@ -4834,7 +4834,7 @@
      "via": [],
      "dead": [],
      "refs": [
-      "src/client/components/pages/Search/Search.tsx:191",
+      "src/client/components/pages/Search/Search.tsx:195",
       "src/client/components/ui/data-display/T2Table.tsx:130",
       "src/client/components/ui/forms/DayCalendar.tsx:50"
      ]
@@ -5302,7 +5302,7 @@
      "via": [],
      "dead": [],
      "refs": [
-      "src/client/components/pages/Dashboard/components/PullList.tsx:140"
+      "src/client/components/pages/Dashboard/components/PullList.tsx:131"
      ]
     },
     {
@@ -7076,7 +7076,7 @@
       "src/client/components/pages/ComicDetail/acquisition/TorrentDownloads.tsx:75",
       "src/client/components/pages/ComicDetail/acquisition/TorrentDownloads.tsx:84",
       "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerFieldRows.tsx:124",
-      "src/client/components/pages/Search/Search.tsx:106",
+      "src/client/components/pages/Search/Search.tsx:108",
       "src/client/components/pages/ServiceStatuses/ServiceStatuses.tsx:71",
       "src/client/components/pages/Settings/GroupForm.tsx:263",
       "src/client/components/ui/forms/Field.tsx:20",
@@ -7183,7 +7183,7 @@
      "dead": [],
      "refs": [
       "src/client/components/pages/Dashboard/components/LibraryStatistics.tsx:28",
-      "src/client/components/pages/Dashboard/components/PullList.tsx:95",
+      "src/client/components/pages/Dashboard/components/PullList.tsx:86",
       "src/client/components/pages/Dashboard/components/RecentlyImported.tsx:35",
       "src/client/components/pages/Dashboard/components/VolumeGroups.tsx:39",
       "src/client/components/pages/Dashboard/components/WantedComicsList.tsx:39"
@@ -7308,7 +7308,7 @@
      "via": [],
      "dead": [],
      "refs": [
-      "src/client/components/pages/Dashboard/components/PullList.tsx:108",
+      "src/client/components/pages/Dashboard/components/PullList.tsx:99",
       "src/client/components/pages/Dashboard/components/RecentlyImported.tsx:39",
       "src/client/components/pages/Dashboard/components/VolumeGroups.tsx:44",
       "src/client/components/pages/Dashboard/components/WantedComicsList.tsx:44"
@@ -7356,7 +7356,7 @@
      "via": [],
      "dead": [],
      "refs": [
-      "src/client/components/pages/Dashboard/components/PullList.tsx:115",
+      "src/client/components/pages/Dashboard/components/PullList.tsx:106",
       "src/client/components/pages/Dashboard/components/RecentlyImported.tsx:76",
       "src/client/components/pages/Dashboard/components/VolumeGroups.tsx:49",
       "src/client/components/pages/Dashboard/components/WantedComicsList.tsx:89"
@@ -7405,7 +7405,7 @@
      "via": [],
      "dead": [],
      "refs": [
-      "src/client/components/pages/Dashboard/components/PullList.tsx:107",
+      "src/client/components/pages/Dashboard/components/PullList.tsx:98",
       "src/client/components/pages/Dashboard/components/RecentlyImported.tsx:38",
       "src/client/components/pages/Dashboard/components/VolumeGroups.tsx:43",
       "src/client/components/pages/Dashboard/components/WantedComicsList.tsx:43"
@@ -7456,7 +7456,7 @@
       "src/client/components/pages/ComicDetail/acquisition/AcquisitionPanel.tsx:195",
       "src/client/components/pages/ComicDetail/acquisition/TorrentSearchPanel.tsx:94",
       "src/client/components/pages/Library/components/SearchBar.tsx:24",
-      "src/client/components/pages/Search/Search.tsx:98"
+      "src/client/components/pages/Search/Search.tsx:100"
      ]
     },
     {
@@ -7649,7 +7649,7 @@
      "dead": [],
      "refs": [
       "src/client/components/pages/ComicDetail/acquisition/AcquisitionPanel.tsx:244",
-      "src/client/components/pages/Search/Search.tsx:173",
+      "src/client/components/pages/Search/Search.tsx:177",
       "src/client/components/ui/data-display/T2Table.tsx:109"
      ]
     },
@@ -7674,8 +7674,8 @@
      "dead": [],
      "refs": [
       "src/client/components/pages/ComicDetail/acquisition/AcquisitionPanel.tsx:318",
-      "src/client/components/pages/Dashboard/components/PullList.tsx:124",
-      "src/client/components/pages/Dashboard/components/PullList.tsx:141"
+      "src/client/components/pages/Dashboard/components/PullList.tsx:115",
+      "src/client/components/pages/Dashboard/components/PullList.tsx:132"
      ]
     },
     {
@@ -7913,7 +7913,7 @@
      "dead": [],
      "refs": [
       "src/client/components/pages/Dashboard/components/LibraryStatistics.tsx:59",
-      "src/client/components/pages/Search/Search.tsx:96"
+      "src/client/components/pages/Search/Search.tsx:98"
      ]
     },
     {
@@ -9555,7 +9555,7 @@
      "via": [],
      "dead": [],
      "refs": [
-      "src/client/components/pages/Dashboard/components/PullList.tsx:133"
+      "src/client/components/pages/Dashboard/components/PullList.tsx:124"
      ]
     },
     {
@@ -9681,7 +9681,7 @@
      "via": [],
      "dead": [],
      "refs": [
-      "src/client/components/pages/Search/Search.tsx:104"
+      "src/client/components/pages/Search/Search.tsx:106"
      ]
     },
     {
@@ -10248,7 +10248,7 @@
      "via": [],
      "dead": [],
      "refs": [
-      "src/client/components/pages/Search/Search.tsx:97"
+      "src/client/components/pages/Search/Search.tsx:99"
      ]
     },
     {
@@ -10458,7 +10458,7 @@
      "via": [],
      "dead": [],
      "refs": [
-      "src/client/components/pages/Search/Search.tsx:145"
+      "src/client/components/pages/Search/Search.tsx:148"
      ]
     },
     {
@@ -11130,7 +11130,7 @@
      "via": [],
      "dead": [],
      "refs": [
-      "src/client/components/pages/Dashboard/components/PullList.tsx:105"
+      "src/client/components/pages/Dashboard/components/PullList.tsx:96"
      ]
     },
     {
@@ -11403,7 +11403,7 @@
      "via": [],
      "dead": [],
      "refs": [
-      "src/client/components/pages/Search/Search.tsx:175"
+      "src/client/components/pages/Search/Search.tsx:179"
      ]
     },
     {
@@ -11529,7 +11529,7 @@
      "via": [],
      "dead": [],
      "refs": [
-      "src/client/components/pages/Search/Search.tsx:95"
+      "src/client/components/pages/Search/Search.tsx:97"
      ]
     },
     {
@@ -11571,7 +11571,7 @@
      "via": [],
      "dead": [],
      "refs": [
-      "src/client/components/pages/Search/Search.tsx:90"
+      "src/client/components/pages/Search/Search.tsx:92"
      ]
     },
     {
@@ -11655,7 +11655,7 @@
      "via": [],
      "dead": [],
      "refs": [
-      "src/client/components/pages/Dashboard/components/PullList.tsx:99"
+      "src/client/components/pages/Dashboard/components/PullList.tsx:90"
      ]
     },
     {
@@ -11951,7 +11951,7 @@
      "via": [],
      "dead": [],
      "refs": [
-      "src/client/components/pages/Dashboard/components/PullList.tsx:123"
+      "src/client/components/pages/Dashboard/components/PullList.tsx:114"
      ]
     },
     {
@@ -12455,7 +12455,7 @@
      "via": [],
      "dead": [],
      "refs": [
-      "src/client/components/pages/Search/Search.tsx:119"
+      "src/client/components/pages/Search/Search.tsx:121"
      ]
     },
     {
@@ -12977,7 +12977,7 @@
      "via": [],
      "dead": [],
      "refs": [
-      "src/client/components/pages/Dashboard/components/PullList.tsx:129",
+      "src/client/components/pages/Dashboard/components/PullList.tsx:120",
       "src/client/components/ui/forms/MultiSelect.tsx:37",
       "src/client/components/ui/forms/MultiSelect.tsx:51",
       "src/client/components/ui/foundations.ts:9"
@@ -13075,7 +13075,7 @@
      "via": [],
      "dead": [],
      "refs": [
-      "src/client/components/pages/Dashboard/components/PullList.tsx:87",
+      "src/client/components/pages/Dashboard/components/PullList.tsx:78",
       "src/client/components/ui/data-display/MetadataPanel.tsx:65",
       "src/client/components/ui/layout/Header.tsx:19"
      ]
@@ -13398,7 +13398,7 @@
      "via": [],
      "dead": [],
      "refs": [
-      "src/client/components/pages/Search/Search.tsx:172",
+      "src/client/components/pages/Search/Search.tsx:176",
       "src/client/components/ui/data-display/T2Table.tsx:108"
      ]
     },
@@ -13486,7 +13486,7 @@
      "via": [],
      "dead": [],
      "refs": [
-      "src/client/components/pages/Search/Search.tsx:174",
+      "src/client/components/pages/Search/Search.tsx:178",
       "src/client/components/ui/data-display/T2Table.tsx:112"
      ]
     },
@@ -16029,7 +16029,7 @@
      "dead": [],
      "refs": [
       "src/client/components/pages/Library/components/SearchBar.tsx:25",
-      "src/client/components/pages/Search/Search.tsx:99"
+      "src/client/components/pages/Search/Search.tsx:101"
      ]
     },
     {
@@ -16051,7 +16051,7 @@
      "dead": [],
      "refs": [
       "src/client/components/pages/Library/components/SearchBar.tsx:36",
-      "src/client/components/pages/Search/Search.tsx:102"
+      "src/client/components/pages/Search/Search.tsx:104"
      ]
     },
     {
@@ -18368,7 +18368,7 @@
      "via": [],
      "dead": [],
      "refs": [
-      "src/client/components/pages/Search/Search.tsx:89"
+      "src/client/components/pages/Search/Search.tsx:91"
      ]
     },
     {
@@ -18742,8 +18742,8 @@
     "src/client/components/pages/ComicDetail/acquisition/DownloadsPanel.tsx:122",
     "src/client/components/pages/ComicDetail/MatchPanel/CollapsibleSearchForm.tsx:45",
     "src/client/components/pages/ComicDetail/tabs/reconciler/ReconcilerFieldRows.tsx:117",
-    "src/client/components/pages/Search/Search.tsx:176",
-    "src/client/components/pages/Search/Search.tsx:184",
+    "src/client/components/pages/Search/Search.tsx:180",
+    "src/client/components/pages/Search/Search.tsx:188",
     "src/client/components/ui/data-display/T2Table.tsx:116",
     "src/client/components/ui/data-display/T2Table.tsx:124",
     "src/client/components/ui/forms/Toggle.tsx:20",
@@ -18779,7 +18779,7 @@
    "count": 6,
    "withClassName": 6,
    "refs": [
-    "src/client/components/pages/Dashboard/components/PullList.tsx:100",
+    "src/client/components/pages/Dashboard/components/PullList.tsx:91",
     "src/client/components/pages/Settings/AirDCPPSettings/AirDCPPHubsForm.tsx:91",
     "src/client/components/pages/Settings/Settings.tsx:195",
     "src/client/components/ui/forms/Checkbox.tsx:12",
@@ -18825,7 +18825,7 @@
     "src/client/components/pages/ComicDetail/components/EditMetadataPanel.tsx:37",
     "src/client/components/pages/ComicDetail/MatchPanel/MatchSearchForm.tsx:97",
     "src/client/components/pages/Library/components/SearchBar.tsx:19",
-    "src/client/components/pages/Search/Search.tsx:96",
+    "src/client/components/pages/Search/Search.tsx:98",
     "src/client/components/pages/Settings/AirDCPPSettings/AirDCPPHubsForm.tsx:63",
     "src/client/components/pages/Settings/GroupForm.tsx:166",
     "src/client/components/pages/Settings/ReconciliationPanel.tsx:135"
@@ -18912,7 +18912,7 @@
    "count": 2,
    "withClassName": 1,
    "refs": [
-    "src/client/components/pages/Dashboard/components/PullList.tsx:88",
+    "src/client/components/pages/Dashboard/components/PullList.tsx:79",
     "src/client/components/ui/layout/Navbar2.tsx:68"
    ]
   },
@@ -19021,7 +19021,7 @@
    "refs": [
     "src/client/components/pages/ComicDetail/action-menu/Menu.tsx:55",
     "src/client/components/pages/Library/Library.tsx:294",
-    "src/client/components/pages/Search/Search.tsx:120",
+    "src/client/components/pages/Search/Search.tsx:122",
     "src/client/components/pages/Settings/fields/SelectField.tsx:7",
     "src/client/components/pages/Settings/ReconciliationPanel.tsx:146",
     "src/client/components/ui/forms/MultiSelect.tsx:105"
@@ -19165,7 +19165,7 @@
    "refs": [
     "src/client/components/pages/ComicDetail/ComicDetail.tsx:386",
     "src/client/components/pages/ComicDetail/metadata-matching/comicvine/ComicVineDetails.tsx:51",
-    "src/client/components/pages/Dashboard/components/PullList.tsx:117",
+    "src/client/components/pages/Dashboard/components/PullList.tsx:108",
     "src/client/components/pages/Dashboard/components/RecentlyImported.tsx:78",
     "src/client/components/pages/Dashboard/components/VolumeGroups.tsx:51",
     "src/client/components/pages/Dashboard/components/WantedComicsList.tsx:91",
@@ -19183,16 +19183,11 @@
    "withClassName": 0,
    "refs": [
     "src/client/components/pages/Dashboard/components/LibraryStatistics.tsx:25",
-    "src/client/components/pages/Dashboard/components/PullList.tsx:82",
+    "src/client/components/pages/Dashboard/components/PullList.tsx:73",
     "src/client/components/pages/Dashboard/components/RecentlyImported.tsx:32",
     "src/client/components/pages/Dashboard/components/VolumeGroups.tsx:36",
     "src/client/components/pages/Dashboard/components/WantedComicsList.tsx:36"
    ]
-  },
-  "PopoverButton": {
-   "count": 0,
-   "withClassName": 0,
-   "refs": []
   },
   "DatePickerDialog": {
    "count": 0,
