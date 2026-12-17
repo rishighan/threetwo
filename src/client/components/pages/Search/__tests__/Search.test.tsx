@@ -78,9 +78,20 @@ describe("Search page", () => {
     await userEvent.click(await screen.findByRole("option", { name: "Series" }));
     expect(screen.getByTestId("url")).toHaveTextContent("?q=batman&sources=metron&kind=series");
     expect(mockSearch).toHaveBeenLastCalledWith(expect.objectContaining({ kind: "series" }));
-    // The pick shows as a chip with the kind's glyph, like the card's kind Badge.
+    // Each pick is one Badge (the source's logo alone; the kind's glyph and label like the card's kind Badge), not a react-select chip.
     const form = screen.getByRole("search");
-    expect(within(form).getByText("Series").previousElementSibling!.innerHTML).toContain("solar--library-bold-duotone");
+    expect(within(form).getAllByRole("img", { name: "Metron" })).toHaveLength(1);
+    expect(within(form).queryByText("Metron")).toBeNull();
+    expect(within(form).getAllByText("Series")).toHaveLength(1);
+    expect(within(form).getByText("Series").parentElement!.querySelector("i")!.className).toContain("solar--library-bold-duotone");
+    expect(form.querySelector(".multiValue, [class*=multiValue]")).toBeNull();
+    expect(screen.getByRole("combobox", { name: "Type" }).closest("div[class]")!.parentElement).toHaveTextContent("1 selected");
+
+    // A picked option stays in the menu; clicking it removes the badge and the URL value.
+    await userEvent.click(screen.getByRole("combobox", { name: "Source" }));
+    await userEvent.click(await screen.findByRole("option", { name: "Metron" }));
+    expect(screen.getByTestId("url")).toHaveTextContent("?q=batman&kind=series");
+    expect(within(form).queryByRole("img", { name: "Metron" })).toBeNull();
   });
 
   it("several types ask core for all and keep only the picked types", async () => {

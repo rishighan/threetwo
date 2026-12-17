@@ -5,8 +5,8 @@
 import React, { FormEvent, ReactElement } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Alert, Button, EmptyState, Icon, PageHeader, SearchResultCard } from "../../ui/primitives";
-import { SOURCE_NAMES } from "../../ui/primitives/SourceMark";
+import { Alert, Badge, Button, EmptyState, Icon, PageHeader, SearchResultCard } from "../../ui/primitives";
+import { SOURCE_NAMES, SourceMark } from "../../ui/primitives/SourceMark";
 import { KIND } from "../../ui/primitives/SearchResultCard";
 import { Field, Input, MultiSelect, OptionMark, formatMarkedOption, type MarkedOption } from "../../ui/forms";
 import { surface } from "../../ui/foundations";
@@ -32,6 +32,24 @@ const KIND_OPTIONS: MarkedOption[] = CARD_KINDS.map((k) => ({ value: k, label: K
 /** The selected options of a MultiSelect, and the values of its picked options. */
 const selected = (options: MarkedOption[], values: string[]) => options.filter((o) => values.includes(o.value));
 const valuesOf = <T extends string>(picked: readonly MarkedOption[]) => picked.map((o) => o.value as T);
+
+/** The picks are shown as Badges, not chips; picked options stay in the menu so a click there removes them. */
+const PICKED_BY_BADGE = { controlShouldRenderValue: false, hideSelectedOptions: false } as const;
+
+/** The control's text: the placeholder when nothing is picked, else the count; the picks themselves are the Badges beneath. */
+const summary = (all: string, n: number) => (n ? `${n} selected` : all);
+
+/** The picked values as Badges under their MultiSelect (a source by its logo alone, a type by the card's kind glyph and label). */
+const Picked = ({ picks }: { picks: MarkedOption[] }) =>
+  picks.length > 0 && (
+    <ul className="mt-2 flex flex-wrap gap-1.5">
+      {picks.map((o) => (
+        <li key={o.value}>
+          {o.source ? <Badge size="sm"><SourceMark source={o.source} size="xs" colorClassName="text-current" /></Badge> : <Badge size="sm" icon={o.icon}>{o.label}</Badge>}
+        </li>
+      ))}
+    </ul>
+  );
 
 /** Keeps the listed values of a comma-separated URL param that are in `allowed`, in `allowed` order. */
 const list = <T extends string>(p: URLSearchParams, key: string, allowed: readonly T[]) =>
@@ -105,6 +123,8 @@ export const Search = (): ReactElement => {
     update({ q: String(new FormData(e.currentTarget).get("q") ?? "").trim() });
   };
 
+  const sources = selected(SOURCE_OPTIONS, state.sources);
+  const kinds = selected(KIND_OPTIONS, state.kinds);
   const hits = data?.search.hits ?? [];
   const shown = hits.filter((h) => !state.kinds.length || state.kinds.includes(cardKind(h)));
   const problems = (data?.search.status ?? []).filter((s) => s.state !== "ok");
@@ -128,12 +148,18 @@ export const Search = (): ReactElement => {
           <div className="grid gap-4 sm:grid-cols-2">
             <Field label="Source">
               {({ id }) => (
-                <MultiSelect<MarkedOption> inputId={id} options={SOURCE_OPTIONS} placeholder="All sources" formatOptionLabel={(o) => <OptionMark source={o.source} />} value={selected(SOURCE_OPTIONS, state.sources)} onChange={(o) => update({ sources: valuesOf<Source>(o) })} />
+                <>
+                  <MultiSelect<MarkedOption> inputId={id} options={SOURCE_OPTIONS} {...PICKED_BY_BADGE} placeholder={summary("All sources", state.sources.length)} formatOptionLabel={(o) => <OptionMark source={o.source} />} value={sources} onChange={(o) => update({ sources: valuesOf<Source>(o) })} />
+                  <Picked picks={sources} />
+                </>
               )}
             </Field>
             <Field label="Type">
               {({ id }) => (
-                <MultiSelect<MarkedOption> inputId={id} options={KIND_OPTIONS} placeholder="All types" formatOptionLabel={formatMarkedOption} value={selected(KIND_OPTIONS, state.kinds)} onChange={(o) => update({ kinds: valuesOf<CardKind>(o) })} />
+                <>
+                  <MultiSelect<MarkedOption> inputId={id} options={KIND_OPTIONS} {...PICKED_BY_BADGE} placeholder={summary("All types", state.kinds.length)} formatOptionLabel={formatMarkedOption} value={kinds} onChange={(o) => update({ kinds: valuesOf<CardKind>(o) })} />
+                  <Picked picks={kinds} />
+                </>
               )}
             </Field>
           </div>
