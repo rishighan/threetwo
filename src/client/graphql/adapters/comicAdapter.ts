@@ -90,8 +90,8 @@ export function adaptGraphQLComicToLegacy(graphqlComic: GetComicByIdQuery['comic
     torrent: [],
   };
 
-  // Transform rawFileDetails to match expected format
-  const rawFileDetails = graphqlComic.rawFileDetails ? {
+  // Transform rawFileDetails to match expected format; a want has none (GraphQL returns an all-null object)
+  const rawFileDetails = graphqlComic.rawFileDetails?.filePath ? {
     name: graphqlComic.rawFileDetails.name || '',
     filePath: graphqlComic.rawFileDetails.filePath,
     fileSize: graphqlComic.rawFileDetails.fileSize,
@@ -115,6 +115,8 @@ export function adaptGraphQLComicToLegacy(graphqlComic: GetComicByIdQuery['comic
       gcd,
     },
     acquisition,
+    canonicalMetadata: graphqlComic.canonicalMetadata,
+    wanted: graphqlComic.wanted ?? undefined,
     createdAt: graphqlComic.createdAt || new Date().toISOString(),
     updatedAt: graphqlComic.updatedAt || new Date().toISOString(),
     // Include the full GraphQL data for components that can use it

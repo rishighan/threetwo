@@ -5,6 +5,7 @@
 import axios from "axios";
 import { SEARCH_SERVICE_BASE_URI } from "../../../constants/endpoints";
 import { postUnwant, postWantAction } from "../Search/search.api";
+import type { PillTone } from "../../ui/primitives";
 
 export interface Candidate {
   source: string;
@@ -39,6 +40,16 @@ export type WantedState =
   | "Found, pick one"
   | "Downloading"
   | "Needs attention";
+
+/** The Pill tone each state is shown with. */
+export const STATE_TONE: Record<WantedState, PillTone> = {
+  Waiting: "neutral",
+  "Searched: nothing found": "neutral",
+  "Search error": "danger",
+  "Found, pick one": "warning",
+  Downloading: "info",
+  "Needs attention": "danger",
+};
 
 /** The want's state, derived from its record; nothing about it is stored. */
 export const wantedState = ({ wanted = {} }: WantDoc): WantedState => {

@@ -5,25 +5,17 @@
 import React, { ReactElement, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import prettyBytes from "pretty-bytes";
-import { Alert, Badge, Button, EmptyState, Icon, PageHeader, Pill, Spinner, type PillTone } from "../../ui/primitives";
+import { Alert, Badge, Button, EmptyState, Icon, PageHeader, Pill, Spinner } from "../../ui/primitives";
 import { KIND } from "../../ui/primitives/SearchResultCard";
 import { surface, text } from "../../ui/foundations";
 import {
-  PAGE_SIZE, actionFirst, bestCandidate, fetchWanted, pickCandidate, removeWant, wantKind, wantTitle, wantedState,
-  type Candidate, type WantHit, type WantedState,
+  PAGE_SIZE, STATE_TONE, actionFirst, bestCandidate, fetchWanted, pickCandidate, removeWant, wantKind, wantTitle, wantedState,
+  type Candidate, type WantHit,
 } from "./wanted";
 
 const KIND_BADGE: Record<string, { label: string; icon: string }> = {
   ...KIND,
   arc: { label: "Arc", icon: "icon-[solar--routing-2-bold-duotone]" },
-};
-const STATE_TONE: Record<WantedState, PillTone> = {
-  Waiting: "neutral",
-  "Searched: nothing found": "neutral",
-  "Search error": "danger",
-  "Found, pick one": "warning",
-  Downloading: "info",
-  "Needs attention": "danger",
 };
 const SOURCE_WORD: Record<string, string> = { "dc++": "DC++", prowlarr: "Prowlarr" };
 

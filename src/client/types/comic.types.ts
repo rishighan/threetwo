@@ -5,6 +5,7 @@
 
 import type { ReactElement } from "react";
 import type { RawFileDetails as RawFileDetailsType, InferredMetadata } from "../graphql/generated";
+import type { WantComic } from "../components/pages/ComicDetail/components/WantDetails";
 
 /**
  * ComicVine metadata structure from sourced metadata.
@@ -41,6 +42,9 @@ export type ComicDetailProps = {
       metron?: Record<string, unknown>;
     };
     acquisition?: Acquisition;
+    /** Set only on a want (see WantDetails). */
+    wanted?: WantComic["wanted"];
+    canonicalMetadata?: WantComic["canonicalMetadata"];
     createdAt: string;
     updatedAt: string;
   };

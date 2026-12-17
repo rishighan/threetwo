@@ -2,6 +2,7 @@ import React, { useState, ReactElement, useCallback, useMemo } from "react";
 import { useParams } from "react-router-dom";
 import Card from "../../ui/data-display/Carda";
 import { RawFileDetails } from "./components/RawFileDetails";
+import { WantDetails } from "./components/WantDetails";
 import TabControls from "./components/TabControls";
 import { Menu } from "./action-menu/Menu";
 import { isEmpty, isUndefined, isNil, filter } from "lodash";
@@ -388,6 +389,9 @@ export const ComicDetail = (data: ComicDetailProps): ReactElement => {
                   orientation={"cover-only"}
                   hasDetails={false}
                 />
+
+                {/* a want: what we know, and no file yet */}
+                {data.data.wanted && !areRawFileDetailsAvailable && <WantDetails comic={data.data} />}
 
                 {/* raw file details */}
                 {!isUndefined(rawFileDetails) &&

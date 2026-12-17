@@ -172,6 +172,9 @@ query GetComicById($id: ID!) {
       }
     }
 
+    # The want (null unless wanted)
+    wanted
+
     # Timestamps
     createdAt
     updatedAt
