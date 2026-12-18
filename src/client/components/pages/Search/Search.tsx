@@ -6,7 +6,7 @@ import React, { FormEvent, ReactElement } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Alert, Badge, Button, EmptyState, Icon, PageHeader, Pill, PublisherLogo, Skeleton } from "../../ui/primitives";
-import Card from "../../ui/data-display/Carda";
+import Card, { CardRow } from "../../ui/data-display/Carda";
 import { SOURCE_NAMES, SourceMark } from "../../ui/primitives/SourceMark";
 import { KIND } from "../../ui/primitives/SearchResultCard";
 import { Field, Input, MultiSelect, OptionMark, formatMarkedOption, type MarkedOption } from "../../ui/forms";
@@ -107,26 +107,24 @@ const Hit = ({ hit: h, marking, onMarkWanted, onUnmarkWanted }: HitProps) => {
   return (
     <div className="max-w-64" data-kind={kind}>
       <Card orientation="vertical-2" imageUrl={h.image ?? undefined} title={<h3>{h.kind === "issue" ? (h.volume?.name ?? h.title) : h.title}{h.year ? ` (${h.year})` : ""}</h3>} hasDetails cardState={preset(h)}>
-        <div className="px-1">
-          <div className="my-1 flex flex-row flex-wrap items-center gap-1 text-sm text-slate-600 empty:hidden dark:text-slate-800">
-            {kind === "trade" && <Badge icon={KIND.trade.icon}>TPB</Badge>}
-            {issueNumber && <Badge icon="icon-[solar--hashtag-bold-duotone]" glyph="sm">{issueNumber}</Badge>}
-            {publisher && <PublisherLogo name={publisher} size="sm" decorative colorClassName="text-slate-900" />}
-            {possible && <Badge icon="icon-[solar--question-circle-bold-duotone]" tone="warning">Possible match</Badge>}
-          </div>
-          <div className="mt-2 flex flex-wrap items-center justify-between gap-2 pb-3">
-            <span className="flex items-center gap-1.5">
-              {hitSources(h).map((s) => <SourceMark key={s} source={s} size="xs" colorClassName="text-slate-900" />)}
-            </span>
-            {h.owned ? (
-              <Pill tone="success">In library</Pill>
-            ) : h.wanted ? (
-              <Button variant="secondary" size="sm" icon="icon-[solar--check-circle-bold]" loading={marking} onClick={onUnmarkWanted}>Remove from wanted</Button>
-            ) : (
-              <Button variant="primary" size="sm" icon="icon-[solar--add-circle-outline]" loading={marking} onClick={onMarkWanted} title={kind === "series" ? SERIES_HINT : undefined}>Mark wanted</Button>
-            )}
-          </div>
-        </div>
+        <CardRow className="text-sm text-slate-600 dark:text-slate-800">
+          {kind === "trade" && <Badge icon={KIND.trade.icon}>TPB</Badge>}
+          {issueNumber && <Badge icon="icon-[solar--hashtag-bold-duotone]" glyph="sm">{issueNumber}</Badge>}
+          {publisher && <PublisherLogo name={publisher} size="sm" decorative colorClassName="text-slate-900" />}
+          {possible && <Badge icon="icon-[solar--question-circle-bold-duotone]" tone="warning">Possible match</Badge>}
+        </CardRow>
+        <CardRow className="justify-between">
+          <span className="flex items-center gap-1">
+            {hitSources(h).map((s) => <SourceMark key={s} source={s} size="xs" colorClassName="text-slate-900" />)}
+          </span>
+          {h.owned ? (
+            <Pill tone="success">In library</Pill>
+          ) : h.wanted ? (
+            <Button variant="secondary" size="sm" icon="icon-[solar--check-circle-bold]" loading={marking} onClick={onUnmarkWanted}>Remove from wanted</Button>
+          ) : (
+            <Button variant="primary" size="sm" icon="icon-[solar--add-circle-outline]" loading={marking} onClick={onMarkWanted} title={kind === "series" ? SERIES_HINT : undefined}>Mark wanted</Button>
+          )}
+        </CardRow>
       </Card>
       {kind !== "issue" && STACK.map((c) => <div key={c} aria-hidden="true" className={`mx-auto h-2 rounded-b bg-slate-900 ${c}`} />)}
     </div>
