@@ -132,6 +132,19 @@ const Hit = ({ hit: h, marking, onMarkWanted, onUnmarkWanted }: HitProps) => {
   );
 };
 
+/**
+ * A loading result shaped like the card: cover, title, muted line, button. No card fill: on the light card (slate-200) a Skeleton
+ * (slate-200) would vanish, and Carda's own no-cover box is the page colour in dark, which left only the body strip (the stray bar).
+ */
+const LoadingHit = () => (
+  <div className="flex max-w-64 flex-col gap-2">
+    <Skeleton className="aspect-[2/3] w-full rounded-md" />
+    <Skeleton className="h-4 w-3/4" />
+    <Skeleton className="h-3 w-1/2" />
+    <Skeleton className="h-[30px] w-full rounded-md" />
+  </div>
+);
+
 export const Search = (): ReactElement => {
   const [params, setParams] = useSearchParams();
   const state = readParams(params);
@@ -241,9 +254,7 @@ export const Search = (): ReactElement => {
             {isLoading
               ? Array.from({ length: 6 }, (_, i) => (
                   <li key={i} aria-busy="true" aria-label="Loading result">
-                    <Card orientation="vertical-2" hasDetails>
-                      <Skeleton className="mb-3 h-4 w-3/4" />
-                    </Card>
+                    <LoadingHit />
                   </li>
                 ))
               : shown.map((h) => (

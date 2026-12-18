@@ -148,6 +148,15 @@ describe("Search page", () => {
     }
   });
 
+  it("while loading, each result is a card-shaped Skeleton: cover, title, muted line, button", async () => {
+    mockSearch.mockReturnValue(new Promise(() => {}));
+    renderAt("/search?q=batman");
+    const loading = await screen.findAllByLabelText("Loading result");
+    expect(loading).toHaveLength(6);
+    const blocks = loading[0].querySelectorAll(".max-w-64 > .animate-pulse");
+    expect([...blocks].map((b) => b.className.match(/aspect-\S+|h-\S+/)![0])).toEqual(["aspect-[2/3]", "h-4", "h-3", "h-[30px]"]);
+  });
+
   it.each([
     ["wanted", { wanted: true }, "bg-card-wanted"],
     ["owned", { owned: true }, "bg-card-imported"],
