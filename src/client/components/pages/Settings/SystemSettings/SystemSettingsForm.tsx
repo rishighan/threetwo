@@ -13,6 +13,7 @@ export const SystemSettingsForm = (): ReactElement => {
       await axios({
         url: `${LIBRARY_SERVICE_BASE_URI}/flushDb`,
         method: "POST",
+        data: { confirm: "flush-library" },
       });
     },
   });
