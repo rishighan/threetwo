@@ -109,13 +109,15 @@ export const WantedComicsList = ({
                               ) : null}
                               {/* Wanted comics - info not available in current GraphQL query */}
                             </div>
-                            {/* comicVine metadata presence */}
-                            {isComicBookMetadataAvailable && (
-                              <SourceMark source="comicvine" size="md" colorClassName="text-slate-900" />
-                            )}
-                            {!isEmpty(locg) && (
-                              <SourceMark source="locg" size="md" colorClassName="text-slate-900" />
-                            )}
+                            {/* source marks: the same size and spacing as RecentlyImported's ComicVine mark */}
+                            <div className="flex flex-row items-center gap-2 mt-2 pb-1">
+                              {isComicBookMetadataAvailable && (
+                                <SourceMark source="comicvine" size="xs" colorClassName="text-slate-900" />
+                              )}
+                              {!isEmpty(locg) && (
+                                <SourceMark source="locg" size="xs" colorClassName="text-slate-900" />
+                              )}
+                            </div>
                           </div>
                         </Card>
                       </div>

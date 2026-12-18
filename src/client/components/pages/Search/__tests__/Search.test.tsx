@@ -147,12 +147,12 @@ describe("Search page", () => {
     expect(hit.querySelector("[data-publisher=dc]")).not.toBeNull();
   });
 
-  it("source logos are the Dashboard card size (md, 24px) and alone", async () => {
+  it("source logos are the size of the Dashboard ComicVine mark (xs, 16px high) and alone", async () => {
     mockSearch.mockResolvedValue(ok([issue]));
     renderAt("/search?q=batman");
     const hit = await card();
     for (const name of ["ComicVine", "Metron"]) {
-      expect(within(hit).getByRole("img", { name })).toHaveAttribute("data-mark-size", "md");
+      expect(within(hit).getByRole("img", { name })).toHaveAttribute("data-mark-size", "xs");
       expect(within(hit).queryByText(name)).toBeNull();
     }
   });
