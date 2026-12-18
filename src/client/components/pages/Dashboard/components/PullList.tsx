@@ -1,7 +1,7 @@
 import React, { ReactElement, useId, useState } from "react";
 import { Alert, Button, Spinner, Icon, PublisherLogo, Pill } from "../../../ui/primitives";
 import { map } from "lodash";
-import Card from "../../../ui/data-display/Carda";
+import Card, { CardRow } from "../../../ui/data-display/Carda";
 import Header from "../../../ui/layout/Header";
 import ellipsize from "ellipsize";
 
@@ -112,34 +112,31 @@ export const PullList = (): ReactElement => {
                       hasDetails
                       title={ellipsize(issue.name || 'Unknown', 25)}
                     >
-                      <div className="px-1">
-                        <div className="mb-2">
-                          {issue.publisher && (
-                            <PublisherLogo
-                              name={issue.publisher}
-                              size="sm"
-                              colorClassName="text-slate-900 dark:text-white"
-                            />
-                          )}
-                        </div>
-                        <div className="flex flex-row justify-end">
-                          {state ? (
-                            <Pill tone={state === "owned" ? "success" : "info"}>{state === "owned" ? "In library" : "Wanted"}</Pill>
-                          ) : (
-                            <Button
-                              variant="primary"
-                              size="sm"
-                              icon="icon-[solar--add-square-bold-duotone]"
-                              className="mb-2"
-                              disabled={!want || markItem.isPending}
-                              loading={markItem.isPending && markItem.variables?.want.locgId === want?.locgId}
-                              onClick={() => want && markItem.mutate({ want })}
-                            >
-                              Want
-                            </Button>
-                          )}
-                        </div>
-                      </div>
+                      <CardRow>
+                        {issue.publisher && (
+                          <PublisherLogo
+                            name={issue.publisher}
+                            size="sm"
+                            colorClassName="text-slate-900 dark:text-white"
+                          />
+                        )}
+                      </CardRow>
+                      <CardRow className="justify-end">
+                        {state ? (
+                          <Pill tone={state === "owned" ? "success" : "info"}>{state === "owned" ? "In library" : "Wanted"}</Pill>
+                        ) : (
+                          <Button
+                            variant="primary"
+                            size="sm"
+                            icon="icon-[solar--add-square-bold-duotone]"
+                            disabled={!want || markItem.isPending}
+                            loading={markItem.isPending && markItem.variables?.want.locgId === want?.locgId}
+                            onClick={() => want && markItem.mutate({ want })}
+                          >
+                            Want
+                          </Button>
+                        )}
+                      </CardRow>
                     </Card>
                   </div>
                 );

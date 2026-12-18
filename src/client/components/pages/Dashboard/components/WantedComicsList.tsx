@@ -1,5 +1,5 @@
 import React, { ReactElement } from "react";
-import Card from "../../../ui/data-display/Carda";
+import Card, { CardRow } from "../../../ui/data-display/Carda";
 import { Link, useNavigate } from "react-router-dom";
 import ellipsize from "ellipsize";
 import { isEmpty, isNil, isUndefined, map } from "lodash";
@@ -95,30 +95,26 @@ export const WantedComicsList = ({
                           title={issueName ? titleElement : <span>No Name</span>}
                           cardState="wanted"
                         >
-                          <div className="pb-1">
-                            <div className="flex flex-row gap-2">
-                              {/* Issue type */}
-                              {isComicBookMetadataAvailable &&
-                              !isNil(detectIssueTypes(comicvine?.description)) ? (
-                                <div className="my-2">
-                                  <Badge icon="icon-[solar--book-2-bold-duotone]">{
-                                        detectIssueTypes(comicvine?.description)
-                                          ?.displayName
-                                      }</Badge>
-                                </div>
-                              ) : null}
-                              {/* Wanted comics - info not available in current GraphQL query */}
-                            </div>
-                            {/* source marks: the same size and spacing as RecentlyImported's ComicVine mark */}
-                            <div className="flex flex-row items-center gap-2 mt-2 pb-1">
-                              {isComicBookMetadataAvailable && (
-                                <SourceMark source="comicvine" size="xs" colorClassName="text-slate-900" />
-                              )}
-                              {!isEmpty(locg) && (
-                                <SourceMark source="locg" size="xs" colorClassName="text-slate-900" />
-                              )}
-                            </div>
-                          </div>
+                          <CardRow>
+                            {/* Issue type */}
+                            {isComicBookMetadataAvailable &&
+                            !isNil(detectIssueTypes(comicvine?.description)) ? (
+                              <Badge icon="icon-[solar--book-2-bold-duotone]">{
+                                    detectIssueTypes(comicvine?.description)
+                                      ?.displayName
+                                  }</Badge>
+                            ) : null}
+                            {/* Wanted comics - info not available in current GraphQL query */}
+                          </CardRow>
+                          {/* source marks: the same size and spacing as RecentlyImported's ComicVine mark */}
+                          <CardRow>
+                            {isComicBookMetadataAvailable && (
+                              <SourceMark source="comicvine" size="xs" colorClassName="text-slate-900" />
+                            )}
+                            {!isEmpty(locg) && (
+                              <SourceMark source="locg" size="xs" colorClassName="text-slate-900" />
+                            )}
+                          </CardRow>
                         </Card>
                       </div>
                     );

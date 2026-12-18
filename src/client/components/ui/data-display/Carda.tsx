@@ -41,6 +41,22 @@ interface ICardProps {
 }
 
 /**
+ * The ONE spacing rhythm of the bottom portion of a `vertical-2` card (PROPOSED 2026-12-17, awaiting the owner; see
+ * Decisions.mdx and `Patterns/Card rows`). The title wrapper above is `px-3 pt-3 mb-2`; the body is a column of rows
+ * 8px apart (`gap-2`, same as `mt-2` between rows) with `pb-3` under the last row; inside a row, items are `gap-1` apart.
+ * Sites put each row in a `CardRow` and add no spacing classes of their own (guard: `__tests__/cardRows.test.tsx`).
+ */
+export const cardRows = {
+  body: "flex flex-col gap-2 px-3 pb-3",
+  row: "flex flex-row flex-wrap items-center gap-1 empty:hidden",
+} as const;
+
+/** One metadata row on a card. `className` is for alignment, text size and colour only, never spacing. */
+export const CardRow = ({ className = "", children }: { className?: string; children?: React.ReactNode }): ReactElement => (
+  <div className={`${cardRows.row} ${className}`.trim()}>{children}</div>
+);
+
+/**
  * Maps a card state string to its corresponding Tailwind CSS background class.
  * Used to apply visual indicators based on the card's current state.
  *
@@ -190,9 +206,7 @@ const renderCard = (props: ICardProps): ReactElement => {
           ) : null}
 
           {props.hasDetails ? (
-            <div className="px-2">
-              <>{props.children}</>
-            </div>
+            <div className={props.title ? cardRows.body : `${cardRows.body} pt-3`}>{props.children}</div>
           ) : null}
         </div>
       );

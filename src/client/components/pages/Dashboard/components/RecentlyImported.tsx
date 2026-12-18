@@ -1,5 +1,5 @@
 import React, { ReactElement } from "react";
-import Card from "../../../ui/data-display/Carda";
+import Card, { CardRow } from "../../../ui/data-display/Carda";
 import { Link } from "react-router-dom";
 import ellipsize from "ellipsize";
 import { isEmpty, isNil, isUndefined, map } from "lodash";
@@ -84,8 +84,7 @@ export const RecentlyImported = (
                   hasDetails
                   cardState={cardState}
                 >
-                <div>
-                  <dd className="text-sm my-1 flex flex-row gap-1">
+                <CardRow className="text-sm">
                     {/* Issue number */}
                     {issueNumber && <Badge icon="icon-[solar--hashtag-bold-duotone]" glyph="sm">{issueNumber}</Badge>}
                     {/* File extension */}
@@ -96,23 +95,18 @@ export const RecentlyImported = (
                     {rawFileDetails?.archive?.uncompressed ? (
                       <Badge icon="icon-[solar--bookmark-bold-duotone]" label="Uncompressed archive" />
                     ) : null}
-                  </dd>
-                </div>
+                </CardRow>
 
-                <div className="flex flex-row items-center gap-1 mt-2 pb-3">
-                  <div className="sm:inline-flex sm:shrink-0 sm:items-center sm:gap-2">
-                    {/* ComicInfo.xml presence */}
-                    {!isNil(comicInfo) && !isEmpty(comicInfo) && (
-                      <div className="mt-1">
-                        <Icon icon="icon-[solar--code-file-bold-duotone]" size="lg" label="ComicInfo.xml detected" className="text-slate-500 dark:text-slate-300" />
-                      </div>
-                    )}
-                    {/* ComicVine metadata presence */}
-                    {isComicVineMetadataAvailable && (
-                      <SourceMark source="comicvine" size="xs" colorClassName="text-slate-900" />
-                    )}
-                  </div>
-                </div>
+                <CardRow>
+                  {/* ComicInfo.xml presence */}
+                  {!isNil(comicInfo) && !isEmpty(comicInfo) && (
+                    <Icon icon="icon-[solar--code-file-bold-duotone]" size="lg" label="ComicInfo.xml detected" className="text-slate-500 dark:text-slate-300" />
+                  )}
+                  {/* ComicVine metadata presence */}
+                  {isComicVineMetadataAvailable && (
+                    <SourceMark source="comicvine" size="xs" colorClassName="text-slate-900" />
+                  )}
+                </CardRow>
               </Card>
               </div>
             );

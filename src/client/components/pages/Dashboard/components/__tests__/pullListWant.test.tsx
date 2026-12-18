@@ -16,6 +16,7 @@ jest.mock("../../../../ui/data-display/Carda", () => ({
       {children}
     </div>
   ),
+  CardRow: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
 }));
 jest.mock("ellipsize", () => ({ __esModule: true, default: (s: string) => s }));
 const postWant = jest.fn();

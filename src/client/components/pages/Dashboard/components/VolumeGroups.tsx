@@ -2,7 +2,7 @@ import { map, unionBy } from "lodash";
 import React, { ReactElement } from "react";
 import ellipsize from "ellipsize";
 import { Link, useNavigate } from "react-router-dom";
-import Card from "../../../ui/data-display/Carda";
+import Card, { CardRow } from "../../../ui/data-display/Carda";
 import Header from "../../../ui/layout/Header";
 import useEmblaCarousel from "embla-carousel-react";
 import { GetVolumeGroupsQuery } from "../../../../graphql/generated";
@@ -53,15 +53,15 @@ export const VolumeGroups = (props: VolumeGroupsProps): ReactElement | null => {
                     imageUrl={data.volumes?.image?.small_url || undefined}
                     hasDetails
                   >
-                    <div className="py-3">
-                      <div className="text-sm">
-                        <Link to={`/volume/details/${data.id}`}>
-                          {ellipsize(data.volumes?.name || 'Unknown', 48)}
-                        </Link>
-                      </div>
-                      {/* issue count */}
-                      <Badge icon="icon-[solar--documents-minimalistic-bold-duotone]" className="mt-1">{data.volumes?.count_of_issues || 0} issues</Badge>
-                    </div>
+                    <CardRow className="text-sm">
+                      <Link to={`/volume/details/${data.id}`}>
+                        {ellipsize(data.volumes?.name || 'Unknown', 48)}
+                      </Link>
+                    </CardRow>
+                    {/* issue count */}
+                    <CardRow>
+                      <Badge icon="icon-[solar--documents-minimalistic-bold-duotone]">{data.volumes?.count_of_issues || 0} issues</Badge>
+                    </CardRow>
                   </Card>
                   <div className="w-11/12 h-2 mx-auto bg-slate-900 rounded-b opacity-75"></div>
                   <div className="w-10/12 h-2 mx-auto bg-slate-900 rounded-b opacity-50"></div>
