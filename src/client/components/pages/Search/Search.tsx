@@ -5,7 +5,7 @@
 import React, { FormEvent, ReactElement } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Alert, Badge, Button, EmptyState, Icon, PageHeader, Pill, Skeleton } from "../../ui/primitives";
+import { Alert, Badge, Button, EmptyState, Icon, PageHeader, Pill, PublisherLogo, Skeleton } from "../../ui/primitives";
 import Card from "../../ui/data-display/Carda";
 import { SOURCE_NAMES, SourceMark } from "../../ui/primitives/SourceMark";
 import { KIND } from "../../ui/primitives/SearchResultCard";
@@ -97,7 +97,7 @@ const SERIES_HINT = "All issues, including new ones";
 
 /**
  * One hit as the app's comic card (Carda vertical-2, like the Dashboard). The type is the treatment: an issue is the plain card,
- * a series the stacked card, a trade the stacked card with a TPB Badge. Below the cover: the title; one muted line ("# N" for an issue, publisher otherwise; the year follows the title in parentheses); then the source logos at the left and the want action at the right.
+ * a series the stacked card, a trade the stacked card with a TPB Badge. Below the cover: the title; one muted line ("# N" for an issue, the publisher LOGO otherwise, nothing when there is no logo; the year follows the title in parentheses); then the source logos at the left and the want action at the right.
  */
 const Hit = ({ hit: h, marking, onMarkWanted, onUnmarkWanted }: HitProps) => {
   const kind = cardKind(h);
@@ -108,14 +108,12 @@ const Hit = ({ hit: h, marking, onMarkWanted, onUnmarkWanted }: HitProps) => {
     <div className="max-w-64" data-kind={kind}>
       <Card orientation="vertical-2" imageUrl={h.image ?? undefined} title={<h3>{h.kind === "issue" ? (h.volume?.name ?? h.title) : h.title}{h.year ? ` (${h.year})` : ""}</h3>} hasDetails cardState={preset(h)}>
         <div className="px-1">
-          {(kind === "trade" || issueNumber || publisher || possible) && (
-            <div className="my-1 flex flex-row flex-wrap items-center gap-1 text-sm text-slate-600 dark:text-slate-800">
-              {kind === "trade" && <Badge icon={KIND.trade.icon}>TPB</Badge>}
-              {issueNumber && <Badge icon="icon-[solar--hashtag-bold-duotone]" glyph="sm">{issueNumber}</Badge>}
-              {publisher && <span>{publisher}</span>}
-              {possible && <Badge icon="icon-[solar--question-circle-bold-duotone]" tone="warning">Possible match</Badge>}
-            </div>
-          )}
+          <div className="my-1 flex flex-row flex-wrap items-center gap-1 text-sm text-slate-600 empty:hidden dark:text-slate-800">
+            {kind === "trade" && <Badge icon={KIND.trade.icon}>TPB</Badge>}
+            {issueNumber && <Badge icon="icon-[solar--hashtag-bold-duotone]" glyph="sm">{issueNumber}</Badge>}
+            {publisher && <PublisherLogo name={publisher} size="sm" decorative colorClassName="text-slate-900" />}
+            {possible && <Badge icon="icon-[solar--question-circle-bold-duotone]" tone="warning">Possible match</Badge>}
+          </div>
           <div className="mt-2 flex flex-wrap items-center justify-between gap-2 pb-3">
             <span className="flex items-center gap-1.5">
               {hitSources(h).map((s) => <SourceMark key={s} source={s} size="xs" colorClassName="text-slate-900" />)}

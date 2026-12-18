@@ -107,7 +107,7 @@ describe("Search page", () => {
     expect(screen.queryByRole("heading", { name: "Batman (2012)" })).toBeNull();
   });
 
-  it("type is the card treatment: an issue is the plain card with # N, a series the stacked card with its publisher", async () => {
+  it("type is the card treatment: an issue is the plain card with # N, a series the stacked card, the publisher is never text", async () => {
     mockSearch.mockResolvedValue(ok([issue, series]));
     renderAt("/search?q=batman");
     const [first, second] = await cards();
@@ -123,7 +123,7 @@ describe("Search page", () => {
     expect(within(first).getByText("12").parentElement!.querySelector("i")!.className).toContain("solar--hashtag");
     expect(within(first).getByRole("heading", { name: "Batman (2012)" })).toBeInTheDocument();
     expect(second.querySelectorAll(".rounded-b.bg-slate-900")).toHaveLength(3);
-    expect(within(second).getByText("Image Comics")).toBeInTheDocument();
+    expect(within(second).queryByText("Image Comics")).toBeNull();
     // The series hint is the button's tooltip, not a line under it.
     expect(within(second).getByRole("button", { name: "Mark wanted" })).toHaveAttribute("title", "All issues, including new ones");
     expect(within(second).queryByText("All issues, including new ones")).toBeNull();
@@ -143,7 +143,8 @@ describe("Search page", () => {
     const hit = await card();
     expect(within(hit).getByText("TPB").parentElement!.querySelector("i")!.className).toContain("solar--notebook-bold-duotone");
     expect(hit.querySelectorAll(".rounded-b.bg-slate-900")).toHaveLength(3);
-    expect(within(hit).getByText("DC Comics")).toBeInTheDocument();
+    expect(within(hit).queryByText("DC Comics")).toBeNull();
+    expect(hit.querySelector("[data-publisher=dc]")).not.toBeNull();
   });
 
   it("source logos are small (16px) and alone", async () => {
