@@ -97,23 +97,26 @@ const SERIES_HINT = "All issues, including new ones";
 
 /**
  * One hit as the app's comic card (Carda vertical-2, like the Dashboard). The type is the treatment: an issue is the plain card,
- * a series the stacked card, a trade the stacked card with a TPB Badge. Below the cover: the title; one muted line ("# N" and
- * year for an issue, year · publisher otherwise); then the source logos at the left and the want action at the right.
+ * a series the stacked card, a trade the stacked card with a TPB Badge. Below the cover: the title; one muted line ("# N" for an issue, publisher otherwise; the year follows the title in parentheses); then the source logos at the left and the want action at the right.
  */
 const Hit = ({ hit: h, marking, onMarkWanted, onUnmarkWanted }: HitProps) => {
   const kind = cardKind(h);
-  const isIssue = kind === "issue";
+  const issueNumber = kind === "issue" && h.issueNumber;
+  const publisher = kind !== "issue" && h.publisher;
+  const possible = !!h.possibleMatch?.length;
   return (
     <div className="max-w-64" data-kind={kind}>
-      <Card orientation="vertical-2" imageUrl={h.image ?? undefined} title={<h3 className="font-medium text-slate-900">{h.kind === "issue" ? (h.volume?.name ?? h.title) : h.title}</h3>} hasDetails cardState={preset(h)}>
-        <div className="flex flex-col gap-3 px-1 pb-2">
-          <div className="flex flex-wrap items-center gap-1.5 text-xs text-slate-600 dark:text-slate-800">
-            {kind === "trade" && <Badge icon={KIND.trade.icon}>TPB</Badge>}
-            {isIssue && h.issueNumber && <Badge icon="icon-[solar--hashtag-bold-duotone]" glyph="sm">{h.issueNumber}</Badge>}
-            <span>{[h.year, !isIssue && h.publisher].filter(Boolean).join(" · ")}</span>
-            {h.possibleMatch?.length ? <Badge icon="icon-[solar--question-circle-bold-duotone]" tone="warning">Possible match</Badge> : null}
-          </div>
-          <div className="flex flex-wrap items-center justify-between gap-2">
+      <Card orientation="vertical-2" imageUrl={h.image ?? undefined} title={<h3>{h.kind === "issue" ? (h.volume?.name ?? h.title) : h.title}{h.year ? ` (${h.year})` : ""}</h3>} hasDetails cardState={preset(h)}>
+        <div className="px-1">
+          {(kind === "trade" || issueNumber || publisher || possible) && (
+            <div className="my-1 flex flex-row flex-wrap items-center gap-1 text-sm text-slate-600 dark:text-slate-800">
+              {kind === "trade" && <Badge icon={KIND.trade.icon}>TPB</Badge>}
+              {issueNumber && <Badge icon="icon-[solar--hashtag-bold-duotone]" glyph="sm">{issueNumber}</Badge>}
+              {publisher && <span>{publisher}</span>}
+              {possible && <Badge icon="icon-[solar--question-circle-bold-duotone]" tone="warning">Possible match</Badge>}
+            </div>
+          )}
+          <div className="mt-2 flex flex-wrap items-center justify-between gap-2 pb-1">
             <span className="flex items-center gap-1.5">
               {hitSources(h).map((s) => <SourceMark key={s} source={s} size="xs" colorClassName="text-slate-900" />)}
             </span>
@@ -127,7 +130,7 @@ const Hit = ({ hit: h, marking, onMarkWanted, onUnmarkWanted }: HitProps) => {
           </div>
         </div>
       </Card>
-      {!isIssue && STACK.map((c) => <div key={c} aria-hidden="true" className={`mx-auto h-2 rounded-b bg-slate-900 ${c}`} />)}
+      {kind !== "issue" && STACK.map((c) => <div key={c} aria-hidden="true" className={`mx-auto h-2 rounded-b bg-slate-900 ${c}`} />)}
     </div>
   );
 };

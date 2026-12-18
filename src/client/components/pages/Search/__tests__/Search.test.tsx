@@ -54,8 +54,8 @@ describe("Search page", () => {
     await userEvent.type(screen.getByRole("textbox", { name: "Search" }), "batman");
     await userEvent.click(screen.getByRole("button", { name: "Search" }));
 
-    expect(await screen.findByRole("heading", { name: "Batman" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Saga" })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "Batman (2012)" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Saga (2012)" })).toBeInTheDocument();
     expect(screen.getByTestId("url")).toHaveTextContent("?q=batman");
     expect(mockSearch).toHaveBeenCalledWith({ q: "batman", kind: "all", sources: ["comicvine", "metron", "gcd"], limit: 20, page: 1 });
   });
@@ -70,7 +70,7 @@ describe("Search page", () => {
   it("Source and Type are multi-selects; empty means all, and the picks live in the URL as badges", async () => {
     mockSearch.mockResolvedValue(ok([issue, series]));
     renderAt("/search?q=batman");
-    await screen.findByRole("heading", { name: "Batman" });
+    await screen.findByRole("heading", { name: "Batman (2012)" });
     expect(mockSearch).toHaveBeenLastCalledWith(expect.objectContaining({ kind: "all", sources: ["comicvine", "metron", "gcd"] }));
 
     await userEvent.click(screen.getByRole("combobox", { name: "Source" }));
@@ -101,13 +101,13 @@ describe("Search page", () => {
   it("several types ask core for all and keep only the picked types", async () => {
     mockSearch.mockResolvedValue(ok([issue, { ...issue, ids: { comicvine: 12 }, format: "trade", volume: { id: 1, name: "Trade" } }, series]));
     renderAt("/search?q=batman&kind=trade,series&sources=gcd,metron");
-    await screen.findByRole("heading", { name: "Saga" });
+    await screen.findByRole("heading", { name: "Saga (2012)" });
     expect(mockSearch).toHaveBeenCalledWith(expect.objectContaining({ kind: "all", sources: ["metron", "gcd"] }));
-    expect(screen.getByRole("heading", { name: "Trade" })).toBeInTheDocument();
-    expect(screen.queryByRole("heading", { name: "Batman" })).toBeNull();
+    expect(screen.getByRole("heading", { name: "Trade (2012)" })).toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "Batman (2012)" })).toBeNull();
   });
 
-  it("type is the card treatment: an issue is the plain card with # N and year, a series the stacked card with year · publisher", async () => {
+  it("type is the card treatment: an issue is the plain card with # N, a series the stacked card with its publisher", async () => {
     mockSearch.mockResolvedValue(ok([issue, series]));
     renderAt("/search?q=batman");
     const [first, second] = await cards();
@@ -121,12 +121,20 @@ describe("Search page", () => {
     }
     expect(first.querySelectorAll(".rounded-b.bg-slate-900")).toHaveLength(0);
     expect(within(first).getByText("12").parentElement!.querySelector("i")!.className).toContain("solar--hashtag");
-    expect(within(first).getByText("2012")).toBeInTheDocument();
+    expect(within(first).getByRole("heading", { name: "Batman (2012)" })).toBeInTheDocument();
     expect(second.querySelectorAll(".rounded-b.bg-slate-900")).toHaveLength(3);
-    expect(within(second).getByText("2012 · Image Comics")).toBeInTheDocument();
+    expect(within(second).getByText("Image Comics")).toBeInTheDocument();
     // The series hint is the button's tooltip, not a line under it.
     expect(within(second).getByRole("button", { name: "Mark wanted" })).toHaveAttribute("title", "All issues, including new ones");
     expect(within(second).queryByText("All issues, including new ones")).toBeNull();
+  });
+
+  it("no year: no parentheses; no publisher: no second line and no dangling separator", async () => {
+    mockSearch.mockResolvedValue(ok([{ ...series, year: null, publisher: null }]));
+    renderAt("/search?q=saga");
+    const hit = await card();
+    expect(within(hit).getByRole("heading", { name: "Saga" })).toBeInTheDocument();
+    expect(hit.textContent).not.toMatch(/[()·]/);
   });
 
   it("a trade is the stacked card with one TPB Badge", async () => {
@@ -135,7 +143,7 @@ describe("Search page", () => {
     const hit = await card();
     expect(within(hit).getByText("TPB").parentElement!.querySelector("i")!.className).toContain("solar--notebook-bold-duotone");
     expect(hit.querySelectorAll(".rounded-b.bg-slate-900")).toHaveLength(3);
-    expect(within(hit).getByText("2012 · DC Comics")).toBeInTheDocument();
+    expect(within(hit).getByText("DC Comics")).toBeInTheDocument();
   });
 
   it("source logos are small (16px) and alone", async () => {
@@ -180,7 +188,7 @@ describe("Search page", () => {
     renderAt("/search?q=batman");
     const alert = await screen.findByRole("alert");
     expect(alert).toHaveTextContent("Metron timed out; Grand Comics Database is not configured. Showing results from the other sources.");
-    expect(screen.getByRole("heading", { name: "Batman" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Batman (2012)" })).toBeInTheDocument();
   });
 
   it("shows a danger Alert when the query fails", async () => {
