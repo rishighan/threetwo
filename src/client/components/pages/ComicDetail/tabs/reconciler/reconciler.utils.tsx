@@ -1,9 +1,5 @@
 import React, { ReactElement } from "react"
 import { SourceKey, SOURCE_LABELS, ReconcilerState, CanonicalRecord } from "./useReconciler"
-import cvLogo from "../../../../../assets/img/cvlogo.svg"
-import locgLogo from "../../../../../assets/img/locglogo.svg"
-import gcdLogo from "../../../../../assets/img/gcd_logo.png"
-import metronLogo from "../../../../../assets/img/metron_logo.png"
 import { Badge, cx } from "../../../../ui/primitives"
 import { border, conflictShade, sourceMark, surface, text, type } from "../../../../ui/foundations"
 
@@ -24,15 +20,11 @@ export const SOURCE_MARK: Record<SourceKey, string> = {
 export { SOURCE_GLYPH, SOURCE_LOGO, SOURCE_LOGO_ASPECT, SOURCE_WORD } from "../../../../ui/primitives/SourceMark"
 
 /**
- * Icon/logo for each source. Values starting with "icon-[" are Iconify classes; everything else is an imported logo
- * image. Used by the source chips in VolumeInformation.tsx.
+ * Iconify glyph of the sources that have no logo (the provider logos are `SourceMark`'s). Used by the source chips in
+ * VolumeInformation.tsx.
  */
-export const SOURCE_ICONS: Record<SourceKey, string> = {
-  comicvine: cvLogo,
-  locg: locgLogo,
+export const SOURCE_ICONS: Partial<Record<SourceKey, string>> = {
   comicInfo: "icon-[solar--file-text-bold-duotone]",
-  metron: metronLogo,
-  gcd: gcdLogo,
   inferredMetadata: "icon-[solar--file-text-bold-duotone]",
 }
 

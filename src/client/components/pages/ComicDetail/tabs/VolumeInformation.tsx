@@ -9,6 +9,7 @@ import type { CanonicalRecord, SourceKey } from "./reconciler/useReconciler";
 import type { RawFileDetails as RawFileDetailsType } from "../../../../graphql/generated";
 import { SOURCE_ICONS, SOURCE_BG_COLORS } from "./reconciler/reconciler.utils";
 import { Button, Icon } from "../../../ui/primitives";
+import { SourceMark } from "../../../ui/primitives/SourceMark";
 
 interface ComicVineMetadata {
   volumeInformation?: Record<string, unknown>;
@@ -83,8 +84,7 @@ const MetadataSourceChips = ({
       </div>
       <dl className="flex flex-row flex-wrap gap-2">
         {sources.map((source) => {
-          const iconValue = SOURCE_ICONS[source];
-          const isIconClass = iconValue.startsWith("icon-[");
+          const glyph = SOURCE_ICONS[source];
           const bgColor = SOURCE_BG_COLORS[source];
 
           return (
@@ -96,14 +96,10 @@ const MetadataSourceChips = ({
                 className={`inline-flex items-center ${bgColor} text-slate-800 text-xs font-medium px-2 rounded-md dark:text-slate-100`}
               >
                 <span className="pr-1 pt-1">
-                  {isIconClass ? (
-                    <Icon icon={iconValue} size="sm" />
+                  {glyph ? (
+                    <Icon icon={glyph} size="sm" />
                   ) : (
-                    <img
-                      src={iconValue}
-                      alt={SOURCE_LABELS[source]}
-                      className="w-5 h-5 object-contain"
-                    />
+                    <SourceMark source={source} size="xs" colorClassName="text-current" />
                   )}
                 </span>
                 <span className="text-slate-500 dark:text-slate-100">

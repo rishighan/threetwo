@@ -167,58 +167,6 @@ export const determineCoverFile = (data: CoverFileData): CoverFileEntry => {
 };
 
 /**
- * @typedef {Object} ExternalMetadataResult
- * @property {string} coverURL - URL to the cover image
- * @property {string} issue - Issue name or title
- * @property {string} icon - Icon filename for the metadata source
- */
-
-/**
- * Extracts external metadata from a specific source.
- * Supports ComicVine and League of Comic Geeks (LOCG) as metadata sources.
- *
- * @param {string} metadataSource - The source identifier ("comicvine" or "locg")
- * @param {ComicMetadataPayload} source - The comic metadata object
- * @returns {ExternalMetadataResult|Object|null} The extracted metadata with cover URL, issue name,
- *                                                and source icon; empty object for undefined source;
- *                                                null if source data is nil
- * @example
- * const metadata = determineExternalMetadata("comicvine", {
- *   comicvine: { image: { small_url: "https://..." }, name: "Batman #1" }
- * });
- * // Returns { coverURL: "https://...", issue: "Batman #1", icon: "cvlogo.svg" }
- */
-export const determineExternalMetadata = (
-  metadataSource: string,
-  source: any,
-): any => {
-  if (!isNil(source)) {
-    switch (metadataSource) {
-      case "comicvine":
-        return {
-          coverURL:
-            source.comicvine?.image?.small_url ||
-            source.comicvine?.volumeInformation?.image?.small_url,
-          issue: source.comicvine.name,
-          icon: "cvlogo.svg",
-        };
-      case "locg":
-        return {
-          coverURL: source.locg.cover,
-          issue: source.locg.name,
-          icon: "locglogo.svg",
-        };
-      case undefined:
-        return {};
-
-      default:
-        break;
-    }
-  }
-  return null;
-};
-
-/**
  * The issue number to show on a card: the canonical one, else the want's, else the one parsed from the filename.
  * A want has no file, so its inferred number is the schema's placeholder 0 and is never shown.
  */
