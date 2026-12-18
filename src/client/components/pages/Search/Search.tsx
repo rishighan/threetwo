@@ -97,7 +97,7 @@ const SERIES_HINT = "All issues, including new ones";
 
 /**
  * One hit as the app's comic card (Carda vertical-2, like the Dashboard). The type is the treatment: an issue is the plain card,
- * a series the stacked card, a trade the stacked card with a TPB Badge. Below the cover: the title; one muted line ("# N" for an issue, the publisher LOGO otherwise, nothing when there is no logo; the year follows the title in parentheses); then the source logos at the left and the want action at the right.
+ * a series the stacked card, a trade the stacked card with a TPB Badge. Below the cover: the title; one muted line ("# N" for an issue, the publisher LOGO otherwise, nothing when there is no logo; the year follows the title in parentheses); then the source logos (md, like the Dashboard cards) at the left and the want action at the right.
  */
 const Hit = ({ hit: h, marking, onMarkWanted, onUnmarkWanted }: HitProps) => {
   const kind = cardKind(h);
@@ -116,7 +116,7 @@ const Hit = ({ hit: h, marking, onMarkWanted, onUnmarkWanted }: HitProps) => {
           </div>
           <div className="mt-2 flex flex-wrap items-center justify-between gap-2 pb-3">
             <span className="flex items-center gap-1.5">
-              {hitSources(h).map((s) => <SourceMark key={s} source={s} size="xs" colorClassName="text-slate-900" />)}
+              {hitSources(h).map((s) => <SourceMark key={s} source={s} size="md" colorClassName="text-slate-900" />)}
             </span>
             {h.owned ? (
               <Pill tone="success">In library</Pill>
