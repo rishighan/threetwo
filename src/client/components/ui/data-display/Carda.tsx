@@ -51,9 +51,12 @@ export const cardRows = {
   row: "flex flex-row flex-wrap items-center gap-1 empty:hidden",
 } as const;
 
-/** One metadata row on a card. `className` is for alignment, text size and colour only, never spacing. */
-export const CardRow = ({ className = "", children }: { className?: string; children?: React.ReactNode }): ReactElement => (
-  <div className={`${cardRows.row} ${className}`.trim()}>{children}</div>
+/**
+ * One metadata row on a card. `className` is for alignment, text size and colour only, never spacing. `tight` is for a badge
+ * row that directly follows a row of text metadata: it sits a quarter of the row gap (4px) below it, not the full 16px.
+ */
+export const CardRow = ({ className = "", tight, children }: { className?: string; tight?: boolean; children?: React.ReactNode }): ReactElement => (
+  <div className={`${cardRows.row} ${tight ? "-mt-3 " : ""}${className}`.trim()}>{children}</div>
 );
 
 /**

@@ -59,7 +59,7 @@ export const VolumeGroups = (props: VolumeGroupsProps): ReactElement | null => {
                       </Link>
                     </CardRow>
                     {/* issue count */}
-                    <CardRow>
+                    <CardRow tight>
                       <Badge icon="icon-[solar--documents-minimalistic-bold-duotone]">{data.volumes?.count_of_issues || 0} issues</Badge>
                     </CardRow>
                   </Card>

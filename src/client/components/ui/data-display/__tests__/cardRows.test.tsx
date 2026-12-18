@@ -33,6 +33,12 @@ describe("card rows", () => {
     expect(screen.getByText("second").className).toBe(`${cardRows.row} justify-end`);
   });
 
+  it("a tight badge row follows a text row at a quarter of the row gap (-mt-3 on the 16px gap = 4px)", () => {
+    render(<Card orientation="vertical-2" title="Batman" hasDetails><CardRow>text</CardRow><CardRow tight>badges</CardRow></Card>);
+    expect(screen.getByText("badges").className).toBe(`${cardRows.row} -mt-3`);
+    expect(cardRows.body).toContain("gap-4");
+  });
+
   it("without a title the body adds the title's top padding", () => {
     render(<Card orientation="vertical-2" hasDetails><CardRow>only</CardRow></Card>);
     expect(screen.getByText("only").parentElement!.className).toBe(`${cardRows.body} pt-3`);
