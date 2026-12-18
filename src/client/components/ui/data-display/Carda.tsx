@@ -43,11 +43,11 @@ interface ICardProps {
 /**
  * The ONE spacing rhythm of the bottom portion of a `vertical-2` card (PROPOSED 2026-12-17, awaiting the owner; see
  * Decisions.mdx and `Patterns/Card rows`). The title wrapper above is `px-3 pt-3 mb-2`; the body is a column of rows
- * 12px apart (`gap-3`) with `pb-3` under the last row; inside a row, items are `gap-1` apart.
+ * 16px apart (`gap-4`) with `pb-3` under the last row; inside a row, items are `gap-1` apart.
  * Sites put each row in a `CardRow` and add no spacing classes of their own (guard: `__tests__/cardRows.test.tsx`).
  */
 export const cardRows = {
-  body: "flex flex-col gap-3 px-3 pb-3",
+  body: "flex flex-col gap-4 px-3 pb-3",
   row: "flex flex-row flex-wrap items-center gap-1 empty:hidden",
 } as const;
 
