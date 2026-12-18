@@ -116,7 +116,7 @@ const Hit = ({ hit: h, marking, onMarkWanted, onUnmarkWanted }: HitProps) => {
               {possible && <Badge icon="icon-[solar--question-circle-bold-duotone]" tone="warning">Possible match</Badge>}
             </div>
           )}
-          <div className="mt-2 flex flex-wrap items-center justify-between gap-2 pb-1">
+          <div className="mt-2 flex flex-wrap items-center justify-between gap-2 pb-3">
             <span className="flex items-center gap-1.5">
               {hitSources(h).map((s) => <SourceMark key={s} source={s} size="xs" colorClassName="text-slate-900" />)}
             </span>
