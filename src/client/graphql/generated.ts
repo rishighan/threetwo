@@ -317,6 +317,46 @@ export type DirectorySize = {
   totalSizeInMB: Scalars['Float']['output'];
 };
 
+export type Download = {
+  __typename?: 'Download';
+  canDelete: Scalars['Boolean']['output'];
+  canPause: Scalars['Boolean']['output'];
+  canResume: Scalars['Boolean']['output'];
+  client: DownloadClient;
+  comicId?: Maybe<Scalars['ID']['output']>;
+  comicTitle?: Maybe<Scalars['String']['output']>;
+  downloaded?: Maybe<Scalars['Float']['output']>;
+  eta?: Maybe<Scalars['Int']['output']>;
+  id: Scalars['ID']['output'];
+  kind?: Maybe<Scalars['String']['output']>;
+  name: Scalars['String']['output'];
+  progress: Scalars['Float']['output'];
+  size?: Maybe<Scalars['Float']['output']>;
+  source?: Maybe<Scalars['String']['output']>;
+  speed?: Maybe<Scalars['Float']['output']>;
+  status: DownloadStatus;
+};
+
+export enum DownloadAction {
+  Delete = 'DELETE',
+  Pause = 'PAUSE',
+  Resume = 'RESUME'
+}
+
+export enum DownloadClient {
+  Dcpp = 'DCPP',
+  Torrent = 'TORRENT'
+}
+
+export enum DownloadStatus {
+  Completed = 'COMPLETED',
+  Downloading = 'DOWNLOADING',
+  Failed = 'FAILED',
+  Paused = 'PAUSED',
+  Queued = 'QUEUED',
+  Unknown = 'UNKNOWN'
+}
+
 export type ExternalId = {
   __typename?: 'ExternalID';
   externalId: Scalars['String']['output'];
@@ -1035,6 +1075,7 @@ export type Mutation = {
   applyGCDMetadata: ApplyGcdMetadataResult;
   applyMetronMetadata: ApplyMetronMetadataResult;
   bulkResolveMetadata: Array<Comic>;
+  controlDownload: Scalars['Boolean']['output'];
   forceCompleteSession: ForceCompleteResult;
   importComic: ImportComicResult;
   refreshMetadataFromSource: Comic;
@@ -1082,6 +1123,13 @@ export type MutationApplyMetronMetadataArgs = {
 
 export type MutationBulkResolveMetadataArgs = {
   comicIds: Array<Scalars['ID']['input']>;
+};
+
+
+export type MutationControlDownloadArgs = {
+  action: DownloadAction;
+  deleteFiles?: InputMaybe<Scalars['Boolean']['input']>;
+  id: Scalars['ID']['input'];
 };
 
 
@@ -1224,6 +1272,7 @@ export type Query = {
   bundles: Array<Bundle>;
   comic?: Maybe<Comic>;
   comics: ComicConnection;
+  downloads: Array<Download>;
   /** Fetch resource from Metron API (legacy) */
   fetchMetronResource: MetronResponse;
   /** Check GCD service health and database status */
@@ -1890,6 +1939,20 @@ export type GetWeeklyPullListQueryVariables = Exact<{
 
 
 export type GetWeeklyPullListQuery = { __typename?: 'Query', getWeeklyPullList: { __typename?: 'MetadataPullListResponse', result: Array<{ __typename?: 'MetadataPullListItem', name?: string | null, publisher?: string | null, cover?: string | null, url?: string | null }> } };
+
+export type DownloadsQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type DownloadsQuery = { __typename?: 'Query', downloads: Array<{ __typename?: 'Download', id: string, client: DownloadClient, name: string, status: DownloadStatus, progress: number, size?: number | null, downloaded?: number | null, speed?: number | null, eta?: number | null, comicId?: string | null, comicTitle?: string | null, kind?: string | null, source?: string | null, canPause: boolean, canResume: boolean, canDelete: boolean }> };
+
+export type ControlDownloadMutationVariables = Exact<{
+  id: Scalars['ID']['input'];
+  action: DownloadAction;
+  deleteFiles?: InputMaybe<Scalars['Boolean']['input']>;
+}>;
+
+
+export type ControlDownloadMutation = { __typename?: 'Mutation', controlDownload: boolean };
 
 export type GetImportStatisticsQueryVariables = Exact<{
   directoryPath?: InputMaybe<Scalars['String']['input']>;
@@ -2716,6 +2779,93 @@ useInfiniteGetWeeklyPullListQuery.getKey = (variables: GetWeeklyPullListQueryVar
 
 
 useGetWeeklyPullListQuery.fetcher = (variables: GetWeeklyPullListQueryVariables, options?: RequestInit['headers']) => fetcher<GetWeeklyPullListQuery, GetWeeklyPullListQueryVariables>(GetWeeklyPullListDocument, variables, options);
+
+export const DownloadsDocument = `
+    query Downloads {
+  downloads {
+    id
+    client
+    name
+    status
+    progress
+    size
+    downloaded
+    speed
+    eta
+    comicId
+    comicTitle
+    kind
+    source
+    canPause
+    canResume
+    canDelete
+  }
+}
+    `;
+
+export const useDownloadsQuery = <
+      TData = DownloadsQuery,
+      TError = unknown
+    >(
+      variables?: DownloadsQueryVariables,
+      options?: Omit<UseQueryOptions<DownloadsQuery, TError, TData>, 'queryKey'> & { queryKey?: UseQueryOptions<DownloadsQuery, TError, TData>['queryKey'] }
+    ) => {
+
+    return useQuery<DownloadsQuery, TError, TData>(
+      {
+    queryKey: variables === undefined ? ['Downloads'] : ['Downloads', variables],
+    queryFn: fetcher<DownloadsQuery, DownloadsQueryVariables>(DownloadsDocument, variables),
+    ...options
+  }
+    )};
+
+useDownloadsQuery.getKey = (variables?: DownloadsQueryVariables) => variables === undefined ? ['Downloads'] : ['Downloads', variables];
+
+export const useInfiniteDownloadsQuery = <
+      TData = InfiniteData<DownloadsQuery>,
+      TError = unknown
+    >(
+      variables: DownloadsQueryVariables,
+      options: Omit<UseInfiniteQueryOptions<DownloadsQuery, TError, TData>, 'queryKey'> & { queryKey?: UseInfiniteQueryOptions<DownloadsQuery, TError, TData>['queryKey'] }
+    ) => {
+
+    return useInfiniteQuery<DownloadsQuery, TError, TData>(
+      (() => {
+    const { queryKey: optionsQueryKey, ...restOptions } = options;
+    return {
+      queryKey: optionsQueryKey ?? variables === undefined ? ['Downloads.infinite'] : ['Downloads.infinite', variables],
+      queryFn: (metaData) => fetcher<DownloadsQuery, DownloadsQueryVariables>(DownloadsDocument, {...variables, ...(metaData.pageParam ?? {})})(),
+      ...restOptions
+    }
+  })()
+    )};
+
+useInfiniteDownloadsQuery.getKey = (variables?: DownloadsQueryVariables) => variables === undefined ? ['Downloads.infinite'] : ['Downloads.infinite', variables];
+
+
+useDownloadsQuery.fetcher = (variables?: DownloadsQueryVariables, options?: RequestInit['headers']) => fetcher<DownloadsQuery, DownloadsQueryVariables>(DownloadsDocument, variables, options);
+
+export const ControlDownloadDocument = `
+    mutation ControlDownload($id: ID!, $action: DownloadAction!, $deleteFiles: Boolean) {
+  controlDownload(id: $id, action: $action, deleteFiles: $deleteFiles)
+}
+    `;
+
+export const useControlDownloadMutation = <
+      TError = unknown,
+      TContext = unknown
+    >(options?: UseMutationOptions<ControlDownloadMutation, TError, ControlDownloadMutationVariables, TContext>) => {
+
+    return useMutation<ControlDownloadMutation, TError, ControlDownloadMutationVariables, TContext>(
+      {
+    mutationKey: ['ControlDownload'],
+    mutationFn: (variables?: ControlDownloadMutationVariables) => fetcher<ControlDownloadMutation, ControlDownloadMutationVariables>(ControlDownloadDocument, variables)(),
+    ...options
+  }
+    )};
+
+
+useControlDownloadMutation.fetcher = (variables: ControlDownloadMutationVariables, options?: RequestInit['headers']) => fetcher<ControlDownloadMutation, ControlDownloadMutationVariables>(ControlDownloadDocument, variables, options);
 
 export const GetImportStatisticsDocument = `
     query GetImportStatistics($directoryPath: String) {

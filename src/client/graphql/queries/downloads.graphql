@@ -1,0 +1,24 @@
+query Downloads {
+  downloads {
+    id
+    client
+    name
+    status
+    progress
+    size
+    downloaded
+    speed
+    eta
+    comicId
+    comicTitle
+    kind
+    source
+    canPause
+    canResume
+    canDelete
+  }
+}
+
+mutation ControlDownload($id: ID!, $action: DownloadAction!, $deleteFiles: Boolean) {
+  controlDownload(id: $id, action: $action, deleteFiles: $deleteFiles)
+}
