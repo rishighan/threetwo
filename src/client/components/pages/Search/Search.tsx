@@ -121,9 +121,9 @@ const Hit = ({ hit: h, marking, onMarkWanted, onUnmarkWanted }: HitProps) => {
             {h.owned ? (
               <Pill tone="success">In library</Pill>
             ) : h.wanted ? (
-              <Button variant="secondary" size="sm" loading={marking} onClick={onUnmarkWanted}>Remove from wanted</Button>
+              <Button variant="secondary" size="sm" icon="icon-[solar--check-circle-bold]" loading={marking} onClick={onUnmarkWanted}>Remove from wanted</Button>
             ) : (
-              <Button variant="primary" size="sm" icon="icon-[solar--add-circle-bold-duotone]" loading={marking} onClick={onMarkWanted} title={kind === "series" ? SERIES_HINT : undefined}>Mark wanted</Button>
+              <Button variant="primary" size="sm" icon="icon-[solar--add-circle-outline]" loading={marking} onClick={onMarkWanted} title={kind === "series" ? SERIES_HINT : undefined}>Mark wanted</Button>
             )}
           </div>
         </div>
