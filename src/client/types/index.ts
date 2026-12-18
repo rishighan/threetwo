@@ -69,7 +69,6 @@ export type {
   HeaderProps,
   DatePickerProps,
   TabulatedContentContainerProps,
-  DownloadsProps,
   LibraryGridProps,
   SettingsProps,
 } from "./shared.types";

@@ -131,13 +131,6 @@ export type TabulatedContentContainerProps = {
 };
 
 /**
- * Props for Downloads component.
- */
-export type DownloadsProps = {
-  data: any;
-};
-
-/**
  * Props for LibraryGrid component.
  */
 export type LibraryGridProps = Record<string, never>;

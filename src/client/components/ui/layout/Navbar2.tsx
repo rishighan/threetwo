@@ -65,12 +65,12 @@ export const Navbar2 = (): ReactElement => {
               </li>
 
               <li>
-                <a
+                <Link
                   className="text-slate-600 transition hover:text-slate-600/75 dark:text-white dark:hover:text-white/75"
-                  href="/"
+                  to="/downloads"
                 >
                   Downloads
-                </a>
+                </Link>
               </li>
               <li>
                 <Link

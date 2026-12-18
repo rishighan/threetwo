@@ -15,6 +15,7 @@ const ComicDetailContainer = lazy(() => import("./components/pages/ComicDetail/C
 const Volumes = lazy(() => import("./components/pages/Volumes/Volumes"));
 const VolumeDetails = lazy(() => import("./components/pages/VolumeDetail/VolumeDetail"));
 const WantedComics = lazy(() => import("./components/pages/WantedComics/WantedComics"));
+const Downloads = lazy(() => import("./components/pages/Downloads/Downloads"));
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -47,6 +48,7 @@ const router = createBrowserRouter([
       { path: "volume/details/:comicObjectId", element: <VolumeDetails /> },
       { path: "volumes", element: <Volumes /> },
       { path: "wanted", element: <WantedComics /> },
+      { path: "downloads", element: <Downloads /> },
     ],
   },
 ]);
