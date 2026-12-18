@@ -103,7 +103,6 @@ const Hit = ({ hit: h, marking, onMarkWanted, onUnmarkWanted }: HitProps) => {
   const kind = cardKind(h);
   const issueNumber = kind === "issue" && h.issueNumber;
   const publisher = kind !== "issue" && h.publisher;
-  const possible = !!h.possibleMatch?.length;
   return (
     <div className="max-w-64" data-kind={kind}>
       <Card orientation="vertical-2" imageUrl={h.image ?? undefined} title={<h3>{h.kind === "issue" ? (h.volume?.name ?? h.title) : h.title}{h.year ? ` (${h.year})` : ""}</h3>} hasDetails cardState={preset(h)}>
@@ -111,7 +110,6 @@ const Hit = ({ hit: h, marking, onMarkWanted, onUnmarkWanted }: HitProps) => {
           {kind === "trade" && <Badge icon={KIND.trade.icon}>TPB</Badge>}
           {issueNumber && <Badge icon="icon-[solar--hashtag-bold-duotone]" glyph="sm">{issueNumber}</Badge>}
           {publisher && <PublisherLogo name={publisher} size="sm" decorative colorClassName="text-slate-900" />}
-          {possible && <Badge icon="icon-[solar--question-circle-bold-duotone]" tone="warning">Possible match</Badge>}
         </CardRow>
         <CardRow className="justify-between">
           <span className="flex items-center gap-1">

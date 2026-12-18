@@ -176,10 +176,10 @@ describe("Search page", () => {
     expect((await card()).querySelector(".max-w-64 > div")).toHaveClass(preset);
   });
 
-  it("a possible match shows its hint Badge", async () => {
+  it("shows no 'possible match' hint on a card", async () => {
     mockSearch.mockResolvedValue(ok([{ ...issue, possibleMatch: ["metron:7"] }]));
     renderAt("/search?q=batman");
-    expect(within(await card()).getByText("Possible match")).toBeInTheDocument();
+    expect(within(await card()).queryByText("Possible match")).toBeNull();
   });
 
   it("names the sources that had a problem in one warning Alert and still shows the other hits", async () => {
