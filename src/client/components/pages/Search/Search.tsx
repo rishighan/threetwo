@@ -123,7 +123,7 @@ const Hit = ({ hit: h, marking, onMarkWanted, onUnmarkWanted }: HitProps) => {
             ) : h.wanted ? (
               <Button variant="secondary" size="sm" loading={marking} onClick={onUnmarkWanted}>Remove from wanted</Button>
             ) : (
-              <Button variant="primary" size="sm" icon="icon-[solar--bookmark-bold-duotone]" loading={marking} onClick={onMarkWanted} title={kind === "series" ? SERIES_HINT : undefined}>Mark wanted</Button>
+              <Button variant="primary" size="sm" icon="icon-[solar--add-circle-bold-duotone]" loading={marking} onClick={onMarkWanted} title={kind === "series" ? SERIES_HINT : undefined}>Mark wanted</Button>
             )}
           </div>
         </div>
