@@ -139,9 +139,9 @@ describe("source logo assets", () => {
     const [, , w, h] = svg.match(/viewBox="([\d. ]+)"/)![1].split(" ").map(Number);
     expect(SOURCE_LOGO_ASPECT[src as keyof typeof SOURCE_LOGO_ASPECT]).toBeCloseTo(w / h, 2);
   });
-  it("LoCG is the traced official wordmark: wide (about 5:1), much more detailed than the old 'LCG' fallback trace", () => {
+  it("LoCG is the traced official wordmark, type only (the cube is dropped, owner 2026-12-18): wide (about 4:1), much more detailed than the old 'LCG' fallback trace", () => {
     const svg = fs.readFileSync(path.resolve(__dirname, "../../../../../../assets/sources/locg.svg"), "utf8");
-    expect(SOURCE_LOGO_ASPECT.locg).toBeGreaterThan(4.5);
+    expect(SOURCE_LOGO_ASPECT.locg).toBeGreaterThan(3.5);
     expect(svg.length).toBeGreaterThan(8000);
   });
   it("every provider has a mask asset and an aspect", () => {

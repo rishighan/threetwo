@@ -66,7 +66,7 @@ export const SOURCE_LOGO_ASPECT: Partial<Record<SourceMarkKey, number>> = {
   comicvine: 450.8 / 381.8,
   metron: 569 / 617,
   gcd: 763 / 536,
-  locg: 1219 / 240,
+  locg: 939 / 240,
 };
 
 export interface SourceMarkProps {

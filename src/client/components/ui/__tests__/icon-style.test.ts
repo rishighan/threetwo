@@ -17,7 +17,10 @@ const SOLAR: { icons: Record<string, unknown> } = JSON.parse(
  * Documented exceptions to the style rule (bold-duotone for glyphs, -linear for arrows and chevrons). Add a full class and
  * say why; keep this empty. (The old per-glyph allow-list was replaced by the pattern rule on 2026-12-16.)
  */
-const ALLOWED_STYLE_EXCEPTIONS: Record<string, string> = {};
+const ALLOWED_STYLE_EXCEPTIONS: Record<string, string> = {
+  "icon-[solar--add-circle-outline]": 'Search card "Mark wanted": outline plus = not yet wanted (owner, 2026-12-18: "outline and bold", then "1").',
+  "icon-[solar--check-circle-bold]": 'Search card "Remove from wanted": bold check = already wanted (owner, 2026-12-18: "outline and bold", then "1").',
+};
 
 /** Documented exceptions to the Solar-only rule. Add a full class and say why; keep this empty if possible. */
 const ALLOWED_NON_SOLAR: Record<string, string> = {};
