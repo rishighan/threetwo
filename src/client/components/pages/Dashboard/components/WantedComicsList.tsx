@@ -95,7 +95,7 @@ export const WantedComicsList = ({
                           title={issueName ? titleElement : <span>No Name</span>}
                           cardState="wanted"
                         >
-                          <CardRow>
+                          <CardRow tight>
                             {/* Issue type */}
                             {isComicBookMetadataAvailable &&
                             !isNil(detectIssueTypes(comicvine?.description)) ? (

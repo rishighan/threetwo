@@ -53,7 +53,7 @@ export const cardRows = {
 
 /**
  * One metadata row on a card. `className` is for alignment, text size and colour only, never spacing. `tight` is for a badge
- * row that directly follows a row of text metadata: it sits a quarter of the row gap (4px) below it, not the full 16px.
+ * row that directly follows text (the card title or a row of text metadata): it sits a quarter of the row gap (4px) below it, not the full 16px.
  */
 export const CardRow = ({ className = "", tight, children }: { className?: string; tight?: boolean; children?: React.ReactNode }): ReactElement => (
   <div className={`${cardRows.row} ${tight ? "-mt-3 " : ""}${className}`.trim()}>{children}</div>

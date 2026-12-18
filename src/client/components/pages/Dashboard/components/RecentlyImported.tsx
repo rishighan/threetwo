@@ -84,7 +84,7 @@ export const RecentlyImported = (
                   hasDetails
                   cardState={cardState}
                 >
-                <CardRow className="text-sm">
+                <CardRow tight className="text-sm">
                     {/* Issue number */}
                     {issueNumber && <Badge icon="icon-[solar--hashtag-bold-duotone]" glyph="sm">{issueNumber}</Badge>}
                     {/* File extension */}

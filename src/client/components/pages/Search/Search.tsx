@@ -107,7 +107,7 @@ const Hit = ({ hit: h, marking, onMarkWanted, onUnmarkWanted }: HitProps) => {
   return (
     <div className="max-w-64" data-kind={kind}>
       <Card orientation="vertical-2" imageUrl={h.image ?? undefined} title={<h3>{h.kind === "issue" ? (h.volume?.name ?? h.title) : h.title}{h.year ? ` (${h.year})` : ""}</h3>} hasDetails cardState={preset(h)}>
-        <CardRow className="text-sm text-slate-600 dark:text-slate-800">
+        <CardRow tight className="text-sm text-slate-600 dark:text-slate-800">
           {kind === "trade" && <Badge icon={KIND.trade.icon}>TPB</Badge>}
           {issueNumber && <Badge icon="icon-[solar--hashtag-bold-duotone]" glyph="sm">{issueNumber}</Badge>}
           {publisher && <PublisherLogo name={publisher} size="sm" decorative colorClassName="text-slate-900" />}
