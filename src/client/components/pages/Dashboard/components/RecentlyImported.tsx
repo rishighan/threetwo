@@ -10,6 +10,7 @@ import Header from "../../../ui/layout/Header";
 import useEmblaCarousel from "embla-carousel-react";
 import { GetRecentComicsQuery } from "../../../../graphql/generated";
 import { Badge, Icon } from "../../../ui/primitives";
+import { SourceMark } from "../../../ui/primitives/SourceMark";
 
 type RecentlyImportedProps = {
   comics: GetRecentComicsQuery['comics']['comics'];
@@ -108,13 +109,7 @@ export const RecentlyImported = (
                     )}
                     {/* ComicVine metadata presence */}
                     {isComicVineMetadataAvailable && (
-                      <span className="inline-block w-6 h-6 md:w-7 md:h-7 flex-shrink-0">
-                        <img
-                          src="/src/client/assets/img/cvlogo.svg"
-                          alt={"ComicVine metadata detected."}
-                          className="w-full h-full object-contain"
-                        />
-                      </span>
+                      <SourceMark source="comicvine" size="xs" colorClassName="text-slate-900" />
                     )}
                   </div>
                 </div>
