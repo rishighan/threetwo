@@ -82,7 +82,7 @@ describe("Search page", () => {
     await userEvent.click(await screen.findByRole("option", { name: "Series" }));
     expect(screen.getByTestId("url")).toHaveTextContent("?q=batman&sources=metron&kind=series");
     expect(mockSearch).toHaveBeenLastCalledWith(expect.objectContaining({ kind: "series" }));
-    // Each pick is one Badge (the source's logo alone; the kind's glyph and label like the card's kind Badge), not a react-select chip.
+    // Each pick is one Badge (the source's logo alone; the kind's glyph and label), not a react-select chip.
     const form = screen.getByRole("search");
     expect(within(form).getAllByRole("img", { name: "Metron" })).toHaveLength(1);
     expect(within(form).queryByText("Metron")).toBeNull();
@@ -107,21 +107,45 @@ describe("Search page", () => {
     expect(screen.queryByRole("heading", { name: "Batman" })).toBeNull();
   });
 
-  it("every hit is the app's Carda card with its kind Badge, issue number and source logos alone", async () => {
+  it("type is the card treatment: an issue is the plain card with # N and year, a series the stacked card with year · publisher", async () => {
     mockSearch.mockResolvedValue(ok([issue, series]));
     renderAt("/search?q=batman");
     const [first, second] = await cards();
     // Carda vertical-2 (the Dashboard's card): the neutral preset for a hit that is neither wanted nor owned.
-    expect(first.firstElementChild).toHaveClass("max-w-64", "bg-slate-200", "dark:bg-slate-500");
-    expect(within(first).getByText("Issue").parentElement!.querySelector("i")!.className).toContain("solar--book-bold-duotone");
-    expect(within(first).getByText("12")).toBeInTheDocument();
-    expect(within(first).getByText("2012")).toBeInTheDocument();
-    expect(within(first).getByRole("img", { name: "ComicVine" })).toBeInTheDocument();
-    expect(within(first).getByRole("img", { name: "Metron" })).toBeInTheDocument();
-    expect(within(first).queryByText("ComicVine")).toBeNull();
-    expect(within(second).getByText("Series").parentElement!.querySelector("i")!.className).toContain("solar--library-bold-duotone");
-    expect(within(second).getByText("All issues, including new ones")).toBeInTheDocument();
+    expect(first.querySelector(".max-w-64 > div")).toHaveClass("bg-slate-200", "dark:bg-slate-500");
     expect(first.closest("ul")!.className).toContain("minmax(14rem,1fr)");
+    for (const c of [first, second]) {
+      expect(within(c).queryByText("Issue")).toBeNull();
+      expect(within(c).queryByText("Series")).toBeNull();
+      expect(within(c).queryByText("TPB")).toBeNull();
+    }
+    expect(first.querySelectorAll(".rounded-b.bg-slate-900")).toHaveLength(0);
+    expect(within(first).getByText("12").parentElement!.querySelector("i")!.className).toContain("solar--hashtag");
+    expect(within(first).getByText("2012")).toBeInTheDocument();
+    expect(second.querySelectorAll(".rounded-b.bg-slate-900")).toHaveLength(3);
+    expect(within(second).getByText("2012 · Image Comics")).toBeInTheDocument();
+    // The series hint is the button's tooltip, not a line under it.
+    expect(within(second).getByRole("button", { name: "Mark wanted" })).toHaveAttribute("title", "All issues, including new ones");
+    expect(within(second).queryByText("All issues, including new ones")).toBeNull();
+  });
+
+  it("a trade is the stacked card with one TPB Badge", async () => {
+    mockSearch.mockResolvedValue(ok([{ ...issue, format: "trade" }]));
+    renderAt("/search?q=batman");
+    const hit = await card();
+    expect(within(hit).getByText("TPB").parentElement!.querySelector("i")!.className).toContain("solar--notebook-bold-duotone");
+    expect(hit.querySelectorAll(".rounded-b.bg-slate-900")).toHaveLength(3);
+    expect(within(hit).getByText("2012 · DC Comics")).toBeInTheDocument();
+  });
+
+  it("source logos are small (16px) and alone", async () => {
+    mockSearch.mockResolvedValue(ok([issue]));
+    renderAt("/search?q=batman");
+    const hit = await card();
+    for (const name of ["ComicVine", "Metron"]) {
+      expect(within(hit).getByRole("img", { name })).toHaveAttribute("data-mark-size", "xs");
+      expect(within(hit).queryByText(name)).toBeNull();
+    }
   });
 
   it.each([
@@ -131,7 +155,7 @@ describe("Search page", () => {
   ])("a %s hit picks Carda's preset", async (_name, flags, preset) => {
     mockSearch.mockResolvedValue(ok([{ ...issue, ...flags }]));
     renderAt("/search?q=batman");
-    expect((await card()).firstElementChild).toHaveClass(preset);
+    expect((await card()).querySelector(".max-w-64 > div")).toHaveClass(preset);
   });
 
   it("a possible match shows its hint Badge", async () => {
@@ -170,12 +194,12 @@ describe("Search page", () => {
 
     await userEvent.click(within(first).getByRole("button", { name: "Mark wanted" }));
     expect(post).toHaveBeenCalledWith("http://core/api/library/markWanted", toWant(issue));
-    expect(await within(first).findByText("Wanted")).toBeInTheDocument();
-    expect(first.firstElementChild).toHaveClass("bg-card-wanted");
+    expect(await within(first).findByRole("button", { name: "Remove from wanted" })).toBeInTheDocument();
+    expect(first.querySelector(".max-w-64 > div")).toHaveClass("bg-card-wanted");
 
     await userEvent.click(within(second).getByRole("button", { name: "Mark wanted" }));
     expect(await within(second).findByText("In library")).toBeInTheDocument();
-    expect(second.firstElementChild).toHaveClass("bg-card-imported");
+    expect(second.querySelector(".max-w-64 > div")).toHaveClass("bg-card-imported");
   });
 
   it("Remove from wanted posts the same want to unmarkWanted and the card returns to Mark wanted", async () => {
@@ -187,7 +211,7 @@ describe("Search page", () => {
     await userEvent.click(within(hit).getByRole("button", { name: "Remove from wanted" }));
     expect(post).toHaveBeenCalledWith("http://core/api/library/unmarkWanted", toWant(issue));
     expect(await within(hit).findByRole("button", { name: "Mark wanted" })).toBeInTheDocument();
-    expect(within(hit).queryByText("Wanted")).toBeNull();
+    expect(within(hit).queryByRole("button", { name: "Remove from wanted" })).toBeNull();
   });
 
   it("shows a danger Alert when removing fails and keeps the card wanted", async () => {
@@ -198,7 +222,8 @@ describe("Search page", () => {
 
     await userEvent.click(within(hit).getByRole("button", { name: "Remove from wanted" }));
     expect(await screen.findByRole("alert")).toHaveTextContent("Could not remove from wantedboom");
-    expect(within(hit).getByText("Wanted")).toBeInTheDocument();
+    expect(within(hit).getByRole("button", { name: "Remove from wanted" })).toBeInTheDocument();
+    expect(hit.querySelector(".max-w-64 > div")).toHaveClass("bg-card-wanted");
   });
 
   it("an owned card offers no remove action", async () => {

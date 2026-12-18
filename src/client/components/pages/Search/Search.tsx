@@ -5,7 +5,7 @@
 import React, { FormEvent, ReactElement } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Alert, Badge, Button, EmptyState, Icon, PageHeader, Pill, PublisherLogo, Skeleton } from "../../ui/primitives";
+import { Alert, Badge, Button, EmptyState, Icon, PageHeader, Pill, Skeleton } from "../../ui/primitives";
 import Card from "../../ui/data-display/Carda";
 import { SOURCE_NAMES, SourceMark } from "../../ui/primitives/SourceMark";
 import { KIND } from "../../ui/primitives/SearchResultCard";
@@ -40,7 +40,7 @@ const PICKED_BY_BADGE = { controlShouldRenderValue: false, hideSelectedOptions: 
 /** The control's text: the placeholder when nothing is picked, else the count; the picks themselves are the Badges beneath. */
 const summary = (all: string, n: number) => (n ? `${n} selected` : all);
 
-/** The picked values as Badges under their MultiSelect (a source by its logo alone, a type by the card's kind glyph and label). */
+/** The picked values as Badges under their MultiSelect (a source by its logo alone, a type by its kind glyph and label). */
 const Picked = ({ picks }: { picks: MarkedOption[] }) =>
   picks.length > 0 && (
     <ul className="mt-2 flex flex-wrap gap-1.5">
@@ -89,32 +89,46 @@ interface HitProps {
   onUnmarkWanted: () => void;
 }
 
-/** One hit as the app's comic card (Carda vertical-2, like the Dashboard): cover, title, Badges, logos alone, the want action. */
+/** VolumeGroups' stacked-card treatment: three receding sheets under the card mark a series or a trade (many issues). */
+const STACK = ["w-11/12 opacity-75", "w-10/12 opacity-50", "w-9/12 opacity-25"];
+
+/** Shown as the Mark wanted button's tooltip on a series card. */
+const SERIES_HINT = "All issues, including new ones";
+
+/**
+ * One hit as the app's comic card (Carda vertical-2, like the Dashboard). The type is the treatment: an issue is the plain card,
+ * a series the stacked card, a trade the stacked card with a TPB Badge. Below the cover: the title; one muted line ("# N" and
+ * year for an issue, year · publisher otherwise); then the source logos at the left and the want action at the right.
+ */
 const Hit = ({ hit: h, marking, onMarkWanted, onUnmarkWanted }: HitProps) => {
   const kind = cardKind(h);
+  const isIssue = kind === "issue";
   return (
-    <Card orientation="vertical-2" imageUrl={h.image ?? undefined} title={<h3>{h.kind === "issue" ? (h.volume?.name ?? h.title) : h.title}</h3>} hasDetails cardState={preset(h)}>
-      <div className="flex flex-col gap-2 pb-2 text-xs text-slate-800 dark:text-slate-900">
-        <div className="flex flex-wrap items-center gap-1.5">
-          <Badge icon={KIND[kind].icon} size="sm">{KIND[kind].label}</Badge>
-          {h.issueNumber && <Badge icon="icon-[solar--hashtag-bold-duotone]" glyph="sm" size="sm">{h.issueNumber}</Badge>}
-          {h.year ? <span>{h.year}</span> : null}
-          {h.possibleMatch?.length ? <Badge icon="icon-[solar--question-circle-bold-duotone]" tone="warning" size="sm">Possible match</Badge> : null}
-          {h.owned ? <Pill tone="success">In library</Pill> : h.wanted && <Pill tone="info">Wanted</Pill>}
+    <div className="max-w-64" data-kind={kind}>
+      <Card orientation="vertical-2" imageUrl={h.image ?? undefined} title={<h3 className="font-medium text-slate-900">{h.kind === "issue" ? (h.volume?.name ?? h.title) : h.title}</h3>} hasDetails cardState={preset(h)}>
+        <div className="flex flex-col gap-3 px-1 pb-2">
+          <div className="flex flex-wrap items-center gap-1.5 text-xs text-slate-600 dark:text-slate-800">
+            {kind === "trade" && <Badge icon={KIND.trade.icon}>TPB</Badge>}
+            {isIssue && h.issueNumber && <Badge icon="icon-[solar--hashtag-bold-duotone]" glyph="sm">{h.issueNumber}</Badge>}
+            <span>{[h.year, !isIssue && h.publisher].filter(Boolean).join(" · ")}</span>
+            {h.possibleMatch?.length ? <Badge icon="icon-[solar--question-circle-bold-duotone]" tone="warning">Possible match</Badge> : null}
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="flex items-center gap-1.5">
+              {hitSources(h).map((s) => <SourceMark key={s} source={s} size="xs" colorClassName="text-slate-900" />)}
+            </span>
+            {h.owned ? (
+              <Pill tone="success">In library</Pill>
+            ) : h.wanted ? (
+              <Button variant="secondary" size="sm" loading={marking} onClick={onUnmarkWanted}>Remove from wanted</Button>
+            ) : (
+              <Button variant="primary" size="sm" icon="icon-[solar--bookmark-bold-duotone]" loading={marking} onClick={onMarkWanted} title={kind === "series" ? SERIES_HINT : undefined}>Mark wanted</Button>
+            )}
+          </div>
         </div>
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          {h.publisher && <PublisherLogo name={h.publisher} size="sm" colorClassName="text-slate-900" />}
-          {hitSources(h).map((s) => <SourceMark key={s} source={s} size="sm" colorClassName="text-slate-900" />)}
-        </div>
-        {!h.owned && !h.wanted && (
-          <>
-            <Button variant="primary" size="sm" icon="icon-[solar--bookmark-bold-duotone]" loading={marking} onClick={onMarkWanted}>Mark wanted</Button>
-            {kind === "series" && <p>All issues, including new ones</p>}
-          </>
-        )}
-        {!h.owned && h.wanted && <Button variant="secondary" size="sm" loading={marking} onClick={onUnmarkWanted}>Remove from wanted</Button>}
-      </div>
-    </Card>
+      </Card>
+      {!isIssue && STACK.map((c) => <div key={c} aria-hidden="true" className={`mx-auto h-2 rounded-b bg-slate-900 ${c}`} />)}
+    </div>
   );
 };
 
