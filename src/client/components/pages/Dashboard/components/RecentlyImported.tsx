@@ -99,7 +99,7 @@ export const RecentlyImported = (
                   </dd>
                 </div>
 
-                <div className="flex flex-row items-center gap-1 mt-2 pb-1">
+                <div className="flex flex-row items-center gap-1 mt-2 pb-3">
                   <div className="sm:inline-flex sm:shrink-0 sm:items-center sm:gap-2">
                     {/* ComicInfo.xml presence */}
                     {!isNil(comicInfo) && !isEmpty(comicInfo) && (
