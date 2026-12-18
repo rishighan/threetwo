@@ -42,7 +42,7 @@ interface ICardProps {
 
 /**
  * The ONE spacing rhythm of the bottom portion of a `vertical-2` card (PROPOSED 2026-12-17, awaiting the owner; see
- * Decisions.mdx and `Patterns/Card rows`). The title wrapper above is `px-3 pt-3 mb-2`; the body is a column of rows
+ * Decisions.mdx and `Patterns/Card rows`). The title wrapper above is `px-3 pt-3 mb-5`, the same 20px as the gap between rows; the body is a column of rows
  * 20px apart (`gap-5`) with `pb-3` under the last row; inside a row, items are `gap-1` apart.
  * Sites put each row in a `CardRow` and add no spacing classes of their own (guard: `__tests__/cardRows.test.tsx`).
  */
@@ -198,7 +198,7 @@ const renderCard = (props: ICardProps): ReactElement => {
           </div>
 
           {props.title ? (
-            <div className="px-3 pt-3 mb-2">
+            <div className="px-3 pt-3 mb-5">
               <dd className="text-sm text-slate-500 dark:text-black">
                 {props.title}
               </dd>
